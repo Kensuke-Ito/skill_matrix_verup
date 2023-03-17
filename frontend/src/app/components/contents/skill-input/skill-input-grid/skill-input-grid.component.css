@@ -1,0 +1,83 @@
+:host {
+	display: flex;
+	flex-direction: column;
+}
+
+:host >>> .ag-theme-balham .ag-cell-focus {
+	border-top: 1px solid transparent;
+	border-bottom: 1px solid transparent;
+	border-left: 1px solid transparent;
+	border-right: 1px dotted silver;
+}
+
+:host >>> .ag-row {
+	background-color: rgb(204, 255, 204);
+	border-bottom: 1px solid #bdc3c7;
+}
+
+:host >>> .ag-cell {
+	border-right: 1px dotted silver;
+	padding-left: 5px;
+	padding-right: 5px;
+	line-height: 22px;
+}
+
+:host >>> .ag-root {
+	border: 1px solid gray;
+}
+
+:host >>> .ag-theme-balham .ag-header-cell {
+	line-height: 22px;
+	padding-left: 2px;
+	padding-right: 2px;
+}
+
+:host >>> .ag-theme-balham .ag-header {
+	font: normal 11px Arial, Helvetica, sans-serif;
+	color: #454545;
+}
+
+:host >>> .ag-header-cell-label {
+	justify-content: center;
+	width: 100%;
+}
+
+:host >>> .ag-header-cell-text {
+	font-size: 11.5px;
+}
+
+:host >>> .selectable-cell {
+	user-select: text;
+}
+
+:host >>> .manual-cell {
+	color: #557ebe;
+	cursor: pointer;
+}
+
+:host >>> .ag-theme-balham .ag-header-cell::after,
+:host >>> .ag-theme-balham .ag-header-group-cell::after,
+:host >>> .ag-theme-balham .ag-header-cell-resize::after {
+	border-right: none;
+}
+
+@media all and (-ms-high-contrast: none) {
+	:host >>> .ag-row {
+		background: rgba(0, 255, 255, 0.6);
+	}
+}
+
+/* cfw-grid >>> ag-grid-angular >>>  .rowCantEdit >>> .ag-checkbox-input,
+cfw-grid >>> ag-grid-angular >>>  .rowCantEdit >>> .ag-checkbox-input-wrapper{
+    cursor: not-allowed;
+    pointer-events: none;
+    background: #ededed;
+} */
+:host >>> .ag-disabled {
+	opacity: 0.6 !important;
+	cursor: not-allowed !important;
+}
+
+:host >>> .ag-row.effect-requiredFlg {
+	background-color: yellow !important;
+}

@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+    
+<!-- レベル管理 -->
+<mapper namespace="jp.co.muratec.mapper.importExcel.ImportInsiderEmployeeMapper">
+
+	<insert id="insertInsiderEmployee">
+        DECLARE 
+            param_employeeCode VARCHAR2(10 BYTE) := #{employeeCode} ;
+            
+            param_busyoNoA NUMBER(5,0) := #{busyoNoA} ;
+            param_busyoNoB NUMBER(5,0) := #{busyoNoB, jdbcType=INTEGER} ;
+            param_userId VARCHAR2(10 BYTE) := #{userId} ;
+            param_programId VARCHAR2(10 BYTE) := #{programId} ;
+            
+            exists_user NUMBER;
+            max_year NUMBER(4,0);
+        BEGIN
+        
+            SELECT
+                MAX(YEAR) INTO max_year
+            FROM
+                CSG01
+            ;
+            IF max_year IS NULL THEN
+                SELECT EXTRACT(YEAR FROM ADD_MONTHS(SYSDATE,9)) INTO max_year FROM DUAL;
+            END IF;
+
+            INSERT INTO CSGM04(
+                SYAINSEQ,
+                SYAIN,
+                BUSYONO,
+                BUSYONO2,
+                USRSET,
+                USRUPD,
+                PRGUPD
+            )
+            VALUES(
+                CSGM04_SEQNO.nextval,
+                param_employeeCode,
+                param_busyoNoA,
+                param_busyoNoB,
+                param_userId,
+                param_userId,
+                param_programId
+            );
+            
+            MERGE INTO CSG01
+            USING (
+                SELECT
+                    param_employeeCode AS param_employeeCode,
+                    max_year AS max_year,
+                    m20.LC_CD,
+                    m20.CLS_CD,
+                    m20.MDL_CD,
+                    1 AS STATUS,
+                    param_userId AS param_userId,
+                    param_programId AS param_programId
+                FROM DUAL
+                CROSS JOIN CSGM20 m20
+                GROUP BY 
+                    m20.LC_CD,
+                    m20.CLS_CD,
+                    m20.MDL_CD
+            )valTbl
+            ON (
+                valTbl.param_employeeCode = CSG01.SYAIN
+                AND valTbl.max_year = CSG01.YEAR
+            )
+            WHEN NOT MATCHED THEN 
+                INSERT (
+                    SYAIN,
+                    YEAR,
+                    LC_CD,
+                    CLS_CD,
+                    MDL_CD,
+
+                    STATUS,
+
+                    USRSET,
+                    USRUPD,
+                    PRGUPD
+                )
+                VALUES(
+                    valTbl.param_employeeCode,
+                    valTbl.max_year,
+                    valTbl.LC_CD,
+                    valTbl.CLS_CD,
+                    valTbl.MDL_CD,
+
+                    valTbl.STATUS,
+                    
+                    valTbl.param_userId,
+                    valTbl.param_userId,
+                    valTbl.param_programId
+                );
+                
+        END;
+	</insert>
+	
+	<update id="updateInsiderEmployee">        
+      UPDATE CSGM04 m04
+            SET
+             m04.USRUPD = #{userId}
+             , m04.PRGUPD = #{programId}
+           	, m04.SYAIN =  #{employeeCode} 
+            , m04.BUSYONO = #{busyoNoA, jdbcType=VARCHAR}
+			,m04.BUSYONO2 = #{busyoNoB, jdbcType=VARCHAR}
+			WHERE  SYAINSEQ = #{employeeSeqno}                       
+	</update>
+
+	<delete id="deleteInsiderEmployee">
+        DELETE 
+        FROM
+            CSGM04 
+        WHERE
+            SYAINSEQ = #{employeeSeqno}
+	</delete>
+	
+	<select id="checkNullEmployee" resultType="Integer">
+		SELECT CSGM04.SYAINSEQ
+		FROM
+			CSGM04
+		WHERE
+			SYAINSEQ = #{employeeSeqno}
+	</select>
+	
+</mapper>

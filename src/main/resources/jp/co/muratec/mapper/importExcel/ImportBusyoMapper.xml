@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+    
+<!-- レベル管理 -->
+<mapper namespace="jp.co.muratec.mapper.importExcel.ImportBusyoMapper">
+	<insert id="insertBusyo">
+        INSERT ALL
+            INTO CSGM06(
+                BUSYONO,
+                BUMON,
+                JIGYOSYONO,
+                ODR,
+                YUKANFLG,
+                DELFLG,
+                USRSET,
+                USRUPD,
+                PRGUPD
+            )VALUES(
+                CSGM06_SEQNO.nextval,
+                departmentCode,
+                officeId,
+                odr,
+                '0',
+                '0',
+                userId,
+                userId,
+                programId
+            )
+
+            INTO CSGM07(
+                BUSYONO,
+                BUSYOMEI,
+                LANG,
+                USRSET,
+                USRUPD,
+                PRGUPD
+            )VALUES(
+                CSGM06_SEQNO.currval,
+                nameJa,
+                'ja',
+                userId,
+                userId,
+                programId
+            )
+
+            INTO CSGM07(
+                BUSYONO,
+                BUSYOMEI,
+                LANG,
+                USRSET,
+                USRUPD,
+                PRGUPD
+            )VALUES(
+                CSGM06_SEQNO.currval,
+                nameEn,
+                'en',
+                userId,
+                userId,
+                programId
+            )
+
+            INTO CSGM07(
+                BUSYONO,
+                BUSYOMEI,
+                LANG,
+                USRSET,
+                USRUPD,
+                PRGUPD
+            )VALUES(
+                CSGM06_SEQNO.currval,
+                nameZh,
+                'zh',
+                userId,
+                userId,
+                programId
+            )
+
+            INTO CSGM07(
+                BUSYONO,
+                BUSYOMEI,
+                LANG,
+                USRSET,
+                USRUPD,
+                PRGUPD
+            )VALUES(
+                CSGM06_SEQNO.currval,
+                nameZw,
+                'zw',
+                userId,
+                userId,
+                programId
+            )
+
+        SELECT
+            #{departmentCode} AS departmentCode,
+            #{officeId} AS officeId,
+            #{odr} AS odr,
+            #{nameJa} AS nameJa,
+            #{nameEn} AS nameEn,
+            #{nameZh} AS nameZh,
+            #{nameZw} AS nameZw,
+            #{userId} AS userId,
+            #{programId} AS programId
+        FROM DUAL
+	</insert>
+	
+	<update id="updateBusyo">
+        BEGIN
+            UPDATE 
+                CSGM06
+            SET
+            	<if test ="departmentCode != null and departmentCode != ''"> BUMON = #{departmentCode},</if>  
+                <if test ="officeId != null and officeId != ''"> JIGYOSYONO = #{officeId},</if>                 
+                <if test ="odr != null"> ODR = #{odr},</if>                
+                USRUPD = #{userId},
+                PRGUPD = #{programId}
+            WHERE
+                BUSYONO = #{busyoNo}
+            ;
+
+			
+            UPDATE 
+                CSGM07
+            SET
+                BUSYOMEI = (CASE 
+                    WHEN LANG = 'ja' AND #{nameJa,jdbcType=VARCHAR,mode=IN} IS NOT NULL THEN #{nameJa,jdbcType=VARCHAR,mode=IN}  
+                    WHEN LANG = 'en' AND #{nameEn,jdbcType=VARCHAR,mode=IN} IS NOT NULL THEN #{nameEn,jdbcType=VARCHAR,mode=IN} 
+                    WHEN LANG = 'zh' AND #{nameZh,jdbcType=VARCHAR,mode=IN} IS NOT NULL THEN #{nameZh,jdbcType=VARCHAR,mode=IN}
+                    WHEN LANG = 'zw' AND #{nameZw,jdbcType=VARCHAR,mode=IN} IS NOT NULL THEN #{nameZw,jdbcType=VARCHAR,mode=IN}       
+                    ELSE BUSYOMEI       
+                END),
+                USRUPD = #{userId},
+                PRGUPD = #{programId}
+            WHERE
+                BUSYONO = #{busyoNo}
+            ;
+        END;
+	</update>
+	
+	<update id="deleteBusyo">
+        UPDATE 
+            CSGM06
+        SET 
+            DELFLG = '9',
+            USRUPD = #{userId},
+            PRGUPD = #{programId}
+        WHERE 
+            BUSYONO = #{busyoNo}
+
+	</update>
+	
+		<select id="getDELFLG" resultType="Integer">
+		SELECT m06.DELFLG 
+		FROM CSGM06 m06
+		WHERE BUSYONO = #{busyoNo, jdbcType=NUMERIC, mode=IN}
+	</select>
+</mapper>

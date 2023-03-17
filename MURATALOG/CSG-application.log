@@ -1,0 +1,1381 @@
+2023-Mar-01 12:22:18.221JST [http-nio-8080-exec-5] [INFO] jdbc.sqltiming SELECT CBP_UTIL.HASH_TO_USRSEQ('C99909') AS USRSEQ FROM DUAL 
+ {executed in 104 msec}
+2023-Mar-01 12:22:18.241JST [http-nio-8080-exec-5] [INFO] jdbc.sqltiming SELECT CBP_UTIL.USRSEQ_TO_LGINID(9909) AS USERID FROM DUAL 
+ {executed in 5 msec}
+2023-Mar-01 12:22:18.292JST [http-nio-8080-exec-6] [INFO] jdbc.sqltiming SELECT CBP_UTIL.HASH_TO_USRSEQ('C99909') AS USRSEQ FROM DUAL 
+ {executed in 93 msec}
+2023-Mar-01 12:22:18.297JST [http-nio-8080-exec-6] [INFO] jdbc.sqltiming SELECT CBP_UTIL.USRSEQ_TO_LGINID(9909) AS USERID FROM DUAL 
+ {executed in 2 msec}
+2023-Mar-01 12:22:30.049JST [http-nio-8080-exec-7] [INFO] jdbc.sqltiming SELECT 1 FROM DUAL 
+ {executed in 1 msec}
+2023-Mar-01 12:22:30.065JST [http-nio-8080-exec-7] [INFO] jdbc.sqltiming SELECT CBP_UTIL.HASH_TO_USRSEQ('C99909') AS USRSEQ FROM DUAL 
+ {executed in 14 msec}
+2023-Mar-01 12:22:30.069JST [http-nio-8080-exec-7] [INFO] jdbc.sqltiming SELECT CBP_UTIL.USRSEQ_TO_LGINID(9909) AS USERID FROM DUAL 
+ {executed in 3 msec}
+2023-Mar-01 12:22:30.136JST [http-nio-8080-exec-7] [INFO] jdbc.sqltiming SELECT USRNM FROM CBV_USRINF WHERE USRID = 'C99909' 
+ {executed in 11 msec}
+2023-Mar-01 12:22:30.145JST [http-nio-8080-exec-7] [INFO] jdbc.sqltiming SELECT CBP_UTIL.LGINID_TO_USRSEQ('C99909') AS USRSEQ FROM DUAL 
+ {executed in 4 msec}
+2023-Mar-01 12:22:30.150JST [http-nio-8080-exec-7] [INFO] jdbc.sqltiming SELECT CBP_UTIL.USRSEQ_TO_LGINID(9909) AS USERID FROM DUAL 
+ {executed in 3 msec}
+2023-Mar-01 12:22:30.158JST [http-nio-8080-exec-7] [INFO] jdbc.sqltiming SELECT CBP_UTIL.LGINID_TO_USRSEQ('C99909') AS USRSEQ FROM DUAL 
+ {executed in 3 msec}
+2023-Mar-01 12:22:30.171JST [http-nio-8080-exec-7] [INFO] jdbc.sqltiming SELECT AUTHID as authid FROM TABLE( CAP_AUTH_GET.F_GET_AUTHLIST('CSG_WORKGUIDEKNR', 9909, 'CSG') 
+) 
+ {executed in 5 msec}
+2023-Mar-01 12:22:30.216JST [http-nio-8080-exec-8] [INFO] jdbc.sqltiming SELECT CBP_UTIL.HASH_TO_USRSEQ('C99909') AS USRSEQ FROM DUAL 
+ {executed in 10 msec}
+2023-Mar-01 12:22:30.220JST [http-nio-8080-exec-8] [INFO] jdbc.sqltiming SELECT CBP_UTIL.USRSEQ_TO_LGINID(9909) AS USERID FROM DUAL 
+ {executed in 2 msec}
+2023-Mar-01 12:22:30.230JST [http-nio-8080-exec-8] [INFO] jdbc.sqltiming SELECT DISTINCT YEAR AS ID FROM CSG01 WHERE SYAIN = '99909' ORDER BY YEAR DESC 
+ {executed in 1 msec}
+2023-Mar-01 12:22:30.242JST [http-nio-8080-exec-8] [INFO] jdbc.sqltiming SELECT DISTINCT m03.SYAIN AS ID ,ui.USRNM AS NAME FROM CSGM03 m03 INNER JOIN CBV_USRINF ui 
+ON 'C' || m03.SYAIN = ui.USRID INNER JOIN ( SELECT SYAIN ,BUSYONO ,BUSYONO2 FROM CSGM04 UNION 
+ALL SELECT SYAIN ,BUSYONO ,BUSYONO2 FROM CSGM05 ) users ON ( m03.BUSYONO = users.BUSYONO OR 
+m03.BUSYONO = users.BUSYONO2 ) WHERE users.SYAIN = '99909' ORDER BY m03.SYAIN 
+ {executed in 11 msec}
+2023-Mar-01 12:22:30.250JST [http-nio-8080-exec-8] [INFO] jdbc.sqltiming SELECT CSG01.SYAIN, ui.USRNM, m09.DPM_NM AS DPMNM, jg1.JIGYOSYONM, jg2.JIGYOSYONM AS JIGYOSYONM2, 
+m07.BUSYOMEI AS BUSYONM, TRIM(TO_CHAR(ui.SYKIID, 'RN')) AS SYKI, 1 AS employeeKind FROM CSG01 
+INNER JOIN CBV_USRINF ui ON ui.USRID = 'C' || CSG01.SYAIN INNER JOIN CSGM04 m04 ON m04.SYAIN 
+= CSG01.SYAIN INNER JOIN CSGM06 m06 ON m06.BUSYONO = m04.BUSYONO INNER JOIN CSGM07 m07 ON m07.BUSYONO 
+= m06.BUSYONO INNER JOIN CSGV_JIGYOSYO jg1 ON jg1.JIGYOSYONO = m06.JIGYOSYONO LEFT OUTER JOIN 
+CSGM06 m06a ON m06.BUSYONO = m04.BUSYONO2 LEFT OUTER JOIN CSGV_JIGYOSYO jg2 ON jg2.JIGYOSYONO 
+= m06a.JIGYOSYONO INNER JOIN CSGM08 m08 ON m08.DPM_CD = m06.BUMON INNER JOIN CSGM09 m09 ON 
+m09.DPM_CD = m08.DPM_CD WHERE jg1.LANG = 'ja' AND ( jg2.LANG IS NULL OR jg2.LANG = 'ja' ) AND 
+m07.LANG = 'ja' AND m09.LANG = 'ja' AND CSG01.YEAR = 2025 AND CSG01.SYAIN = '99909' ORDER BY 
+STATUS 
+ {executed in 6 msec}
+2023-Mar-01 12:22:30.257JST [http-nio-8080-exec-8] [INFO] jdbc.sqltiming SELECT m20.LC_CD AS LCCD, m11.LC_NM AS LCNM, m20.CLS_CD AS CLSCD, m13.CLS_NM AS CLSNM, m20.MDL_CD 
+AS MDLCD, m15.MDL_NM AS MDLNM, CSG01.EVALSYAIN, CSG01.STATUS FROM CSGM20 m20 LEFT OUTER JOIN 
+CSGM10 m10 ON m10.LC_CD = m20.LC_CD AND m10.DELFLG = 0 LEFT OUTER JOIN CSGM11 m11 ON m11.LC_CD 
+= m10.LC_CD AND m11.LANG = 'ja' LEFT OUTER JOIN CSGM12 m12 ON m12.CLS_CD = m20.CLS_CD AND m12.DELFLG 
+= 0 LEFT OUTER JOIN CSGM13 m13 ON m13.CLS_CD = m12.CLS_CD AND m13.LANG = 'ja' LEFT OUTER JOIN 
+CSGM14 m14 ON m14.MDL_CD = m20.MDL_CD AND m14.DELFLG = 0 LEFT OUTER JOIN CSGM15 m15 ON m15.MDL_CD 
+= m14.MDL_CD AND m15.LANG = 'ja' LEFT OUTER JOIN CSG01 ON m20.LC_CD = CSG01.LC_CD AND m20.CLS_CD 
+= CSG01.CLS_CD AND m20.MDL_CD = CSG01.MDL_CD WHERE CSG01.SYAIN = '99909' AND CSG01.YEAR = 2025 
+AND TO_DATE(m20.DYENABLE, 'YYYYMMDD') <= SYSDATE AND m20.DELFLG <> '9' GROUP BY m20.LC_CD, 
+m11.LC_NM, m20.CLS_CD, m13.CLS_NM, m20.MDL_CD, m15.MDL_NM, CSG01.EVALSYAIN, CSG01.STATUS, m10.ODR, 
+m12.ODR, m14.ODR ORDER BY m10.ODR, m12.ODR, m14.ODR 
+ {executed in 2 msec}
+2023-Mar-01 12:28:24.438JST [http-nio-8080-exec-3] [INFO] jdbc.sqltiming SELECT CBP_UTIL.HASH_TO_USRSEQ('C99909') AS USRSEQ FROM DUAL 
+ {executed in 85 msec}
+2023-Mar-01 12:28:24.459JST [http-nio-8080-exec-3] [INFO] jdbc.sqltiming SELECT CBP_UTIL.USRSEQ_TO_LGINID(9909) AS USERID FROM DUAL 
+ {executed in 7 msec}
+2023-Mar-01 12:28:42.880JST [http-nio-8080-exec-5] [INFO] jdbc.sqltiming SELECT 1 FROM DUAL 
+ {executed in 2 msec}
+2023-Mar-01 12:28:42.923JST [http-nio-8080-exec-6] [INFO] jdbc.sqltiming SELECT CBP_UTIL.HASH_TO_USRSEQ('C99909') AS USRSEQ FROM DUAL 
+ {executed in 4 msec}
+2023-Mar-01 12:28:42.926JST [http-nio-8080-exec-6] [INFO] jdbc.sqltiming SELECT CBP_UTIL.USRSEQ_TO_LGINID(9909) AS USERID FROM DUAL 
+ {executed in 2 msec}
+2023-Mar-01 12:28:48.820JST [http-nio-8080-exec-7] [INFO] jdbc.sqltiming SELECT 1 FROM DUAL 
+ {executed in 1 msec}
+2023-Mar-01 12:28:48.829JST [http-nio-8080-exec-7] [INFO] jdbc.sqltiming SELECT CBP_UTIL.HASH_TO_USRSEQ('C99909') AS USRSEQ FROM DUAL 
+ {executed in 8 msec}
+2023-Mar-01 12:28:48.833JST [http-nio-8080-exec-7] [INFO] jdbc.sqltiming SELECT CBP_UTIL.USRSEQ_TO_LGINID(9909) AS USERID FROM DUAL 
+ {executed in 3 msec}
+2023-Mar-01 12:28:48.868JST [http-nio-8080-exec-7] [INFO] jdbc.sqltiming SELECT USRNM FROM CBV_USRINF WHERE USRID = 'C99909' 
+ {executed in 10 msec}
+2023-Mar-01 12:28:48.875JST [http-nio-8080-exec-7] [INFO] jdbc.sqltiming SELECT CBP_UTIL.LGINID_TO_USRSEQ('C99909') AS USRSEQ FROM DUAL 
+ {executed in 1 msec}
+2023-Mar-01 12:28:48.879JST [http-nio-8080-exec-7] [INFO] jdbc.sqltiming SELECT CBP_UTIL.USRSEQ_TO_LGINID(9909) AS USERID FROM DUAL 
+ {executed in 2 msec}
+2023-Mar-01 12:28:48.883JST [http-nio-8080-exec-7] [INFO] jdbc.sqltiming SELECT CBP_UTIL.LGINID_TO_USRSEQ('C99909') AS USRSEQ FROM DUAL 
+ {executed in 1 msec}
+2023-Mar-01 12:28:48.890JST [http-nio-8080-exec-7] [INFO] jdbc.sqltiming SELECT AUTHID as authid FROM TABLE( CAP_AUTH_GET.F_GET_AUTHLIST('CSG_WORKGUIDEKNR', 9909, 'CSG') 
+) 
+ {executed in 4 msec}
+2023-Mar-01 12:28:48.918JST [http-nio-8080-exec-8] [INFO] jdbc.sqltiming SELECT CBP_UTIL.HASH_TO_USRSEQ('C99909') AS USRSEQ FROM DUAL 
+ {executed in 2 msec}
+2023-Mar-01 12:28:48.923JST [http-nio-8080-exec-8] [INFO] jdbc.sqltiming SELECT CBP_UTIL.USRSEQ_TO_LGINID(9909) AS USERID FROM DUAL 
+ {executed in 4 msec}
+2023-Mar-01 12:28:48.939JST [http-nio-8080-exec-8] [INFO] jdbc.sqltiming SELECT DISTINCT YEAR AS ID FROM CSG01 WHERE SYAIN = '99909' ORDER BY YEAR DESC 
+ {executed in 5 msec}
+2023-Mar-01 12:28:48.954JST [http-nio-8080-exec-8] [INFO] jdbc.sqltiming SELECT DISTINCT m03.SYAIN AS ID ,ui.USRNM AS NAME FROM CSGM03 m03 INNER JOIN CBV_USRINF ui 
+ON 'C' || m03.SYAIN = ui.USRID INNER JOIN ( SELECT SYAIN ,BUSYONO ,BUSYONO2 FROM CSGM04 UNION 
+ALL SELECT SYAIN ,BUSYONO ,BUSYONO2 FROM CSGM05 ) users ON ( m03.BUSYONO = users.BUSYONO OR 
+m03.BUSYONO = users.BUSYONO2 ) WHERE users.SYAIN = '99909' ORDER BY m03.SYAIN 
+ {executed in 13 msec}
+2023-Mar-01 12:28:48.978JST [http-nio-8080-exec-8] [INFO] jdbc.sqltiming SELECT CSG01.SYAIN, ui.USRNM, m09.DPM_NM AS DPMNM, jg1.JIGYOSYONM, jg2.JIGYOSYONM AS JIGYOSYONM2, 
+m07.BUSYOMEI AS BUSYONM, TRIM(TO_CHAR(ui.SYKIID, 'RN')) AS SYKI, 1 AS employeeKind FROM CSG01 
+INNER JOIN CBV_USRINF ui ON ui.USRID = 'C' || CSG01.SYAIN INNER JOIN CSGM04 m04 ON m04.SYAIN 
+= CSG01.SYAIN INNER JOIN CSGM06 m06 ON m06.BUSYONO = m04.BUSYONO INNER JOIN CSGM07 m07 ON m07.BUSYONO 
+= m06.BUSYONO INNER JOIN CSGV_JIGYOSYO jg1 ON jg1.JIGYOSYONO = m06.JIGYOSYONO LEFT OUTER JOIN 
+CSGM06 m06a ON m06.BUSYONO = m04.BUSYONO2 LEFT OUTER JOIN CSGV_JIGYOSYO jg2 ON jg2.JIGYOSYONO 
+= m06a.JIGYOSYONO INNER JOIN CSGM08 m08 ON m08.DPM_CD = m06.BUMON INNER JOIN CSGM09 m09 ON 
+m09.DPM_CD = m08.DPM_CD WHERE jg1.LANG = 'ja' AND ( jg2.LANG IS NULL OR jg2.LANG = 'ja' ) AND 
+m07.LANG = 'ja' AND m09.LANG = 'ja' AND CSG01.YEAR = 2025 AND CSG01.SYAIN = '99909' ORDER BY 
+STATUS 
+ {executed in 21 msec}
+2023-Mar-01 12:28:49.839JST [http-nio-8080-exec-8] [INFO] jdbc.sqltiming SELECT m20.LC_CD AS LCCD, m11.LC_NM AS LCNM, m20.CLS_CD AS CLSCD, m13.CLS_NM AS CLSNM, m20.MDL_CD 
+AS MDLCD, m15.MDL_NM AS MDLNM, CSG01.EVALSYAIN, CSG01.STATUS FROM CSGM20 m20 LEFT OUTER JOIN 
+CSGM10 m10 ON m10.LC_CD = m20.LC_CD AND m10.DELFLG = '0' LEFT OUTER JOIN CSGM11 m11 ON m11.LC_CD 
+= m10.LC_CD AND m11.LANG = 'ja' LEFT OUTER JOIN CSGM12 m12 ON m12.CLS_CD = m20.CLS_CD AND m12.DELFLG 
+= '0' LEFT OUTER JOIN CSGM13 m13 ON m13.CLS_CD = m12.CLS_CD AND m13.LANG = 'ja' LEFT OUTER 
+JOIN CSGM14 m14 ON m14.MDL_CD = m20.MDL_CD AND m14.DELFLG = '0' LEFT OUTER JOIN CSGM15 m15 
+ON m15.MDL_CD = m14.MDL_CD AND m15.LANG = 'ja' LEFT OUTER JOIN CSG01 ON m20.LC_CD = CSG01.LC_CD 
+AND m20.CLS_CD = CSG01.CLS_CD AND m20.MDL_CD = CSG01.MDL_CD WHERE CSG01.SYAIN = '99909' AND 
+CSG01.YEAR = 2025 AND TO_DATE(m20.DYENABLE, 'YYYYMMDD') <= SYSDATE AND m20.DELFLG <> '9' GROUP 
+BY m20.LC_CD, m11.LC_NM, m20.CLS_CD, m13.CLS_NM, m20.MDL_CD, m15.MDL_NM, CSG01.EVALSYAIN, CSG01.STATUS, 
+m10.ODR, m12.ODR, m14.ODR ORDER BY m10.ODR, m12.ODR, m14.ODR 
+ {executed in 857 msec}
+2023-Mar-01 12:33:39.070JST [http-nio-8080-exec-3] [INFO] jdbc.sqltiming SELECT CBP_UTIL.HASH_TO_USRSEQ('C99909') AS USRSEQ FROM DUAL 
+ {executed in 92 msec}
+2023-Mar-01 12:33:39.094JST [http-nio-8080-exec-3] [INFO] jdbc.sqltiming SELECT CBP_UTIL.USRSEQ_TO_LGINID(9909) AS USERID FROM DUAL 
+ {executed in 5 msec}
+2023-Mar-01 12:33:42.040JST [http-nio-8080-exec-4] [INFO] jdbc.sqltiming SELECT 1 FROM DUAL 
+ {executed in 2 msec}
+2023-Mar-01 12:33:42.044JST [http-nio-8080-exec-4] [INFO] jdbc.sqltiming SELECT CBP_UTIL.HASH_TO_USRSEQ('C99909') AS USRSEQ FROM DUAL 
+ {executed in 4 msec}
+2023-Mar-01 12:33:42.047JST [http-nio-8080-exec-4] [INFO] jdbc.sqltiming SELECT CBP_UTIL.USRSEQ_TO_LGINID(9909) AS USERID FROM DUAL 
+ {executed in 2 msec}
+2023-Mar-01 12:33:58.867JST [http-nio-8080-exec-3] [INFO] jdbc.sqltiming SELECT 1 FROM DUAL 
+ {executed in 2 msec}
+2023-Mar-01 12:33:58.914JST [http-nio-8080-exec-2] [INFO] jdbc.sqltiming SELECT CBP_UTIL.HASH_TO_USRSEQ('C99909') AS USRSEQ FROM DUAL 
+ {executed in 4 msec}
+2023-Mar-01 12:33:58.919JST [http-nio-8080-exec-2] [INFO] jdbc.sqltiming SELECT CBP_UTIL.USRSEQ_TO_LGINID(9909) AS USERID FROM DUAL 
+ {executed in 4 msec}
+2023-Mar-01 12:34:04.669JST [http-nio-8080-exec-4] [INFO] jdbc.sqltiming SELECT 1 FROM DUAL 
+ {executed in 1 msec}
+2023-Mar-01 12:34:04.788JST [http-nio-8080-exec-4] [INFO] jdbc.sqltiming SELECT CBP_UTIL.HASH_TO_USRSEQ('C99909') AS USRSEQ FROM DUAL 
+ {executed in 118 msec}
+2023-Mar-01 12:34:05.013JST [http-nio-8080-exec-4] [INFO] jdbc.sqltiming SELECT CBP_UTIL.USRSEQ_TO_LGINID(9909) AS USERID FROM DUAL 
+ {executed in 220 msec}
+2023-Mar-01 12:34:05.044JST [http-nio-8080-exec-4] [INFO] jdbc.sqltiming SELECT USRNM FROM CBV_USRINF WHERE USRID = 'C99909' 
+ {executed in 16 msec}
+2023-Mar-01 12:34:05.044JST [http-nio-8080-exec-4] [INFO] jdbc.sqltiming SELECT CBP_UTIL.LGINID_TO_USRSEQ('C99909') AS USRSEQ FROM DUAL 
+ {executed in 0 msec}
+2023-Mar-01 12:34:05.044JST [http-nio-8080-exec-4] [INFO] jdbc.sqltiming SELECT CBP_UTIL.USRSEQ_TO_LGINID(9909) AS USERID FROM DUAL 
+ {executed in 0 msec}
+2023-Mar-01 12:34:05.071JST [http-nio-8080-exec-4] [INFO] jdbc.sqltiming SELECT CBP_UTIL.LGINID_TO_USRSEQ('C99909') AS USRSEQ FROM DUAL 
+ {executed in 9 msec}
+2023-Mar-01 12:34:05.077JST [http-nio-8080-exec-4] [INFO] jdbc.sqltiming SELECT AUTHID as authid FROM TABLE( CAP_AUTH_GET.F_GET_AUTHLIST('CSG_WORKGUIDEKNR', 9909, 'CSG') 
+) 
+ {executed in 3 msec}
+2023-Mar-01 12:34:05.101JST [http-nio-8080-exec-5] [INFO] jdbc.sqltiming SELECT CBP_UTIL.HASH_TO_USRSEQ('C99909') AS USRSEQ FROM DUAL 
+ {executed in 1 msec}
+2023-Mar-01 12:34:05.105JST [http-nio-8080-exec-5] [INFO] jdbc.sqltiming SELECT CBP_UTIL.USRSEQ_TO_LGINID(9909) AS USERID FROM DUAL 
+ {executed in 2 msec}
+2023-Mar-01 12:34:05.115JST [http-nio-8080-exec-5] [INFO] jdbc.sqltiming SELECT DISTINCT YEAR AS ID FROM CSG01 WHERE SYAIN = '99909' ORDER BY YEAR DESC 
+ {executed in 1 msec}
+2023-Mar-01 12:34:05.129JST [http-nio-8080-exec-5] [INFO] jdbc.sqltiming SELECT DISTINCT m03.SYAIN AS ID ,ui.USRNM AS NAME FROM CSGM03 m03 INNER JOIN CBV_USRINF ui 
+ON 'C' || m03.SYAIN = ui.USRID INNER JOIN ( SELECT SYAIN ,BUSYONO ,BUSYONO2 FROM CSGM04 UNION 
+ALL SELECT SYAIN ,BUSYONO ,BUSYONO2 FROM CSGM05 ) users ON ( m03.BUSYONO = users.BUSYONO OR 
+m03.BUSYONO = users.BUSYONO2 ) WHERE users.SYAIN = '99909' ORDER BY m03.SYAIN 
+ {executed in 11 msec}
+2023-Mar-01 12:34:05.152JST [http-nio-8080-exec-5] [INFO] jdbc.sqltiming SELECT CSG01.SYAIN, ui.USRNM, m09.DPM_NM AS DPMNM, jg1.JIGYOSYONM, jg2.JIGYOSYONM AS JIGYOSYONM2, 
+m07.BUSYOMEI AS BUSYONM, TRIM(TO_CHAR(ui.SYKIID, 'RN')) AS SYKI, 1 AS employeeKind FROM CSG01 
+INNER JOIN CBV_USRINF ui ON ui.USRID = 'C' || CSG01.SYAIN INNER JOIN CSGM04 m04 ON m04.SYAIN 
+= CSG01.SYAIN INNER JOIN CSGM06 m06 ON m06.BUSYONO = m04.BUSYONO INNER JOIN CSGM07 m07 ON m07.BUSYONO 
+= m06.BUSYONO INNER JOIN CSGV_JIGYOSYO jg1 ON jg1.JIGYOSYONO = m06.JIGYOSYONO LEFT OUTER JOIN 
+CSGM06 m06a ON m06.BUSYONO = m04.BUSYONO2 LEFT OUTER JOIN CSGV_JIGYOSYO jg2 ON jg2.JIGYOSYONO 
+= m06a.JIGYOSYONO INNER JOIN CSGM08 m08 ON m08.DPM_CD = m06.BUMON INNER JOIN CSGM09 m09 ON 
+m09.DPM_CD = m08.DPM_CD WHERE jg1.LANG = 'ja' AND ( jg2.LANG IS NULL OR jg2.LANG = 'ja' ) AND 
+m07.LANG = 'ja' AND m09.LANG = 'ja' AND CSG01.YEAR = 2025 AND CSG01.SYAIN = '99909' ORDER BY 
+STATUS 
+ {executed in 21 msec}
+2023-Mar-01 12:34:05.675JST [http-nio-8080-exec-5] [INFO] jdbc.sqltiming SELECT m20.LC_CD AS LCCD, m11.LC_NM AS LCNM, m20.CLS_CD AS CLSCD, m13.CLS_NM AS CLSNM, m20.MDL_CD 
+AS MDLCD, m15.MDL_NM AS MDLNM, CSG01.EVALSYAIN, CSG01.STATUS FROM CSGM20 m20 LEFT OUTER JOIN 
+CSGM10 m10 ON m10.LC_CD = m20.LC_CD AND m10.DELFLG = '0' LEFT OUTER JOIN CSGM11 m11 ON m11.LC_CD 
+= m10.LC_CD AND m11.LANG = 'ja' LEFT OUTER JOIN CSGM12 m12 ON m12.CLS_CD = m20.CLS_CD AND m12.DELFLG 
+= '0' LEFT OUTER JOIN CSGM13 m13 ON m13.CLS_CD = m12.CLS_CD AND m13.LANG = 'ja' LEFT OUTER 
+JOIN CSGM14 m14 ON m14.MDL_CD = m20.MDL_CD AND m14.DELFLG = '0' LEFT OUTER JOIN CSGM15 m15 
+ON m15.MDL_CD = m14.MDL_CD AND m15.LANG = 'ja' LEFT OUTER JOIN CSG01 ON m20.LC_CD = CSG01.LC_CD 
+AND m20.CLS_CD = CSG01.CLS_CD AND m20.MDL_CD = CSG01.MDL_CD WHERE CSG01.SYAIN = '99909' AND 
+CSG01.YEAR = 2025 AND TO_DATE(m20.DYENABLE, 'YYYYMMDD') <= SYSDATE AND m20.DELFLG <> '9' GROUP 
+BY m20.LC_CD, m11.LC_NM, m20.CLS_CD, m13.CLS_NM, m20.MDL_CD, m15.MDL_NM, CSG01.EVALSYAIN, CSG01.STATUS, 
+m10.ODR, m12.ODR, m14.ODR ORDER BY m10.ODR, m12.ODR, m14.ODR 
+ {executed in 519 msec}
+2023-Mar-01 12:37:24.482JST [http-nio-8080-exec-8] [INFO] jdbc.sqltiming SELECT 1 FROM DUAL 
+ {executed in 4 msec}
+2023-Mar-01 12:37:24.486JST [http-nio-8080-exec-8] [INFO] jdbc.sqltiming SELECT CBP_UTIL.HASH_TO_USRSEQ('C99909') AS USRSEQ FROM DUAL 
+ {executed in 3 msec}
+2023-Mar-01 12:37:24.490JST [http-nio-8080-exec-8] [INFO] jdbc.sqltiming SELECT CBP_UTIL.USRSEQ_TO_LGINID(9909) AS USERID FROM DUAL 
+ {executed in 2 msec}
+2023-Mar-01 12:37:24.499JST [http-nio-8080-exec-8] [INFO] jdbc.sqltiming SELECT m08.DPM_CD AS ID, m09.DPM_NM AS NAME FROM CSGM08 m08 INNER JOIN CSGM09 m09 ON m08.DPM_CD 
+= m09.DPM_CD WHERE m08.DELFLG <> '9' AND m09.LANG = 'ja' ORDER BY m08.ODR 
+ {executed in 3 msec}
+2023-Mar-01 12:37:24.504JST [http-nio-8080-exec-8] [INFO] jdbc.sqltiming SELECT m06.BUMON AS PARENT, vj.JIGYOSYONO AS ID, vj.JIGYOSYONM AS NAME FROM CSGV_JIGYOSYO vj 
+LEFT OUTER JOIN CSGM06 m06 ON m06.JIGYOSYONO = vj.JIGYOSYONO WHERE vj.LANG = 'ja' GROUP BY 
+m06.BUMON, vj.JIGYOSYONO, vj.JIGYOSYONM, vj.ODR ORDER BY vj.ODR 
+ {executed in 3 msec}
+2023-Mar-01 12:37:24.511JST [http-nio-8080-exec-8] [INFO] jdbc.sqltiming SELECT m06.BUSYONO AS ID, m07.BUSYOMEI AS NAME, m06.JIGYOSYONO AS PARENT FROM CSGM06 m06 INNER 
+JOIN CSGM07 m07 ON m06.BUSYONO = m07.BUSYONO WHERE m06.DELFLG <> '9' AND m07.LANG = 'ja' ORDER 
+BY m06.ODR 
+ {executed in 1 msec}
+2023-Mar-01 12:37:24.518JST [http-nio-8080-exec-8] [INFO] jdbc.sqltiming SELECT m12.CLS_CD AS ID, m13.CLS_NM AS NAME FROM CSGM12 m12 INNER JOIN CSGM13 m13 ON m12.CLS_CD 
+= m13.CLS_CD WHERE m12.DELFLG <> '9' AND m13.LANG = 'ja' ORDER BY m12.ODR 
+ {executed in 1 msec}
+2023-Mar-01 12:37:24.522JST [http-nio-8080-exec-8] [INFO] jdbc.sqltiming SELECT m14.MDL_CD AS ID, m15.MDL_NM AS NAME, m25.LC_CD AS PARENT FROM CSGM14 m14 INNER JOIN 
+CSGM15 m15 ON m14.MDL_CD = m15.MDL_CD LEFT JOIN CSGM25 m25 ON m14.MDL_CD = m25.MDL_CD WHERE 
+m14.DELFLG <> '9' AND m15.LANG = 'ja' ORDER BY m14.ODR 
+ {executed in 1 msec}
+2023-Mar-01 12:37:24.527JST [http-nio-8080-exec-8] [INFO] jdbc.sqltiming SELECT m10.LC_CD AS ID, m11.LC_NM AS NAME FROM CSGM10 m10 INNER JOIN CSGM11 m11 ON m10.LC_CD 
+= m11.LC_CD WHERE m10.DELFLG <> '9' AND m11.LANG = 'ja' ORDER BY m10.ODR 
+ {executed in 1 msec}
+2023-Mar-01 12:37:25.251JST [http-nio-8080-exec-9] [INFO] jdbc.sqltiming SELECT CBP_UTIL.HASH_TO_USRSEQ('C99909') AS USRSEQ FROM DUAL 
+ {executed in 3 msec}
+2023-Mar-01 12:37:25.255JST [http-nio-8080-exec-9] [INFO] jdbc.sqltiming SELECT CBP_UTIL.USRSEQ_TO_LGINID(9909) AS USERID FROM DUAL 
+ {executed in 3 msec}
+2023-Mar-01 12:37:25.263JST [http-nio-8080-exec-9] [INFO] jdbc.sqltiming SELECT m08.DPM_CD AS ID, m09.DPM_NM AS NAME FROM CSGM08 m08 INNER JOIN CSGM09 m09 ON m08.DPM_CD 
+= m09.DPM_CD WHERE m08.DELFLG <> '9' AND m09.LANG = 'ja' ORDER BY m08.ODR 
+ {executed in 3 msec}
+2023-Mar-01 12:37:25.270JST [http-nio-8080-exec-9] [INFO] jdbc.sqltiming SELECT m06.BUMON AS PARENT, vj.JIGYOSYONO AS ID, vj.JIGYOSYONM AS NAME FROM CSGV_JIGYOSYO vj 
+LEFT OUTER JOIN CSGM06 m06 ON m06.JIGYOSYONO = vj.JIGYOSYONO WHERE vj.LANG = 'ja' GROUP BY 
+m06.BUMON, vj.JIGYOSYONO, vj.JIGYOSYONM, vj.ODR ORDER BY vj.ODR 
+ {executed in 5 msec}
+2023-Mar-01 12:37:25.277JST [http-nio-8080-exec-9] [INFO] jdbc.sqltiming SELECT m06.BUSYONO AS ID, m07.BUSYOMEI AS NAME, m06.JIGYOSYONO AS PARENT FROM CSGM06 m06 INNER 
+JOIN CSGM07 m07 ON m06.BUSYONO = m07.BUSYONO WHERE m06.DELFLG <> '9' AND m07.LANG = 'ja' ORDER 
+BY m06.ODR 
+ {executed in 2 msec}
+2023-Mar-01 12:37:25.282JST [http-nio-8080-exec-9] [INFO] jdbc.sqltiming SELECT m16.WRK_CD AS ID, m17.WRK_NM AS NAME FROM CSGM16 m16 INNER JOIN CSGM17 m17 ON m16.WRK_CD 
+= m17.WRK_CD WHERE m16.DELFLG <> '9' AND m17.LANG = 'ja' ORDER BY m16.ODR 
+ {executed in 2 msec}
+2023-Mar-01 12:37:25.286JST [http-nio-8080-exec-9] [INFO] jdbc.sqltiming SELECT m12.CLS_CD AS ID, m13.CLS_NM AS NAME FROM CSGM12 m12 INNER JOIN CSGM13 m13 ON m12.CLS_CD 
+= m13.CLS_CD WHERE m12.DELFLG <> '9' AND m13.LANG = 'ja' ORDER BY m12.ODR 
+ {executed in 1 msec}
+2023-Mar-01 12:37:25.294JST [http-nio-8080-exec-9] [INFO] jdbc.sqltiming SELECT m14.MDL_CD AS ID, m15.MDL_NM AS NAME, m25.LC_CD AS PARENT FROM CSGM14 m14 INNER JOIN 
+CSGM15 m15 ON m14.MDL_CD = m15.MDL_CD LEFT JOIN CSGM25 m25 ON m14.MDL_CD = m25.MDL_CD WHERE 
+m14.DELFLG <> '9' AND m15.LANG = 'ja' ORDER BY m14.ODR 
+ {executed in 4 msec}
+2023-Mar-01 12:37:25.298JST [http-nio-8080-exec-9] [INFO] jdbc.sqltiming SELECT m10.LC_CD AS ID, m11.LC_NM AS NAME FROM CSGM10 m10 INNER JOIN CSGM11 m11 ON m10.LC_CD 
+= m11.LC_CD WHERE m10.DELFLG <> '9' AND m11.LANG = 'ja' ORDER BY m10.ODR 
+ {executed in 1 msec}
+2023-Mar-01 12:37:25.310JST [http-nio-8080-exec-9] [INFO] jdbc.sqltiming SELECT DISTINCT year AS ID, year AS NAME FROM CSG01 ORDER BY year DESC 
+ {executed in 10 msec}
+2023-Mar-01 12:37:25.815JST [http-nio-8080-exec-10] [INFO] jdbc.sqltiming SELECT CBP_UTIL.HASH_TO_USRSEQ('C99909') AS USRSEQ FROM DUAL 
+ {executed in 3 msec}
+2023-Mar-01 12:37:25.818JST [http-nio-8080-exec-10] [INFO] jdbc.sqltiming SELECT CBP_UTIL.USRSEQ_TO_LGINID(9909) AS USERID FROM DUAL 
+ {executed in 2 msec}
+2023-Mar-01 12:37:25.824JST [http-nio-8080-exec-10] [INFO] jdbc.sqltiming SELECT m08.DPM_CD AS ID, m09.DPM_NM AS NAME FROM CSGM08 m08 INNER JOIN CSGM09 m09 ON m08.DPM_CD 
+= m09.DPM_CD WHERE m08.DELFLG <> '9' AND m09.LANG = 'ja' ORDER BY m08.ODR 
+ {executed in 3 msec}
+2023-Mar-01 12:37:25.831JST [http-nio-8080-exec-10] [INFO] jdbc.sqltiming SELECT m06.BUMON AS PARENT, vj.JIGYOSYONO AS ID, vj.JIGYOSYONM AS NAME FROM CSGV_JIGYOSYO vj 
+LEFT OUTER JOIN CSGM06 m06 ON m06.JIGYOSYONO = vj.JIGYOSYONO WHERE vj.LANG = 'ja' GROUP BY 
+m06.BUMON, vj.JIGYOSYONO, vj.JIGYOSYONM, vj.ODR ORDER BY vj.ODR 
+ {executed in 5 msec}
+2023-Mar-01 12:37:25.837JST [http-nio-8080-exec-10] [INFO] jdbc.sqltiming SELECT m06.BUSYONO AS ID, m07.BUSYOMEI AS NAME, m06.JIGYOSYONO AS PARENT FROM CSGM06 m06 INNER 
+JOIN CSGM07 m07 ON m06.BUSYONO = m07.BUSYONO WHERE m06.DELFLG <> '9' AND m07.LANG = 'ja' ORDER 
+BY m06.ODR 
+ {executed in 2 msec}
+2023-Mar-01 12:37:25.843JST [http-nio-8080-exec-10] [INFO] jdbc.sqltiming SELECT m16.WRK_CD AS ID, m17.WRK_NM AS NAME FROM CSGM16 m16 INNER JOIN CSGM17 m17 ON m16.WRK_CD 
+= m17.WRK_CD WHERE m16.DELFLG <> '9' AND m17.LANG = 'ja' ORDER BY m16.ODR 
+ {executed in 3 msec}
+2023-Mar-01 12:37:25.846JST [http-nio-8080-exec-10] [INFO] jdbc.sqltiming SELECT m12.CLS_CD AS ID, m13.CLS_NM AS NAME FROM CSGM12 m12 INNER JOIN CSGM13 m13 ON m12.CLS_CD 
+= m13.CLS_CD WHERE m12.DELFLG <> '9' AND m13.LANG = 'ja' ORDER BY m12.ODR 
+ {executed in 2 msec}
+2023-Mar-01 12:37:25.851JST [http-nio-8080-exec-10] [INFO] jdbc.sqltiming SELECT m14.MDL_CD AS ID, m15.MDL_NM AS NAME, m25.LC_CD AS PARENT FROM CSGM14 m14 INNER JOIN 
+CSGM15 m15 ON m14.MDL_CD = m15.MDL_CD LEFT JOIN CSGM25 m25 ON m14.MDL_CD = m25.MDL_CD WHERE 
+m14.DELFLG <> '9' AND m15.LANG = 'ja' ORDER BY m14.ODR 
+ {executed in 3 msec}
+2023-Mar-01 12:37:25.855JST [http-nio-8080-exec-10] [INFO] jdbc.sqltiming SELECT m10.LC_CD AS ID, m11.LC_NM AS NAME FROM CSGM10 m10 INNER JOIN CSGM11 m11 ON m10.LC_CD 
+= m11.LC_CD WHERE m10.DELFLG <> '9' AND m11.LANG = 'ja' ORDER BY m10.ODR 
+ {executed in 2 msec}
+2023-Mar-01 12:37:25.867JST [http-nio-8080-exec-10] [INFO] jdbc.sqltiming SELECT DISTINCT year AS ID, year AS NAME FROM CSG01 ORDER BY year DESC 
+ {executed in 10 msec}
+2023-Mar-01 12:37:26.347JST [http-nio-8080-exec-1] [INFO] jdbc.sqltiming SELECT CBP_UTIL.HASH_TO_USRSEQ('C99909') AS USRSEQ FROM DUAL 
+ {executed in 1 msec}
+2023-Mar-01 12:37:26.349JST [http-nio-8080-exec-1] [INFO] jdbc.sqltiming SELECT CBP_UTIL.USRSEQ_TO_LGINID(9909) AS USERID FROM DUAL 
+ {executed in 1 msec}
+2023-Mar-01 12:37:26.354JST [http-nio-8080-exec-1] [INFO] jdbc.sqltiming SELECT m06.BUMON AS PARENT, vj.JIGYOSYONO AS ID, vj.JIGYOSYONM AS NAME FROM CSGV_JIGYOSYO vj 
+LEFT OUTER JOIN CSGM06 m06 ON m06.JIGYOSYONO = vj.JIGYOSYONO WHERE vj.LANG = 'ja' GROUP BY 
+m06.BUMON, vj.JIGYOSYONO, vj.JIGYOSYONM, vj.ODR ORDER BY vj.ODR 
+ {executed in 2 msec}
+2023-Mar-01 12:37:26.359JST [http-nio-8080-exec-1] [INFO] jdbc.sqltiming SELECT m08.DPM_CD AS ID, m09.DPM_NM AS NAME FROM CSGM08 m08 INNER JOIN CSGM09 m09 ON m08.DPM_CD 
+= m09.DPM_CD WHERE m08.DELFLG <> '9' AND m09.LANG = 'ja' ORDER BY m08.ODR 
+ {executed in 1 msec}
+2023-Mar-01 12:37:26.363JST [http-nio-8080-exec-1] [INFO] jdbc.sqltiming SELECT m06.BUSYONO AS ID, m07.BUSYOMEI AS NAME, m06.JIGYOSYONO AS PARENT FROM CSGM06 m06 INNER 
+JOIN CSGM07 m07 ON m06.BUSYONO = m07.BUSYONO WHERE m06.DELFLG <> '9' AND m07.LANG = 'ja' ORDER 
+BY m06.ODR 
+ {executed in 2 msec}
+2023-Mar-01 12:37:26.367JST [http-nio-8080-exec-1] [INFO] jdbc.sqltiming SELECT CSGM04.BUSYONO , CSGM06.BUMON , CSGM06.JIGYOSYONO FROM CSGM04 LEFT JOIN CSGM06 ON CSGM06.BUSYONO 
+= CSGM04.BUSYONO WHERE ( 'C' || SYAIN = 'C99909' OR SYAIN = 'C' || 'C99909' OR SYAIN = 'C99909' 
+) AND ROWNUM = 1 
+ {executed in 1 msec}
+2023-Mar-01 12:37:27.123JST [http-nio-8080-exec-3] [INFO] jdbc.sqltiming SELECT CBP_UTIL.HASH_TO_USRSEQ('C99909') AS USRSEQ FROM DUAL 
+ {executed in 13 msec}
+2023-Mar-01 12:37:27.126JST [http-nio-8080-exec-3] [INFO] jdbc.sqltiming SELECT CBP_UTIL.USRSEQ_TO_LGINID(9909) AS USERID FROM DUAL 
+ {executed in 1 msec}
+2023-Mar-01 12:37:27.129JST [http-nio-8080-exec-3] [INFO] jdbc.sqltiming SELECT m08.DPM_CD AS ID, m09.DPM_NM AS NAME FROM CSGM08 m08 INNER JOIN CSGM09 m09 ON m08.DPM_CD 
+= m09.DPM_CD WHERE m08.DELFLG <> '9' AND m09.LANG = 'ja' ORDER BY m08.ODR 
+ {executed in 2 msec}
+2023-Mar-01 12:37:27.145JST [http-nio-8080-exec-3] [INFO] jdbc.sqltiming SELECT m06.BUMON AS PARENT, vj.JIGYOSYONO AS ID, vj.JIGYOSYONM AS NAME FROM CSGV_JIGYOSYO vj 
+LEFT OUTER JOIN CSGM06 m06 ON m06.JIGYOSYONO = vj.JIGYOSYONO WHERE vj.LANG = 'ja' GROUP BY 
+m06.BUMON, vj.JIGYOSYONO, vj.JIGYOSYONM, vj.ODR ORDER BY vj.ODR 
+ {executed in 14 msec}
+2023-Mar-01 12:37:27.149JST [http-nio-8080-exec-3] [INFO] jdbc.sqltiming SELECT m06.BUSYONO AS ID, m07.BUSYOMEI AS NAME, m06.JIGYOSYONO AS PARENT FROM CSGM06 m06 INNER 
+JOIN CSGM07 m07 ON m06.BUSYONO = m07.BUSYONO WHERE m06.DELFLG <> '9' AND m07.LANG = 'ja' ORDER 
+BY m06.ODR 
+ {executed in 1 msec}
+2023-Mar-01 12:37:27.154JST [http-nio-8080-exec-3] [INFO] jdbc.sqltiming SELECT m16.WRK_CD AS ID, m17.WRK_NM AS NAME FROM CSGM16 m16 INNER JOIN CSGM17 m17 ON m16.WRK_CD 
+= m17.WRK_CD WHERE m16.DELFLG <> '9' AND m17.LANG = 'ja' ORDER BY m16.ODR 
+ {executed in 2 msec}
+2023-Mar-01 12:37:27.159JST [http-nio-8080-exec-3] [INFO] jdbc.sqltiming SELECT m12.CLS_CD AS ID, m13.CLS_NM AS NAME FROM CSGM12 m12 INNER JOIN CSGM13 m13 ON m12.CLS_CD 
+= m13.CLS_CD WHERE m12.DELFLG <> '9' AND m13.LANG = 'ja' ORDER BY m12.ODR 
+ {executed in 1 msec}
+2023-Mar-01 12:37:27.164JST [http-nio-8080-exec-3] [INFO] jdbc.sqltiming SELECT m14.MDL_CD AS ID, m15.MDL_NM AS NAME, m25.LC_CD AS PARENT FROM CSGM14 m14 INNER JOIN 
+CSGM15 m15 ON m14.MDL_CD = m15.MDL_CD LEFT JOIN CSGM25 m25 ON m14.MDL_CD = m25.MDL_CD WHERE 
+m14.DELFLG <> '9' AND m15.LANG = 'ja' ORDER BY m14.ODR 
+ {executed in 3 msec}
+2023-Mar-01 12:37:27.168JST [http-nio-8080-exec-3] [INFO] jdbc.sqltiming SELECT m10.LC_CD AS ID, m11.LC_NM AS NAME FROM CSGM10 m10 INNER JOIN CSGM11 m11 ON m10.LC_CD 
+= m11.LC_CD WHERE m10.DELFLG <> '9' AND m11.LANG = 'ja' ORDER BY m10.ODR 
+ {executed in 2 msec}
+2023-Mar-01 12:37:27.183JST [http-nio-8080-exec-3] [INFO] jdbc.sqltiming SELECT DISTINCT year AS ID, year AS NAME FROM CSG01 ORDER BY year DESC 
+ {executed in 10 msec}
+2023-Mar-01 12:37:43.481JST [http-nio-8080-exec-2] [INFO] jdbc.sqltiming SELECT 1 FROM DUAL 
+ {executed in 1 msec}
+2023-Mar-01 12:37:43.484JST [http-nio-8080-exec-2] [INFO] jdbc.sqltiming SELECT CBP_UTIL.HASH_TO_USRSEQ('C99909') AS USRSEQ FROM DUAL 
+ {executed in 3 msec}
+2023-Mar-01 12:37:43.494JST [http-nio-8080-exec-2] [INFO] jdbc.sqltiming SELECT CBP_UTIL.USRSEQ_TO_LGINID(9909) AS USERID FROM DUAL 
+ {executed in 7 msec}
+2023-Mar-01 12:37:44.009JST [http-nio-8080-exec-2] [INFO] jdbc.sqltiming SELECT SYAIN_MST.BUMON , SYAIN_MST.JIGYOSYONO , SYAIN_MST.BUSYONO , MAX(YEAR) AS YEAR FROM 
+( SELECT DISTINCT BUSYO_MST.BUMON , BUSYO_MST.JIGYOSYONO , SYAIN_MST.BUSYONO , SYAIN_MST.SYAIN 
+FROM ( SELECT BUMON , JIGYOSYONO , BUSYONO FROM CSGM06 WHERE CSGM06.DELFLG != '9' AND ( '03' 
+IS NULL OR BUMON = '03' ) AND ( '909' IS NULL OR JIGYOSYONO = '909' ) AND ( 17502 IS NULL OR 
+BUSYONO = 17502 ) ) BUSYO_MST INNER JOIN ( SELECT SYAIN , BUSYONO FROM CSGM04 UNION ALL SELECT 
+SYAIN , BUSYONO FROM CSGM05 ) SYAIN_MST ON SYAIN_MST.BUSYONO = BUSYO_MST.BUSYONO ) SYAIN_MST 
+INNER JOIN CSG01 ON CSG01.SYAIN = SYAIN_MST.SYAIN GROUP BY SYAIN_MST.BUMON , SYAIN_MST.JIGYOSYONO 
+, SYAIN_MST.BUSYONO 
+ {executed in 509 msec}
+2023-Mar-01 12:37:44.423JST [http-nio-8080-exec-2] [ERROR] jdbc.sqltiming 10. PreparedStatement.execute() FAILED! SELECT DISTINCT CSG01.SYAIN AS syain , SYAIN_MST.NMSYA AS nmsya FROM ( SELECT SYAIN , LC_CD 
+FROM CSG01 WHERE ( (TO_NUMBER(NULL) IS NOT NULL AND YEAR = TO_NUMBER(NULL)) OR (TO_NUMBER(NULL) 
+IS NULL AND YEAR = TO_NUMBER(sysdate, 'YYYY')) ) AND ( NULL IS NULL OR CSG01.LC_CD = NULL ) 
+) CSG01 INNER JOIN ( SELECT DISTINCT SYAIN_MST.SYAIN , SYAIN_MST.NMSYA FROM ( SELECT BUSYONO 
+FROM CSGM06 WHERE CSGM06.DELFLG != '9' AND ( '03' IS NULL OR CSGM06.BUMON = '03' ) AND ( '909' 
+IS NULL OR CSGM06.JIGYOSYONO = '909' ) AND ( 17502 IS NULL OR CSGM06.BUSYONO = 17502 ) ) BUSYO_MST 
+INNER JOIN ( SELECT SYAIN , CBV_USRINF.USRNM NMSYA , BUSYONO FROM CSGM04 LEFT JOIN CBV_USRINF 
+ON CBV_USRINF.USRID = 'C' || CSGM04.SYAIN UNION ALL SELECT SYAIN , NMSYA , BUSYONO FROM CSGM05 
+) SYAIN_MST ON SYAIN_MST.BUSYONO = BUSYO_MST.BUSYONO ) SYAIN_MST ON CSG01.SYAIN = SYAIN_MST.SYAIN 
+ORDER BY SYAIN_MST.NMSYA 
+ {FAILED after 406 msec}
+java.sql.SQLException: ORA-01481: invalid number format model
+
+	at oracle.jdbc.driver.T4CTTIoer11.processError(T4CTTIoer11.java:494)
+	at oracle.jdbc.driver.T4CTTIoer11.processError(T4CTTIoer11.java:446)
+	at oracle.jdbc.driver.T4C8Oall.processError(T4C8Oall.java:1054)
+	at oracle.jdbc.driver.T4CTTIfun.receive(T4CTTIfun.java:623)
+	at oracle.jdbc.driver.T4CTTIfun.doRPC(T4CTTIfun.java:252)
+	at oracle.jdbc.driver.T4C8Oall.doOALL(T4C8Oall.java:612)
+	at oracle.jdbc.driver.T4CPreparedStatement.doOall8(T4CPreparedStatement.java:226)
+	at oracle.jdbc.driver.T4CPreparedStatement.doOall8(T4CPreparedStatement.java:59)
+	at oracle.jdbc.driver.T4CPreparedStatement.executeForDescribe(T4CPreparedStatement.java:747)
+	at oracle.jdbc.driver.OracleStatement.executeMaybeDescribe(OracleStatement.java:904)
+	at oracle.jdbc.driver.OracleStatement.doExecuteWithTimeout(OracleStatement.java:1082)
+	at oracle.jdbc.driver.OraclePreparedStatement.executeInternal(OraclePreparedStatement.java:3780)
+	at oracle.jdbc.driver.T4CPreparedStatement.executeInternal(T4CPreparedStatement.java:1343)
+	at oracle.jdbc.driver.OraclePreparedStatement.execute(OraclePreparedStatement.java:3887)
+	at oracle.jdbc.driver.OraclePreparedStatementWrapper.execute(OraclePreparedStatementWrapper.java:1079)
+	at net.sf.log4jdbc.sql.jdbcapi.PreparedStatementSpy.execute(PreparedStatementSpy.java:443)
+	at sun.reflect.GeneratedMethodAccessor104.invoke(Unknown Source)
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.lang.reflect.Method.invoke(Method.java:498)
+	at org.apache.tomcat.jdbc.pool.StatementFacade$StatementProxy.invoke(StatementFacade.java:114)
+	at com.sun.proxy.$Proxy120.execute(Unknown Source)
+	at sun.reflect.GeneratedMethodAccessor104.invoke(Unknown Source)
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.lang.reflect.Method.invoke(Method.java:498)
+	at org.apache.ibatis.logging.jdbc.PreparedStatementLogger.invoke(PreparedStatementLogger.java:59)
+	at com.sun.proxy.$Proxy121.execute(Unknown Source)
+	at org.apache.ibatis.executor.statement.PreparedStatementHandler.query(PreparedStatementHandler.java:63)
+	at org.apache.ibatis.executor.statement.RoutingStatementHandler.query(RoutingStatementHandler.java:79)
+	at org.apache.ibatis.executor.SimpleExecutor.doQuery(SimpleExecutor.java:63)
+	at org.apache.ibatis.executor.BaseExecutor.queryFromDatabase(BaseExecutor.java:324)
+	at org.apache.ibatis.executor.BaseExecutor.query(BaseExecutor.java:156)
+	at org.apache.ibatis.executor.CachingExecutor.query(CachingExecutor.java:109)
+	at org.apache.ibatis.executor.CachingExecutor.query(CachingExecutor.java:83)
+	at org.apache.ibatis.session.defaults.DefaultSqlSession.selectList(DefaultSqlSession.java:148)
+	at org.apache.ibatis.session.defaults.DefaultSqlSession.selectList(DefaultSqlSession.java:141)
+	at sun.reflect.GeneratedMethodAccessor132.invoke(Unknown Source)
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.lang.reflect.Method.invoke(Method.java:498)
+	at org.mybatis.spring.SqlSessionTemplate$SqlSessionInterceptor.invoke(SqlSessionTemplate.java:433)
+	at com.sun.proxy.$Proxy67.selectList(Unknown Source)
+	at org.mybatis.spring.SqlSessionTemplate.selectList(SqlSessionTemplate.java:230)
+	at org.apache.ibatis.binding.MapperMethod.executeForMany(MapperMethod.java:137)
+	at org.apache.ibatis.binding.MapperMethod.execute(MapperMethod.java:75)
+	at org.apache.ibatis.binding.MapperProxy.invoke(MapperProxy.java:59)
+	at com.sun.proxy.$Proxy91.getEmplInfo(Unknown Source)
+	at jp.co.muratec.service.exportAndImportSetSkill.exportAndImportSetSkillDataSearchService.getData(exportAndImportSetSkillDataSearchService.java:63)
+	at jp.co.muratec.service.exportAndImportSetSkill.exportAndImportSetSkillDataSearchService$$FastClassBySpringCGLIB$$ab9f9329.invoke(<generated>)
+	at org.springframework.cglib.proxy.MethodProxy.invoke(MethodProxy.java:204)
+	at org.springframework.aop.framework.CglibAopProxy$CglibMethodInvocation.invokeJoinpoint(CglibAopProxy.java:738)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:157)
+	at org.springframework.transaction.interceptor.TransactionInterceptor$1.proceedWithInvocation(TransactionInterceptor.java:99)
+	at org.springframework.transaction.interceptor.TransactionAspectSupport.invokeWithinTransaction(TransactionAspectSupport.java:282)
+	at org.springframework.transaction.interceptor.TransactionInterceptor.invoke(TransactionInterceptor.java:96)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+	at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:673)
+	at jp.co.muratec.service.exportAndImportSetSkill.exportAndImportSetSkillDataSearchService$$EnhancerBySpringCGLIB$$213013e1.getData(<generated>)
+	at jp.co.muratec.controller.exportAndImportSetSkill.exportAndImportSetSkillController.getDataSetSkill(exportAndImportSetSkillController.java:48)
+	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.lang.reflect.Method.invoke(Method.java:498)
+	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:205)
+	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:133)
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:97)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:827)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:738)
+	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:85)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:967)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:901)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:970)
+	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:861)
+	at javax.servlet.http.HttpServlet.service(HttpServlet.java:635)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:846)
+	at javax.servlet.http.HttpServlet.service(HttpServlet.java:742)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:231)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:166)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:52)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:193)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:166)
+	at org.springframework.security.web.authentication.preauth.AbstractPreAuthenticatedProcessingFilter.doFilter(AbstractPreAuthenticatedProcessingFilter.java:121)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:193)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:166)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:317)
+	at org.springframework.security.web.access.intercept.FilterSecurityInterceptor.invoke(FilterSecurityInterceptor.java:127)
+	at org.springframework.security.web.access.intercept.FilterSecurityInterceptor.doFilter(FilterSecurityInterceptor.java:91)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:331)
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:114)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:331)
+	at org.springframework.security.web.session.SessionManagementFilter.doFilter(SessionManagementFilter.java:137)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:331)
+	at org.springframework.security.web.authentication.AnonymousAuthenticationFilter.doFilter(AnonymousAuthenticationFilter.java:111)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:331)
+	at org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter.doFilter(SecurityContextHolderAwareRequestFilter.java:170)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:331)
+	at org.springframework.security.web.savedrequest.RequestCacheAwareFilter.doFilter(RequestCacheAwareFilter.java:63)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:331)
+	at org.springframework.security.web.authentication.AbstractAuthenticationProcessingFilter.doFilter(AbstractAuthenticationProcessingFilter.java:200)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:331)
+	at org.springframework.security.web.authentication.preauth.AbstractPreAuthenticatedProcessingFilter.doFilter(AbstractPreAuthenticatedProcessingFilter.java:121)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:331)
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:331)
+	at org.springframework.security.web.header.HeaderWriterFilter.doFilterInternal(HeaderWriterFilter.java:64)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:107)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:331)
+	at org.springframework.security.web.context.SecurityContextPersistenceFilter.doFilter(SecurityContextPersistenceFilter.java:105)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:331)
+	at org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter.doFilterInternal(WebAsyncManagerIntegrationFilter.java:56)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:107)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:331)
+	at org.springframework.security.web.FilterChainProxy.doFilterInternal(FilterChainProxy.java:214)
+	at org.springframework.security.web.FilterChainProxy.doFilter(FilterChainProxy.java:177)
+	at org.springframework.web.filter.DelegatingFilterProxy.invokeDelegate(DelegatingFilterProxy.java:346)
+	at org.springframework.web.filter.DelegatingFilterProxy.doFilter(DelegatingFilterProxy.java:262)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:193)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:166)
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:99)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:107)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:193)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:166)
+	at org.springframework.web.filter.HttpPutFormContentFilter.doFilterInternal(HttpPutFormContentFilter.java:105)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:107)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:193)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:166)
+	at org.springframework.web.filter.HiddenHttpMethodFilter.doFilterInternal(HiddenHttpMethodFilter.java:81)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:107)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:193)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:166)
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:197)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:107)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:193)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:166)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:198)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:96)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:478)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:140)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:80)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:87)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:342)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:799)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:66)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:868)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1455)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:49)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1149)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:61)
+	at java.lang.Thread.run(Thread.java:748)
+Caused by: oracle.jdbc.OracleDatabaseException: ORA-01481: invalid number format model
+
+	at oracle.jdbc.driver.T4CTTIoer11.processError(T4CTTIoer11.java:498)
+	... 147 common frames omitted
+2023-Mar-01 12:37:44.454JST [http-nio-8080-exec-2] [ERROR] jp.co.muratec.controller.exportAndImportSetSkill.exportAndImportSetSkillController 
+org.springframework.jdbc.UncategorizedSQLException: 
+### Error querying database.  Cause: java.sql.SQLException: ORA-01481: invalid number format model
+
+### The error may exist in jp/co/muratec/mapper/exportAndImportSetSkill/exportAndImportSetSkillDataMapper.xml
+### The error may involve defaultParameterMap
+### The error occurred while setting parameters
+### SQL: SELECT DISTINCT       CSG01.SYAIN AS syain       , SYAIN_MST.NMSYA AS nmsya    FROM       (            SELECT               SYAIN               , LC_CD            FROM               CSG01            WHERE               (       (TO_NUMBER(?) IS NOT NULL AND YEAR = TO_NUMBER(?))       OR       (TO_NUMBER(?) IS NULL AND YEAR = TO_NUMBER(sysdate, 'YYYY'))      )               AND (                    ? IS NULL                    OR CSG01.LC_CD = ?               )       ) CSG01        INNER JOIN (            SELECT DISTINCT               SYAIN_MST.SYAIN               , SYAIN_MST.NMSYA            FROM               (                    SELECT                       BUSYONO                    FROM                       CSGM06                    WHERE         CSGM06.DELFLG != '9'                       AND (                            ? IS NULL                            OR CSGM06.BUMON = ?                       )                        AND (                            ? IS NULL                            OR CSGM06.JIGYOSYONO = ?                       )                        AND (                            ? IS NULL                            OR CSGM06.BUSYONO = ?                       )               ) BUSYO_MST                INNER JOIN (                    SELECT                       SYAIN                       , CBV_USRINF.USRNM NMSYA                       , BUSYONO                    FROM                       CSGM04                        LEFT JOIN CBV_USRINF                            ON CBV_USRINF.USRID = 'C' || CSGM04.SYAIN                    UNION ALL                    SELECT                       SYAIN                       , NMSYA                       , BUSYONO                    FROM                       CSGM05               ) SYAIN_MST                    ON SYAIN_MST.BUSYONO = BUSYO_MST.BUSYONO       ) SYAIN_MST            ON CSG01.SYAIN = SYAIN_MST.SYAIN    ORDER BY       SYAIN_MST.NMSYA
+### Cause: java.sql.SQLException: ORA-01481: invalid number format model
+
+; uncategorized SQLException for SQL []; SQL state [72000]; error code [1481]; ORA-01481: invalid number format model
+; nested exception is java.sql.SQLException: ORA-01481: invalid number format model
+
+	at org.springframework.jdbc.support.AbstractFallbackSQLExceptionTranslator.translate(AbstractFallbackSQLExceptionTranslator.java:84)
+	at org.springframework.jdbc.support.AbstractFallbackSQLExceptionTranslator.translate(AbstractFallbackSQLExceptionTranslator.java:81)
+	at org.springframework.jdbc.support.AbstractFallbackSQLExceptionTranslator.translate(AbstractFallbackSQLExceptionTranslator.java:81)
+	at org.mybatis.spring.MyBatisExceptionTranslator.translateExceptionIfPossible(MyBatisExceptionTranslator.java:73)
+	at org.mybatis.spring.SqlSessionTemplate$SqlSessionInterceptor.invoke(SqlSessionTemplate.java:446)
+	at com.sun.proxy.$Proxy67.selectList(Unknown Source)
+	at org.mybatis.spring.SqlSessionTemplate.selectList(SqlSessionTemplate.java:230)
+	at org.apache.ibatis.binding.MapperMethod.executeForMany(MapperMethod.java:137)
+	at org.apache.ibatis.binding.MapperMethod.execute(MapperMethod.java:75)
+	at org.apache.ibatis.binding.MapperProxy.invoke(MapperProxy.java:59)
+	at com.sun.proxy.$Proxy91.getEmplInfo(Unknown Source)
+	at jp.co.muratec.service.exportAndImportSetSkill.exportAndImportSetSkillDataSearchService.getData(exportAndImportSetSkillDataSearchService.java:63)
+	at jp.co.muratec.service.exportAndImportSetSkill.exportAndImportSetSkillDataSearchService$$FastClassBySpringCGLIB$$ab9f9329.invoke(<generated>)
+	at org.springframework.cglib.proxy.MethodProxy.invoke(MethodProxy.java:204)
+	at org.springframework.aop.framework.CglibAopProxy$CglibMethodInvocation.invokeJoinpoint(CglibAopProxy.java:738)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:157)
+	at org.springframework.transaction.interceptor.TransactionInterceptor$1.proceedWithInvocation(TransactionInterceptor.java:99)
+	at org.springframework.transaction.interceptor.TransactionAspectSupport.invokeWithinTransaction(TransactionAspectSupport.java:282)
+	at org.springframework.transaction.interceptor.TransactionInterceptor.invoke(TransactionInterceptor.java:96)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+	at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:673)
+	at jp.co.muratec.service.exportAndImportSetSkill.exportAndImportSetSkillDataSearchService$$EnhancerBySpringCGLIB$$213013e1.getData(<generated>)
+	at jp.co.muratec.controller.exportAndImportSetSkill.exportAndImportSetSkillController.getDataSetSkill(exportAndImportSetSkillController.java:48)
+	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.lang.reflect.Method.invoke(Method.java:498)
+	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:205)
+	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:133)
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:97)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:827)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:738)
+	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:85)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:967)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:901)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:970)
+	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:861)
+	at javax.servlet.http.HttpServlet.service(HttpServlet.java:635)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:846)
+	at javax.servlet.http.HttpServlet.service(HttpServlet.java:742)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:231)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:166)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:52)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:193)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:166)
+	at org.springframework.security.web.authentication.preauth.AbstractPreAuthenticatedProcessingFilter.doFilter(AbstractPreAuthenticatedProcessingFilter.java:121)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:193)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:166)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:317)
+	at org.springframework.security.web.access.intercept.FilterSecurityInterceptor.invoke(FilterSecurityInterceptor.java:127)
+	at org.springframework.security.web.access.intercept.FilterSecurityInterceptor.doFilter(FilterSecurityInterceptor.java:91)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:331)
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:114)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:331)
+	at org.springframework.security.web.session.SessionManagementFilter.doFilter(SessionManagementFilter.java:137)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:331)
+	at org.springframework.security.web.authentication.AnonymousAuthenticationFilter.doFilter(AnonymousAuthenticationFilter.java:111)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:331)
+	at org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter.doFilter(SecurityContextHolderAwareRequestFilter.java:170)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:331)
+	at org.springframework.security.web.savedrequest.RequestCacheAwareFilter.doFilter(RequestCacheAwareFilter.java:63)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:331)
+	at org.springframework.security.web.authentication.AbstractAuthenticationProcessingFilter.doFilter(AbstractAuthenticationProcessingFilter.java:200)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:331)
+	at org.springframework.security.web.authentication.preauth.AbstractPreAuthenticatedProcessingFilter.doFilter(AbstractPreAuthenticatedProcessingFilter.java:121)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:331)
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:331)
+	at org.springframework.security.web.header.HeaderWriterFilter.doFilterInternal(HeaderWriterFilter.java:64)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:107)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:331)
+	at org.springframework.security.web.context.SecurityContextPersistenceFilter.doFilter(SecurityContextPersistenceFilter.java:105)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:331)
+	at org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter.doFilterInternal(WebAsyncManagerIntegrationFilter.java:56)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:107)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:331)
+	at org.springframework.security.web.FilterChainProxy.doFilterInternal(FilterChainProxy.java:214)
+	at org.springframework.security.web.FilterChainProxy.doFilter(FilterChainProxy.java:177)
+	at org.springframework.web.filter.DelegatingFilterProxy.invokeDelegate(DelegatingFilterProxy.java:346)
+	at org.springframework.web.filter.DelegatingFilterProxy.doFilter(DelegatingFilterProxy.java:262)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:193)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:166)
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:99)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:107)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:193)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:166)
+	at org.springframework.web.filter.HttpPutFormContentFilter.doFilterInternal(HttpPutFormContentFilter.java:105)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:107)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:193)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:166)
+	at org.springframework.web.filter.HiddenHttpMethodFilter.doFilterInternal(HiddenHttpMethodFilter.java:81)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:107)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:193)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:166)
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:197)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:107)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:193)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:166)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:198)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:96)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:478)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:140)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:80)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:87)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:342)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:799)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:66)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:868)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1455)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:49)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1149)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:61)
+	at java.lang.Thread.run(Thread.java:748)
+Caused by: java.sql.SQLException: ORA-01481: invalid number format model
+
+	at oracle.jdbc.driver.T4CTTIoer11.processError(T4CTTIoer11.java:494)
+	at oracle.jdbc.driver.T4CTTIoer11.processError(T4CTTIoer11.java:446)
+	at oracle.jdbc.driver.T4C8Oall.processError(T4C8Oall.java:1054)
+	at oracle.jdbc.driver.T4CTTIfun.receive(T4CTTIfun.java:623)
+	at oracle.jdbc.driver.T4CTTIfun.doRPC(T4CTTIfun.java:252)
+	at oracle.jdbc.driver.T4C8Oall.doOALL(T4C8Oall.java:612)
+	at oracle.jdbc.driver.T4CPreparedStatement.doOall8(T4CPreparedStatement.java:226)
+	at oracle.jdbc.driver.T4CPreparedStatement.doOall8(T4CPreparedStatement.java:59)
+	at oracle.jdbc.driver.T4CPreparedStatement.executeForDescribe(T4CPreparedStatement.java:747)
+	at oracle.jdbc.driver.OracleStatement.executeMaybeDescribe(OracleStatement.java:904)
+	at oracle.jdbc.driver.OracleStatement.doExecuteWithTimeout(OracleStatement.java:1082)
+	at oracle.jdbc.driver.OraclePreparedStatement.executeInternal(OraclePreparedStatement.java:3780)
+	at oracle.jdbc.driver.T4CPreparedStatement.executeInternal(T4CPreparedStatement.java:1343)
+	at oracle.jdbc.driver.OraclePreparedStatement.execute(OraclePreparedStatement.java:3887)
+	at oracle.jdbc.driver.OraclePreparedStatementWrapper.execute(OraclePreparedStatementWrapper.java:1079)
+	at net.sf.log4jdbc.sql.jdbcapi.PreparedStatementSpy.execute(PreparedStatementSpy.java:443)
+	at sun.reflect.GeneratedMethodAccessor104.invoke(Unknown Source)
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.lang.reflect.Method.invoke(Method.java:498)
+	at org.apache.tomcat.jdbc.pool.StatementFacade$StatementProxy.invoke(StatementFacade.java:114)
+	at com.sun.proxy.$Proxy120.execute(Unknown Source)
+	at sun.reflect.GeneratedMethodAccessor104.invoke(Unknown Source)
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.lang.reflect.Method.invoke(Method.java:498)
+	at org.apache.ibatis.logging.jdbc.PreparedStatementLogger.invoke(PreparedStatementLogger.java:59)
+	at com.sun.proxy.$Proxy121.execute(Unknown Source)
+	at org.apache.ibatis.executor.statement.PreparedStatementHandler.query(PreparedStatementHandler.java:63)
+	at org.apache.ibatis.executor.statement.RoutingStatementHandler.query(RoutingStatementHandler.java:79)
+	at org.apache.ibatis.executor.SimpleExecutor.doQuery(SimpleExecutor.java:63)
+	at org.apache.ibatis.executor.BaseExecutor.queryFromDatabase(BaseExecutor.java:324)
+	at org.apache.ibatis.executor.BaseExecutor.query(BaseExecutor.java:156)
+	at org.apache.ibatis.executor.CachingExecutor.query(CachingExecutor.java:109)
+	at org.apache.ibatis.executor.CachingExecutor.query(CachingExecutor.java:83)
+	at org.apache.ibatis.session.defaults.DefaultSqlSession.selectList(DefaultSqlSession.java:148)
+	at org.apache.ibatis.session.defaults.DefaultSqlSession.selectList(DefaultSqlSession.java:141)
+	at sun.reflect.GeneratedMethodAccessor132.invoke(Unknown Source)
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.lang.reflect.Method.invoke(Method.java:498)
+	at org.mybatis.spring.SqlSessionTemplate$SqlSessionInterceptor.invoke(SqlSessionTemplate.java:433)
+	... 109 common frames omitted
+Caused by: oracle.jdbc.OracleDatabaseException: ORA-01481: invalid number format model
+
+	at oracle.jdbc.driver.T4CTTIoer11.processError(T4CTTIoer11.java:498)
+	... 147 common frames omitted
+2023-Mar-01 12:38:31.053JST [http-nio-8080-exec-4] [INFO] jdbc.sqltiming SELECT 1 FROM DUAL 
+ {executed in 3 msec}
+2023-Mar-01 12:38:31.056JST [http-nio-8080-exec-4] [INFO] jdbc.sqltiming SELECT CBP_UTIL.HASH_TO_USRSEQ('C99909') AS USRSEQ FROM DUAL 
+ {executed in 2 msec}
+2023-Mar-01 12:38:31.058JST [http-nio-8080-exec-4] [INFO] jdbc.sqltiming SELECT CBP_UTIL.USRSEQ_TO_LGINID(9909) AS USERID FROM DUAL 
+ {executed in 2 msec}
+2023-Mar-01 12:38:31.064JST [http-nio-8080-exec-4] [INFO] jdbc.sqltiming SELECT SYAIN_MST.BUMON , SYAIN_MST.JIGYOSYONO , SYAIN_MST.BUSYONO , MAX(YEAR) AS YEAR FROM 
+( SELECT DISTINCT BUSYO_MST.BUMON , BUSYO_MST.JIGYOSYONO , SYAIN_MST.BUSYONO , SYAIN_MST.SYAIN 
+FROM ( SELECT BUMON , JIGYOSYONO , BUSYONO FROM CSGM06 WHERE CSGM06.DELFLG != '9' AND ( '03' 
+IS NULL OR BUMON = '03' ) AND ( '909' IS NULL OR JIGYOSYONO = '909' ) AND ( 17502 IS NULL OR 
+BUSYONO = 17502 ) ) BUSYO_MST INNER JOIN ( SELECT SYAIN , BUSYONO FROM CSGM04 UNION ALL SELECT 
+SYAIN , BUSYONO FROM CSGM05 ) SYAIN_MST ON SYAIN_MST.BUSYONO = BUSYO_MST.BUSYONO ) SYAIN_MST 
+INNER JOIN CSG01 ON CSG01.SYAIN = SYAIN_MST.SYAIN GROUP BY SYAIN_MST.BUMON , SYAIN_MST.JIGYOSYONO 
+, SYAIN_MST.BUSYONO 
+ {executed in 2 msec}
+2023-Mar-01 12:38:31.070JST [http-nio-8080-exec-4] [ERROR] jdbc.sqltiming 10. PreparedStatement.execute() FAILED! SELECT DISTINCT CSG01.SYAIN AS syain , SYAIN_MST.NMSYA AS nmsya FROM ( SELECT SYAIN , LC_CD 
+FROM CSG01 WHERE ( (TO_NUMBER(NULL) IS NOT NULL AND YEAR = TO_NUMBER(NULL)) OR (TO_NUMBER(NULL) 
+IS NULL AND YEAR = TO_NUMBER(sysdate, 'YYYY')) ) AND ( NULL IS NULL OR CSG01.LC_CD = NULL ) 
+) CSG01 INNER JOIN ( SELECT DISTINCT SYAIN_MST.SYAIN , SYAIN_MST.NMSYA FROM ( SELECT BUSYONO 
+FROM CSGM06 WHERE CSGM06.DELFLG != '9' AND ( '03' IS NULL OR CSGM06.BUMON = '03' ) AND ( '909' 
+IS NULL OR CSGM06.JIGYOSYONO = '909' ) AND ( 17502 IS NULL OR CSGM06.BUSYONO = 17502 ) ) BUSYO_MST 
+INNER JOIN ( SELECT SYAIN , CBV_USRINF.USRNM NMSYA , BUSYONO FROM CSGM04 LEFT JOIN CBV_USRINF 
+ON CBV_USRINF.USRID = 'C' || CSGM04.SYAIN UNION ALL SELECT SYAIN , NMSYA , BUSYONO FROM CSGM05 
+) SYAIN_MST ON SYAIN_MST.BUSYONO = BUSYO_MST.BUSYONO ) SYAIN_MST ON CSG01.SYAIN = SYAIN_MST.SYAIN 
+ORDER BY SYAIN_MST.NMSYA 
+ {FAILED after 5 msec}
+java.sql.SQLException: ORA-01481: invalid number format model
+
+	at oracle.jdbc.driver.T4CTTIoer11.processError(T4CTTIoer11.java:494)
+	at oracle.jdbc.driver.T4CTTIoer11.processError(T4CTTIoer11.java:446)
+	at oracle.jdbc.driver.T4C8Oall.processError(T4C8Oall.java:1054)
+	at oracle.jdbc.driver.T4CTTIfun.receive(T4CTTIfun.java:623)
+	at oracle.jdbc.driver.T4CTTIfun.doRPC(T4CTTIfun.java:252)
+	at oracle.jdbc.driver.T4C8Oall.doOALL(T4C8Oall.java:612)
+	at oracle.jdbc.driver.T4CPreparedStatement.doOall8(T4CPreparedStatement.java:226)
+	at oracle.jdbc.driver.T4CPreparedStatement.doOall8(T4CPreparedStatement.java:59)
+	at oracle.jdbc.driver.T4CPreparedStatement.executeForDescribe(T4CPreparedStatement.java:747)
+	at oracle.jdbc.driver.OracleStatement.executeMaybeDescribe(OracleStatement.java:904)
+	at oracle.jdbc.driver.OracleStatement.doExecuteWithTimeout(OracleStatement.java:1082)
+	at oracle.jdbc.driver.OraclePreparedStatement.executeInternal(OraclePreparedStatement.java:3780)
+	at oracle.jdbc.driver.T4CPreparedStatement.executeInternal(T4CPreparedStatement.java:1343)
+	at oracle.jdbc.driver.OraclePreparedStatement.execute(OraclePreparedStatement.java:3887)
+	at oracle.jdbc.driver.OraclePreparedStatementWrapper.execute(OraclePreparedStatementWrapper.java:1079)
+	at net.sf.log4jdbc.sql.jdbcapi.PreparedStatementSpy.execute(PreparedStatementSpy.java:443)
+	at sun.reflect.GeneratedMethodAccessor104.invoke(Unknown Source)
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.lang.reflect.Method.invoke(Method.java:498)
+	at org.apache.tomcat.jdbc.pool.StatementFacade$StatementProxy.invoke(StatementFacade.java:114)
+	at com.sun.proxy.$Proxy120.execute(Unknown Source)
+	at sun.reflect.GeneratedMethodAccessor104.invoke(Unknown Source)
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.lang.reflect.Method.invoke(Method.java:498)
+	at org.apache.ibatis.logging.jdbc.PreparedStatementLogger.invoke(PreparedStatementLogger.java:59)
+	at com.sun.proxy.$Proxy121.execute(Unknown Source)
+	at org.apache.ibatis.executor.statement.PreparedStatementHandler.query(PreparedStatementHandler.java:63)
+	at org.apache.ibatis.executor.statement.RoutingStatementHandler.query(RoutingStatementHandler.java:79)
+	at org.apache.ibatis.executor.SimpleExecutor.doQuery(SimpleExecutor.java:63)
+	at org.apache.ibatis.executor.BaseExecutor.queryFromDatabase(BaseExecutor.java:324)
+	at org.apache.ibatis.executor.BaseExecutor.query(BaseExecutor.java:156)
+	at org.apache.ibatis.executor.CachingExecutor.query(CachingExecutor.java:109)
+	at org.apache.ibatis.executor.CachingExecutor.query(CachingExecutor.java:83)
+	at org.apache.ibatis.session.defaults.DefaultSqlSession.selectList(DefaultSqlSession.java:148)
+	at org.apache.ibatis.session.defaults.DefaultSqlSession.selectList(DefaultSqlSession.java:141)
+	at sun.reflect.GeneratedMethodAccessor132.invoke(Unknown Source)
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.lang.reflect.Method.invoke(Method.java:498)
+	at org.mybatis.spring.SqlSessionTemplate$SqlSessionInterceptor.invoke(SqlSessionTemplate.java:433)
+	at com.sun.proxy.$Proxy67.selectList(Unknown Source)
+	at org.mybatis.spring.SqlSessionTemplate.selectList(SqlSessionTemplate.java:230)
+	at org.apache.ibatis.binding.MapperMethod.executeForMany(MapperMethod.java:137)
+	at org.apache.ibatis.binding.MapperMethod.execute(MapperMethod.java:75)
+	at org.apache.ibatis.binding.MapperProxy.invoke(MapperProxy.java:59)
+	at com.sun.proxy.$Proxy91.getEmplInfo(Unknown Source)
+	at jp.co.muratec.service.exportAndImportSetSkill.exportAndImportSetSkillDataSearchService.getData(exportAndImportSetSkillDataSearchService.java:63)
+	at jp.co.muratec.service.exportAndImportSetSkill.exportAndImportSetSkillDataSearchService$$FastClassBySpringCGLIB$$ab9f9329.invoke(<generated>)
+	at org.springframework.cglib.proxy.MethodProxy.invoke(MethodProxy.java:204)
+	at org.springframework.aop.framework.CglibAopProxy$CglibMethodInvocation.invokeJoinpoint(CglibAopProxy.java:738)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:157)
+	at org.springframework.transaction.interceptor.TransactionInterceptor$1.proceedWithInvocation(TransactionInterceptor.java:99)
+	at org.springframework.transaction.interceptor.TransactionAspectSupport.invokeWithinTransaction(TransactionAspectSupport.java:282)
+	at org.springframework.transaction.interceptor.TransactionInterceptor.invoke(TransactionInterceptor.java:96)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+	at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:673)
+	at jp.co.muratec.service.exportAndImportSetSkill.exportAndImportSetSkillDataSearchService$$EnhancerBySpringCGLIB$$213013e1.getData(<generated>)
+	at jp.co.muratec.controller.exportAndImportSetSkill.exportAndImportSetSkillController.getDataSetSkill(exportAndImportSetSkillController.java:48)
+	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.lang.reflect.Method.invoke(Method.java:498)
+	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:205)
+	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:133)
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:97)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:827)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:738)
+	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:85)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:967)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:901)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:970)
+	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:861)
+	at javax.servlet.http.HttpServlet.service(HttpServlet.java:635)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:846)
+	at javax.servlet.http.HttpServlet.service(HttpServlet.java:742)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:231)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:166)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:52)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:193)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:166)
+	at org.springframework.security.web.authentication.preauth.AbstractPreAuthenticatedProcessingFilter.doFilter(AbstractPreAuthenticatedProcessingFilter.java:121)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:193)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:166)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:317)
+	at org.springframework.security.web.access.intercept.FilterSecurityInterceptor.invoke(FilterSecurityInterceptor.java:127)
+	at org.springframework.security.web.access.intercept.FilterSecurityInterceptor.doFilter(FilterSecurityInterceptor.java:91)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:331)
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:114)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:331)
+	at org.springframework.security.web.session.SessionManagementFilter.doFilter(SessionManagementFilter.java:137)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:331)
+	at org.springframework.security.web.authentication.AnonymousAuthenticationFilter.doFilter(AnonymousAuthenticationFilter.java:111)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:331)
+	at org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter.doFilter(SecurityContextHolderAwareRequestFilter.java:170)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:331)
+	at org.springframework.security.web.savedrequest.RequestCacheAwareFilter.doFilter(RequestCacheAwareFilter.java:63)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:331)
+	at org.springframework.security.web.authentication.AbstractAuthenticationProcessingFilter.doFilter(AbstractAuthenticationProcessingFilter.java:200)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:331)
+	at org.springframework.security.web.authentication.preauth.AbstractPreAuthenticatedProcessingFilter.doFilter(AbstractPreAuthenticatedProcessingFilter.java:121)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:331)
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:331)
+	at org.springframework.security.web.header.HeaderWriterFilter.doFilterInternal(HeaderWriterFilter.java:64)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:107)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:331)
+	at org.springframework.security.web.context.SecurityContextPersistenceFilter.doFilter(SecurityContextPersistenceFilter.java:105)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:331)
+	at org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter.doFilterInternal(WebAsyncManagerIntegrationFilter.java:56)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:107)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:331)
+	at org.springframework.security.web.FilterChainProxy.doFilterInternal(FilterChainProxy.java:214)
+	at org.springframework.security.web.FilterChainProxy.doFilter(FilterChainProxy.java:177)
+	at org.springframework.web.filter.DelegatingFilterProxy.invokeDelegate(DelegatingFilterProxy.java:346)
+	at org.springframework.web.filter.DelegatingFilterProxy.doFilter(DelegatingFilterProxy.java:262)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:193)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:166)
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:99)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:107)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:193)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:166)
+	at org.springframework.web.filter.HttpPutFormContentFilter.doFilterInternal(HttpPutFormContentFilter.java:105)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:107)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:193)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:166)
+	at org.springframework.web.filter.HiddenHttpMethodFilter.doFilterInternal(HiddenHttpMethodFilter.java:81)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:107)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:193)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:166)
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:197)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:107)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:193)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:166)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:198)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:96)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:478)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:140)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:80)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:87)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:342)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:799)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:66)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:868)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1455)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:49)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1149)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:61)
+	at java.lang.Thread.run(Thread.java:748)
+Caused by: oracle.jdbc.OracleDatabaseException: ORA-01481: invalid number format model
+
+	at oracle.jdbc.driver.T4CTTIoer11.processError(T4CTTIoer11.java:498)
+	... 147 common frames omitted
+2023-Mar-01 12:38:31.076JST [http-nio-8080-exec-4] [ERROR] jp.co.muratec.controller.exportAndImportSetSkill.exportAndImportSetSkillController 
+org.springframework.jdbc.UncategorizedSQLException: 
+### Error querying database.  Cause: java.sql.SQLException: ORA-01481: invalid number format model
+
+### The error may exist in jp/co/muratec/mapper/exportAndImportSetSkill/exportAndImportSetSkillDataMapper.xml
+### The error may involve defaultParameterMap
+### The error occurred while setting parameters
+### SQL: SELECT DISTINCT       CSG01.SYAIN AS syain       , SYAIN_MST.NMSYA AS nmsya    FROM       (            SELECT               SYAIN               , LC_CD            FROM               CSG01            WHERE               (       (TO_NUMBER(?) IS NOT NULL AND YEAR = TO_NUMBER(?))       OR       (TO_NUMBER(?) IS NULL AND YEAR = TO_NUMBER(sysdate, 'YYYY'))      )               AND (                    ? IS NULL                    OR CSG01.LC_CD = ?               )       ) CSG01        INNER JOIN (            SELECT DISTINCT               SYAIN_MST.SYAIN               , SYAIN_MST.NMSYA            FROM               (                    SELECT                       BUSYONO                    FROM                       CSGM06                    WHERE         CSGM06.DELFLG != '9'                       AND (                            ? IS NULL                            OR CSGM06.BUMON = ?                       )                        AND (                            ? IS NULL                            OR CSGM06.JIGYOSYONO = ?                       )                        AND (                            ? IS NULL                            OR CSGM06.BUSYONO = ?                       )               ) BUSYO_MST                INNER JOIN (                    SELECT                       SYAIN                       , CBV_USRINF.USRNM NMSYA                       , BUSYONO                    FROM                       CSGM04                        LEFT JOIN CBV_USRINF                            ON CBV_USRINF.USRID = 'C' || CSGM04.SYAIN                    UNION ALL                    SELECT                       SYAIN                       , NMSYA                       , BUSYONO                    FROM                       CSGM05               ) SYAIN_MST                    ON SYAIN_MST.BUSYONO = BUSYO_MST.BUSYONO       ) SYAIN_MST            ON CSG01.SYAIN = SYAIN_MST.SYAIN    ORDER BY       SYAIN_MST.NMSYA
+### Cause: java.sql.SQLException: ORA-01481: invalid number format model
+
+; uncategorized SQLException for SQL []; SQL state [72000]; error code [1481]; ORA-01481: invalid number format model
+; nested exception is java.sql.SQLException: ORA-01481: invalid number format model
+
+	at org.springframework.jdbc.support.AbstractFallbackSQLExceptionTranslator.translate(AbstractFallbackSQLExceptionTranslator.java:84)
+	at org.springframework.jdbc.support.AbstractFallbackSQLExceptionTranslator.translate(AbstractFallbackSQLExceptionTranslator.java:81)
+	at org.springframework.jdbc.support.AbstractFallbackSQLExceptionTranslator.translate(AbstractFallbackSQLExceptionTranslator.java:81)
+	at org.mybatis.spring.MyBatisExceptionTranslator.translateExceptionIfPossible(MyBatisExceptionTranslator.java:73)
+	at org.mybatis.spring.SqlSessionTemplate$SqlSessionInterceptor.invoke(SqlSessionTemplate.java:446)
+	at com.sun.proxy.$Proxy67.selectList(Unknown Source)
+	at org.mybatis.spring.SqlSessionTemplate.selectList(SqlSessionTemplate.java:230)
+	at org.apache.ibatis.binding.MapperMethod.executeForMany(MapperMethod.java:137)
+	at org.apache.ibatis.binding.MapperMethod.execute(MapperMethod.java:75)
+	at org.apache.ibatis.binding.MapperProxy.invoke(MapperProxy.java:59)
+	at com.sun.proxy.$Proxy91.getEmplInfo(Unknown Source)
+	at jp.co.muratec.service.exportAndImportSetSkill.exportAndImportSetSkillDataSearchService.getData(exportAndImportSetSkillDataSearchService.java:63)
+	at jp.co.muratec.service.exportAndImportSetSkill.exportAndImportSetSkillDataSearchService$$FastClassBySpringCGLIB$$ab9f9329.invoke(<generated>)
+	at org.springframework.cglib.proxy.MethodProxy.invoke(MethodProxy.java:204)
+	at org.springframework.aop.framework.CglibAopProxy$CglibMethodInvocation.invokeJoinpoint(CglibAopProxy.java:738)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:157)
+	at org.springframework.transaction.interceptor.TransactionInterceptor$1.proceedWithInvocation(TransactionInterceptor.java:99)
+	at org.springframework.transaction.interceptor.TransactionAspectSupport.invokeWithinTransaction(TransactionAspectSupport.java:282)
+	at org.springframework.transaction.interceptor.TransactionInterceptor.invoke(TransactionInterceptor.java:96)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179)
+	at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:673)
+	at jp.co.muratec.service.exportAndImportSetSkill.exportAndImportSetSkillDataSearchService$$EnhancerBySpringCGLIB$$213013e1.getData(<generated>)
+	at jp.co.muratec.controller.exportAndImportSetSkill.exportAndImportSetSkillController.getDataSetSkill(exportAndImportSetSkillController.java:48)
+	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.lang.reflect.Method.invoke(Method.java:498)
+	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:205)
+	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:133)
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:97)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:827)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:738)
+	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:85)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:967)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:901)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:970)
+	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:861)
+	at javax.servlet.http.HttpServlet.service(HttpServlet.java:635)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:846)
+	at javax.servlet.http.HttpServlet.service(HttpServlet.java:742)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:231)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:166)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:52)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:193)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:166)
+	at org.springframework.security.web.authentication.preauth.AbstractPreAuthenticatedProcessingFilter.doFilter(AbstractPreAuthenticatedProcessingFilter.java:121)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:193)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:166)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:317)
+	at org.springframework.security.web.access.intercept.FilterSecurityInterceptor.invoke(FilterSecurityInterceptor.java:127)
+	at org.springframework.security.web.access.intercept.FilterSecurityInterceptor.doFilter(FilterSecurityInterceptor.java:91)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:331)
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:114)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:331)
+	at org.springframework.security.web.session.SessionManagementFilter.doFilter(SessionManagementFilter.java:137)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:331)
+	at org.springframework.security.web.authentication.AnonymousAuthenticationFilter.doFilter(AnonymousAuthenticationFilter.java:111)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:331)
+	at org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter.doFilter(SecurityContextHolderAwareRequestFilter.java:170)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:331)
+	at org.springframework.security.web.savedrequest.RequestCacheAwareFilter.doFilter(RequestCacheAwareFilter.java:63)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:331)
+	at org.springframework.security.web.authentication.AbstractAuthenticationProcessingFilter.doFilter(AbstractAuthenticationProcessingFilter.java:200)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:331)
+	at org.springframework.security.web.authentication.preauth.AbstractPreAuthenticatedProcessingFilter.doFilter(AbstractPreAuthenticatedProcessingFilter.java:121)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:331)
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:331)
+	at org.springframework.security.web.header.HeaderWriterFilter.doFilterInternal(HeaderWriterFilter.java:64)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:107)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:331)
+	at org.springframework.security.web.context.SecurityContextPersistenceFilter.doFilter(SecurityContextPersistenceFilter.java:105)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:331)
+	at org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter.doFilterInternal(WebAsyncManagerIntegrationFilter.java:56)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:107)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:331)
+	at org.springframework.security.web.FilterChainProxy.doFilterInternal(FilterChainProxy.java:214)
+	at org.springframework.security.web.FilterChainProxy.doFilter(FilterChainProxy.java:177)
+	at org.springframework.web.filter.DelegatingFilterProxy.invokeDelegate(DelegatingFilterProxy.java:346)
+	at org.springframework.web.filter.DelegatingFilterProxy.doFilter(DelegatingFilterProxy.java:262)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:193)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:166)
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:99)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:107)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:193)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:166)
+	at org.springframework.web.filter.HttpPutFormContentFilter.doFilterInternal(HttpPutFormContentFilter.java:105)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:107)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:193)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:166)
+	at org.springframework.web.filter.HiddenHttpMethodFilter.doFilterInternal(HiddenHttpMethodFilter.java:81)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:107)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:193)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:166)
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:197)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:107)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:193)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:166)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:198)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:96)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:478)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:140)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:80)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:87)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:342)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:799)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:66)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:868)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1455)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:49)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1149)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:61)
+	at java.lang.Thread.run(Thread.java:748)
+Caused by: java.sql.SQLException: ORA-01481: invalid number format model
+
+	at oracle.jdbc.driver.T4CTTIoer11.processError(T4CTTIoer11.java:494)
+	at oracle.jdbc.driver.T4CTTIoer11.processError(T4CTTIoer11.java:446)
+	at oracle.jdbc.driver.T4C8Oall.processError(T4C8Oall.java:1054)
+	at oracle.jdbc.driver.T4CTTIfun.receive(T4CTTIfun.java:623)
+	at oracle.jdbc.driver.T4CTTIfun.doRPC(T4CTTIfun.java:252)
+	at oracle.jdbc.driver.T4C8Oall.doOALL(T4C8Oall.java:612)
+	at oracle.jdbc.driver.T4CPreparedStatement.doOall8(T4CPreparedStatement.java:226)
+	at oracle.jdbc.driver.T4CPreparedStatement.doOall8(T4CPreparedStatement.java:59)
+	at oracle.jdbc.driver.T4CPreparedStatement.executeForDescribe(T4CPreparedStatement.java:747)
+	at oracle.jdbc.driver.OracleStatement.executeMaybeDescribe(OracleStatement.java:904)
+	at oracle.jdbc.driver.OracleStatement.doExecuteWithTimeout(OracleStatement.java:1082)
+	at oracle.jdbc.driver.OraclePreparedStatement.executeInternal(OraclePreparedStatement.java:3780)
+	at oracle.jdbc.driver.T4CPreparedStatement.executeInternal(T4CPreparedStatement.java:1343)
+	at oracle.jdbc.driver.OraclePreparedStatement.execute(OraclePreparedStatement.java:3887)
+	at oracle.jdbc.driver.OraclePreparedStatementWrapper.execute(OraclePreparedStatementWrapper.java:1079)
+	at net.sf.log4jdbc.sql.jdbcapi.PreparedStatementSpy.execute(PreparedStatementSpy.java:443)
+	at sun.reflect.GeneratedMethodAccessor104.invoke(Unknown Source)
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.lang.reflect.Method.invoke(Method.java:498)
+	at org.apache.tomcat.jdbc.pool.StatementFacade$StatementProxy.invoke(StatementFacade.java:114)
+	at com.sun.proxy.$Proxy120.execute(Unknown Source)
+	at sun.reflect.GeneratedMethodAccessor104.invoke(Unknown Source)
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.lang.reflect.Method.invoke(Method.java:498)
+	at org.apache.ibatis.logging.jdbc.PreparedStatementLogger.invoke(PreparedStatementLogger.java:59)
+	at com.sun.proxy.$Proxy121.execute(Unknown Source)
+	at org.apache.ibatis.executor.statement.PreparedStatementHandler.query(PreparedStatementHandler.java:63)
+	at org.apache.ibatis.executor.statement.RoutingStatementHandler.query(RoutingStatementHandler.java:79)
+	at org.apache.ibatis.executor.SimpleExecutor.doQuery(SimpleExecutor.java:63)
+	at org.apache.ibatis.executor.BaseExecutor.queryFromDatabase(BaseExecutor.java:324)
+	at org.apache.ibatis.executor.BaseExecutor.query(BaseExecutor.java:156)
+	at org.apache.ibatis.executor.CachingExecutor.query(CachingExecutor.java:109)
+	at org.apache.ibatis.executor.CachingExecutor.query(CachingExecutor.java:83)
+	at org.apache.ibatis.session.defaults.DefaultSqlSession.selectList(DefaultSqlSession.java:148)
+	at org.apache.ibatis.session.defaults.DefaultSqlSession.selectList(DefaultSqlSession.java:141)
+	at sun.reflect.GeneratedMethodAccessor132.invoke(Unknown Source)
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.lang.reflect.Method.invoke(Method.java:498)
+	at org.mybatis.spring.SqlSessionTemplate$SqlSessionInterceptor.invoke(SqlSessionTemplate.java:433)
+	... 109 common frames omitted
+Caused by: oracle.jdbc.OracleDatabaseException: ORA-01481: invalid number format model
+
+	at oracle.jdbc.driver.T4CTTIoer11.processError(T4CTTIoer11.java:498)
+	... 147 common frames omitted
+2023-Mar-01 12:40:47.206JST [http-nio-8080-exec-5] [INFO] jdbc.sqltiming SELECT 1 FROM DUAL 
+ {executed in 1 msec}
+2023-Mar-01 12:40:47.208JST [http-nio-8080-exec-5] [INFO] jdbc.sqltiming SELECT CBP_UTIL.HASH_TO_USRSEQ('C99909') AS USRSEQ FROM DUAL 
+ {executed in 2 msec}
+2023-Mar-01 12:40:47.212JST [http-nio-8080-exec-5] [INFO] jdbc.sqltiming SELECT CBP_UTIL.USRSEQ_TO_LGINID(9909) AS USERID FROM DUAL 
+ {executed in 3 msec}
+2023-Mar-01 12:40:47.223JST [http-nio-8080-exec-5] [INFO] jdbc.sqltiming SELECT m08.DPM_CD AS ID, m09.DPM_NM AS NAME FROM CSGM08 m08 INNER JOIN CSGM09 m09 ON m08.DPM_CD 
+= m09.DPM_CD WHERE m08.DELFLG <> '9' AND m09.LANG = 'ja' ORDER BY m08.ODR 
+ {executed in 9 msec}
+2023-Mar-01 12:40:47.229JST [http-nio-8080-exec-5] [INFO] jdbc.sqltiming SELECT m06.BUMON AS PARENT, vj.JIGYOSYONO AS ID, vj.JIGYOSYONM AS NAME FROM CSGV_JIGYOSYO vj 
+LEFT OUTER JOIN CSGM06 m06 ON m06.JIGYOSYONO = vj.JIGYOSYONO WHERE vj.LANG = 'ja' GROUP BY 
+m06.BUMON, vj.JIGYOSYONO, vj.JIGYOSYONM, vj.ODR ORDER BY vj.ODR 
+ {executed in 2 msec}
+2023-Mar-01 12:40:47.233JST [http-nio-8080-exec-5] [INFO] jdbc.sqltiming SELECT m06.BUSYONO AS ID, m07.BUSYOMEI AS NAME, m06.JIGYOSYONO AS PARENT FROM CSGM06 m06 INNER 
+JOIN CSGM07 m07 ON m06.BUSYONO = m07.BUSYONO WHERE m06.DELFLG <> '9' AND m07.LANG = 'ja' ORDER 
+BY m06.ODR 
+ {executed in 1 msec}
+2023-Mar-01 12:40:47.237JST [http-nio-8080-exec-5] [INFO] jdbc.sqltiming SELECT m16.WRK_CD AS ID, m17.WRK_NM AS NAME FROM CSGM16 m16 INNER JOIN CSGM17 m17 ON m16.WRK_CD 
+= m17.WRK_CD WHERE m16.DELFLG <> '9' AND m17.LANG = 'ja' ORDER BY m16.ODR 
+ {executed in 1 msec}
+2023-Mar-01 12:40:47.239JST [http-nio-8080-exec-5] [INFO] jdbc.sqltiming SELECT m12.CLS_CD AS ID, m13.CLS_NM AS NAME FROM CSGM12 m12 INNER JOIN CSGM13 m13 ON m12.CLS_CD 
+= m13.CLS_CD WHERE m12.DELFLG <> '9' AND m13.LANG = 'ja' ORDER BY m12.ODR 
+ {executed in 1 msec}
+2023-Mar-01 12:40:47.243JST [http-nio-8080-exec-5] [INFO] jdbc.sqltiming SELECT m14.MDL_CD AS ID, m15.MDL_NM AS NAME, m25.LC_CD AS PARENT FROM CSGM14 m14 INNER JOIN 
+CSGM15 m15 ON m14.MDL_CD = m15.MDL_CD LEFT JOIN CSGM25 m25 ON m14.MDL_CD = m25.MDL_CD WHERE 
+m14.DELFLG <> '9' AND m15.LANG = 'ja' ORDER BY m14.ODR 
+ {executed in 2 msec}
+2023-Mar-01 12:40:47.248JST [http-nio-8080-exec-5] [INFO] jdbc.sqltiming SELECT m10.LC_CD AS ID, m11.LC_NM AS NAME FROM CSGM10 m10 INNER JOIN CSGM11 m11 ON m10.LC_CD 
+= m11.LC_CD WHERE m10.DELFLG <> '9' AND m11.LANG = 'ja' ORDER BY m10.ODR 
+ {executed in 1 msec}
+2023-Mar-01 12:40:47.253JST [http-nio-8080-exec-5] [INFO] jdbc.sqltiming SELECT DISTINCT year AS ID, year AS NAME FROM CSG01 ORDER BY year DESC 
+ {executed in 3 msec}
+2023-Mar-01 12:40:48.658JST [http-nio-8080-exec-6] [INFO] jdbc.sqltiming SELECT CBP_UTIL.HASH_TO_USRSEQ('C99909') AS USRSEQ FROM DUAL 
+ {executed in 3 msec}
+2023-Mar-01 12:40:48.662JST [http-nio-8080-exec-6] [INFO] jdbc.sqltiming SELECT CBP_UTIL.USRSEQ_TO_LGINID(9909) AS USERID FROM DUAL 
+ {executed in 3 msec}
+2023-Mar-01 12:40:48.666JST [http-nio-8080-exec-6] [INFO] jdbc.sqltiming SELECT m08.DPM_CD AS ID, m09.DPM_NM AS NAME FROM CSGM08 m08 INNER JOIN CSGM09 m09 ON m08.DPM_CD 
+= m09.DPM_CD WHERE m08.DELFLG <> '9' AND m09.LANG = 'ja' ORDER BY m08.ODR 
+ {executed in 3 msec}
+2023-Mar-01 12:40:48.675JST [http-nio-8080-exec-6] [INFO] jdbc.sqltiming SELECT m06.BUMON AS PARENT, vj.JIGYOSYONO AS ID, vj.JIGYOSYONM AS NAME FROM CSGV_JIGYOSYO vj 
+LEFT OUTER JOIN CSGM06 m06 ON m06.JIGYOSYONO = vj.JIGYOSYONO WHERE vj.LANG = 'ja' GROUP BY 
+m06.BUMON, vj.JIGYOSYONO, vj.JIGYOSYONM, vj.ODR ORDER BY vj.ODR 
+ {executed in 5 msec}
+2023-Mar-01 12:40:48.680JST [http-nio-8080-exec-6] [INFO] jdbc.sqltiming SELECT m06.BUSYONO AS ID, m07.BUSYOMEI AS NAME, m06.JIGYOSYONO AS PARENT FROM CSGM06 m06 INNER 
+JOIN CSGM07 m07 ON m06.BUSYONO = m07.BUSYONO WHERE m06.DELFLG <> '9' AND m07.LANG = 'ja' ORDER 
+BY m06.ODR 
+ {executed in 2 msec}
+2023-Mar-01 12:40:48.684JST [http-nio-8080-exec-6] [INFO] jdbc.sqltiming SELECT m16.WRK_CD AS ID, m17.WRK_NM AS NAME FROM CSGM16 m16 INNER JOIN CSGM17 m17 ON m16.WRK_CD 
+= m17.WRK_CD WHERE m16.DELFLG <> '9' AND m17.LANG = 'ja' ORDER BY m16.ODR 
+ {executed in 2 msec}
+2023-Mar-01 12:40:48.692JST [http-nio-8080-exec-6] [INFO] jdbc.sqltiming SELECT m12.CLS_CD AS ID, m13.CLS_NM AS NAME FROM CSGM12 m12 INNER JOIN CSGM13 m13 ON m12.CLS_CD 
+= m13.CLS_CD WHERE m12.DELFLG <> '9' AND m13.LANG = 'ja' ORDER BY m12.ODR 
+ {executed in 5 msec}
+2023-Mar-01 12:40:48.698JST [http-nio-8080-exec-6] [INFO] jdbc.sqltiming SELECT m14.MDL_CD AS ID, m15.MDL_NM AS NAME, m25.LC_CD AS PARENT FROM CSGM14 m14 INNER JOIN 
+CSGM15 m15 ON m14.MDL_CD = m15.MDL_CD LEFT JOIN CSGM25 m25 ON m14.MDL_CD = m25.MDL_CD WHERE 
+m14.DELFLG <> '9' AND m15.LANG = 'ja' ORDER BY m14.ODR 
+ {executed in 4 msec}
+2023-Mar-01 12:40:48.701JST [http-nio-8080-exec-6] [INFO] jdbc.sqltiming SELECT m10.LC_CD AS ID, m11.LC_NM AS NAME FROM CSGM10 m10 INNER JOIN CSGM11 m11 ON m10.LC_CD 
+= m11.LC_CD WHERE m10.DELFLG <> '9' AND m11.LANG = 'ja' ORDER BY m10.ODR 
+ {executed in 2 msec}
+2023-Mar-01 12:40:48.714JST [http-nio-8080-exec-6] [INFO] jdbc.sqltiming SELECT DISTINCT year AS ID, year AS NAME FROM CSG01 ORDER BY year DESC 
+ {executed in 10 msec}
+2023-Mar-01 12:40:49.206JST [http-nio-8080-exec-7] [INFO] jdbc.sqltiming SELECT CBP_UTIL.HASH_TO_USRSEQ('C99909') AS USRSEQ FROM DUAL 
+ {executed in 3 msec}
+2023-Mar-01 12:40:49.209JST [http-nio-8080-exec-7] [INFO] jdbc.sqltiming SELECT CBP_UTIL.USRSEQ_TO_LGINID(9909) AS USERID FROM DUAL 
+ {executed in 2 msec}
+2023-Mar-01 12:40:49.217JST [http-nio-8080-exec-7] [INFO] jdbc.sqltiming SELECT m06.BUMON AS PARENT, vj.JIGYOSYONO AS ID, vj.JIGYOSYONM AS NAME FROM CSGV_JIGYOSYO vj 
+LEFT OUTER JOIN CSGM06 m06 ON m06.JIGYOSYONO = vj.JIGYOSYONO WHERE vj.LANG = 'ja' GROUP BY 
+m06.BUMON, vj.JIGYOSYONO, vj.JIGYOSYONM, vj.ODR ORDER BY vj.ODR 
+ {executed in 6 msec}
+2023-Mar-01 12:40:49.224JST [http-nio-8080-exec-7] [INFO] jdbc.sqltiming SELECT m08.DPM_CD AS ID, m09.DPM_NM AS NAME FROM CSGM08 m08 INNER JOIN CSGM09 m09 ON m08.DPM_CD 
+= m09.DPM_CD WHERE m08.DELFLG <> '9' AND m09.LANG = 'ja' ORDER BY m08.ODR 
+ {executed in 3 msec}
+2023-Mar-01 12:40:49.229JST [http-nio-8080-exec-7] [INFO] jdbc.sqltiming SELECT m06.BUSYONO AS ID, m07.BUSYOMEI AS NAME, m06.JIGYOSYONO AS PARENT FROM CSGM06 m06 INNER 
+JOIN CSGM07 m07 ON m06.BUSYONO = m07.BUSYONO WHERE m06.DELFLG <> '9' AND m07.LANG = 'ja' ORDER 
+BY m06.ODR 
+ {executed in 3 msec}
+2023-Mar-01 12:40:49.231JST [http-nio-8080-exec-7] [INFO] jdbc.sqltiming SELECT CSGM04.BUSYONO , CSGM06.BUMON , CSGM06.JIGYOSYONO FROM CSGM04 LEFT JOIN CSGM06 ON CSGM06.BUSYONO 
+= CSGM04.BUSYONO WHERE ( 'C' || SYAIN = 'C99909' OR SYAIN = 'C' || 'C99909' OR SYAIN = 'C99909' 
+) AND ROWNUM = 1 
+ {executed in 1 msec}
+2023-Mar-01 12:40:49.918JST [http-nio-8080-exec-8] [INFO] jdbc.sqltiming SELECT CBP_UTIL.HASH_TO_USRSEQ('C99909') AS USRSEQ FROM DUAL 
+ {executed in 3 msec}
+2023-Mar-01 12:40:49.921JST [http-nio-8080-exec-8] [INFO] jdbc.sqltiming SELECT CBP_UTIL.USRSEQ_TO_LGINID(9909) AS USERID FROM DUAL 
+ {executed in 2 msec}
+2023-Mar-01 12:40:49.929JST [http-nio-8080-exec-8] [INFO] jdbc.sqltiming SELECT m10.LC_CD AS ID, m11.LC_NM AS NAME FROM CSGM10 m10 INNER JOIN CSGM11 m11 ON m10.LC_CD 
+= m11.LC_CD WHERE m10.DELFLG <> '9' AND m11.LANG = 'ja' ORDER BY m10.ODR 
+ {executed in 3 msec}
+2023-Mar-01 12:40:49.933JST [http-nio-8080-exec-8] [INFO] jdbc.sqltiming SELECT m12.CLS_CD AS ID, m13.CLS_NM AS NAME FROM CSGM12 m12 INNER JOIN CSGM13 m13 ON m12.CLS_CD 
+= m13.CLS_CD WHERE m12.DELFLG <> '9' AND m13.LANG = 'ja' ORDER BY m12.ODR 
+ {executed in 1 msec}
+2023-Mar-01 12:40:49.936JST [http-nio-8080-exec-8] [INFO] jdbc.sqltiming SELECT m14.MDL_CD AS ID, m15.MDL_NM AS NAME, m25.LC_CD AS PARENT FROM CSGM14 m14 INNER JOIN 
+CSGM15 m15 ON m14.MDL_CD = m15.MDL_CD LEFT JOIN CSGM25 m25 ON m14.MDL_CD = m25.MDL_CD WHERE 
+m14.DELFLG <> '9' AND m15.LANG = 'ja' ORDER BY m14.ODR 
+ {executed in 1 msec}
+2023-Mar-01 12:40:49.939JST [http-nio-8080-exec-8] [INFO] jdbc.sqltiming SELECT m16.WRK_CD AS ID, m17.WRK_NM AS NAME FROM CSGM16 m16 INNER JOIN CSGM17 m17 ON m16.WRK_CD 
+= m17.WRK_CD WHERE m16.DELFLG <> '9' AND m17.LANG = 'ja' ORDER BY m16.ODR 
+ {executed in 1 msec}
+2023-Mar-01 12:40:49.942JST [http-nio-8080-exec-8] [INFO] jdbc.sqltiming SELECT m18.PT_CD AS ID, m19.PT_NM AS NAME FROM CSGM18 m18 INNER JOIN CSGM19 m19 ON m18.PT_CD 
+= m19.PT_CD WHERE m18.DELFLG <> '9' AND m19.LANG = 'ja' ORDER BY m18.ODR 
+ {executed in 2 msec}
+2023-Mar-01 12:40:49.952JST [http-nio-8080-exec-8] [INFO] jdbc.sqltiming SELECT MDL_CD AS MDLCD, LC_CD AS LCCD FROM CSGM25 
+ {executed in 6 msec}
+2023-Mar-01 12:40:49.960JST [http-nio-8080-exec-8] [INFO] jdbc.sqltiming SELECT MAX(YEAR) AS YEAR FROM CSG01 
+ {executed in 4 msec}
+2023-Mar-01 12:40:51.544JST [http-nio-8080-exec-9] [INFO] jdbc.sqltiming SELECT 1 FROM DUAL 
+ {executed in 1 msec}
+2023-Mar-01 12:40:51.595JST [http-nio-8080-exec-9] [INFO] jdbc.sqltiming SELECT CBP_UTIL.HASH_TO_USRSEQ('C99909') AS USRSEQ FROM DUAL 
+ {executed in 50 msec}
+2023-Mar-01 12:40:51.600JST [http-nio-8080-exec-9] [INFO] jdbc.sqltiming SELECT CBP_UTIL.USRSEQ_TO_LGINID(9909) AS USERID FROM DUAL 
+ {executed in 3 msec}
+2023-Mar-01 12:40:55.231JST [http-nio-8080-exec-9] [INFO] jdbc.sqltiming SELECT lc.LC_NM AS lcNm, cls.CLS_NM AS clsNm, mdl.MDL_NM AS mdlNm, wrk.WRK_NM AS wrkNm, pt.PT_NM 
+AS ptNm, skl.SKL_NM AS sklNm, skl.SKL_DTL AS sklDtl, skl.ODR AS odr, skl.DYENABLE AS dyEnable, 
+m23.BUSYONM, '※' || NVL(mnl.mnlCnt,0) AS mnlCnt, lc.LC_CD AS lcCd, cls.CLS_CD AS clsCd, mdl.MDL_CD 
+AS mdlCd, wrk.WRK_CD AS wrkCd, pt.PT_CD AS ptCd, skl.SKL_CD AS sklCd, skl.REQUIRED AS requiredFlg, 
+CSGM21JA.SKL_NM AS sklNmJa, CSGM21JA.SKL_DTL AS sklDtlJa, CSGM21EN.SKL_NM AS sklNmEn, CSGM21EN.SKL_DTL 
+AS sklDtlEn, CSGM21ZH.SKL_NM AS sklNmZh, CSGM21ZH.SKL_DTL AS sklDtlZh, CSGM21ZW.SKL_NM AS sklNmZw, 
+CSGM21ZW.SKL_DTL AS sklDtlZw FROM ( /*SKILL*/ SELECT m20.SKL_CD, m21.SKL_NM, m21.SKL_DTL, m20.DYENABLE, 
+m20.ODR, m20.LC_CD, m20.CLS_CD, m20.MDL_CD, m20.WRK_CD, m20.PT_CD,m20.REQUIRED FROM CSGM20 
+m20 INNER JOIN CSGM21 m21 ON m20.SKL_CD = m21.SKL_CD WHERE m21.LANG = 'ja' AND m20.DELFLG = 
+'0' ) skl LEFT OUTER JOIN CSGM21 CSGM21JA ON skl.SKL_CD = CSGM21JA.SKL_CD AND CSGM21JA.LANG 
+= 'ja' LEFT OUTER JOIN CSGM21 CSGM21EN ON skl.SKL_CD = CSGM21EN.SKL_CD AND CSGM21EN.LANG = 
+'en' LEFT OUTER JOIN CSGM21 CSGM21ZH ON skl.SKL_CD = CSGM21ZH.SKL_CD AND CSGM21ZH.LANG = 'zh' 
+LEFT OUTER JOIN CSGM21 CSGM21ZW ON skl.SKL_CD = CSGM21ZW.SKL_CD AND CSGM21ZW.LANG = 'zw' /*LC*/ 
+LEFT OUTER JOIN ( SELECT m10.LC_CD, m11.LC_NM, m10.ODR FROM CSGM10 m10 INNER JOIN CSGM11 m11 
+ON m10.LC_CD = m11.LC_CD WHERE m11.LANG = 'ja' AND m10.DELFLG = '0' ) lc ON skl.LC_CD = lc.LC_CD 
+/*CLASSIFY*/ LEFT OUTER JOIN ( SELECT m12.CLS_CD, m13.CLS_NM, m12.ODR FROM CSGM12 m12 INNER 
+JOIN CSGM13 m13 ON m12.CLS_CD = m13.CLS_CD WHERE m13.LANG = 'ja' AND m12.DELFLG = '0' ) cls 
+ON skl.CLS_CD = cls.CLS_CD /*MODEL*/ LEFT OUTER JOIN ( SELECT m14.MDL_CD, m15.MDL_NM, m14.ODR 
+FROM CSGM14 m14 INNER JOIN CSGM15 m15 ON m14.MDL_CD = m15.MDL_CD WHERE m15.LANG = 'ja' AND 
+m14.DELFLG = '0' ) mdl ON skl.MDL_CD = mdl.MDL_CD /*WORK*/ LEFT OUTER JOIN ( SELECT m16.WRK_CD, 
+m17.WRK_NM, m16.ODR FROM CSGM16 m16 INNER JOIN CSGM17 m17 ON m16.WRK_CD = m17.WRK_CD WHERE 
+m17.LANG = 'ja' AND m16.DELFLG = '0' ) wrk ON skl.WRK_CD = wrk.WRK_CD /*PARTS*/ LEFT OUTER 
+JOIN ( SELECT m18.PT_CD, m19.PT_NM, m18.ODR FROM CSGM18 m18 INNER JOIN CSGM19 m19 ON m18.PT_CD 
+= m19.PT_CD WHERE m19.LANG = 'ja' AND m18.DELFLG = '0' ) pt ON skl.PT_CD = pt.PT_CD /*FLAG*/ 
+LEFT OUTER JOIN ( SELECT SKL_CD, (CASE WHEN COUNT(m23x.BUSYONO) = 1 THEN MAX(m07.BUSYOMEI) 
+WHEN COUNT(m23x.BUSYONO) > 1 THEN '※' || COUNT(m23x.BUSYONO) END) AS BUSYONM FROM CSGM23 m23x 
+LEFT OUTER JOIN CSGM07 m07 ON m07.BUSYONO = m23x.BUSYONO WHERE LANG = 'ja' GROUP BY SKL_CD 
+) m23 ON m23.SKL_CD = skl.SKL_CD /*MANUAL*/ LEFT OUTER JOIN ( SELECT m24.SKL_CD ,COUNT(m24.MANUALSEQ) 
+AS mnlCnt FROM CSGM24 m24 WHERE m24.LANG = 'ja' GROUP BY m24.SKL_CD ) mnl ON mnl.SKL_CD = skl.SKL_CD 
+ORDER BY lc.ODR ASC, cls.ODR ASC, mdl.ODR ASC, wrk.ODR ASC, pt.ODR ASC, skl.ODR ASC 
+ {executed in 3621 msec}
+2023-Mar-01 12:40:55.263JST [http-nio-8080-exec-10] [INFO] jdbc.sqltiming SELECT 1 FROM DUAL 
+ {executed in 1 msec}
+2023-Mar-01 12:40:55.265JST [http-nio-8080-exec-10] [INFO] jdbc.sqltiming SELECT CBP_UTIL.HASH_TO_USRSEQ('C99909') AS USRSEQ FROM DUAL 
+ {executed in 2 msec}
+2023-Mar-01 12:40:55.268JST [http-nio-8080-exec-10] [INFO] jdbc.sqltiming SELECT CBP_UTIL.USRSEQ_TO_LGINID(9909) AS USERID FROM DUAL 
+ {executed in 2 msec}
+2023-Mar-01 12:40:56.558JST [http-nio-8080-exec-10] [INFO] jdbc.sqltiming SELECT CSGM20.ODR AS odr, CSGM20.DYENABLE AS dyEnable, CSGM21JA.SKL_NM AS sklNmJa, CSGM21JA.SKL_DTL 
+AS sklDtlJa, CSGM21EN.SKL_NM AS sklNmEn, CSGM21EN.SKL_DTL AS sklDtlEn, CSGM21ZH.SKL_NM AS sklNmZh, 
+CSGM21ZH.SKL_DTL AS sklDtlZh, CSGM21ZW.SKL_NM AS sklNmZw, CSGM21ZW.SKL_DTL AS sklDtlZw, CSGM20.SKL_CD 
+AS sklCd, CSGM20.REQUIRED AS requiredFlg FROM CSGM20 LEFT OUTER JOIN CSGM21 CSGM21JA ON CSGM20.SKL_CD 
+= CSGM21JA.SKL_CD AND CSGM21JA.LANG = 'ja' LEFT OUTER JOIN CSGM21 CSGM21EN ON CSGM20.SKL_CD 
+= CSGM21EN.SKL_CD AND CSGM21EN.LANG = 'en' LEFT OUTER JOIN CSGM21 CSGM21ZH ON CSGM20.SKL_CD 
+= CSGM21ZH.SKL_CD AND CSGM21ZH.LANG = 'zh' LEFT OUTER JOIN CSGM21 CSGM21ZW ON CSGM20.SKL_CD 
+= CSGM21ZW.SKL_CD AND CSGM21ZW.LANG = 'zw' WHERE CSGM20.SKL_CD = 17907 
+ {executed in 1288 msec}
+2023-Mar-01 12:41:03.005JST [http-nio-8080-exec-1] [INFO] jdbc.sqltiming SELECT 1 FROM DUAL 
+ {executed in 1 msec}
+2023-Mar-01 12:41:03.007JST [http-nio-8080-exec-1] [INFO] jdbc.sqltiming SELECT CBP_UTIL.HASH_TO_USRSEQ('C99909') AS USRSEQ FROM DUAL 
+ {executed in 2 msec}
+2023-Mar-01 12:41:03.010JST [http-nio-8080-exec-1] [INFO] jdbc.sqltiming SELECT CBP_UTIL.USRSEQ_TO_LGINID(9909) AS USERID FROM DUAL 
+ {executed in 3 msec}
+2023-Mar-01 12:41:03.015JST [http-nio-8080-exec-1] [INFO] jdbc.sqltiming SELECT m14.MDL_CD AS ID, m15.MDL_NM AS NAME, m25.LC_CD AS PARENT FROM CSGM14 m14 INNER JOIN 
+CSGM15 m15 ON m14.MDL_CD = m15.MDL_CD LEFT JOIN CSGM25 m25 ON m14.MDL_CD = m25.MDL_CD WHERE 
+m14.DELFLG <> '9' AND m15.LANG = 'ja' ORDER BY m14.ODR 
+ {executed in 2 msec}
+2023-Mar-01 12:41:03.019JST [http-nio-8080-exec-1] [INFO] jdbc.sqltiming SELECT m16.WRK_CD AS ID, m17.WRK_NM AS NAME FROM CSGM16 m16 INNER JOIN CSGM17 m17 ON m16.WRK_CD 
+= m17.WRK_CD WHERE m16.DELFLG <> '9' AND m17.LANG = 'ja' ORDER BY m16.ODR 
+ {executed in 2 msec}
+2023-Mar-01 12:41:03.714JST [http-nio-8080-exec-3] [INFO] jdbc.sqltiming SELECT CBP_UTIL.HASH_TO_USRSEQ('C99909') AS USRSEQ FROM DUAL 
+ {executed in 1 msec}
+2023-Mar-01 12:41:03.716JST [http-nio-8080-exec-3] [INFO] jdbc.sqltiming SELECT CBP_UTIL.USRSEQ_TO_LGINID(9909) AS USERID FROM DUAL 
+ {executed in 1 msec}
+2023-Mar-01 12:41:03.721JST [http-nio-8080-exec-3] [INFO] jdbc.sqltiming SELECT m08.DPM_CD AS ID, m09.DPM_NM AS NAME FROM CSGM08 m08 INNER JOIN CSGM09 m09 ON m08.DPM_CD 
+= m09.DPM_CD WHERE m08.DELFLG <> '9' AND m09.LANG = 'ja' ORDER BY m08.ODR 
+ {executed in 2 msec}
+2023-Mar-01 12:41:03.726JST [http-nio-8080-exec-3] [INFO] jdbc.sqltiming SELECT m06.BUMON AS PARENT, vj.JIGYOSYONO AS ID, vj.JIGYOSYONM AS NAME FROM CSGV_JIGYOSYO vj 
+LEFT OUTER JOIN CSGM06 m06 ON m06.JIGYOSYONO = vj.JIGYOSYONO WHERE vj.LANG = 'ja' GROUP BY 
+m06.BUMON, vj.JIGYOSYONO, vj.JIGYOSYONM, vj.ODR ORDER BY vj.ODR 
+ {executed in 3 msec}
+2023-Mar-01 12:41:03.729JST [http-nio-8080-exec-3] [INFO] jdbc.sqltiming SELECT m06.BUSYONO AS ID, m07.BUSYOMEI AS NAME, m06.JIGYOSYONO AS PARENT FROM CSGM06 m06 INNER 
+JOIN CSGM07 m07 ON m06.BUSYONO = m07.BUSYONO WHERE m06.DELFLG <> '9' AND m07.LANG = 'ja' ORDER 
+BY m06.ODR 
+ {executed in 2 msec}
+2023-Mar-01 12:41:04.255JST [http-nio-8080-exec-2] [INFO] jdbc.sqltiming SELECT CBP_UTIL.HASH_TO_USRSEQ('C99909') AS USRSEQ FROM DUAL 
+ {executed in 4 msec}
+2023-Mar-01 12:41:04.259JST [http-nio-8080-exec-2] [INFO] jdbc.sqltiming SELECT CBP_UTIL.USRSEQ_TO_LGINID(9909) AS USERID FROM DUAL 
+ {executed in 2 msec}
+2023-Mar-01 12:41:04.262JST [http-nio-8080-exec-2] [INFO] jdbc.sqltiming SELECT m08.DPM_CD AS ID, m09.DPM_NM AS NAME FROM CSGM08 m08 INNER JOIN CSGM09 m09 ON m08.DPM_CD 
+= m09.DPM_CD WHERE m08.DELFLG <> '9' AND m09.LANG = 'ja' ORDER BY m08.ODR 
+ {executed in 2 msec}
+2023-Mar-01 12:41:04.278JST [http-nio-8080-exec-2] [INFO] jdbc.sqltiming SELECT m06.BUMON AS PARENT, vj.JIGYOSYONO AS ID, vj.JIGYOSYONM AS NAME FROM CSGV_JIGYOSYO vj 
+LEFT OUTER JOIN CSGM06 m06 ON m06.JIGYOSYONO = vj.JIGYOSYONO WHERE vj.LANG = 'ja' GROUP BY 
+m06.BUMON, vj.JIGYOSYONO, vj.JIGYOSYONM, vj.ODR ORDER BY vj.ODR 
+ {executed in 14 msec}
+2023-Mar-01 12:41:04.282JST [http-nio-8080-exec-2] [INFO] jdbc.sqltiming SELECT m06.BUSYONO AS ID, m07.BUSYOMEI AS NAME, m06.JIGYOSYONO AS PARENT FROM CSGM06 m06 INNER 
+JOIN CSGM07 m07 ON m06.BUSYONO = m07.BUSYONO WHERE m06.DELFLG <> '9' AND m07.LANG = 'ja' ORDER 
+BY m06.ODR 
+ {executed in 1 msec}
+2023-Mar-01 12:41:04.727JST [http-nio-8080-exec-4] [INFO] jdbc.sqltiming SELECT CBP_UTIL.HASH_TO_USRSEQ('C99909') AS USRSEQ FROM DUAL 
+ {executed in 15 msec}
+2023-Mar-01 12:41:04.730JST [http-nio-8080-exec-4] [INFO] jdbc.sqltiming SELECT CBP_UTIL.USRSEQ_TO_LGINID(9909) AS USERID FROM DUAL 
+ {executed in 2 msec}
+2023-Mar-01 12:41:04.734JST [http-nio-8080-exec-4] [INFO] jdbc.sqltiming SELECT m06.BUSYONO AS ID, m07.BUSYOMEI AS NAME FROM CSGM06 m06 INNER JOIN CSGM07 m07 ON m06.BUSYONO 
+= m07.BUSYONO WHERE m06.DELFLG <> '9' AND m07.LANG = 'ja' ORDER BY m06.ODR 
+ {executed in 2 msec}
+2023-Mar-01 12:41:05.584JST [http-nio-8080-exec-5] [INFO] jdbc.sqltiming SELECT CBP_UTIL.HASH_TO_USRSEQ('C99909') AS USRSEQ FROM DUAL 
+ {executed in 10 msec}
+2023-Mar-01 12:41:05.587JST [http-nio-8080-exec-5] [INFO] jdbc.sqltiming SELECT CBP_UTIL.USRSEQ_TO_LGINID(9909) AS USERID FROM DUAL 
+ {executed in 1 msec}
+2023-Mar-01 12:41:05.591JST [http-nio-8080-exec-5] [INFO] jdbc.sqltiming SELECT m08.DPM_CD AS ID, m09.DPM_NM AS NAME FROM CSGM08 m08 INNER JOIN CSGM09 m09 ON m08.DPM_CD 
+= m09.DPM_CD WHERE m08.DELFLG <> '9' AND m09.LANG = 'ja' ORDER BY m08.ODR 
+ {executed in 2 msec}
+2023-Mar-01 12:41:05.594JST [http-nio-8080-exec-5] [INFO] jdbc.sqltiming SELECT m06.BUMON AS PARENT, vj.JIGYOSYONO AS ID, vj.JIGYOSYONM AS NAME FROM CSGV_JIGYOSYO vj 
+LEFT OUTER JOIN CSGM06 m06 ON m06.JIGYOSYONO = vj.JIGYOSYONO WHERE vj.LANG = 'ja' GROUP BY 
+m06.BUMON, vj.JIGYOSYONO, vj.JIGYOSYONM, vj.ODR ORDER BY vj.ODR 
+ {executed in 2 msec}
+2023-Mar-01 12:41:05.597JST [http-nio-8080-exec-5] [INFO] jdbc.sqltiming SELECT m06.BUSYONO AS ID, m07.BUSYOMEI AS NAME, m06.JIGYOSYONO AS PARENT FROM CSGM06 m06 INNER 
+JOIN CSGM07 m07 ON m06.BUSYONO = m07.BUSYONO WHERE m06.DELFLG <> '9' AND m07.LANG = 'ja' ORDER 
+BY m06.ODR 
+ {executed in 1 msec}
+2023-Mar-01 12:41:06.923JST [http-nio-8080-exec-6] [INFO] jdbc.sqltiming SELECT 1 FROM DUAL 
+ {executed in 1 msec}
+2023-Mar-01 12:41:06.926JST [http-nio-8080-exec-6] [INFO] jdbc.sqltiming SELECT CBP_UTIL.HASH_TO_USRSEQ('C99909') AS USRSEQ FROM DUAL 
+ {executed in 3 msec}
+2023-Mar-01 12:41:06.930JST [http-nio-8080-exec-6] [INFO] jdbc.sqltiming SELECT CBP_UTIL.USRSEQ_TO_LGINID(9909) AS USERID FROM DUAL 
+ {executed in 2 msec}
+2023-Mar-01 12:41:06.935JST [http-nio-8080-exec-6] [INFO] jdbc.sqltiming SELECT m08.DPM_CD AS ID, m09.DPM_NM AS NAME FROM CSGM08 m08 INNER JOIN CSGM09 m09 ON m08.DPM_CD 
+= m09.DPM_CD WHERE m08.DELFLG <> '9' AND m09.LANG = 'ja' ORDER BY m08.ODR 
+ {executed in 3 msec}
+2023-Mar-01 12:41:06.944JST [http-nio-8080-exec-6] [INFO] jdbc.sqltiming SELECT m06.BUMON AS PARENT, vj.JIGYOSYONO AS ID, vj.JIGYOSYONM AS NAME FROM CSGV_JIGYOSYO vj 
+LEFT OUTER JOIN CSGM06 m06 ON m06.JIGYOSYONO = vj.JIGYOSYONO WHERE vj.LANG = 'ja' GROUP BY 
+m06.BUMON, vj.JIGYOSYONO, vj.JIGYOSYONM, vj.ODR ORDER BY vj.ODR 
+ {executed in 6 msec}
+2023-Mar-01 12:41:06.948JST [http-nio-8080-exec-6] [INFO] jdbc.sqltiming SELECT m06.BUSYONO AS ID, m07.BUSYOMEI AS NAME, m06.JIGYOSYONO AS PARENT FROM CSGM06 m06 INNER 
+JOIN CSGM07 m07 ON m06.BUSYONO = m07.BUSYONO WHERE m06.DELFLG <> '9' AND m07.LANG = 'ja' ORDER 
+BY m06.ODR 
+ {executed in 2 msec}
+2023-Mar-01 12:41:06.953JST [http-nio-8080-exec-6] [INFO] jdbc.sqltiming SELECT m16.WRK_CD AS ID, m17.WRK_NM AS NAME FROM CSGM16 m16 INNER JOIN CSGM17 m17 ON m16.WRK_CD 
+= m17.WRK_CD WHERE m16.DELFLG <> '9' AND m17.LANG = 'ja' ORDER BY m16.ODR 
+ {executed in 2 msec}
+2023-Mar-01 12:41:06.956JST [http-nio-8080-exec-6] [INFO] jdbc.sqltiming SELECT m12.CLS_CD AS ID, m13.CLS_NM AS NAME FROM CSGM12 m12 INNER JOIN CSGM13 m13 ON m12.CLS_CD 
+= m13.CLS_CD WHERE m12.DELFLG <> '9' AND m13.LANG = 'ja' ORDER BY m12.ODR 
+ {executed in 2 msec}
+2023-Mar-01 12:41:06.961JST [http-nio-8080-exec-6] [INFO] jdbc.sqltiming SELECT m14.MDL_CD AS ID, m15.MDL_NM AS NAME, m25.LC_CD AS PARENT FROM CSGM14 m14 INNER JOIN 
+CSGM15 m15 ON m14.MDL_CD = m15.MDL_CD LEFT JOIN CSGM25 m25 ON m14.MDL_CD = m25.MDL_CD WHERE 
+m14.DELFLG <> '9' AND m15.LANG = 'ja' ORDER BY m14.ODR 
+ {executed in 3 msec}
+2023-Mar-01 12:41:06.964JST [http-nio-8080-exec-6] [INFO] jdbc.sqltiming SELECT m10.LC_CD AS ID, m11.LC_NM AS NAME FROM CSGM10 m10 INNER JOIN CSGM11 m11 ON m10.LC_CD 
+= m11.LC_CD WHERE m10.DELFLG <> '9' AND m11.LANG = 'ja' ORDER BY m10.ODR 
+ {executed in 2 msec}
+2023-Mar-01 12:41:06.975JST [http-nio-8080-exec-6] [INFO] jdbc.sqltiming SELECT DISTINCT year AS ID, year AS NAME FROM CSG01 ORDER BY year DESC 
+ {executed in 9 msec}
+2023-Mar-01 12:41:07.672JST [http-nio-8080-exec-7] [INFO] jdbc.sqltiming SELECT CBP_UTIL.HASH_TO_USRSEQ('C99909') AS USRSEQ FROM DUAL 
+ {executed in 3 msec}
+2023-Mar-01 12:41:07.675JST [http-nio-8080-exec-7] [INFO] jdbc.sqltiming SELECT CBP_UTIL.USRSEQ_TO_LGINID(9909) AS USERID FROM DUAL 
+ {executed in 3 msec}
+2023-Mar-01 12:41:07.681JST [http-nio-8080-exec-7] [INFO] jdbc.sqltiming SELECT m06.BUMON AS PARENT, vj.JIGYOSYONO AS ID, vj.JIGYOSYONM AS NAME FROM CSGV_JIGYOSYO vj 
+LEFT OUTER JOIN CSGM06 m06 ON m06.JIGYOSYONO = vj.JIGYOSYONO WHERE vj.LANG = 'ja' GROUP BY 
+m06.BUMON, vj.JIGYOSYONO, vj.JIGYOSYONM, vj.ODR ORDER BY vj.ODR 
+ {executed in 5 msec}
+2023-Mar-01 12:41:07.687JST [http-nio-8080-exec-7] [INFO] jdbc.sqltiming SELECT m08.DPM_CD AS ID, m09.DPM_NM AS NAME FROM CSGM08 m08 INNER JOIN CSGM09 m09 ON m08.DPM_CD 
+= m09.DPM_CD WHERE m08.DELFLG <> '9' AND m09.LANG = 'ja' ORDER BY m08.ODR 
+ {executed in 3 msec}
+2023-Mar-01 12:41:07.692JST [http-nio-8080-exec-7] [INFO] jdbc.sqltiming SELECT m06.BUSYONO AS ID, m07.BUSYOMEI AS NAME, m06.JIGYOSYONO AS PARENT FROM CSGM06 m06 INNER 
+JOIN CSGM07 m07 ON m06.BUSYONO = m07.BUSYONO WHERE m06.DELFLG <> '9' AND m07.LANG = 'ja' ORDER 
+BY m06.ODR 
+ {executed in 3 msec}
+2023-Mar-01 12:41:07.695JST [http-nio-8080-exec-7] [INFO] jdbc.sqltiming SELECT CSGM04.BUSYONO , CSGM06.BUMON , CSGM06.JIGYOSYONO FROM CSGM04 LEFT JOIN CSGM06 ON CSGM06.BUSYONO 
+= CSGM04.BUSYONO WHERE ( 'C' || SYAIN = 'C99909' OR SYAIN = 'C' || 'C99909' OR SYAIN = 'C99909' 
+) AND ROWNUM = 1 
+ {executed in 1 msec}
+2023-Mar-01 12:41:08.233JST [http-nio-8080-exec-8] [INFO] jdbc.sqltiming SELECT CBP_UTIL.HASH_TO_USRSEQ('C99909') AS USRSEQ FROM DUAL 
+ {executed in 3 msec}
+2023-Mar-01 12:41:08.237JST [http-nio-8080-exec-8] [INFO] jdbc.sqltiming SELECT CBP_UTIL.USRSEQ_TO_LGINID(9909) AS USERID FROM DUAL 
+ {executed in 3 msec}
+2023-Mar-01 12:41:08.241JST [http-nio-8080-exec-8] [INFO] jdbc.sqltiming SELECT m08.DPM_CD AS ID, m09.DPM_NM AS NAME FROM CSGM08 m08 INNER JOIN CSGM09 m09 ON m08.DPM_CD 
+= m09.DPM_CD WHERE m08.DELFLG <> '9' AND m09.LANG = 'ja' ORDER BY m08.ODR 
+ {executed in 3 msec}
+2023-Mar-01 12:41:08.254JST [http-nio-8080-exec-8] [INFO] jdbc.sqltiming SELECT m06.BUMON AS PARENT, vj.JIGYOSYONO AS ID, vj.JIGYOSYONM AS NAME FROM CSGV_JIGYOSYO vj 
+LEFT OUTER JOIN CSGM06 m06 ON m06.JIGYOSYONO = vj.JIGYOSYONO WHERE vj.LANG = 'ja' GROUP BY 
+m06.BUMON, vj.JIGYOSYONO, vj.JIGYOSYONM, vj.ODR ORDER BY vj.ODR 
+ {executed in 11 msec}
+2023-Mar-01 12:41:08.259JST [http-nio-8080-exec-8] [INFO] jdbc.sqltiming SELECT m06.BUSYONO AS ID, m07.BUSYOMEI AS NAME, m06.JIGYOSYONO AS PARENT FROM CSGM06 m06 INNER 
+JOIN CSGM07 m07 ON m06.BUSYONO = m07.BUSYONO WHERE m06.DELFLG <> '9' AND m07.LANG = 'ja' ORDER 
+BY m06.ODR 
+ {executed in 2 msec}
+2023-Mar-01 12:41:08.263JST [http-nio-8080-exec-8] [INFO] jdbc.sqltiming SELECT m16.WRK_CD AS ID, m17.WRK_NM AS NAME FROM CSGM16 m16 INNER JOIN CSGM17 m17 ON m16.WRK_CD 
+= m17.WRK_CD WHERE m16.DELFLG <> '9' AND m17.LANG = 'ja' ORDER BY m16.ODR 
+ {executed in 3 msec}
+2023-Mar-01 12:41:08.266JST [http-nio-8080-exec-8] [INFO] jdbc.sqltiming SELECT m12.CLS_CD AS ID, m13.CLS_NM AS NAME FROM CSGM12 m12 INNER JOIN CSGM13 m13 ON m12.CLS_CD 
+= m13.CLS_CD WHERE m12.DELFLG <> '9' AND m13.LANG = 'ja' ORDER BY m12.ODR 
+ {executed in 2 msec}
+2023-Mar-01 12:41:08.272JST [http-nio-8080-exec-8] [INFO] jdbc.sqltiming SELECT m14.MDL_CD AS ID, m15.MDL_NM AS NAME, m25.LC_CD AS PARENT FROM CSGM14 m14 INNER JOIN 
+CSGM15 m15 ON m14.MDL_CD = m15.MDL_CD LEFT JOIN CSGM25 m25 ON m14.MDL_CD = m25.MDL_CD WHERE 
+m14.DELFLG <> '9' AND m15.LANG = 'ja' ORDER BY m14.ODR 
+ {executed in 4 msec}
+2023-Mar-01 12:41:08.275JST [http-nio-8080-exec-8] [INFO] jdbc.sqltiming SELECT m10.LC_CD AS ID, m11.LC_NM AS NAME FROM CSGM10 m10 INNER JOIN CSGM11 m11 ON m10.LC_CD 
+= m11.LC_CD WHERE m10.DELFLG <> '9' AND m11.LANG = 'ja' ORDER BY m10.ODR 
+ {executed in 2 msec}
+2023-Mar-01 12:41:08.286JST [http-nio-8080-exec-8] [INFO] jdbc.sqltiming SELECT DISTINCT year AS ID, year AS NAME FROM CSG01 ORDER BY year DESC 
+ {executed in 9 msec}
+2023-Mar-01 12:41:08.810JST [http-nio-8080-exec-9] [INFO] jdbc.sqltiming SELECT CBP_UTIL.HASH_TO_USRSEQ('C99909') AS USRSEQ FROM DUAL 
+ {executed in 8 msec}
+2023-Mar-01 12:41:08.813JST [http-nio-8080-exec-9] [INFO] jdbc.sqltiming SELECT CBP_UTIL.USRSEQ_TO_LGINID(9909) AS USERID FROM DUAL 
+ {executed in 2 msec}
+2023-Mar-01 12:41:08.820JST [http-nio-8080-exec-9] [INFO] jdbc.sqltiming SELECT m06.BUMON AS PARENT, vj.JIGYOSYONO AS ID, vj.JIGYOSYONM AS NAME FROM CSGV_JIGYOSYO vj 
+LEFT OUTER JOIN CSGM06 m06 ON m06.JIGYOSYONO = vj.JIGYOSYONO WHERE vj.LANG = 'ja' GROUP BY 
+m06.BUMON, vj.JIGYOSYONO, vj.JIGYOSYONM, vj.ODR ORDER BY vj.ODR 
+ {executed in 5 msec}
+2023-Mar-01 12:41:08.826JST [http-nio-8080-exec-9] [INFO] jdbc.sqltiming SELECT m08.DPM_CD AS ID, m09.DPM_NM AS NAME FROM CSGM08 m08 INNER JOIN CSGM09 m09 ON m08.DPM_CD 
+= m09.DPM_CD WHERE m08.DELFLG <> '9' AND m09.LANG = 'ja' ORDER BY m08.ODR 
+ {executed in 3 msec}
+2023-Mar-01 12:41:08.829JST [http-nio-8080-exec-9] [INFO] jdbc.sqltiming SELECT m06.BUSYONO AS ID, m07.BUSYOMEI AS NAME, m06.JIGYOSYONO AS PARENT FROM CSGM06 m06 INNER 
+JOIN CSGM07 m07 ON m06.BUSYONO = m07.BUSYONO WHERE m06.DELFLG <> '9' AND m07.LANG = 'ja' ORDER 
+BY m06.ODR 
+ {executed in 2 msec}
+2023-Mar-01 12:41:08.832JST [http-nio-8080-exec-9] [INFO] jdbc.sqltiming SELECT CSGM04.BUSYONO , CSGM06.BUMON , CSGM06.JIGYOSYONO FROM CSGM04 LEFT JOIN CSGM06 ON CSGM06.BUSYONO 
+= CSGM04.BUSYONO WHERE ( 'C' || SYAIN = 'C99909' OR SYAIN = 'C' || 'C99909' OR SYAIN = 'C99909' 
+) AND ROWNUM = 1 
+ {executed in 1 msec}
+2023-Mar-01 12:41:09.416JST [http-nio-8080-exec-10] [INFO] jdbc.sqltiming SELECT CBP_UTIL.HASH_TO_USRSEQ('C99909') AS USRSEQ FROM DUAL 
+ {executed in 12 msec}
+2023-Mar-01 12:41:09.420JST [http-nio-8080-exec-10] [INFO] jdbc.sqltiming SELECT CBP_UTIL.USRSEQ_TO_LGINID(9909) AS USERID FROM DUAL 
+ {executed in 2 msec}
+2023-Mar-01 12:41:09.424JST [http-nio-8080-exec-10] [INFO] jdbc.sqltiming SELECT m08.DPM_CD AS ID, m09.DPM_NM AS NAME FROM CSGM08 m08 INNER JOIN CSGM09 m09 ON m08.DPM_CD 
+= m09.DPM_CD WHERE m08.DELFLG <> '9' AND m09.LANG = 'ja' ORDER BY m08.ODR 
+ {executed in 3 msec}
+2023-Mar-01 12:41:09.428JST [http-nio-8080-exec-10] [INFO] jdbc.sqltiming SELECT m06.BUMON AS PARENT, vj.JIGYOSYONO AS ID, vj.JIGYOSYONM AS NAME FROM CSGV_JIGYOSYO vj 
+LEFT OUTER JOIN CSGM06 m06 ON m06.JIGYOSYONO = vj.JIGYOSYONO WHERE vj.LANG = 'ja' GROUP BY 
+m06.BUMON, vj.JIGYOSYONO, vj.JIGYOSYONM, vj.ODR ORDER BY vj.ODR 
+ {executed in 2 msec}
+2023-Mar-01 12:41:09.430JST [http-nio-8080-exec-10] [INFO] jdbc.sqltiming SELECT m06.BUSYONO AS ID, m07.BUSYOMEI AS NAME, m06.JIGYOSYONO AS PARENT FROM CSGM06 m06 INNER 
+JOIN CSGM07 m07 ON m06.BUSYONO = m07.BUSYONO WHERE m06.DELFLG <> '9' AND m07.LANG = 'ja' ORDER 
+BY m06.ODR 
+ {executed in 1 msec}
+2023-Mar-01 12:41:09.432JST [http-nio-8080-exec-10] [INFO] jdbc.sqltiming SELECT m16.WRK_CD AS ID, m17.WRK_NM AS NAME FROM CSGM16 m16 INNER JOIN CSGM17 m17 ON m16.WRK_CD 
+= m17.WRK_CD WHERE m16.DELFLG <> '9' AND m17.LANG = 'ja' ORDER BY m16.ODR 
+ {executed in 1 msec}
+2023-Mar-01 12:41:09.435JST [http-nio-8080-exec-10] [INFO] jdbc.sqltiming SELECT m12.CLS_CD AS ID, m13.CLS_NM AS NAME FROM CSGM12 m12 INNER JOIN CSGM13 m13 ON m12.CLS_CD 
+= m13.CLS_CD WHERE m12.DELFLG <> '9' AND m13.LANG = 'ja' ORDER BY m12.ODR 
+ {executed in 1 msec}
+2023-Mar-01 12:41:09.438JST [http-nio-8080-exec-10] [INFO] jdbc.sqltiming SELECT m14.MDL_CD AS ID, m15.MDL_NM AS NAME, m25.LC_CD AS PARENT FROM CSGM14 m14 INNER JOIN 
+CSGM15 m15 ON m14.MDL_CD = m15.MDL_CD LEFT JOIN CSGM25 m25 ON m14.MDL_CD = m25.MDL_CD WHERE 
+m14.DELFLG <> '9' AND m15.LANG = 'ja' ORDER BY m14.ODR 
+ {executed in 1 msec}
+2023-Mar-01 12:41:09.440JST [http-nio-8080-exec-10] [INFO] jdbc.sqltiming SELECT m10.LC_CD AS ID, m11.LC_NM AS NAME FROM CSGM10 m10 INNER JOIN CSGM11 m11 ON m10.LC_CD 
+= m11.LC_CD WHERE m10.DELFLG <> '9' AND m11.LANG = 'ja' ORDER BY m10.ODR 
+ {executed in 1 msec}
+2023-Mar-01 12:41:09.445JST [http-nio-8080-exec-10] [INFO] jdbc.sqltiming SELECT DISTINCT year AS ID, year AS NAME FROM CSG01 ORDER BY year DESC 
+ {executed in 4 msec}

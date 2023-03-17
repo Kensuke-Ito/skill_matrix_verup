@@ -1,0 +1,618 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+    
+<!-- スキル登録 -->
+<mapper namespace="jp.co.muratec.mapper.manage.SkillMapper">
+    
+    <select id="getNowYear" resultType="Integer">
+    	SELECT MAX(YEAR) AS YEAR FROM CSG01
+    </select>
+    
+    <select id="getSkillList" resultType="jp.co.muratec.domain.manage.Skill.APIResult.SkillListDomain">
+        SELECT
+            lc.LC_NM AS lcNm,
+            cls.CLS_NM AS clsNm,
+            mdl.MDL_NM AS mdlNm,
+            wrk.WRK_NM AS wrkNm,
+            pt.PT_NM AS ptNm,
+            skl.SKL_NM AS sklNm,
+            skl.SKL_DTL AS sklDtl,
+            skl.ODR AS odr,
+            skl.DYENABLE AS dyEnable,
+            m23.BUSYONM,
+            '※' || NVL(mnl.mnlCnt,0) AS mnlCnt,
+
+            lc.LC_CD AS lcCd,
+            cls.CLS_CD AS clsCd,
+            mdl.MDL_CD AS mdlCd,
+            wrk.WRK_CD AS wrkCd,
+            pt.PT_CD AS ptCd,
+            skl.SKL_CD AS sklCd,
+            skl.REQUIRED AS requiredFlg,
+            
+            CSGM21JA.SKL_NM AS sklNmJa,
+           	CSGM21JA.SKL_DTL AS sklDtlJa,
+            CSGM21EN.SKL_NM AS sklNmEn,
+           	CSGM21EN.SKL_DTL AS sklDtlEn,
+           	CSGM21ZH.SKL_NM AS sklNmZh,
+            CSGM21ZH.SKL_DTL AS sklDtlZh,
+           	CSGM21ZW.SKL_NM AS sklNmZw,
+           	CSGM21ZW.SKL_DTL AS sklDtlZw
+            
+        FROM (
+            /*SKILL*/
+                SELECT
+                    m20.SKL_CD, m21.SKL_NM, m21.SKL_DTL, m20.DYENABLE, m20.ODR,
+                    m20.LC_CD, m20.CLS_CD, m20.MDL_CD, m20.WRK_CD, m20.PT_CD,m20.REQUIRED                                        
+                FROM
+                    CSGM20 m20
+                INNER JOIN CSGM21 m21
+                ON m20.SKL_CD = m21.SKL_CD
+                WHERE
+                    m21.LANG = #{lang}
+                    AND
+                    m20.DELFLG = '0'
+            ) skl
+            
+            LEFT OUTER JOIN CSGM21 CSGM21JA 
+                ON skl.SKL_CD = CSGM21JA.SKL_CD 
+                AND CSGM21JA.LANG = 'ja' 
+            LEFT OUTER JOIN CSGM21 CSGM21EN 
+                ON skl.SKL_CD = CSGM21EN.SKL_CD 
+                AND CSGM21EN.LANG = 'en' 
+            LEFT OUTER JOIN CSGM21 CSGM21ZH 
+                ON skl.SKL_CD = CSGM21ZH.SKL_CD 
+                AND CSGM21ZH.LANG = 'zh' 
+            LEFT OUTER JOIN CSGM21 CSGM21ZW 
+                ON skl.SKL_CD = CSGM21ZW.SKL_CD 
+                AND CSGM21ZW.LANG = 'zw' 
+                
+            /*LC*/
+            LEFT OUTER JOIN (
+                SELECT
+                    m10.LC_CD, m11.LC_NM, m10.ODR
+                FROM
+                    CSGM10 m10
+                INNER JOIN CSGM11 m11
+                ON m10.LC_CD = m11.LC_CD
+                WHERE
+                    m11.LANG = #{lang}
+                    AND
+                    m10.DELFLG = '0'
+            ) lc
+            ON skl.LC_CD = lc.LC_CD
+            
+            /*CLASSIFY*/
+            LEFT OUTER JOIN (
+                SELECT
+                    m12.CLS_CD, m13.CLS_NM, m12.ODR
+                FROM
+                    CSGM12 m12
+                INNER JOIN CSGM13 m13
+                ON m12.CLS_CD = m13.CLS_CD
+                WHERE
+                    m13.LANG = #{lang}
+                    AND
+                    m12.DELFLG = '0'
+            ) cls
+            ON skl.CLS_CD = cls.CLS_CD
+            
+            /*MODEL*/
+            LEFT OUTER JOIN (
+                SELECT
+                    m14.MDL_CD, m15.MDL_NM, m14.ODR
+                FROM
+                    CSGM14 m14
+                INNER JOIN CSGM15 m15
+                ON m14.MDL_CD = m15.MDL_CD
+                WHERE
+                    m15.LANG = #{lang}
+                    AND
+                    m14.DELFLG = '0'
+            ) mdl
+            ON skl.MDL_CD = mdl.MDL_CD
+            
+            /*WORK*/
+            LEFT OUTER JOIN (
+                SELECT
+                    m16.WRK_CD, m17.WRK_NM, m16.ODR
+                FROM
+                    CSGM16 m16
+                INNER JOIN CSGM17 m17
+                ON m16.WRK_CD = m17.WRK_CD
+                WHERE
+                    m17.LANG = #{lang}
+                    AND
+                    m16.DELFLG = '0'
+            ) wrk
+            ON skl.WRK_CD = wrk.WRK_CD
+            
+            /*PARTS*/
+            LEFT OUTER JOIN (
+                SELECT
+                    m18.PT_CD, m19.PT_NM, m18.ODR
+                FROM
+                    CSGM18 m18
+                INNER JOIN CSGM19 m19
+                ON m18.PT_CD = m19.PT_CD
+                WHERE
+                    m19.LANG = #{lang}
+                    AND
+                    m18.DELFLG = '0'
+            ) pt
+            ON skl.PT_CD = pt.PT_CD
+            
+            /*FLAG*/
+            LEFT OUTER JOIN (
+                SELECT 
+                    SKL_CD,
+                    (CASE 
+                        WHEN COUNT(m23x.BUSYONO) = 1 THEN MAX(m07.BUSYOMEI)
+                        WHEN COUNT(m23x.BUSYONO) > 1 THEN '※' || COUNT(m23x.BUSYONO)
+                    END) AS BUSYONM
+                FROM
+                    CSGM23 m23x
+                    LEFT OUTER JOIN CSGM07 m07
+                    ON m07.BUSYONO = m23x.BUSYONO
+                WHERE LANG = #{lang}
+                GROUP BY SKL_CD
+            ) m23
+            ON m23.SKL_CD = skl.SKL_CD
+
+            /*MANUAL*/
+            LEFT OUTER JOIN (
+                <include refid="jp.co.muratec.mapper.common.FragmentMapper.manualCount">
+                    <property name="lang" value="${lang}"/>
+                </include>
+            ) mnl
+            ON mnl.SKL_CD = skl.SKL_CD
+        <where>
+            <if test="lcCode != null">
+            	AND skl.LC_CD = #{lcCode}
+            </if>
+            <if test="classCode != null">
+            	AND skl.CLS_CD = #{classCode}
+            </if>
+            <if test="modelCode != null"> 
+            	AND skl.MDL_CD = #{modelCode}
+            </if>
+            <if test="workCode != null"> 
+            	AND skl.WRK_CD = TO_CHAR(#{workCode})
+            </if>
+            <if test="partsCode != null"> 
+            	AND skl.PT_CD = #{partsCode}
+            </if>
+              <if test="skillRequired != null"> 
+            	AND skl.REQUIRED = #{skillRequired}
+            </if>
+        </where>
+        ORDER BY
+            lc.ODR ASC,
+            cls.ODR ASC,
+            mdl.ODR ASC,
+            wrk.ODR ASC,
+            pt.ODR ASC,
+            skl.ODR ASC
+
+    </select>
+    
+    <select id="getSkillDetail" resultType="jp.co.muratec.domain.manage.Skill.APIResult.SkillDetailDomain">
+        SELECT
+            CSGM20.ODR AS odr,
+            CSGM20.DYENABLE AS dyEnable,
+            
+            CSGM21JA.SKL_NM AS sklNmJa,
+            CSGM21JA.SKL_DTL AS sklDtlJa,
+            CSGM21EN.SKL_NM AS sklNmEn,
+            CSGM21EN.SKL_DTL AS sklDtlEn,
+            CSGM21ZH.SKL_NM AS sklNmZh,
+            CSGM21ZH.SKL_DTL AS sklDtlZh,
+            CSGM21ZW.SKL_NM AS sklNmZw,
+            CSGM21ZW.SKL_DTL AS sklDtlZw,
+            CSGM20.SKL_CD AS sklCd,
+            CSGM20.REQUIRED AS requiredFlg
+        FROM
+            CSGM20
+            LEFT OUTER JOIN CSGM21 CSGM21JA 
+            ON CSGM20.SKL_CD = CSGM21JA.SKL_CD
+            AND CSGM21JA.LANG = 'ja'
+
+            LEFT OUTER JOIN CSGM21 CSGM21EN
+            ON CSGM20.SKL_CD = CSGM21EN.SKL_CD
+            AND CSGM21EN.LANG = 'en'
+
+            LEFT OUTER JOIN CSGM21 CSGM21ZH
+            ON CSGM20.SKL_CD = CSGM21ZH.SKL_CD
+            AND CSGM21ZH.LANG = 'zh'
+
+            LEFT OUTER JOIN CSGM21 CSGM21ZW
+            ON CSGM20.SKL_CD = CSGM21ZW.SKL_CD
+            AND CSGM21ZW.LANG = 'zw'
+        WHERE
+            CSGM20.SKL_CD = #{skillCode}
+    </select>
+    
+    <insert id="insertSkill">
+        BEGIN
+            INSERT ALL
+            INTO
+                CSGM20(
+                    SKL_CD,
+                    LC_CD,
+                    CLS_CD,
+                    MDL_CD,
+                    WRK_CD,
+                    PT_CD,
+                    DYENABLE,
+                    ODR,
+                    DELFLG,
+                    USRSET,
+            		REQUIRED,
+                    USRUPD,
+                    PRGUPD
+                )
+                VALUES(
+                    CSGM20_SEQNO.nextval,
+                    #{lcCode},
+                    #{classCode},
+                    #{modelCode},
+                    #{workCode},
+                    #{partsCode},
+                    #{dayEnable},
+                    #{odr},
+                    0,
+                    UsrID,
+                    #{requiredFlg},                          
+                    UsrID,
+                    programId
+                )
+            INTO
+                CSGM21(
+                    SKL_CD,
+                    SKL_NM,
+                    SKL_DTL,
+                    LANG,
+                    USRSET,
+                    USRUPD,
+                    PRGUPD
+                )
+                VALUES(
+                    CSGM20_SEQNO.currval,
+                    #{name_ja},
+                    #{detail_ja},
+                    'ja',
+                    UsrID,
+                    UsrID,
+                    programId
+                )
+            INTO
+                CSGM21(
+                    SKL_CD,
+                    SKL_NM,
+                    SKL_DTL,
+                    LANG,
+                    USRSET,
+                    USRUPD,
+                    PRGUPD
+                )
+                VALUES(
+                    CSGM20_SEQNO.currval,
+                    #{name_en},
+                    #{detail_en},
+                    'en',
+                    UsrID,
+                    UsrID,
+                    programId
+                )
+            INTO
+                CSGM21(
+                    SKL_CD,
+                    SKL_NM,
+                    SKL_DTL,
+                    LANG,
+                    USRSET,
+                    USRUPD,
+                    PRGUPD
+                )
+                VALUES(
+                    CSGM20_SEQNO.currval,
+                    #{name_zh},
+                    #{detail_zh},
+                    'zh',
+                    UsrID,
+                    UsrID,
+                    programId
+                )
+            INTO
+                CSGM21(
+                    SKL_CD,
+                    SKL_NM,
+                    SKL_DTL,
+                    LANG,
+                    USRSET,
+                    USRUPD,
+                    PRGUPD
+                )
+                VALUES(
+                    CSGM20_SEQNO.currval,
+                    #{name_zw},
+                    #{detail_zw},
+                    'zw',
+                    UsrID,
+                    UsrID,
+                    programId
+                )
+            SELECT
+                #{userId} AS UsrID,
+                #{programId} AS programId
+            FROM
+                DUAL
+            ;
+
+
+
+            MERGE INTO CSG01
+            USING (
+                SELECT 
+                    CSG01.SYAIN,
+                    CSG01.YEAR,
+                    #{lcCode} AS LC_CD,
+                    #{classCode} AS CLS_CD,
+                    #{modelCode} AS MDL_CD,
+                    1 as STATUS,
+                    #{userId} AS userId,
+                    #{programId} AS programId
+                FROM
+                    CSG01
+                    INNER JOIN (
+                        SELECT 
+                            MAX(YEAR) AS YEAR
+                        FROM
+                            CSG01
+                    ) x
+                    ON x.YEAR = CSG01.YEAR
+                    INNER JOIN (
+                        SELECT SYAIN FROM CSGM04
+                        UNION ALL
+                        SELECT SYAIN FROM CSGM05
+                    ) y
+                    ON CSG01.SYAIN = y.SYAIN
+                GROUP BY 
+                    CSG01.SYAIN,
+                    CSG01.YEAR
+            ) valTbl
+            ON (
+                valTbl.SYAIN = CSG01.SYAIN
+                AND valTbl.YEAR = CSG01.YEAR
+                AND valTbl.LC_CD = CSG01.LC_CD
+                AND valTbl.CLS_CD = CSG01.CLS_CD
+                AND valTbl.MDL_CD = CSG01.MDL_CD
+            )
+            WHEN NOT MATCHED THEN
+                INSERT (
+                    SYAIN,
+                    YEAR,
+                    LC_CD,
+                    CLS_CD,
+                    MDL_CD,
+
+                    STATUS,
+
+                    USRSET,
+                    USRUPD,
+                    PRGUPD
+                )
+                VALUES(
+                    valTbl.SYAIN,
+                    valTbl.YEAR,
+                    valTbl.LC_CD,
+                    valTbl.CLS_CD,
+                    valTbl.MDL_CD,
+                    
+                    valTbl.STATUS,
+                    
+                    valTbl.userId,
+                    valTbl.userId,
+                    valTbl.programId
+                )
+            ;
+
+        END;
+    </insert>
+    
+    <update id="updateSkill">
+        BEGIN
+            UPDATE 
+                CSGM20
+            SET
+                LC_CD = #{lcCode},
+                CLS_CD = #{classCode},
+                MDL_CD = #{modelCode},
+                WRK_CD = #{workCode},
+                PT_CD = #{partsCode},
+                ODR = #{odr},
+                DYENABLE = #{dayEnable},
+                <if test="requiredFlg != null"> 
+            		REQUIRED = #{requiredFlg},
+            	</if>                   
+                USRUPD = #{userId},
+                PRGUPD = #{programId}
+            WHERE
+                SKL_CD = #{skillCode}
+            ;
+            
+            UPDATE 
+                CSGM21
+            SET
+                SKL_NM = #{name_ja},
+                SKL_DTL = #{detail_ja},
+                USRUPD = #{userId},
+                PRGUPD = #{programId}
+            WHERE
+                SKL_CD = #{skillCode}
+                AND LANG = 'ja';
+            
+            UPDATE 
+                CSGM21
+            SET
+                SKL_NM = #{name_en},
+                SKL_DTL = #{detail_en},
+                USRUPD = #{userId},
+                PRGUPD = #{programId}
+            WHERE
+                SKL_CD = #{skillCode}
+                AND LANG = 'en';
+                
+            UPDATE 
+                CSGM21
+            SET
+                SKL_NM = #{name_zh},
+                SKL_DTL = #{detail_zh},
+                USRUPD = #{userId},
+                PRGUPD = #{programId}
+            WHERE
+                SKL_CD = #{skillCode}
+                AND LANG = 'zh';
+            
+            UPDATE 
+                CSGM21
+            SET
+                SKL_NM = #{name_zw},
+                SKL_DTL = #{detail_zw},
+                USRUPD = #{userId},
+                PRGUPD = #{programId}
+            WHERE
+                SKL_CD = #{skillCode}
+                AND LANG = 'zw';
+            
+
+            MERGE INTO CSG01
+            USING (
+                SELECT 
+                    CSG01.SYAIN,
+                    CSG01.YEAR,
+                    #{lcCode} AS LC_CD,
+                    #{classCode} AS CLS_CD,
+                    #{modelCode} AS MDL_CD,
+                    1 as STATUS,
+                    #{userId} AS userId,
+                    #{programId} AS programId
+                FROM
+                    CSG01
+                    INNER JOIN (
+                        SELECT 
+                            MAX(YEAR) AS YEAR
+                        FROM
+                            CSG01
+                    ) x
+                    ON x.YEAR = CSG01.YEAR
+                    INNER JOIN (
+                        SELECT SYAIN FROM CSGM04
+                        UNION ALL
+                        SELECT SYAIN FROM CSGM05
+                    ) y
+                    ON CSG01.SYAIN = y.SYAIN
+                GROUP BY 
+                    CSG01.SYAIN,
+                    CSG01.YEAR
+            ) valTbl
+            ON (
+                valTbl.SYAIN = CSG01.SYAIN
+                AND valTbl.YEAR = CSG01.YEAR
+                AND valTbl.LC_CD = CSG01.LC_CD
+                AND valTbl.CLS_CD = CSG01.CLS_CD
+                AND valTbl.MDL_CD = CSG01.MDL_CD
+            )
+            WHEN NOT MATCHED THEN
+                INSERT (
+                    SYAIN,
+                    YEAR,
+                    LC_CD,
+                    CLS_CD,
+                    MDL_CD,
+
+                    STATUS,
+
+                    USRSET,
+                    USRUPD,
+                    PRGUPD
+                )
+                VALUES(
+                    valTbl.SYAIN,
+                    valTbl.YEAR,
+                    valTbl.LC_CD,
+                    valTbl.CLS_CD,
+                    valTbl.MDL_CD,
+                    
+                    valTbl.STATUS,
+                    
+                    valTbl.userId,
+                    valTbl.userId,
+                    valTbl.programId
+                )
+            ;
+
+        END;
+    </update>
+    
+    <update id="deleteSkill">
+        UPDATE 
+            CSGM20
+        SET
+            DELFLG = '9',
+            USRUPD = #{userId},
+            PRGUPD = #{programId}
+        WHERE
+            SKL_CD = #{skillCode}
+    </update>
+    
+    <insert id="createNextYearSkill">
+        INSERT INTO CSG01(
+            SYAIN,
+            YEAR,
+            LC_CD,
+            CLS_CD,
+            MDL_CD,
+
+            STATUS,
+            USRSET,
+            USRUPD,
+            PRGUPD
+        )
+        SELECT
+            EmpCodes.SYAIN,
+            #{year},
+            m20.LC_CD,
+            m20.CLS_CD,
+            m20.MDL_CD,
+            
+            1,
+            #{userId},
+            #{userId},
+            #{programId}
+            
+        FROM
+        (
+            SELECT
+                SYAIN
+            FROM
+                CSGM04
+            UNION ALL
+            SELECT
+                SYAIN
+            FROM
+                CSGM05
+        ) EmpCodes
+        CROSS JOIN CSGM20 m20
+        GROUP BY 
+            EmpCodes.SYAIN,
+            m20.LC_CD,
+            m20.CLS_CD,
+            m20.MDL_CD
+            
+        ORDER BY SYAIN
+    </insert>
+    
+</mapper>

@@ -1,0 +1,32 @@
+﻿<div class="space-top space-sideLarge leftItem line-bottom">
+	<div class="title">{{'systemTitle'| translate}}</div>
+	<div>
+		<ng-content select="[headerLeft]"></ng-content>
+	</div>
+	<div>{{userId}}</div>
+	<button (click)="helpOpen()" class="btn btn-default">
+		<!-- <span class="glyphicon glyphicon-question-sign" aria-hidden="true"></span> -->
+		Manual
+	</button>
+	<cfw-select
+	[option-data]="language.languages"
+	[option-value]="'value'"
+	[option-text]="'text'"
+	[addNoValue]="false"
+	[(ngModel)]="lang"
+	(onChangeSelect)="onChangeLang($event)"
+	>
+	</cfw-select>
+
+	<button (click)="helpOpen()" class="btn btn-default" id="help">
+		<span class="glyphicon glyphicon-question-sign" aria-hidden="true"></span>
+	</button>
+	<p>
+		<button *ngIf="production==false" (click)="openVersion()" class="btn btn-default version" id="version">
+			<span class="glyphicon glyphicon-exclamation-sign" aria-hidden="true"></span>
+		</button>
+	</p>
+	<div>
+		<ng-content select="[headerRight]"></ng-content>
+	</div>
+</div>

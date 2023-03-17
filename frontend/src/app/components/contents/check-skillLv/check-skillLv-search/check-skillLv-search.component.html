@@ -1,0 +1,178 @@
+<div class="searchzone h-100">
+    <widget id="searchInput widgetouterline" [isShowTitle]="true" [isShowContentButton]="false">
+        <div title>{{'checkSkillLv.searchcond'|translate}}</div>
+        <div contents>
+            <div class="searchcontent">
+                <form #formCheck="ngForm">
+                    <div class="w-sq pt-3 d-flex flex-row">
+                        <div class="w-40">{{ "checkSkillLv.condition.department" | translate }}:</div>
+                        <div class="w-60">
+                            <cfw-select
+                                [addNoValue]="true"
+                                [option-data]="departmentMst"
+                                [option-value]="'id'"
+                                [option-text]="'name'"
+                                [name]="'departmentPullDown'"
+                                [(ngModel)]="searchCondition.department"
+                                (onChangeSelect)="onChangeLinkedCond()"
+                            >
+                            </cfw-select>
+                        </div>
+                    </div>
+                    <div class="w-sq pt-3 d-flex flex-row">
+                        <div class="w-40">{{ "checkSkillLv.condition.office" | translate }}:</div>
+                        <div class="w-60">
+                            <cfw-select
+                                [addNoValue]="true"
+                                [option-data]="officeMst"
+                                [option-value]="'id'"
+                                [option-text]="'name'"
+                                [name]="'officePullDown'"
+                                [(ngModel)]="searchCondition.office"
+                                (onChangeSelect)="onChangeLinkedCond()"
+                            >
+                            </cfw-select>
+                        </div>
+                    </div>
+                    <div class="w-sq pt-3 d-flex flex-row">
+                        <div class="w-40">{{ "checkSkillLv.condition.busyo" | translate }}:</div>
+                        <div class="w-60">
+                            <cfw-select
+                                [addNoValue]="true"
+                                [option-data]="busyoMst"
+                                [option-value]="'id'"
+                                [option-text]="'name'"
+                                [name]="'busyoPullDown'"
+                                [(ngModel)]="searchCondition.busyo"
+                            >
+                            </cfw-select>
+                        </div>
+                    </div>
+                    <div class="w-sq pt-3 d-flex flex-row">
+                        <div class="w-40">
+                            {{ "checkSkillLv.condition.usrid" | translate }}:
+                        </div>
+                        <div class="w-60">
+                            <cfw-input 
+                                [(ngModel)]="searchCondition.usrid"
+                                [name]="'usridTextbox'"
+                            >
+                            </cfw-input>
+                        </div>
+                    </div>
+                    <div class="w-sq pt-3 d-flex flex-row">
+                        <div class="w-40">
+                            {{ "checkSkillLv.condition.usrnm" | translate }}:
+                        </div>
+                        <div class="w-60">
+                            <cfw-input 
+                                [(ngModel)]="searchCondition.usrnm"
+                                [name]="'usrnmTextbox'"
+                            >
+                            </cfw-input>
+                        </div>
+                    </div>
+
+                    <div class="w-sq pt-3 d-flex flex-row">
+                        <div class="w-40">
+                            L/C:
+                        </div>
+                        <div class="w-60">
+                            <cfw-select
+                            [addNoValue]="true"
+                            [option-data]="lcMst"
+                            [option-value]="'id'"
+                            [option-text]="'name'"
+                            [name]="'lcPullDown'"
+                            [(ngModel)]="searchCondition.lcCode"
+                            (onChangeSelect)="onChangeLinkedCond()"
+                            >
+                        </cfw-select>
+                        </div>
+                    </div>
+
+                    <div class="w-sq pt-3 d-flex flex-row">
+                        <div class="w-40">{{ "checkSkillLv.condition.cls" | translate }}:</div>
+                        <div class="w-60">
+                            <cfw-select
+                                [addNoValue]="true"
+                                [option-data]="clsMst"
+                                [option-value]="'id'"
+                                [option-text]="'name'"
+                                [name]="'clsPullDown'"
+                                [(ngModel)]="searchCondition.cls"
+                            >
+                            </cfw-select>
+                        </div>
+                    </div>
+                    <div class="w-sq pt-3 d-flex flex-row">
+                        <div class="w-40">{{ "checkSkillLv.condition.model" | translate }}:</div>
+                        <div class="w-60">
+                            <cfw-select
+                                [addNoValue]="true"
+                                [option-data]="modelMst"
+                                [option-value]="'id'"
+                                [option-text]="'name'"
+                                [name]="'modelPullDown'"
+                                [(ngModel)]="searchCondition.model"
+                            >
+                            </cfw-select>
+                        </div>
+                    </div>
+                    <div class="w-sq pt-3 d-flex flex-row">
+                        <div class="w-40">
+                            {{ "checkSkillLv.condition.level" | translate }}:
+                        </div>
+                        <div class="w-60">
+                            <cfw-input 
+							    #ResultGrid
+                                [(ngModel)]="searchCondition.level"
+                                [name]="'levelTextbox'"
+                                [pic]="'s9'"
+                                [maxlength]="'2'"
+                            >
+                            </cfw-input>
+                        </div>
+                    </div>
+                    <div class="w-sq pt-3 d-flex flex-row">
+                        <div class="w-40">{{ "label.fiscalYear" | translate }}:</div>
+                        <div class="w-60">
+                            <cfw-select
+                                [addNoValue]="true"
+                                [option-data]="years"
+                                [option-value]="'id'"
+                                [option-text]="'name'"
+                                [name]="'yearPullDown'"
+                                [(ngModel)]="searchCondition.year"
+                                [must]="true"
+                            >
+                            </cfw-select>
+                        </div>
+                    </div>
+                </form>
+                <div class="searchpadding"></div>
+
+                <div class="col-lg-10 col-lg-offset-1 mt-3">
+                    <button
+                        class="col-sm-3 col-lg-offset-5 btn btn-default"
+                        (click)="onSearch()"
+                        [attr.disabled]="
+                            !isInteger(searchCondition.level)
+                                ? true 
+                                : null
+                            "
+                    >
+                        {{ "word.search" | translate }}
+                    </button>
+                    <button
+                        class="col-sm-3 col-lg-offset-1 btn btn-default"
+                        (click)="onClear()"
+                    >
+                        {{ "word.clear" | translate }}
+                    </button>
+                </div>
+            </div>
+            <div class="widgetpadding"></div>
+        </div>
+    </widget>
+</div>

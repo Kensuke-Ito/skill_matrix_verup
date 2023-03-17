@@ -1,0 +1,1004 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<!-- 個人スキル入力画面のステータス及びグリッド内容を取得 -->
+<mapper namespace="jp.co.muratec.mapper.skillEdit.SkillEditDataMapper">
+
+    <!-- ステータスと評価者社員番号 -->
+    <select id="getStatus" resultType="jp.co.muratec.domain.skillEdit.APIResult.StatusDomain">
+        SELECT 
+            m02.STATUS AS stsCd
+            ,m02.stsNm
+            ,CSG01.evalSyain
+        FROM
+            CSG01
+            INNER JOIN CSGM02 m02
+            ON m02.STATUS = CSG01.STATUS
+        WHERE 
+            CSG01.SYAIN = #{targetUserId}
+            AND CSG01.YEAR = #{year}
+            AND CSG01.LC_CD = #{LCCD}
+            AND CSG01.CLS_CD = #{CLSCD}
+            AND CSG01.MDL_CD = #{MDLCD}
+            AND m02.LANG = #{lang}
+    </select>
+
+
+
+    <!-- 画面左側のツリー部取得 -->
+    <select id="getModels" resultType="jp.co.muratec.domain.skillEdit.APIResult.ModelsDomain">
+        SELECT 
+            m20.LC_CD AS LCCD,
+            m11.LC_NM AS LCNM,
+            m20.CLS_CD AS CLSCD,
+            m13.CLS_NM AS CLSNM,
+            m20.MDL_CD AS MDLCD,
+            m15.MDL_NM AS MDLNM,
+            CSG01.EVALSYAIN,
+            CSG01.STATUS
+
+        FROM
+            CSGM20 m20
+            LEFT OUTER JOIN CSGM10 m10 
+            ON m10.LC_CD = m20.LC_CD
+            AND m10.DELFLG = '0'
+            LEFT OUTER JOIN CSGM11 m11 
+            ON m11.LC_CD = m10.LC_CD
+            AND m11.LANG = #{lang}
+
+            LEFT OUTER JOIN CSGM12 m12
+            ON m12.CLS_CD = m20.CLS_CD
+            AND m12.DELFLG = '0'
+            LEFT OUTER JOIN CSGM13 m13
+            ON m13.CLS_CD = m12.CLS_CD
+            AND m13.LANG = #{lang}
+
+            LEFT OUTER JOIN CSGM14 m14
+            ON m14.MDL_CD = m20.MDL_CD
+            AND m14.DELFLG = '0'
+            LEFT OUTER JOIN CSGM15 m15
+            ON m15.MDL_CD = m14.MDL_CD
+            AND m15.LANG = #{lang}
+
+            LEFT OUTER JOIN CSG01 
+            ON m20.LC_CD = CSG01.LC_CD
+            AND m20.CLS_CD = CSG01.CLS_CD
+            AND m20.MDL_CD = CSG01.MDL_CD
+
+        WHERE 
+            CSG01.SYAIN = #{targetUserId}
+            AND CSG01.YEAR = #{year}  
+            AND TO_DATE(m20.DYENABLE, 'YYYYMMDD') &lt;= SYSDATE
+            AND m20.DELFLG &lt;&gt; '9'
+
+        GROUP BY 
+            m20.LC_CD,
+            m11.LC_NM,
+            m20.CLS_CD,
+            m13.CLS_NM,
+            m20.MDL_CD,
+            m15.MDL_NM,
+            CSG01.EVALSYAIN,
+            CSG01.STATUS,
+            m10.ODR,
+            m12.ODR,
+            m14.ODR
+        ORDER BY 
+            m10.ODR,
+            m12.ODR,
+            m14.ODR
+    </select>
+    
+    
+    
+    
+    
+    
+
+    
+    <!-- 個人スキル入力データ -->
+    <!-- レベル関係のデータはjava側で処理 -->
+    <!-- 
+        過去に達成済として承認されたスキルはその後の年度でも期初が達成済となる(承認取消された場合は除く)
+        ※期初への過去データ反映の動作について
+        ┗　対象社員の最新年度データがDB上に作成済のスキルに対しては、以下の処理データを適用しない
+        ①：期初および実績が承認済状態となりうる(=ステータスが実績入力待ちor実績評価待ち)年度のうち、最新の年度のデータを取得する
+        　┗　休職等で一度もスキルが入力されないまま次の年度へ移行する(＝評価ステータス詳細テーブルにデータが作成されない状態のまま)場合を考慮し、
+        　　　年度条件より新しい期のデータは存在しないものとして除外する
+        ②：①で取得したデータのうち、期初がチェック済状態または実績が承認済状態であれば、そのスキルの期初をチェック済として表示する
+    -->
+    <select id="getSkillEditData" resultType="jp.co.muratec.domain.skillEdit.APIResult.SkillEditDataDomain">
+        SELECT 
+            m21.SKL_CD AS sklCd
+            ,m17.WRK_NM AS wrkNm
+            ,m19.PT_NM AS ptNm
+            ,m20.REQUIRED AS requiredFlg
+            ,m21.SKL_NM AS sklNm
+            ,m21.SKL_DTL AS sklDtl
+            ,NVL((CASE WHEN CSG02.SKL_CD IS NULL THEN oldData.ACHIEVED ELSE CSG02.INIT END),0) AS init
+            ,NVL(CSG02.TGT,0) AS tgt
+            ,NVL(CSG02.RST,0) AS rst
+            ,NVL((CASE WHEN CSG02.SKL_CD IS NULL THEN oldData.TRAINING ELSE CSG02.TRNG END),0) AS trng
+            ,'※' || NVL(m24.mnlCnt, 0) AS mnlCnt
+        FROM
+            CSGM20 m20
+            LEFT OUTER JOIN CSGM21 m21
+            ON m21.SKL_CD = m20.SKL_CD
+            AND m21.LANG = #{lang} 
+
+            LEFT OUTER JOIN CSG01 users
+            ON m20.LC_CD = users.LC_CD
+            AND m20.CLS_CD = users.CLS_CD
+            AND m20.MDL_CD = users.MDL_CD
+            LEFT OUTER JOIN CSG02
+            ON CSG02.SKL_CD = m20.SKL_CD
+            AND CSG02.SYAIN =  users.SYAIN
+            AND CSG02.YEAR =  users.YEAR
+            <!-- 過去年度の達成状況を引継(上部コメント参照) -->
+            LEFT OUTER JOIN (
+                SELECT 
+                    CSG02.SYAIN, 
+                    CSG02.SKL_CD, 
+                    (CASE WHEN CSG02.INIT = 1 OR CSG02.RST = 2 THEN 1 ELSE 0 END) AS ACHIEVED,
+                    CSG02.TRNG AS TRAINING
+                FROM  (
+                    SELECT CSG02.SYAIN, MAX(CSG02.YEAR) AS YEAR
+                    FROM
+                        CSG02
+                        INNER JOIN CSG01
+                        ON CSG01.SYAIN = CSG02.SYAIN
+                        AND CSG01.YEAR = CSG02.YEAR
+                    WHERE CSG02.YEAR != #{year}
+                    AND CSG01.STATUS &gt;= 3
+                    GROUP BY CSG02.SYAIN
+                ) A2
+                INNER JOIN CSG02
+                ON CSG02.SYAIN = A2.SYAIN
+                AND CSG02.YEAR = A2.YEAR
+            ) oldData
+            ON oldData.SKL_CD = m20.SKL_CD
+            AND oldData.SYAIN =  users.SYAIN
+        
+
+            LEFT OUTER JOIN CSGM10 m10
+            ON m10.LC_CD = m20.LC_CD
+            INNER JOIN CSGM11 m11
+            ON m11.LC_CD = m10.LC_CD
+            AND m11.LANG = #{lang}
+
+            LEFT OUTER JOIN CSGM12 m12
+            ON m12.CLS_CD = m20.CLS_CD
+            LEFT OUTER JOIN CSGM13 m13
+            ON m13.CLS_CD = m12.CLS_CD
+            AND m13.LANG = #{lang}
+
+            LEFT OUTER JOIN CSGM14 m14
+            ON m14.MDL_CD = m20.MDL_CD
+            LEFT OUTER JOIN CSGM15 m15
+            ON m15.MDL_CD = m14.MDL_CD
+            AND m15.LANG = #{lang}
+
+            LEFT OUTER JOIN CSGM16 m16
+            ON m16.WRK_CD = m20.WRK_CD
+            LEFT OUTER JOIN CSGM17 m17
+            ON m17.WRK_CD = m16.WRK_CD
+            AND m17.LANG = #{lang}
+
+            LEFT OUTER JOIN CSGM18 m18
+            ON m18.PT_CD = m20.PT_CD
+            LEFT OUTER JOIN CSGM19 m19
+            ON m19.PT_CD = m18.PT_CD
+            AND m19.LANG = #{lang}
+
+            LEFT OUTER JOIN (
+                <include refid="jp.co.muratec.mapper.common.FragmentMapper.manualCount">
+                    <property name="lang" value="${lang}"/>
+                </include>
+            ) m24
+            ON m24.SKL_CD = m20.SKL_CD
+
+            <!-- 拠点部署によるスキル表示制限 -->
+            LEFT OUTER JOIN (
+                SELECT 
+                    SYAIN, BUSYONO, BUSYONO2
+                FROM CSGM05
+                UNION ALL
+                SELECT 
+                    SYAIN, BUSYONO, BUSYONO2
+                FROM CSGM04
+            ) affiliation
+            ON affiliation.SYAIN = users.SYAIN
+            LEFT OUTER JOIN CSGM23 m23
+            ON m23.SKL_CD = m20.SKL_CD
+
+        WHERE 
+            (
+                m23.BUSYONO IS NULL 
+                OR
+                m23.BUSYONO IN (affiliation.BUSYONO, affiliation.BUSYONO2)
+            )
+            AND TO_DATE(m20.DYENABLE, 'YYYYMMDD') &lt;= SYSDATE
+            AND m20.DELFLG &lt;&gt; '9'
+            AND m20.LC_CD = #{LCCD}
+            AND m20.CLS_CD = #{CLSCD}
+            AND m20.MDL_CD = #{MDLCD}
+            AND users.SYAIN = #{targetUserId}
+            AND users.YEAR = #{year}
+
+        ORDER BY 
+            m10.ODR
+            ,m12.ODR
+            ,m14.ODR
+            ,m16.ODR
+            ,m18.ODR
+            ,m20.ODR
+    </select>
+
+    <sql id="EditData">
+        SELECT
+            data.SKL_CD
+            ,data.INIT
+            ,data.TGT
+            ,data.RST
+            ,data.TRNG
+            ,sts.SYAIN
+            ,sts.YEAR
+            ,sts.STATUS
+            ,oldData.OLD_INIT
+            ,oldData.OLD_TGT
+            ,oldData.OLD_DYTGT
+            ,oldData.OLD_RST
+            ,oldData.OLD_DYRST
+            ,#{userId} AS USRID
+            ,#{programId} AS PRGID
+        FROM (
+            <foreach item="skillData" collection="skillDataList" separator=" UNION ALL ">
+                SELECT
+                    #{skillData.skillCode} AS SKL_CD
+                    ,#{skillData.INIT} AS INIT
+                    ,#{skillData.TGT} AS TGT
+                    ,#{skillData.RST} AS RST
+                    ,#{skillData.TRNG} AS TRNG
+                FROM DUAL
+            </foreach>
+        ) data
+        LEFT OUTER JOIN CSGM20 m20
+        ON m20.SKL_CD = data.SKL_CD
+        LEFT OUTER JOIN (
+            SELECT
+                SYAIN
+                ,YEAR
+                ,LC_CD
+                ,CLS_CD
+                ,MDL_CD
+                ,STATUS
+            FROM
+                CSG01
+            WHERE
+                CSG01.SYAIN = #{targetUserId}
+                AND CSG01.YEAR = #{year}
+        ) sts
+        ON sts.LC_CD = m20.LC_CD
+        AND sts.CLS_CD = m20.CLS_CD
+        AND sts.MDL_CD = m20.MDL_CD
+        LEFT OUTER JOIN (
+            SELECT
+                CSG02.SYAIN
+                ,CSG02.SKL_CD
+                ,CSG02.INIT AS OLD_INIT
+                ,CSG02.TGT AS OLD_TGT
+                ,CSG02.DYTGT AS OLD_DYTGT
+                ,CSG02.RST AS OLD_RST
+                ,CSG02.DYRST AS OLD_DYRST
+            FROM
+                CSG02
+            INNER JOIN (
+                SELECT
+                    SYAIN
+                    ,MAX(YEAR) AS YEAR
+                FROM
+                    CSG02
+                GROUP BY SYAIN
+            ) temp
+            ON temp.SYAIN = CSG02.SYAIN
+            AND temp.YEAR = CSG02.YEAR
+        ) oldData
+        ON oldData.SKL_CD = data.SKL_CD
+        AND oldData.SYAIN = sts.SYAIN
+        WHERE
+            TO_DATE(m20.DYENABLE, 'YYYYMMDD') &lt;= SYSDATE
+            AND m20.DELFLG &lt;&gt; '9'
+    </sql>
+    
+    <sql id="EditData2">
+        SELECT
+            data.SKL_CD
+            ,data.INIT
+            ,data.TGT
+            ,data.RST
+            ,data.TRNG
+            ,sts.SYAIN
+            ,sts.YEAR
+            ,sts.STATUS
+            ,oldData.OLD_INIT
+            ,oldData.OLD_TGT
+            ,oldData.OLD_DYTGT
+            ,oldData.OLD_RST
+            ,oldData.OLD_DYRST
+            ,#{userId} AS USRID
+            ,#{programId} AS PRGID
+        FROM (
+            <foreach item="skillData" collection="skillDataList" separator=" UNION ALL ">
+                SELECT
+                    #{skillData.skillCode} AS SKL_CD
+                    ,#{skillData.INIT} AS INIT
+                    ,#{skillData.TGT} AS TGT
+                    ,#{skillData.RST} AS RST
+                    ,#{skillData.TRNG} AS TRNG
+                FROM DUAL
+            </foreach>
+        ) data
+        LEFT OUTER JOIN CSGM20 m20
+        ON m20.SKL_CD = data.SKL_CD
+        LEFT OUTER JOIN (
+            SELECT
+                SYAIN
+                ,YEAR
+                ,LC_CD
+                ,CLS_CD
+                ,MDL_CD
+                ,STATUS
+            FROM
+                CSG01
+            WHERE
+                CSG01.SYAIN = #{targetUserId}
+                AND CSG01.YEAR = #{year}
+        ) sts
+        ON sts.LC_CD = m20.LC_CD
+        AND sts.CLS_CD = m20.CLS_CD
+        AND sts.MDL_CD = m20.MDL_CD
+        LEFT OUTER JOIN (
+            SELECT
+                CSG02.SYAIN
+                ,CSG02.SKL_CD
+                ,CSG02.INIT AS OLD_INIT
+                ,CSG02.TGT AS OLD_TGT
+                ,CSG02.DYTGT AS OLD_DYTGT
+                ,CSG02.RST AS OLD_RST
+                ,CSG02.DYRST AS OLD_DYRST
+            FROM
+                CSG02
+            INNER JOIN (
+                SELECT
+                    SYAIN
+                    ,MAX(YEAR) AS YEAR
+                FROM
+                    CSG02
+                WHERE CSG02.YEAR != #{year}
+                GROUP BY SYAIN
+            ) temp
+            ON temp.SYAIN = CSG02.SYAIN
+            AND temp.YEAR = CSG02.YEAR
+        ) oldData
+        ON oldData.SKL_CD = data.SKL_CD
+        AND oldData.SYAIN = sts.SYAIN
+        WHERE
+            TO_DATE(m20.DYENABLE, 'YYYYMMDD') &lt;= SYSDATE
+            AND m20.DELFLG &lt;&gt; '9'
+    </sql>
+
+    <!-- 被評価者用 -->
+    <update id="updateMyselfEditData">
+        MERGE INTO CSG02
+        USING (
+            <include refid="EditData2" >
+            </include>
+        ) valTbl
+        ON (
+            CSG02.SKL_CD = valTbl.SKL_CD
+            AND CSG02.SYAIN = valTbl.SYAIN
+            AND CSG02.YEAR = valTbl.YEAR
+        )
+        
+        WHEN MATCHED THEN
+            UPDATE SET
+                CSG02.INIT = valTbl.INIT
+                ,CSG02.TGT = valTbl.TGT
+                ,CSG02.RST = valTbl.RST
+                ,CSG02.TRNG = valTbl.TRNG
+                ,CSG02.USRUPD = valTbl.USRID
+                ,CSG02.PRGUPD = valTbl.PRGID
+                
+        WHEN NOT MATCHED THEN
+            INSERT(
+                SYAIN
+                ,YEAR
+                ,SKL_CD
+                ,INIT
+                ,TGT
+                ,DYTGT
+                ,RST
+                ,DYRST
+                ,TRNG
+                ,USRSET
+                ,USRUPD
+                ,PRGUPD
+            )
+            VALUES(
+                valTbl.SYAIN
+                ,valTbl.YEAR
+                ,valTbl.SKL_CD
+                ,valTbl.INIT
+                ,valTbl.TGT
+                ,CASE WHEN valTbl.OLD_DYTGT IS NOT NULL THEN valTbl.OLD_DYTGT ELSE NULL END
+                ,valTbl.RST
+                ,CASE WHEN valTbl.OLD_DYRST IS NOT NULL THEN valTbl.OLD_DYRST ELSE NULL END
+                ,valTbl.TRNG
+                ,valTbl.USRID
+                ,valTbl.USRID
+                ,valTbl.PRGID
+            )
+    </update>
+
+
+    <!-- 評価者用 -->
+    <update id="updateEvalEditData">
+        MERGE INTO CSG02
+        USING (
+            <include refid="EditData2" >
+            </include>
+        ) valTbl
+        ON (
+            CSG02.SKL_CD = valTbl.SKL_CD
+            AND CSG02.SYAIN = valTbl.SYAIN
+            AND CSG02.YEAR = valTbl.YEAR
+        )
+        
+        WHEN MATCHED THEN
+            UPDATE SET
+                CSG02.INIT = valTbl.INIT
+                ,CSG02.TGT = valTbl.TGT
+                <choose>
+                    <when test="reqType == @jp.co.muratec.domain.skillEdit.APIParam.RequestTypeEnum@asApprove">
+                        ,CSG02.DYTGT =
+                            /*承認：目標承認日・更新*/
+                            (CASE              
+                            	WHEN
+									/*最新期のの目標チェックボックスが空白でないならシステム日付*/
+									valTbl.TGT = 1
+									THEN
+										CASE
+											WHEN
+												(CSG02.DYTGT IS NULL OR CSG02.DYTGT = valTbl.OLD_DYTGT)
+											THEN
+												TO_CHAR(SYSDATE, 'YYYYMMDDHH24MISS')
+											ELSE
+												CSG02.DYTGT
+										END                                                                                   
+                                WHEN
+                                /*前期の目標チェックボックスが空白でないなら前期の承認日*/
+	                             	valTbl.OLD_DYTGT IS NOT NULL
+	                            THEN
+	                                valTbl.OLD_DYTGT
+	                            ELSE
+	                                /*前期及び最新の期の目標チェックボックスが空白であるなら空白*/
+	                                NULL
+                            END)
+
+                        ,CSG02.RST =
+                            (CASE
+                                WHEN valTbl.RST = 1 THEN 2
+                                ELSE valTbl.RST
+                            END)
+
+                        ,CSG02.DYRST =
+                            /*実績承認日追加*/
+	                        (CASE
+	                            WHEN
+	                                /*最新の期の期初・実績のチェックボックスが空白でないなら前期の承認日*/
+	                                valTbl.RST = 1                               
+								THEN 
+									TO_CHAR(SYSDATE, 'YYYYMMDDHH24MISS')
+								WHEN
+									 valTbl.RST = 2
+								THEN
+									 CSG02.DYRST
+								WHEN
+	                                /*前期の期初・実績のチェックボックスが空白でないなら前期の承認日*/
+	                                 valTbl.OLD_DYRST IS NOT NULL
+	                                
+	                            THEN
+	                                valTbl.OLD_DYRST                            
+	                            ELSE
+	                                /*前期および最新の期の対応チェックボックスが空白であるなら空白*/
+	                                NULL
+	                        END)
+                    </when>
+                    <when test="reqType == @jp.co.muratec.domain.skillEdit.APIParam.RequestTypeEnum@asRetract">
+                        /*更新：返却ボタン押下時のみ*/
+                        ,CSG02.DYTGT =
+                            /*返却：目標承認日・更新*/
+                            (CASE
+                                WHEN
+                                    /*変更後の目標チェックボックスが空白であるならば空白*/
+                                    valTbl.TGT = 0
+                                THEN
+                                    NULL
+                                ELSE
+                                    /*そうでないなら変更しない*/
+                                    CSG02.DYTGT
+                            END)
+
+                        ,CSG02.RST = valTbl.RST
+
+                        ,CSG02.DYRST =
+                            /*返却：実績承認日・更新*/
+                            (CASE
+                                WHEN
+                                    /*変更後の期初チェックボックス、実績チェックボックスが共に空白であるならば空白*/
+                                    valTbl.INIT = 0
+                                    AND valTbl.RST = 0
+                                THEN
+                                    NULL
+                                ELSE
+                                    /*そうでないなら変更しない*/
+                                    CSG02.DYRST
+                            END)
+                    </when>
+                    <otherwise>
+                        /*
+			                            保存または評価者変更・更新　変更しない
+			                            目標承認日・実績承認日共に変更しない、実績チェックボックスも承認しない
+                        */
+                        ,CSG02.RST = valTbl.RST
+                    </otherwise>
+                </choose>
+                ,CSG02.TRNG = valTbl.TRNG
+                ,CSG02.USRUPD = valTbl.USRID
+                ,CSG02.PRGUPD = valTbl.PRGID
+        
+        WHEN NOT MATCHED THEN
+            INSERT(
+                SYAIN
+                ,YEAR
+                ,SKL_CD
+                ,INIT
+                ,TGT
+                ,DYTGT
+                ,RST
+                ,DYRST
+                ,TRNG
+                ,USRSET
+                ,USRUPD
+                ,PRGUPD
+            )
+            VALUES(
+                valTbl.SYAIN
+                ,valTbl.YEAR
+                ,valTbl.SKL_CD
+                ,valTbl.INIT
+                ,valTbl.TGT
+                <choose>
+                    <!--承認-->
+                    <when test="reqType == @jp.co.muratec.domain.skillEdit.APIParam.RequestTypeEnum@asApprove">
+                        /*目標承認日追加*/
+                        ,(CASE
+                            WHEN
+                            	/*最新期のの目標チェックボックスが空白でないならシステム日付*/
+                            	valTbl.TGT = 1
+                            THEN 
+                           		TO_CHAR(SYSDATE, 'YYYYMMDDHH24MISS')
+                           	WHEN
+                                /*前期の目標チェックボックスが空白でないなら前期の承認日*/
+                                valTbl.OLD_DYTGT IS NOT NULL
+                            THEN
+                                valTbl.OLD_DYTGT
+                            ELSE
+                                /*前期及び最新の期の目標チェックボックスが空白であるなら空白*/
+                                NULL
+                        END)
+
+                        /*実績*/
+                        ,(CASE
+                            WHEN valTbl.RST = 1 THEN 2
+                            ELSE valTbl.RST
+                        END)
+                        
+                        /*実績承認日追加*/
+                        ,(CASE
+                            WHEN
+                                /*最新の期の期初・実績のチェックボックスが空白でないなら前期の承認日*/                       
+                                    valTbl.RST = 1
+							THEN 
+								TO_CHAR(SYSDATE, 'YYYYMMDDHH24MISS')							
+							WHEN
+                                /*前期の期初・実績のチェックボックスが空白でないなら前期の承認日*/
+                               valTbl.OLD_DYRST IS NOT NULL
+                               AND valTbl.RST != 2                         
+                            THEN
+                                valTbl.OLD_DYRST                            
+                            ELSE
+                                /*前期および最新の期の対応チェックボックスが空白であるなら空白*/
+                                NULL
+                        END)
+                    </when>
+                    <!--返却または評価者変更-->
+                    <when test="
+                        reqType == @jp.co.muratec.domain.skillEdit.APIParam.RequestTypeEnum@asRetract 
+                        or 
+                        reqType == @jp.co.muratec.domain.skillEdit.APIParam.RequestTypeEnum@asEvaluatorChange
+                    ">
+                        /*目標承認日空白*/
+                        ,NULL
+                        /*実績そのまま*/
+                        ,valTbl.RST
+                        /*実績承認日空白*/
+                        ,NULL
+                    </when>
+                    <!--保存-->
+                    <otherwise>
+                        /*目標承認日追加*/
+                        ,(CASE
+                            WHEN
+                                /*前期の目標のチェックボックスが空白でないなら前期の承認日*/
+                               valTbl.OLD_DYTGT IS NOT NULL
+                            THEN
+                                valTbl.OLD_DYTGT 
+                            ELSE
+                                /*そうでないなら空白*/
+                                NULL
+                        END)
+                        /*実績そのまま*/
+                        ,valTbl.RST
+                        /*実績承認日追加*/
+                        ,(CASE
+                            WHEN
+                                /*前期実績のチェックボックスが空白でないなら前期の承認日*/
+                                valTbl.OLD_DYRST IS NOT NULL
+                            THEN
+                                valTbl.OLD_DYRST
+                            ELSE
+                                /*そうでないなら空白*/
+                                NULL
+                        END)
+                    </otherwise>
+                </choose>
+                ,valTbl.TRNG
+                ,valTbl.USRID
+                ,valTbl.USRID
+                ,valTbl.PRGID
+            )
+    </update>
+
+    <!-- ステータス変更 -->
+    <update id="updateForRequest">
+        UPDATE 
+            CSG01
+        SET
+            STATUS = (STATUS+MOD(STATUS,2)),
+            EVALSYAIN = #{evaluator},
+            DYAPLY = TO_CHAR(SYSDATE, 'YYYYMMDDHH24MISS'),
+            USRUPD = #{userId},
+            PRGUPD = #{programId}
+        WHERE
+            SYAIN = #{syain}
+            AND YEAR = #{year}
+            AND LC_CD = #{LCCD}
+            AND CLS_CD = #{CLSCD}
+            AND MDL_CD = #{MDLCD}
+    </update>
+    
+    <update id="updateForRetruct">
+        UPDATE 
+            CSG01
+        SET
+            STATUS = (CSG01.STATUS+MOD(CSG01.STATUS,2)-1),
+            USRUPD = #{userId},
+            PRGUPD = #{programId}
+        WHERE
+            SYAIN = #{syain}
+            AND YEAR = #{year}
+            AND LC_CD = #{LCCD}
+            AND CLS_CD = #{CLSCD}
+            AND MDL_CD = #{MDLCD}
+    
+    </update>
+    
+    <update id="updateForApprove">
+        UPDATE 
+            CSG01
+        SET
+            STATUS = 3,
+            USRUPD = #{userId},
+            PRGUPD = #{programId}
+        WHERE
+            SYAIN = #{syain}
+            AND YEAR = #{year}
+            AND LC_CD = #{LCCD}
+            AND CLS_CD = #{CLSCD}
+            AND MDL_CD = #{MDLCD}
+    </update>
+    
+    <!-- 評価者変更 -->
+    <update id="updateForEvaluatorChange">
+        UPDATE 
+            CSG01
+        SET
+            EVALSYAIN = #{evaluator},
+            USRUPD = #{userId},
+            PRGUPD = #{programId}
+        WHERE
+            SYAIN = #{syain}
+            AND YEAR = #{year}
+            AND LC_CD = #{LCCD}
+            AND CLS_CD = #{CLSCD}
+            AND MDL_CD = #{MDLCD}
+    </update>
+    
+    
+    <!--メール送信-->
+    <sql id="mailSend_CommonQuery">
+        INSERT INTO MAILSEND(
+            SEQNO,
+            SYSID,
+            MAILHIGH,
+            MAILTO,
+            MAILCC,
+            SUBJECT,
+            BODY1,
+            BODY2,
+            BODY3,
+            BODY4,
+            BODY5,
+            BODY6,
+            BODY7,
+            BODY8,
+            BODY9,
+            BODY10,
+            SNDFLG,
+            USRSET,
+            USRUPD,
+            PRGUPD
+        )
+        WITH
+        <!-- 被評価者 -->
+        TargetUser AS(
+            SELECT
+                USRID,
+                USRNM,
+                MAIL
+            FROM
+                CSGM04
+                LEFT OUTER JOIN CBV_USRINF
+                ON 'C' || CSGM04.SYAIN = CBV_USRINF.USRID
+            WHERE
+                USRID = 'C' || #{targetUserId}
+        ),
+        <!-- 評価者？-->
+        Evaluator AS(
+            SELECT 
+                ui.USRID,
+                ui.USRNM,
+                ui.MAIL
+            FROM
+                CSGM03 m03
+                INNER JOIN CBV_USRINF ui
+                ON ui.USRID = 'C' || m03.SYAIN 
+            WHERE
+                m03.SYAIN = '${evaluatorUserId}'
+            GROUP BY
+                m03.SYAIN,
+                ui.USRID,
+                ui.USRNM,
+                ui.MAIL
+        ),
+        Department AS(
+            SELECT
+                D.DPM_NM
+            FROM
+                (
+                    SELECT
+                        BUSYONO
+                    FROM
+                        CSGM04
+                    WHERE
+                        SYAIN = #{targetUserId}
+                    UNION ALL
+                    SELECT
+                        BUSYONO
+                    FROM
+                        CSGM05
+                    WHERE
+                        SYAIN = #{targetUserId}
+                )BUSYO
+                LEFT OUTER JOIN CSGM06
+                ON BUSYO.BUSYONO = CSGM06.BUSYONO
+                LEFT OUTER JOIN (
+                    SELECT
+                        *
+                    FROM
+                        CSGM09
+                    WHERE
+                        lang = #{lang}
+                )D 
+                ON CSGM06.BUMON = D.DPM_CD
+        ),
+        MailTemplate AS(
+            SELECT
+                *
+            FROM
+                CSGM01
+            WHERE
+                MAILCD = '${mailCode}'
+        ),
+        LcNM AS ( 
+            SELECT
+                M11.LC_NM
+            FROM
+                CSGM10 m10 
+                INNER JOIN CSGM11 m11 
+                    ON m10.LC_CD = m11.LC_CD
+            WHERE
+                m10.LC_CD = #{LCCD,jdbcType=NUMERIC,mode=IN}
+                AND m11.lang = #{lang,jdbcType=VARCHAR,mode=IN}
+        ) , 
+        ClsNM AS ( 
+            SELECT
+                M13.CLS_NM
+            FROM
+                CSGM12 m12 
+                INNER JOIN CSGM13 m13 
+                    ON m12.CLS_CD = m13.CLS_CD
+            WHERE
+                m12.CLS_CD = #{CLSCD,jdbcType=NUMERIC,mode=IN} 
+                AND m13.lang = #{lang,jdbcType=VARCHAR,mode=IN}
+        ),
+        MDLNM AS ( 
+            SELECT
+                M15.MDL_NM
+            FROM
+                CSGM14 m14 
+                INNER JOIN CSGM15 m15 
+                    ON m14.MDL_CD = m15.MDL_CD
+            WHERE
+                m14.MDL_CD = #{MDLCD,jdbcType=NUMERIC,mode=IN} 
+                AND m15.lang = #{lang,jdbcType=VARCHAR,mode=IN}
+        )
+        
+    </sql>
+    <!-- 評価者宛メール(申請、評価者変更) -->
+    <insert id="mailSendAboutEvaluate">
+        <include refid="mailSend_CommonQuery">
+            <property name="targetUserId" value="${targetUserId}"/>
+            <property name="evaluatorUserId" value="${evaluatorUserId}"/>
+            <property name="year" value="${year}"/>
+            <property name="LCCD" value="${LCCD}"/>
+            <property name="CLSCD" value="${CLSCD}"/>
+            <property name="MDLCD" value="${MDLCD}"/>
+            <property name="lang" value="${lang}"/>
+            <property name="mailCode" value="REQ_EVAL"/>
+        </include>
+        SELECT 
+            MAILSEND_SEQNO.nextval AS SEQNO,
+            'CSG' AS SYSID,
+            0 AS MAILHIGH,
+            Evaluator.MAIL AS MAILTO,
+            TargetUser.MAIL AS MAILCC,
+            MailTemplate.SUBJECT AS SUBJECT,
+            ( 
+                REPLACE ( 
+                    REPLACE ( 
+                        REPLACE ( 
+                            REPLACE ( 
+                                REPLACE ( 
+                                    REPLACE ( 
+                                        REPLACE ( 
+                                            REPLACE (BODY1, '{USER}', TargetUser.USRNM)
+                                            , '{EVALUSER}'
+                                            , Evaluator.USRNM
+                                        ) 
+                                        , '{MODENAME}'
+                                        , MDLNM.MDL_NM
+                                    ) 
+                                    , '{CLASSNAME}'
+                                    , ClsNM.CLS_NM
+                                ) 
+                                , '{L/C}'
+                                , LcNM.LC_NM
+                            ) 
+                            , '{WORK}'
+                            , Department.DPM_NM
+                        ) 
+                        , '{APPLYDATE}'
+                        , TO_CHAR(sysdate, 'YYYY/MM/DD HH24:MI:SS')
+                    ) 
+                    , '{USRID}'
+                    , #{targetUserId,jdbcType=VARCHAR,mode=IN}
+                )
+            ) AS BODY1,
+            BODY2,
+            BODY3,
+            BODY4,
+            BODY5,
+            BODY6,
+            BODY7,
+            BODY8,
+            BODY9,
+            BODY10,
+            0 AS SNDFLG,
+            #{userId} AS USRSET,
+            #{userId} AS USRUPD,
+            #{programId} AS PRGUPD
+        FROM
+			TargetUser
+			CROSS JOIN Evaluator
+			CROSS JOIN Department
+			CROSS JOIN MailTemplate
+            CROSS JOIN LcNM
+            CROSS JOIN ClsNM
+            CROSS JOIN MDLNM
+    </insert>
+    <!-- 被評価者宛メール(返却) -->
+    <insert id="mailSendAboutRetract">
+        <include refid="mailSend_CommonQuery">
+            <property name="targetUserId" value="${targetUserId}"/>
+            <property name="evaluatorUserId" value="${evaluatorUserId}"/>
+            <property name="year" value="${year}"/>
+            <property name="LCCD" value="${LCCD}"/>
+            <property name="CLSCD" value="${CLSCD}"/>
+            <property name="MDLCD" value="${MDLCD}"/>
+            <property name="lang" value="${lang}"/>
+            <property name="mailCode" value="REQ_RET"/>
+        </include>
+        SELECT 
+            MAILSEND_SEQNO.nextval AS SEQNO,
+            'CSG' AS SYSID,
+            0 AS MAILHIGH,
+            TargetUser.MAIL AS MAILTO,
+            Evaluator.MAIL AS MAILCC,
+            MailTemplate.SUBJECT AS SUBJECT,
+            (REPLACE(
+                REPLACE ( 
+                    REPLACE ( 
+                        REPLACE ( 
+                            REPLACE(
+                                BODY1,
+                                '{EVALUSER}',
+                                Evaluator.USRNM
+                            )
+                            , '{MODENAME}'
+                            , MDLNM.MDL_NM
+                        ) 
+                        , '{CLASSNAME}'
+                        , ClsNM.CLS_NM
+                    ) 
+                    , '{L/C}'
+                    , LcNM.LC_NM
+                )
+                , '{USRID}'
+                , #{targetUserId,jdbcType=VARCHAR,mode=IN}
+            )) AS BODY1,
+            BODY2,
+            BODY3,
+            BODY4,
+            BODY5,
+            BODY6,
+            BODY7,
+            BODY8,
+            BODY9,
+            BODY10,
+            0 AS SNDFLG,
+            #{userId} AS USRSET,
+            #{userId} AS USRUPD,
+            #{programId} AS PRGUPD
+        FROM
+			TargetUser
+			CROSS JOIN Evaluator
+			CROSS JOIN MailTemplate
+            CROSS JOIN LcNM
+            CROSS JOIN ClsNM
+            CROSS JOIN MDLNM
+    </insert>
+</mapper>

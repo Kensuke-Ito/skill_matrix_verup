@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+    
+<!-- レベル管理 -->
+<mapper namespace="jp.co.muratec.mapper.importExcel.ImportLevelMapper">
+	<select id="checkRequired" resultType="long">
+       SELECT
+    		COUNT(MDL_CD) 
+	   FROM
+    	 	CSGM20 
+	   WHERE
+    		MDL_CD = #{modelCode}
+    	AND WRK_CD = #{workCode} 
+    	AND DELFLG = '0'
+    	AND REQUIRED = 1
+	</select>
+	
+	<insert id="insertLevel">
+        INSERT INTO CSGM22(
+        	LV_SEQNO,
+            MDL_CD,
+            LV,
+            WRK_CD,
+            REQNUM,
+            DELFLG,
+            USRSET,
+            USRUPD,
+            PRGUPD
+        )VALUES(
+        	CSGM22_SEQNO.nextval,
+            #{modelCode},
+            #{levelValue},
+            #{workCode},
+            #{requestNumber},
+            '0',
+            #{userId},
+            #{userId},
+            #{programId}
+        )
+	</insert>
+	
+		<update id="updateLevel">
+        UPDATE 
+            CSGM22
+        SET
+        	<if test ="modelCode != null"> MDL_CD = #{modelCode},</if>
+            <if test ="levelValue != 0"> LV = #{levelValue},</if>
+           	<if test ="workCode != null"> WRK_CD = #{workCode},</if>
+            <if test ="requestNumber != 0">REQNUM = #{requestNumber},</if>            
+            USRUPD = #{UserId},
+            PRGUPD = #{programId}
+        WHERE
+            LV_SEQNO = #{levelSeqNo}
+
+	</update>
+	
+	<update id="deleteLevel">
+        UPDATE 
+            CSGM22
+        SET
+            DELFLG = '9',
+            USRUPD = #{userId},
+            PRGUPD = #{programId}
+        WHERE
+            LV_SEQNO = #{levelSeqNo}
+
+	</update>
+	
+	<select id="getDELFLG" resultType="Integer">
+		SELECT m22.DELFLG 
+		FROM CSGM22 m22
+		WHERE LV_SEQNO = #{lv_seqNo, jdbcType=NUMERIC, mode=IN}
+	</select>
+</mapper>

@@ -1,0 +1,81 @@
+<div class="flex-column" *ngIf="!!this.userId && !!isShowSystem">
+	<header [userId]="userId"></header>
+
+	<ul class="nav nav-tabs space-top space-sideLarge">
+		<ng-container *ngIf="!isEvalLink()">
+			<li 
+				[routerLink]="['skillInput']" 
+				routerLinkActive="active"
+				(click)="Onclick('tab1')"
+			>
+				<a> {{ "tabs.skillInput" | translate }}</a>
+			</li>
+		</ng-container>
+		<ng-container *ngIf="!!isEvalLink()">
+			<li 
+				[routerLink]="['skillEvaluation']" 
+				routerLinkActive="active"
+				(click)="Onclick('tab2')"
+			>
+				<a> {{ "tabs.skillInput" | translate }}</a>
+			</li>
+		</ng-container>
+
+		<ng-container>
+			<li 
+				[routerLink]="['checkTarget']" 
+				routerLinkActive="active"
+				(click)="Onclick('tab3')"
+			>
+				<a> {{ "tabs.checkTarget" | translate }}</a>
+			</li>
+		</ng-container>
+
+		<ng-container *ngIf="!!tabAuth.checkSkillLevel">
+			<li 
+				[routerLink]="['checkSkillLv']" 
+				routerLinkActive="active"
+				(click)="Onclick('tab4')"
+			>
+				<a> {{ "tabs.checkSkillLv" | translate }}</a>
+			</li>
+		</ng-container>
+		
+		<!-- new -->
+		<ng-container *ngIf="!!tabAuth.exImSkill">
+			<li 
+				
+				[routerLink]="['setSkill']"
+				routerLinkActive="active"
+				(click)="Onclick('setSkill')"
+			>
+				<a>{{ "tabs.exImSkill" | translate }}</a>
+			</li>
+		</ng-container>
+		<ng-container 
+		*ngIf="!!tabAuth.skillSetting">
+			<li 
+				[routerLink]="['skillSetting']" 
+				routerLinkActive="active"
+				(click)="Onclick('skillSetting')"
+			>
+				<a>{{ "tabs.skillSetting" | translate }}</a>
+			</li>
+		</ng-container>
+		<!-- new -->
+
+		<ng-container *ngIf="!!tabAuth.mstManage">
+			<li 
+				[routerLink]="['manage']" 
+				routerLinkActive="active"
+				(click)="Onclick('tab5')"
+			>
+				<a> {{ "tabs.manage" | translate }}</a>
+			</li>
+		</ng-container>
+	</ul>
+
+	<div class="flex">
+		<router-outlet></router-outlet>
+	</div>
+</div>

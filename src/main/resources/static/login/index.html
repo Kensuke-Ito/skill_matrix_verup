@@ -1,0 +1,63 @@
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=11">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap-theme.min.css"/>
+</head>
+<body>
+<script src="https://code.jquery.com/jquery-3.1.1.min.js"></script>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+<!--
+# 独自のログイン画面を作成する場合のサンプル画面です。
+# バックエンド側にユーザIDとパスワードを渡し、認証が通った場合は認証情報をCookieに設定し
+# システムのルートパスへ遷移させます。
+-->
+<div class="container">
+    <br/>
+    
+    <form action="/login/auth" id="form01">
+        <div class="form-horizontal">
+        <h2>CollaboSample Login page</h2>
+            <div class="form-group">
+                <label for="userid-input" class="col-sm-2 control-label">userid</label>
+                <div class="col-sm-4">
+                    <input value="" class="form-control" type="text" id="userid">
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="password-input" class="col-sm-2 control-label">password</label>
+                <div class="col-sm-4">
+                    <input value="" class="form-control" type="password" id="password">
+                </div>
+            </div>
+            <div class="form-group">
+                <div class="col-sm-2">
+                    <button value="login" class="form-control" id="login" type="submit">login</button>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+<script>
+	$( "#form01" ).submit(function( event ) { 
+		event.preventDefault();
+ 		var $form = $( this );
+    	url = $form.attr( "action" );
+		var posting = $.post((location.pathname+"/login/auth"),{
+			'userid': document.getElementById("userid").value,
+			'uh': document.getElementById("userid").value,
+			'password':document.getElementById("password").value
+		});
+
+		posting.done(function( data ) {
+			// 認証エラーのパターンは省略
+			document.cookie = "userid=" + data.auth.userId +";path=/";
+			document.cookie = "uh=" + data.auth.hashValue + ";path=/";
+    		location.href = location.pathname;
+ 		 });
+	});
+</script>
+</body>
+</html>

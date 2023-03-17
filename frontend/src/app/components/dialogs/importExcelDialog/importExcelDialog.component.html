@@ -1,0 +1,28 @@
+<dialog #dialog class="widgetCustom">
+	<div dialogTitle>{{'label.excelImport'| translate}}</div>
+
+	<div content class="content">
+		<span style="margin-bottom: 5px;display: block;">{{'label.canImport'| translate}}</span>
+		<div id="dropArea" (drop)="onDropFile($event)" (dragover)="changeColor()" (dragleave)="changeDefault()" >
+			<div style="padding:10px" style="padding:10px;position: relative;">
+				<span class="material-icons" style="
+					font-size: 18px;
+					position: absolute;
+					top: 50%;
+					left: 10px;
+					transform: translateY(-50%) rotate(-45deg);
+					color: gray;
+				">
+				</span>
+				<div class="grayText nameFile" (click)="uploader.click()">{{ fileName }}</div>
+				<input style="display: none" type="file" #uploader (change)="onSelectFile($event)" class="inputFile" accept=".xlsm, .xls, .xlsx"/>
+				<span (click)="uploader.click()" class="btn btn-default" style="display: block;width: 100px;position: absolute;right: 10px;top: 35px;">{{'label.fileSelection'| translate}}</span>
+			</div>
+		</div>
+	</div>
+
+	<div footer>
+		<button class="btn btn-default" style="font-size: 12px;width: 75px;padding: 1px 0;margin-right: 5px;" (click)="onUploadFile()">{{'label.import'| translate}}</button>
+		<button class="btn btn-default" style="font-size: 12px;width: 75px;padding: 1px 0;" (click)="onCancel()">{{'label.cancel'| translate}}</button>
+	</div>
+</dialog>

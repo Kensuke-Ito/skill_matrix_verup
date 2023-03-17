@@ -1,0 +1,29 @@
+<div class="modal" bsModal #dialog="bs-modal" [config]="{backdrop: 'static'}"
+(onShown)="shown()"
+(onHidden)="hidden()"
+tabindex="-1" role="dialog" aria-labelledby="mySmallModalLabel" aria-hidden="true"
+(mouseup)="moveEnd()"
+(mouseleave)="moveEnd()"
+(window:resize)="onResize($event)"
+#modal>
+	<div class="modal-dialog {{cssClass}}">
+		<div class="modal-content" [style.left.px]="leftPos" [style.top.%]="topPos" [style.visibility]="isShown?'visible':'hidden'" #content>
+			<div class="modal-header" (mousedown)="moveStart()">
+				<div class="modal-title pull-left">
+					<ng-content select="[dialogTitle]"></ng-content>
+				</div>
+				<button type="button" class="close pull-right" aria-label="Close" (click)="close()">
+					<span aria-hidden="true">
+						<i class="glyphicon glyphicon-remove white" _ngcontent-emf-30=""></i>
+					</span>
+				</button>
+			</div>
+			<div (scroll)=onScroll($event) class="modal-body scrollBody">
+				<ng-content select="[content]"></ng-content>
+			</div>
+			<div class="modal-footer">
+				<ng-content select="[footer]"></ng-content>
+			</div>
+		</div>
+	</div>
+</div>

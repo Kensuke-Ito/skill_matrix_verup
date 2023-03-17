@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<!-- レベル計算にのみ使用するデータ取得 -->
+<mapper namespace="jp.co.muratec.mapper.skillSetting.SkillSettingMapper">
+
+	<select id="getSkillSettings" resultType="jp.co.muratec.domain.skillSetting.SkillSettingDomain">
+        SELECT
+		    CSGM06.BUSYONO
+		    , CSGM07.BUSYOMEI
+		    , CASE WHEN CSG04.CRTMETHOD = 1 THEN 1 ELSE NULL END AS AUTOMATIC
+		    , CASE WHEN CSG04.CRTMETHOD = 0 THEN 1 ELSE NULL END AS MANUAL
+		    , CSG04.DYEXE as exDate
+			, BUSYO.CURRENTPERIOD
+		FROM
+		    CSGM06 
+		    LEFT JOIN CSGM07 
+		        ON CSGM06.BUSYONO = CSGM07.BUSYONO 
+		        AND CSGM07.LANG = #{lang,jdbcType=VARCHAR,mode=IN}
+		    LEFT JOIN CSG04 
+		        ON CSGM06.BUSYONO = CSG04.BUSYONO 
+			INNER JOIN ( 
+				SELECT
+					BUSYONO
+					, MAX(YEAR) CURRENTPERIOD 
+				FROM
+					( 
+						SELECT
+							BUSYONO
+							, SYAIN 
+						FROM
+							CSGM04 
+						UNION ALL 
+						SELECT
+							BUSYONO
+							, SYAIN 
+						FROM
+							CSGM05
+					) SYAIN_MST 
+					LEFT JOIN CSG01 
+						ON CSG01.SYAIN = SYAIN_MST.SYAIN 
+				GROUP BY
+					BUSYONO
+			) BUSYO 
+				ON CSGM06.BUSYONO = BUSYO.BUSYONO
+ 		WHERE 
+			1 = 1
+			AND CSGM06.DELFLG != '9'
+			AND (#{_departmentId,jdbcType=VARCHAR,mode=IN} IS NULL OR CSGM06.BUMON = #{_departmentId,jdbcType=VARCHAR,mode=IN})
+			AND (#{_officeId,jdbcType=VARCHAR,mode=IN} IS NULL OR CSGM06.JIGYOSYONO = #{_officeId,jdbcType=VARCHAR,mode=IN})
+			AND (TO_NUMBER(#{_busyoId,jdbcType=VARCHAR,mode=IN}) IS NULL OR CSGM06.BUSYONO = TO_NUMBER(#{_busyoId,jdbcType=VARCHAR,mode=IN}))
+        ORDER BY CSGM06.ODR
+	</select>
+	
+	<update id="updateSkillSettings">
+		<bind name="_userId" value="@org.springframework.security.core.context.SecurityContextHolder@getContext().getAuthentication().getName()"/>
+		MERGE INTO CSG04
+        USING (
+            <include refid="vauleUpdate" >
+            </include>
+        ) valUpd
+        ON (
+        	valUpd.busyoNo = CSG04.BUSYONO
+        )
+        WHEN MATCHED THEN
+        UPDATE SET
+			CRTMETHOD = valUpd.CRTMETHOD
+			, DYEXE = valUpd.DYEXE
+			, DYUPD = valUpd.SYSDATECHAR
+			, USRUPD = #{_userId,jdbcType=NUMERIC,mode=IN}
+			, PRGUPD = #{_programId,jdbcType=VARCHAR,mode=IN}
+		WHEN NOT MATCHED THEN
+        	INSERT (
+	   			BUSYONO, 
+				CRTMETHOD, 
+				DYEXE, 
+				DYSET, 
+				DYUPD, 
+				USRSET, 
+				USRUPD, 
+				PRGUPD
+	   		) VALUES(
+	   			valUpd.busyoNo,
+	   			valUpd.CRTMETHOD,
+	   			valUpd.DYEXE,
+				valUpd.SYSDATECHAR,
+				valUpd.SYSDATECHAR,
+				#{_userId,jdbcType=NUMERIC,mode=IN},
+				#{_userId,jdbcType=NUMERIC,mode=IN},
+				#{_programId,jdbcType=VARCHAR,mode=IN}
+			)
+	</update>
+	
+	<sql id="vauleUpdate">
+		  WITH dataUpdate AS ( 
+		   <foreach collection="_list" item="_item" index="index" open="SELECT " separator=" FROM DUAL UNION ALL SELECT " close=" FROM DUAL">
+	   			CAST(TO_NUMBER(#{_item.busyoNo,jdbcType=VARCHAR,mode=IN})) busyoNo,
+	   			CASE 
+		   			WHEN #{_item.manual,jdbcType=NUMERIC,mode=IN} = 1 THEN 0 
+		   			WHEN #{_item.automatic,jdbcType=NUMERIC,mode=IN} = 1 THEN 1
+	   			END AS CRTMETHOD,
+	   			CAST(#{_item.exDate,jdbcType=VARCHAR,mode=IN} AS VARCHAR(12)) DYEXE,
+	   			TO_CHAR(SYSDATE,'YYYMMDDHH24MISS') AS SYSDATECHAR
+		   </foreach>
+		  ) 
+		  SELECT * FROM dataUpdate
+    </sql>
+    
+    <select id="getNextYear" resultType="Long">
+    	SELECT
+		    NVL(MAX(YEAR), TO_CHAR(SYSDATE, 'YYYY') - 1) + 1
+		FROM
+		    ( 
+		        SELECT
+		            SYAIN 
+		        FROM
+		            CSGM04
+	            WHERE BUSYONO = #{_busyoNo,jdbcType=NUMERIC,mode=IN}
+		        UNION ALL 
+		        SELECT
+		            SYAIN 
+		        FROM
+		            CSGM05
+	            WHERE BUSYONO = #{_busyoNo,jdbcType=NUMERIC,mode=IN}
+		    ) SYAIN_MST 
+		    LEFT JOIN CSG01 
+		        ON CSG01.SYAIN = SYAIN_MST.SYAIN
+    </select>
+    
+    <insert id="nextYearSchedule">
+    <bind name="_userId" value="@org.springframework.security.core.context.SecurityContextHolder@getContext().getAuthentication().getName()"/>
+    	INSERT 
+		INTO CSG01( 
+		    SYAIN
+		    , "YEAR"
+		    , LC_CD
+		    , CLS_CD
+		    , MDL_CD
+		    , STATUS
+			, DYSET
+		    , DYUPD
+		    , USRSET
+		    , USRUPD
+		    , PRGUPD
+		) 
+		SELECT
+		    EmpCodes.SYAIN
+		    , #{_nextYear,jdbcType=VARCHAR,mode=IN}
+		    , m20.LC_CD
+		    , m20.CLS_CD
+		    , m20.MDL_CD
+		    , 1
+		    , TO_CHAR(SYSDATE,'YYYMMDDHH24MISS')
+		    , TO_CHAR(SYSDATE,'YYYMMDDHH24MISS')
+		    , #{_userId,jdbcType=NUMERIC,mode=IN}
+		    , #{_userId,jdbcType=NUMERIC,mode=IN}
+		    , #{_programId,jdbcType=VARCHAR,mode=IN} 
+		FROM
+		    ( 
+		        SELECT
+		            SYAIN 
+		        FROM
+		            ( 
+		                SELECT
+		                    SYAIN 
+		                FROM
+		                    CSGM04 
+		                WHERE BUSYONO = #{_busyoNo,jdbcType=NUMERIC,mode=IN}
+		                UNION ALL 
+		                SELECT
+		                    SYAIN 
+		                FROM
+		                    CSGM05
+		                WHERE BUSYONO = #{_busyoNo,jdbcType=NUMERIC,mode=IN}
+		            ) SYAIN_MST 
+		        WHERE
+		            NOT EXISTS ( 
+		                SELECT
+		                    SYAIN 
+		                FROM
+		                    CSG01 
+		                WHERE
+		                    "YEAR" = #{_nextYear,jdbcType=NUMERIC,mode=IN}
+		                    AND SYAIN_MST.SYAIN = CSG01.SYAIN
+		            )
+		    ) EmpCodes 
+		    CROSS JOIN CSGM20 m20 
+		GROUP BY
+		    EmpCodes.SYAIN
+		    , m20.LC_CD
+		    , m20.CLS_CD
+		    , m20.MDL_CD 
+		ORDER BY
+		    SYAIN
+		    	
+    </insert>
+
+	<select id="getBusyos" resultType="jp.co.muratec.domain.skillSetting.SkillSettingDomain">
+	<bind name="_userId" value="@org.springframework.security.core.context.SecurityContextHolder@getContext().getAuthentication().getName()"/>
+        SELECT 
+            CSGM04.BUSYONO
+			, CSGM06.BUMON
+			, CSGM06.JIGYOSYONO
+        FROM
+            CSGM04
+		LEFT JOIN CSGM06 ON CSGM06.BUSYONO = CSGM04.BUSYONO
+        WHERE 
+           (
+				'C' || SYAIN = #{_userId,jdbcType=VARCHAR,mode=IN}
+				OR SYAIN = 'C' || #{_userId,jdbcType=VARCHAR,mode=IN}
+				OR SYAIN = #{_userId,jdbcType=VARCHAR,mode=IN}
+		   )
+		   AND ROWNUM = 1
+    </select>
+	
+</mapper>

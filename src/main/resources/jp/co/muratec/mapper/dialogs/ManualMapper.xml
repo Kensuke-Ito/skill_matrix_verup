@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="jp.co.muratec.mapper.dialogs.ManualMapper">
+    <!-- ファイル一覧取得 -->
+	<select id="getList" resultType="jp.co.muratec.domain.dialogs.manual.ManualDataDomain">
+<!--         SELECT 
+            ROW_NUMBER() OVER (ORDER BY CSG03.FILENM ASC) AS No,
+            CSG03.FILENM AS FileName,
+            m24.DYSET AS Dyset,
+            m24.MANUALSEQ AS FileSeqNo
+        FROM CSGM24 m24
+        INNER JOIN CSG03
+        ON m24.MANUALSEQ = CSG03.FILESEQ
+
+        WHERE 
+            DELFLG = '0'
+            AND
+            SKL_CD = #{skillCode}
+            AND
+            LANG = #{lang}
+
+        ORDER BY CSG03.FILENM
+         -->
+          SELECT 
+            ROW_NUMBER() OVER (ORDER BY m24.MANUALNM ASC) AS No,
+            m24.MANUALNM AS manualName,
+            m24.MANUALURL AS manualUrl,
+            m24.DYSET AS Dyset,
+            m24.MANUALSEQ AS manualSeq,
+            m24.LANG AS lang
+        FROM CSGM24 m24
+        WHERE 
+            SKL_CD = #{skillCode}
+            AND
+            LANG = #{lang}
+
+        ORDER BY manualName
+	</select>
+    
+    <!-- ファイル名取得 -->
+	<select id="getFilename" resultType="STRING">
+        SELECT 
+            CSG03.FILENM
+        FROM CSGM24 m24
+        INNER JOIN CSG03
+        ON m24.MANUALSEQ = CSG03.FILESEQ
+
+        WHERE 
+            DELFLG = '0'
+            AND
+            SKL_CD = #{skillCode}
+            AND
+            LANG = #{lang}
+            AND
+            m24.MANUALSEQ = #{FileSeqNo}
+	</select>
+
+    <!-- ファイル追加 -->
+	<insert  id="addManual">
+        DECLARE
+            newManualSeq NUMBER;
+        BEGIN
+            SELECT CSGM24_SEQNO.nextval INTO newManualSeq FROM DUAL;
+            
+         <!--    INSERT INTO CSG03(
+                FILESEQ,
+                FILENM,
+                DELFLG,
+                USRSET,
+                USRUPD,
+                PRGUPD
+            ) VALUES (
+                newFileseq,
+                #{fileName},
+                '0',
+                #{userId},
+                #{userId},
+                #{programId}
+            );
+ -->
+            INSERT INTO CSGM24(
+                SKL_CD,
+                MANUALSEQ,
+                MANUALNM,
+                MANUALURL,
+                LANG,
+                DYSET,
+                USRSET,
+                USRUPD,
+                PRGUPD
+            ) VALUES (
+                #{skillCode},
+                newManualSeq,
+                #{manualName},
+                #{manualUrl},
+                #{lang},
+                TO_CHAR(sysdate,'YYYYMMDDHH24MISS'),
+                #{userId},
+                #{userId},
+                #{programId}
+                
+            );
+        END;
+	</insert>
+
+    
+
+    <!-- ファイル情報更新 -->
+    <!-- 結合UPDATEが動作しないので分割処理 -->
+	<update id="reviseManual" >
+        DECLARE
+            FileseqKey NUMBER;
+        BEGIN
+            SELECT CSG03.FILESEQ INTO FileseqKey
+            FROM CSGM24 m24
+            INNER JOIN CSG03
+            ON CSG03.FILESEQ = m24.MANUALSEQ
+            WHERE 
+                FILENM = #{fileName}
+                AND
+                m24.SKL_CD = #{skillCode}
+                AND
+                m24.LANG = #{lang}
+            ;
+                
+            UPDATE CSGM24 m24
+            SET
+                DYSET = (CASE WHEN EXISTS(SELECT 1 FROM CSG03 WHERE DELFLG = '0' AND FILESEQ = FileseqKey) THEN DYSET ELSE TO_CHAR(sysdate,'YYYYMMDDHH24MISS') END),
+                USRSET = (CASE WHEN EXISTS(SELECT 1 FROM CSG03 WHERE DELFLG = '0' AND FILESEQ = FileseqKey) THEN USRSET ELSE #{userId} END),
+                USRUPD = #{userId},
+                PRGUPD = #{programId}
+            WHERE MANUALSEQ = FileseqKey
+            ;
+            
+            UPDATE CSG03
+            SET
+                DELFLG = '0',
+                DYSET = (CASE WHEN DELFLG = '0' THEN DYSET ELSE TO_CHAR(sysdate,'YYYYMMDDHH24MISS') END),
+                USRSET = (CASE WHEN DELFLG = '0' THEN USRSET ELSE #{userId} END),
+                USRUPD = #{userId},
+                PRGUPD = #{programId}
+            WHERE FILESEQ = FileseqKey
+            ;
+
+        END;
+	</update>
+
+
+
+    <!-- ファイル情報 論理削除 -->
+	<delete id="removeManual" >
+      <!--   UPDATE CSG03
+        SET 
+            DELFLG = '9',
+            USRUPD = #{userId},
+            PRGUPD = #{programId}
+        WHERE EXISTS(
+            SELECT 1
+            FROM CSG03 CSG03x
+            INNER JOIN CSGM24 m24
+            ON m24.MANUALSEQ = CSG03.FILESEQ
+            WHERE 
+                m24.SKL_CD = #{skillCode}
+                AND
+                m24.LANG = #{lang}
+                AND
+                CSG03.FILESEQ = #{FileSeqNo}
+                AND
+                CSG03x.FILESEQ = CSG03.FILESEQ
+        )  -->
+        DELETE
+		FROM
+		    CSGM24 m24 
+		WHERE
+		    m24.SKL_CD = #{ skillCode } 
+		    AND m24.LANG = #{ lang } 
+		    AND m24.MANUALSEQ = #{ manualSeq }
+
+	</delete>
+	
+		<select id="getListforExport" resultType="jp.co.muratec.domain.dialogs.manual.ManualDataDomain">
+          SELECT 
+            ROW_NUMBER() OVER (ORDER BY m24.MANUALNM ASC) AS No,
+            m24.MANUALNM AS manualName,
+            m24.MANUALURL AS manualUrl,
+            m24.DYSET AS Dyset,
+            m24.MANUALSEQ AS manualSeq,
+            M24.LANG AS lang
+        FROM CSGM24 m24
+        WHERE 
+            SKL_CD = #{skillCode}
+        ORDER BY manualName
+	</select>
+
+</mapper>

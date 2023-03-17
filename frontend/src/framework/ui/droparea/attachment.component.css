@@ -1,0 +1,110 @@
+
+.listTable {
+    width:100%;
+}
+
+.listTableHeader {
+    width : calc(100% - 17px);
+    table-layout: fixed;
+}
+
+.tableBody {
+    overflow-y: scroll;
+}
+
+.comment, .fname {
+    width : 40%;
+    word-wrap: break-word;
+}
+
+.tableCommon .trOdd td,
+.tableCommon .trEven td{
+    word-break: normal;
+}
+
+
+.edit {
+    width : 10%;
+}
+
+.delete {
+    width : 10%;
+}
+
+.fileTable {
+    text-align : center;
+    padding-bottom: 10px;
+    display: flex;
+    flex-direction: column;
+}
+
+.inputArea {
+    flex: 1;
+    margin-top: 20px;
+    width: 100%;
+}
+
+.inputBorder {
+    padding: 10px;
+    border: 1px solid #557EBE;
+}
+
+
+input[type="file"] {
+    display: none;
+    width: 0px;
+    height: 0px;
+    margin-bottom : 0px;
+}
+
+label {
+  cursor: pointer;
+  font-weight: normal;
+  text-align: center;
+  height : 24px;
+  padding-top: 4px;
+  padding-bottom : 4px;
+  color : black;
+}
+.inputTable {
+    width : 100%;
+}
+
+.textBox {
+    width: 87%;
+}
+
+.label {
+    text-align: center;
+}
+
+#fileNameText {
+    display:  inline-block;
+}
+
+.fileDrop {
+    vertical-align: middle;
+    width: 100%;
+}
+
+#dropArea {
+    display: inline-block;
+    width : calc(100% - 6em);
+    padding: 10px;
+    border: 1px dashed gray;
+}
+
+.fileSelect {
+	display: inline-block;
+	width:5em;
+    padding: 10px;
+}
+
+.limitedText {
+    width: 87%;
+}
+
+.manualText{
+	word-wrap: break-word;
+	white-space: normal;
+}

@@ -1,0 +1,10 @@
+<widget class="widgetouterline" [isShowTitle]="true" [isShowContentButton]="false">
+	<div title>{{ "checkTarget.header.grid" | translate }}</div>
+	<div contents class="w-100 h-100">
+		<cfw-grid #ResultGrid 
+			[columnDefs]="columnDefs" 
+			[useHeader]="false"
+		>
+		</cfw-grid>
+	</div>
+</widget>

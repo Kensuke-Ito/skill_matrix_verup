@@ -1,0 +1,88 @@
+:host >>> .modal-content {
+	height: 95% !important;
+}
+
+:host() >>> .modal-content >>> #dropArea {
+	padding-top: 20px;
+	padding-bottom: 20px;
+}
+
+:host() >>> .scrollBody {
+	overflow-y: hidden;
+}
+
+.content {
+	overflow: hidden;
+}
+
+.fs-default {
+	font-size: 100% !important;
+}
+
+:host() >>> .modal-content >>> .divGridFooter >>> button {
+	padding-left: 0;
+	padding-right: 0;
+}
+
+.header-row {
+	white-space: normal;
+	word-break: break-word;
+}
+
+.fileselectcell {
+	display: -webkit-flex;
+	display: flex;
+	-webkit-align-items: center;
+	align-items: center;
+	white-space: normal;
+	word-break: break-word;
+}
+
+.w-90 {
+	width: 90%;
+}
+.mh-30p {
+	min-height: 30px;
+}
+.w-150p {
+	width: 150px;
+}
+.w-150p-rm {
+	width: calc(100% - 150px);
+}
+
+.flex-container {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	flex-wrap: nowrap;
+	align-self: auto;
+	height: calc(100% - 50px);
+	margin: 0;
+}
+.grid-zone {
+	display: flex;
+	flex: 1 1;
+	flex-direction: column;
+}
+.checkbox-round {
+    width: 1.3em;
+    height: 1.3em;
+    background-color: white;
+    border-radius: 50%;
+    vertical-align: middle;
+    border: 0.5px solid black;
+    appearance: none;
+    -webkit-appearance: none;
+    outline: none;
+    cursor: pointer;
+	margin: -0.5px 0 0;
+}
+
+.checkbox-round:checked {
+    background-color:#07f5d9;
+}
+
+.ml-3 {
+	margin-left: 60px !important;
+}

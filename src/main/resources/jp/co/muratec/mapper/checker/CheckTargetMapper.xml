@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="jp.co.muratec.mapper.checker.CheckTargetMapper">
+
+	<select id="Search" resultType="jp.co.muratec.domain.checker.CheckTarget.APIResult.CheckTargetResultDomain">
+        WITH UnionBusyo AS(
+            <include refid="jp.co.muratec.mapper.common.FragmentMapper.affiliationData">
+                <property name="lang" value="${lang}"/>
+            </include>
+        )
+            
+        SELECT
+            Employees.SYAIN AS employeeNo,
+            Employees.USRNM AS employeeName,
+            EvaluatorUsrInf.USRNM AS evaluatorName,
+            m13.CLS_NM AS className,
+            m15.MDL_NM AS modelName,
+            m17.WRK_NM AS workName,
+            m19.PT_NM AS partsName,
+            m21.SKL_NM AS skillName,
+            m21.SKL_DTL AS skillDetail,
+            (CASE WHEN CSG02.RST = 2 THEN 1 ELSE 0 END) AS targetAchieved,
+            BUSYOA.DPM_NM AS departmentName,
+            BUSYOA.officeName AS officeName,
+            BUSYOA.BUSYOMEI AS busyoNameA,
+           	BUSYOB.BUSYOMEI AS busyoNameB,
+ 			m11.LC_NM AS lcName
+        FROM
+            CSGM20 m20
+
+            INNER JOIN ( 
+                SELECT
+                    A.SYAIN
+                    , A.YEAR
+                    , A.LC_CD
+                    , A.CLS_CD
+                    , A.MDL_CD
+                    , A.STATUS
+                    , A.EVALSYAIN
+                    , A.DYAPLY 
+                FROM
+                    CSG01 A 
+                WHERE
+                    A.YEAR = ( 
+                        SELECT
+                            MAX(YEAR) 
+                        FROM
+                            CSG01 B 
+                        WHERE
+                            B.SYAIN = A.SYAIN 
+                        GROUP BY
+                            B.SYAIN
+                    )
+            ) CSG01 
+                ON m20.LC_CD = CSG01.LC_CD 
+                AND m20.CLS_CD = CSG01.CLS_CD 
+                AND m20.MDL_CD = CSG01.MDL_CD
+                
+			LEFT OUTER JOIN CSGM10 m10   
+            ON m20.LC_CD = m10.LC_CD
+            LEFT OUTER JOIN CSGM11 m11
+            ON m10.LC_CD = m11.LC_CD
+            
+            LEFT OUTER JOIN CSG02
+            ON m20.SKL_CD = CSG02.SKL_CD
+            AND CSG02.SYAIN = CSG01.SYAIN 
+            AND CSG02.YEAR = CSG01.YEAR
+            LEFT OUTER JOIN CSGM21 m21
+            ON m20.SKL_CD = m21.SKL_CD
+            LEFT OUTER JOIN CSGM12 m12
+            ON m20.CLS_CD = m12.CLS_CD
+            LEFT OUTER JOIN CSGM13 m13
+            ON m12.CLS_CD = m13.CLS_CD
+            LEFT OUTER JOIN CSGM14 m14
+            ON m20.MDL_CD = m14.MDL_CD
+            LEFT OUTER JOIN CSGM15 m15
+            ON m14.MDL_CD = m15.MDL_CD
+            LEFT OUTER JOIN CSGM16 m16
+            ON m20.WRK_CD = m16.WRK_CD
+            LEFT OUTER JOIN CSGM17 m17
+            ON m16.WRK_CD = m17.WRK_CD
+            LEFT OUTER JOIN CSGM18 m18
+            ON m20.PT_CD = m18.PT_CD
+            LEFT OUTER JOIN CSGM19 m19
+            ON m18.PT_CD = m19.PT_CD
+            INNER JOIN (
+                SELECT
+                    CSGM04.SYAIN,
+                    CBV_USRINF.USRNM,
+                    CSGM04.BUSYONO,
+                    CSGM04.BUSYONO2
+                FROM
+                    CSGM04
+                    LEFT OUTER JOIN
+                    CBV_USRINF
+                    ON (CBV_USRINF.USRID = 'C'||CSGM04.SYAIN)
+
+                UNION ALL
+
+                SELECT
+                    CSGM05.SYAIN,
+                    CSGM05.NMSYA AS USRNM,
+                    CSGM05.BUSYONO,
+                    CSGM05.BUSYONO2
+                FROM
+                    CSGM05
+            ) Employees
+            ON CSG01.SYAIN = Employees.SYAIN
+            LEFT OUTER JOIN UnionBusyo BusyoA 
+            ON Employees.BUSYONO = BusyoA.BUSYONO
+            LEFT OUTER JOIN UnionBusyo BusyoB
+            ON Employees.BUSYONO2 = BusyoB.BUSYONO
+            LEFT OUTER JOIN CBV_USRINF EvaluatorUsrInf
+            ON EvaluatorUsrInf.USRID = ('C'||CSG01.EVALSYAIN)
+
+            <!-- 
+                拠点部署によるスキル表示制限 
+                項目自体が個人スキル入力画面に出てこないので、そもそも目標設定が行えないが念のため
+            -->
+            LEFT OUTER JOIN (
+                SELECT 
+                    SYAIN, BUSYONO, BUSYONO2
+                FROM CSGM05
+                UNION ALL
+                SELECT 
+                    SYAIN, BUSYONO, BUSYONO2
+                FROM CSGM04
+            ) affiliation
+            ON affiliation.SYAIN = CSG01.SYAIN
+            LEFT OUTER JOIN CSGM23 m23
+            ON m23.SKL_CD = m20.SKL_CD
+
+        WHERE
+            (
+                m23.BUSYONO IS NULL 
+                OR
+                m23.BUSYONO IN (affiliation.BUSYONO, affiliation.BUSYONO2)
+            )
+            AND 
+            CSG02.TGT = 1 
+            AND m20.DYENABLE &lt;= TO_CHAR(sysdate,'YYYYMMDD')
+	    AND m11.LANG = #{lang}
+            AND m13.LANG = #{lang} 
+            AND m15.LANG = #{lang} 
+            AND m17.LANG = #{lang}
+            AND m19.LANG = #{lang}
+            AND m21.LANG = #{lang}
+            <if test="classCode != null">
+                AND  m12.CLS_CD = #{classCode}
+            </if>
+            <if test="modelCode != null">
+                AND m14.MDL_CD = #{modelCode}
+            </if>
+            <if test="employeeCode != null">
+                AND Employees.SYAIN LIKE #{employeeCode}
+            </if>
+            <if test="employeeName != null">
+                AND Employees.USRNM LIKE #{employeeName}
+            </if>
+            <if test="evaluatorCode != null">
+                AND CSG01.EVALSYAIN LIKE #{evaluatorCode}
+            </if>
+            <if test="evaluatorName != null">
+                AND EvaluatorUsrInf.USRNM LIKE #{evaluatorName}
+            </if>
+            <if test="busyoNo != null">
+                AND (
+                    BusyoA.BUSYONO = #{busyoNo}
+                    OR
+                    BusyoB.BUSYONO = #{busyoNo}
+                )
+            </if>
+            <if test="departmentCode != null">
+                AND BusyoA.DPM_CD = #{departmentCode}
+            </if>
+            <if test="officeId != null">
+                AND BusyoA.officeId = #{officeId}
+            </if>
+            <choose>
+                <when test="targetAchieved == 1">
+                    AND CSG02.RST = 2
+                </when>
+                <when test="targetAchieved == 0">
+                    AND CSG02.RST IN (0,1)
+                </when>
+            </choose>
+            AND (TO_NUMBER(#{lcCode,jdbcType=VARCHAR,mode=IN}) IS NULL OR m10.LC_CD = TO_NUMBER(#{lcCode,jdbcType=VARCHAR,mode=IN}))
+            
+        ORDER BY
+            BUSYOA.departmentOdr ASC,
+            BUSYOA.busyoOdr ASC,
+            BUSYOB.busyoOdr ASC,
+            Employees.SYAIN ASC,
+            m12.ODR ASC,
+            m14.ODR ASC,
+            m16.ODR ASC,
+            m18.ODR ASC
+	</select>
+
+</mapper>

@@ -1,0 +1,17 @@
+<select
+	[attr.class]="class + defaultClass"
+	[ngStyle]="style"
+	[formControl]="formControl"
+	tooltip=""
+	triggers="manual"
+	#pop="bs-tooltip"
+	[attr.disabled]="readonly == true || disabled == true ? '' : null"
+	[attr.formControlName]
+>
+
+	<option *ngIf="addNoValue" value="" class="placeholder">{{placeholder}}</option>
+	<option *ngIf="!addNoValue && placeholder != '' && placeholder != null" value="" disabled class="placeholder">{{placeholder}}</option>
+
+	<option *ngFor="let item of optionData; let i = index" [value]="getOptionValue(item)" [ngStyle]="{'background-color':getOptionColor(getOptionValue(item))}">{{getOptionText(item)}}</option>
+
+</select>

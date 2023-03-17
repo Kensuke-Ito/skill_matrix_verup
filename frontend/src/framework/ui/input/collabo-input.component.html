@@ -1,0 +1,28 @@
+<div
+	[ngClass]="{'input-group':isGroup == true}"
+	tooltip=""
+	triggers="manual"
+	#pop="bs-tooltip"
+>
+	<ng-content select="[left]"></ng-content>
+	<input
+		[attr.class]="defaultClass + class"
+		[formControl]="input"
+		[ngStyle]="style"
+		[attr.maxlength]="maxLength"
+		[attr.minlength]="minLength"
+		[attr.type]="attrType"
+		[attr.dateFormat]="dateFormat"
+		[attr.readonly]="readonly"
+		datepicker
+		(change)="onCheck($event)"
+		[checked]="!!input.value"
+		[attr.disabled]="disabled"
+		[attr.formControlName]
+		[attr.name]
+		[attr.placeholder]="placeholder"
+	>
+	<ng-content select="[right]"></ng-content>
+</div>
+
+<div *ngIf="!!(pop.tooltip != '') && isTooltip == false" class="error">{{pop.tooltip}}</div>

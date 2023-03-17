@@ -1,0 +1,72 @@
+.h-header {
+	height: 35px;
+}
+.h-body {
+	height: calc(100% - 40px);
+}
+
+:host() >>> .slick-header-column {
+	text-align: center;
+}
+:host {
+	display: flex;
+	flex-direction: column;
+}
+.tp-l >>> app-muratec-grid {
+	flex: 1;
+}
+
+.tp-l >>> .slick-row.slick-group .slick-cell {
+	background-color: white !important;
+}
+
+.tp-l >>> .slick-row.odd {
+	background-color: white;
+}
+
+.tp-l >>> .slick-cell.selected {
+	background-color: aqua;
+}
+
+@media all and (-ms-high-contrast: none) {
+	.tp-l >>> .slick-cell.selected {
+		background: rgba(0, 255, 255, 0.6);
+	}
+}
+
+/*
+.tp-l >>> .slick-preheader-panel,
+.tp-l >>> .slick-header-columns {
+	display: none;
+}
+*/
+
+.font-weight-bold {
+	font-weight: bold;
+}
+
+.tp-l >>> .slick-header-column {
+	text-align: center;
+}
+.tp-l >>> .slick-group-title,
+.tp-l >>> .slick-group-total {
+	font-weight: 700;
+	color: black;
+}
+
+.tp-l >>> .editor-checkbox {
+	display: block;
+	margin: 3.5px auto auto !important;
+}
+
+.tp-l >>> .silck-center {
+	text-align: center;
+}
+
+.tp-l >>> .silck-center_Guide {
+	text-align: center;
+}
+
+.tp-l >>> .bg-row-none-force-edu {
+	text-align: center;
+}

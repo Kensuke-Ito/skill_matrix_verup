@@ -1,0 +1,45 @@
+.h-80p {
+	height: 80px;
+}
+.h-80p-remine {
+	height: calc(100% - 80px);
+}
+.btn-head {
+	min-width: 80px;
+}
+.grid {
+	width: calc(100% - 20px);
+	height: calc(100% - 10px);
+	margin-left: 10px;
+	margin-right: 10px;
+	margin-bottom: 10px;
+}
+
+
+/*グリッド幅制御*/
+.widgetouterline {
+	height: 100%;
+}
+.widgetouterline >>> .widgetline {
+	height: 100%;
+}
+.widgetouterline >>> .widgetMain {
+	height: calc(100% - 18px);
+}
+.widgetouterline >>> .divGridFrame {
+	height: calc(100% - 3rem);
+}
+cfw-grid>>>ag-grid-angular >>> .ag-header-cell-label >>> .ag-header-cell-text
+{
+    width: 100%;
+}
+
+cfw-grid>>>ag-grid-angular >>> .ag-header-cell-label
+{
+    width: 100%;
+}
+.period{
+	margin-left: 15px;
+    /* color: red; */
+}
+

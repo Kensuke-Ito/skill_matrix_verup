@@ -1,0 +1,857 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+    
+<!-- レベル管理 -->
+<mapper namespace="jp.co.muratec.mapper.importExcel.ImportColumnMapper">
+
+	<insert id="insertDepartment">
+        INSERT ALL
+            INTO CSGM08(
+                DPM_CD,
+                ODR,
+                DELFLG,
+                USRSET,
+                USRUPD,
+                PRGUPD
+            )VALUES(
+                REPLACE(TO_CHAR(CSGM08_SEQNO.nextval,'00'),' ',''),
+                odr,
+                '0',
+                userId,
+                userId,
+                programId
+            )
+
+            INTO CSGM09(
+                DPM_CD,
+                DPM_NM,
+                LANG,
+                USRSET,
+                USRUPD,
+                PRGUPD
+            )VALUES(
+                REPLACE(TO_CHAR(CSGM08_SEQNO.currval,'00'),' ',''),
+                nameJa,
+                'ja',
+                userId,
+                userId,
+                programId
+            )
+
+            INTO CSGM09(
+                DPM_CD,
+                DPM_NM,
+                LANG,
+                USRSET,
+                USRUPD,
+                PRGUPD
+            )VALUES(
+                REPLACE(TO_CHAR(CSGM08_SEQNO.currval,'00'),' ',''),
+                nameEn,
+                'en',
+                userId,
+                userId,
+                programId
+            )
+
+            INTO CSGM09(
+                DPM_CD,
+                DPM_NM,
+                LANG,
+                USRSET,
+                USRUPD,
+                PRGUPD
+            )VALUES(
+                REPLACE(TO_CHAR(CSGM08_SEQNO.currval,'00'),' ',''),
+                nameZh,
+                'zh',
+                userId,
+                userId,
+                programId
+            )
+
+            INTO CSGM09(
+                DPM_CD,
+                DPM_NM,
+                LANG,
+                USRSET,
+                USRUPD,
+                PRGUPD
+            )VALUES(
+                REPLACE(TO_CHAR(CSGM08_SEQNO.currval,'00'),' ',''),
+                nameZw,
+                'zw',
+                userId,
+                userId,
+                programId
+            )
+
+        SELECT
+            #{odr} AS odr,
+            #{nameJa} AS nameJa,
+            #{nameEn} AS nameEn,
+            #{nameZh} AS nameZh,
+            #{nameZw} AS nameZw,
+            #{userId} AS userId,
+            #{programId} AS programId
+        FROM DUAL
+	</insert>
+	
+	<update id="updateDepartment">
+        BEGIN
+            UPDATE 
+                CSGM08
+            SET
+            <if test ="odr != 0">odr = #{odr},</if>                
+                USRUPD = #{userId},
+                PRGUPD = #{programId}
+            WHERE
+                DPM_CD = #{columnCode}
+            ;
+
+            UPDATE 
+                CSGM09
+            SET
+                DPM_NM = (CASE 
+                    WHEN LANG = 'ja' AND #{nameJa,jdbcType=VARCHAR,mode=IN} IS NOT NULL THEN #{nameJa,jdbcType=VARCHAR,mode=IN}  
+                    WHEN LANG = 'en' AND #{nameEn,jdbcType=VARCHAR,mode=IN} IS NOT NULL THEN #{nameEn,jdbcType=VARCHAR,mode=IN} 
+                    WHEN LANG = 'zh' AND #{nameZh,jdbcType=VARCHAR,mode=IN} IS NOT NULL THEN #{nameZh,jdbcType=VARCHAR,mode=IN}
+                    WHEN LANG = 'zw' AND #{nameZw,jdbcType=VARCHAR,mode=IN} IS NOT NULL THEN #{nameZw,jdbcType=VARCHAR,mode=IN}
+                    ELSE DPM_NM
+                END),
+                USRUPD = #{userId},
+                PRGUPD = #{programId}
+            WHERE
+                DPM_CD = #{columnCode}
+            ;
+        END;
+	</update>
+	
+	<update id="deleteDepartment">
+        UPDATE 
+            CSGM08
+        SET
+            DELFLG = '9',
+            USRUPD = #{userId},
+            PRGUPD = #{programId}
+        WHERE
+            DPM_CD = #{columnCode}
+	</update>
+	
+	<select id="getDELFLGDepartment" resultType="Integer">
+		SELECT m08.DELFLG 
+		FROM CSGM08 m08
+		WHERE DPM_CD = #{columnCode,jdbcType=VARCHAR,mode=IN}
+	</select>
+
+
+<!--********************************************* LC ********************************************-->
+
+	<insert id="insertLC">
+        INSERT ALL
+            INTO CSGM10(
+                LC_CD,
+                ODR,
+                DELFLG,
+                USRSET,
+                USRUPD,
+                PRGUPD
+            )VALUES(
+                CSGM10_SEQNO.nextval,
+                odr,
+                '0',
+                userId,
+                userId,
+                programId
+            )
+
+            INTO CSGM11(
+                LC_CD,
+                LC_NM,
+                LANG,
+                USRSET,
+                USRUPD,
+                PRGUPD
+            )VALUES(
+                CSGM10_SEQNO.currval,
+                nameJa,
+                'ja',
+                userId,
+                userId,
+                programId
+            )
+
+            INTO CSGM11(
+                LC_CD,
+                LC_NM,
+                LANG,
+                USRSET,
+                USRUPD,
+                PRGUPD
+            )VALUES(
+                CSGM10_SEQNO.currval,
+                nameEn,
+                'en',
+                userId,
+                userId,
+                programId
+            )
+
+            INTO CSGM11(
+                LC_CD,
+                LC_NM,
+                LANG,
+                USRSET,
+                USRUPD,
+                PRGUPD
+            )VALUES(
+                CSGM10_SEQNO.currval,
+                nameZh,
+                'zh',
+                userId,
+                userId,
+                programId
+            )
+
+            INTO CSGM11(
+                LC_CD,
+                LC_NM,
+                LANG,
+                USRSET,
+                USRUPD,
+                PRGUPD
+            )VALUES(
+                CSGM10_SEQNO.currval,
+                nameZw,
+                'zw',
+                userId,
+                userId,
+                programId
+            )
+        SELECT
+            #{odr} AS odr,
+            #{nameJa} AS nameJa,
+            #{nameEn} AS nameEn,
+            #{nameZh} AS nameZh,
+            #{nameZw} AS nameZw,
+            #{userId} AS userId,
+            #{programId} AS programId
+        FROM DUAL
+	</insert>
+	
+	<update id="updateLC">
+        BEGIN
+            UPDATE
+                CSGM10
+            SET
+                <if test ="odr != 0">odr = #{odr},</if>
+                USRUPD = #{userId},
+                PRGUPD = #{programId}
+            WHERE
+                LC_CD = TO_NUMBER(#{columnCode})
+            ;
+                
+            UPDATE
+                 
+            SET
+                LC_NM = ( CASE
+                    WHEN LANG = 'ja' AND #{nameJa,jdbcType=VARCHAR,mode=IN} IS NOT NULL THEN #{nameJa,jdbcType=VARCHAR,mode=IN}  
+                    WHEN LANG = 'en' AND #{nameEn,jdbcType=VARCHAR,mode=IN} IS NOT NULL THEN #{nameEn,jdbcType=VARCHAR,mode=IN} 
+                    WHEN LANG = 'zh' AND #{nameZh,jdbcType=VARCHAR,mode=IN} IS NOT NULL THEN #{nameZh,jdbcType=VARCHAR,mode=IN}
+                    WHEN LANG = 'zw' AND #{nameZw,jdbcType=VARCHAR,mode=IN} IS NOT NULL THEN #{nameZw,jdbcType=VARCHAR,mode=IN}
+                    ELSE LC_NM
+                END),
+                USRUPD = #{userId},
+                PRGUPD = #{programId}
+            WHERE
+                LC_CD = TO_NUMBER(#{columnCode})
+            ;
+        END;
+
+	</update>
+	
+	<update id="deleteLC">
+        UPDATE 
+            CSGM10
+        SET
+            DELFLG = '9',
+            USRUPD = #{userId},
+            PRGUPD = #{programId}
+        WHERE
+            LC_CD = TO_NUMBER(#{columnCode})
+	</update>
+
+	<select id="getDELFLGLC" resultType="Integer">
+		SELECT m10.DELFLG 
+		FROM CSGM10 m10
+		WHERE LC_CD = TO_NUMBER(#{columnCode,jdbcType=VARCHAR,mode=IN})
+	</select>
+
+
+<!--********************************************* class ********************************************-->
+
+	<insert id="insertClass">
+        INSERT ALL
+            INTO CSGM12(
+                CLS_CD,
+                ODR,
+                DELFLG,
+                USRSET,
+                USRUPD,
+                PRGUPD
+            )VALUES(
+                CSGM12_SEQNO.nextval,
+                odr,
+                '0',
+                userId,
+                userId,
+                programId
+            )
+
+            INTO CSGM13(
+                CLS_CD,
+                CLS_NM,
+                LANG,
+                USRSET,
+                USRUPD,
+                PRGUPD
+            )VALUES(
+                CSGM12_SEQNO.currval,
+                nameJa,
+                'ja',
+                userId,
+                userId,
+                programId
+            )
+
+            INTO CSGM13(
+                CLS_CD,
+                CLS_NM,
+                LANG,
+                USRSET,
+                USRUPD,
+                PRGUPD
+            )VALUES(
+                CSGM12_SEQNO.currval,
+                nameEn,
+                'en',
+                userId,
+                userId,
+                programId
+            )
+
+            INTO CSGM13(
+                CLS_CD,
+                CLS_NM,
+                LANG,
+                USRSET,
+                USRUPD,
+                PRGUPD
+            )VALUES(
+                CSGM12_SEQNO.currval,
+                nameZh,
+                'zh',
+                userId,
+                userId,
+                programId
+            )
+
+            INTO CSGM13(
+                CLS_CD,
+                CLS_NM,
+                LANG,
+                USRSET,
+                USRUPD,
+                PRGUPD
+            )VALUES(
+                CSGM12_SEQNO.currval,
+                nameZw,
+                'zw',
+                userId,
+                userId,
+                programId
+            )
+        SELECT
+            #{odr} AS odr,
+            #{nameJa} AS nameJa,
+            #{nameEn} AS nameEn,
+            #{nameZh} AS nameZh,
+            #{nameZw} AS nameZw,
+            #{userId} AS userId,
+            #{programId} AS programId
+        FROM DUAL
+	</insert>
+	
+	<update id="updateClass">
+        BEGIN
+            UPDATE
+                CSGM12
+            SET
+                <if test ="odr != 0">odr = #{odr},</if>
+                USRUPD = #{userId},
+                PRGUPD = #{programId}
+            WHERE
+                CLS_CD = TO_NUMBER(#{columnCode})
+            ;
+            
+            UPDATE
+                CSGM13
+            SET
+                CLS_NM = ( CASE
+                    WHEN LANG = 'ja' AND #{nameJa,jdbcType=VARCHAR,mode=IN} IS NOT NULL THEN #{nameJa,jdbcType=VARCHAR,mode=IN}  
+                    WHEN LANG = 'en' AND #{nameEn,jdbcType=VARCHAR,mode=IN} IS NOT NULL THEN #{nameEn,jdbcType=VARCHAR,mode=IN} 
+                    WHEN LANG = 'zh' AND #{nameZh,jdbcType=VARCHAR,mode=IN} IS NOT NULL THEN #{nameZh,jdbcType=VARCHAR,mode=IN}
+                    WHEN LANG = 'zw' AND #{nameZw,jdbcType=VARCHAR,mode=IN} IS NOT NULL THEN #{nameZw,jdbcType=VARCHAR,mode=IN}
+                    ELSE CLS_NM
+                END),
+                USRUPD = #{userId},
+                PRGUPD = #{programId}
+            WHERE
+                CLS_CD = TO_NUMBER(#{columnCode})
+            ;
+        END;
+	</update>
+	
+	<update id="deleteClass">
+        UPDATE 
+            CSGM12
+        SET
+            DELFLG = '9',
+            USRUPD = #{userId},
+            PRGUPD = #{programId}
+        WHERE
+            CLS_CD = TO_NUMBER(#{columnCode})
+	</update>
+
+	<select id="getDELFLGClass" resultType="Integer">
+		SELECT m12.DELFLG 
+		FROM CSGM12 m12
+		WHERE CLS_CD = TO_NUMBER(#{columnCode,jdbcType=VARCHAR,mode=IN})
+	</select>
+
+<!--********************************************* model ********************************************-->
+
+
+	<insert id="insertModel">
+        INSERT ALL
+            INTO CSGM14(
+                MDL_CD,
+                ODR,
+                DELFLG,
+                USRSET,
+                USRUPD,
+                PRGUPD
+            )VALUES(
+                #{seq},
+                odr,
+                '0',
+                userId,
+                userId,
+                programId
+            )
+
+            INTO CSGM15(
+                MDL_CD,
+                MDL_NM,
+                LANG,
+                USRSET,
+                USRUPD,
+                PRGUPD
+            )VALUES(
+               #{seq},
+                nameJa,
+                'ja',
+                userId,
+                userId,
+                programId
+            )
+
+            INTO CSGM15(
+                MDL_CD,
+                MDL_NM,
+                LANG,
+                USRSET,
+                USRUPD,
+                PRGUPD
+            )VALUES(
+                #{seq},
+                nameEn,
+                'en',
+                userId,
+                userId,
+                programId
+            )
+
+            INTO CSGM15(
+                MDL_CD,
+                MDL_NM,
+                LANG,
+                USRSET,
+                USRUPD,
+                PRGUPD
+            )VALUES(
+                #{seq},
+                nameZh,
+                'zh',
+                userId,
+                userId,
+                programId
+            )
+            
+            INTO CSGM15(
+                MDL_CD,
+                MDL_NM,
+                LANG,
+                USRSET,
+                USRUPD,
+                PRGUPD
+            )VALUES(
+                #{seq},
+                nameZw,
+                'zw',
+                userId,
+                userId,
+                programId
+            )
+        SELECT
+            #{odr} AS odr,
+            #{nameJa} AS nameJa,
+            #{nameEn} AS nameEn,
+            #{nameZh} AS nameZh,
+            #{nameZw} AS nameZw,
+            #{userId} AS userId,
+            #{programId} AS programId
+        FROM DUAL
+	</insert>
+	
+	<update id="updateModel">
+        BEGIN
+            UPDATE
+                CSGM14
+            SET
+                <if test ="odr != 0">odr = #{odr},</if>
+                USRUPD = #{userId},
+                PRGUPD = #{programId}
+            WHERE
+                MDL_CD = TO_NUMBER(#{columnCode})
+            ;
+
+            UPDATE
+                CSGM15
+            SET
+                MDL_NM = ( CASE
+                    WHEN LANG = 'ja' AND #{nameJa,jdbcType=VARCHAR,mode=IN} IS NOT NULL THEN #{nameJa,jdbcType=VARCHAR,mode=IN}  
+                    WHEN LANG = 'en' AND #{nameEn,jdbcType=VARCHAR,mode=IN} IS NOT NULL THEN #{nameEn,jdbcType=VARCHAR,mode=IN} 
+                    WHEN LANG = 'zh' AND #{nameZh,jdbcType=VARCHAR,mode=IN} IS NOT NULL THEN #{nameZh,jdbcType=VARCHAR,mode=IN}
+                    WHEN LANG = 'zw' AND #{nameZw,jdbcType=VARCHAR,mode=IN} IS NOT NULL THEN #{nameZw,jdbcType=VARCHAR,mode=IN}
+                    ELSE MDL_NM
+                END),
+                USRUPD = #{userId},
+                PRGUPD = #{programId}
+            WHERE
+                MDL_CD = TO_NUMBER(#{columnCode})
+            ;
+        END;
+	</update>
+	
+	<update id="deleteModel">
+        UPDATE 
+            CSGM14
+        SET
+            DELFLG = '9',
+            USRUPD = #{userId},
+            PRGUPD = #{programId}
+        WHERE
+            MDL_CD = TO_NUMBER(#{columnCode})
+	</update>
+	
+	<select id="getDELFLGModel" resultType="Integer">
+		SELECT m14.DELFLG 
+		FROM CSGM14 m14
+		WHERE MDL_CD = TO_NUMBER(#{columnCode,jdbcType=VARCHAR,mode=IN})
+	</select>
+
+<!--********************************************* work ********************************************-->
+	<insert id="insertWork">
+        INSERT ALL
+            INTO CSGM16(
+                WRK_CD,
+                ODR,
+                DELFLG,
+                USRSET,
+                USRUPD,
+                PRGUPD
+            )VALUES(
+                CSGM16_SEQNO.nextval,
+                odr,
+                '0',
+                userId,
+                userId,
+                programId
+            )
+
+            INTO CSGM17(
+                WRK_CD,
+                WRK_NM,
+                LANG,
+                USRSET,
+                USRUPD,
+                PRGUPD
+            )VALUES(
+                CSGM16_SEQNO.currval,
+                nameJa,
+                'ja',
+                userId,
+                userId,
+                programId
+            )
+
+            INTO CSGM17(
+                WRK_CD,
+                WRK_NM,
+                LANG,
+                USRSET,
+                USRUPD,
+                PRGUPD
+            )VALUES(
+                CSGM16_SEQNO.currval,
+                nameEn,
+                'en',
+                userId,
+                userId,
+                programId
+            )
+
+            INTO CSGM17(
+                WRK_CD,
+                WRK_NM,
+                LANG,
+                USRSET,
+                USRUPD,
+                PRGUPD
+            )VALUES(
+                CSGM16_SEQNO.currval,
+                nameZh,
+                'zh',
+                userId,
+                userId,
+                programId
+            )
+
+            INTO CSGM17(
+                WRK_CD,
+                WRK_NM,
+                LANG,
+                USRSET,
+                USRUPD,
+                PRGUPD
+            )VALUES(
+                CSGM16_SEQNO.currval,
+                nameZw,
+                'zw',
+                userId,
+                userId,
+                programId
+            )
+        SELECT
+            #{odr} AS odr,
+            #{nameJa} AS nameJa,
+            #{nameEn} AS nameEn,
+            #{nameZh} AS nameZh,
+            #{nameZw} AS nameZw,
+            #{userId} AS userId,
+            #{programId} AS programId
+        FROM DUAL
+	</insert>
+	
+	<update id="updateWork">
+        BEGIN
+            UPDATE
+                CSGM16
+            SET
+                <if test ="odr != 0">odr = #{odr},</if>
+                USRUPD = #{userId},
+                PRGUPD = #{programId}
+            WHERE
+                WRK_CD = #{columnCode}
+            ;
+
+            UPDATE
+                CSGM17
+            SET
+                WRK_NM = ( CASE
+                    WHEN LANG = 'ja' AND #{nameJa,jdbcType=VARCHAR,mode=IN} IS NOT NULL THEN #{nameJa,jdbcType=VARCHAR,mode=IN}  
+                    WHEN LANG = 'en' AND #{nameEn,jdbcType=VARCHAR,mode=IN} IS NOT NULL THEN #{nameEn,jdbcType=VARCHAR,mode=IN} 
+                    WHEN LANG = 'zh' AND #{nameZh,jdbcType=VARCHAR,mode=IN} IS NOT NULL THEN #{nameZh,jdbcType=VARCHAR,mode=IN}
+                    WHEN LANG = 'zw' AND #{nameZw,jdbcType=VARCHAR,mode=IN} IS NOT NULL THEN #{nameZw,jdbcType=VARCHAR,mode=IN}
+                    ELSE WRK_NM
+                END),
+                USRUPD = #{userId},
+                PRGUPD = #{programId}
+            WHERE
+                WRK_CD =TO_NUMBER(#{columnCode})
+            ;
+
+        END;
+	</update>
+	
+	<update id="deleteWork">
+        UPDATE 
+            CSGM16
+        SET
+            DELFLG = '9',
+            USRUPD = #{userId},
+            PRGUPD = #{programId}
+        WHERE
+            WRK_CD = #{columnCode}
+	</update>
+
+	<select id="getDELFLGWork" resultType="Integer">
+		SELECT m16.DELFLG 
+		FROM CSGM16 m16
+		WHERE WRK_CD = #{columnCode,jdbcType=VARCHAR,mode=IN}
+	</select>
+
+<!--********************************************* parts ********************************************-->
+	<insert id="insertParts">
+        INSERT ALL
+            INTO CSGM18(
+                PT_CD,
+                ODR,
+                DELFLG,
+                USRSET,
+                USRUPD,
+                PRGUPD
+            )VALUES(
+                CSGM18_SEQNO.nextval,
+                odr,
+                '0',
+                userId,
+                userId,
+                programId
+            )
+
+            INTO CSGM19(
+                PT_CD,
+                PT_NM,
+                LANG,
+                USRSET,
+                USRUPD,
+                PRGUPD
+            )VALUES(
+                CSGM18_SEQNO.currval,
+                nameJa,
+                'ja',
+                userId,
+                userId,
+                programId
+            )
+
+            INTO CSGM19(
+                PT_CD,
+                PT_NM,
+                LANG,
+                USRSET,
+                USRUPD,
+                PRGUPD
+            )VALUES(
+                CSGM18_SEQNO.currval,
+                nameEn,
+                'en',
+                userId,
+                userId,
+                programId
+            )
+
+            INTO CSGM19(
+                PT_CD,
+                PT_NM,
+                LANG,
+                USRSET,
+                USRUPD,
+                PRGUPD
+            )VALUES(
+                CSGM18_SEQNO.currval,
+                nameZh,
+                'zh',
+                userId,
+                userId,
+                programId
+            )
+
+            INTO CSGM19(
+                PT_CD,
+                PT_NM,
+                LANG,
+                USRSET,
+                USRUPD,
+                PRGUPD
+            )VALUES(
+                CSGM18_SEQNO.currval,
+                nameZw,
+                'zw',
+                userId,
+                userId,
+                programId
+            )
+        SELECT
+            #{odr} AS odr,
+            #{nameJa} AS nameJa,
+            #{nameEn} AS nameEn,
+            #{nameZh} AS nameZh,
+            #{nameZw} AS nameZw,
+            #{userId} AS userId,
+            #{programId} AS programId
+        FROM DUAL
+	</insert>
+	
+	<update id="updateParts">
+        BEGIN
+            UPDATE
+                CSGM18
+            SET
+                <if test ="odr != 0">odr = #{odr},</if>
+                USRUPD = #{userId},
+                PRGUPD = #{programId}
+            WHERE
+                PT_CD = TO_NUMBER(#{columnCode})
+            ;
+
+            UPDATE
+                CSGM19
+            SET
+                PT_NM = ( CASE
+                    WHEN LANG = 'ja' AND #{nameJa,jdbcType=VARCHAR,mode=IN} IS NOT NULL THEN #{nameJa,jdbcType=VARCHAR,mode=IN}  
+                    WHEN LANG = 'en' AND #{nameEn,jdbcType=VARCHAR,mode=IN} IS NOT NULL THEN #{nameEn,jdbcType=VARCHAR,mode=IN} 
+                    WHEN LANG = 'zh' AND #{nameZh,jdbcType=VARCHAR,mode=IN} IS NOT NULL THEN #{nameZh,jdbcType=VARCHAR,mode=IN}
+                    WHEN LANG = 'zw' AND #{nameZw,jdbcType=VARCHAR,mode=IN} IS NOT NULL THEN #{nameZw,jdbcType=VARCHAR,mode=IN}
+                    ELSE PT_NM
+                END),
+                USRUPD = #{userId},
+                PRGUPD = #{programId}
+            WHERE
+                PT_CD = TO_NUMBER(#{columnCode})
+            ;
+        END;
+	</update>
+	
+	<update id="deleteParts">
+        UPDATE 
+            CSGM18
+        SET
+            DELFLG = '9',
+            USRUPD = #{userId},
+            PRGUPD = #{programId}
+        WHERE
+            PT_CD = TO_NUMBER(#{columnCode})
+	</update>
+	
+	<select id="getDELFLGParts" resultType="Integer">
+		SELECT m18.DELFLG 
+		FROM CSGM18 m18
+		WHERE PT_CD = TO_NUMBER(#{columnCode,jdbcType=VARCHAR,mode=IN})
+	</select>
+
+</mapper>

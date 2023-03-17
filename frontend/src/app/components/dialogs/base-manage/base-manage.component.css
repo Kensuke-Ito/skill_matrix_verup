@@ -1,0 +1,43 @@
+:host >>> .modal-content {
+	height: 600px !important;
+}
+
+:host() >>> .modal-content >>> #dropArea {
+	padding-top: 20px;
+	padding-bottom: 20px;
+}
+
+.fs-default {
+	font-size: 100% !important;
+}
+
+:host() >>> .modal-content >>> .divGridFooter >>> button {
+	padding-left: 0;
+	padding-right: 0;
+}
+
+.flex-container {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	flex-wrap: nowrap;
+	align-self: auto;
+	height: calc(100% - 50px);
+	margin: 0;
+}
+.grid-zone {
+	display: flex;
+	flex: 1 1;
+	flex-direction: column;
+}
+
+.condlabel {
+	padding-top: 2px;
+	width: 30%;
+	text-align: left;
+	white-space: normal;
+	word-break: break-word;
+}
+.condobj {
+	width: 65%;
+}

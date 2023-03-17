@@ -1,0 +1,20 @@
+.divBtnRight{
+	margin-left: auto;
+}
+
+.line-container {
+	min-width: 6px;
+}
+.line-container .line{
+	width: 6px;
+	height: 100%;
+	cursor: col-resize;
+	background-image: linear-gradient(to right,#fff 30%, #c0c0c0 31%,#c0c0c0 69%,#fff 70%);
+}
+
+.space-left{
+	padding-left: 10px;
+}
+.space-right{
+	padding-right: 10px;
+}

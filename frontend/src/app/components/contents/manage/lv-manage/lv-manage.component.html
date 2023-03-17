@@ -1,0 +1,183 @@
+<div class="wh-100">
+	<three-pane-frame [ratio]="ratio" [(frameId)]="frameId" [(frameWidth)]="frameWidth">
+		<div threePaneLeft class="wh-100">
+			<widget class="widgetouterline" [isShowTitle]="true" [isShowContentButton]="false">
+				<div title>{{ "manage.lvManage.header.searchquery" | translate }}</div>
+				<div contents class="wh-100">
+					<div class="col-lg-10 col-lg-offset-1 mt-3 clearfix">
+						<div class="col-sm-4">{{ "manage.lvManage.condition.model" | translate }}:</div>
+						<div class="col-sm-8">
+							<cfw-select
+								[addNoValue]="true"
+								[option-data]="modelMst"
+								[option-value]="'id'"
+								[option-text]="'name'"
+								[name]="'modelPullDown'"
+								[(ngModel)]="searchCondition.model"
+							>
+							</cfw-select>
+						</div>
+					</div>
+					<div class="col-lg-10 col-lg-offset-1 mt-3 clearfix">
+						<div class="col-sm-4">{{ "manage.lvManage.condition.work" | translate }}:</div>
+						<div class="col-sm-8">
+							<cfw-select
+								[addNoValue]="true"
+								[option-data]="workMst"
+								[option-value]="'id'"
+								[option-text]="'name'"
+								[name]="'workPullDown'"
+								[(ngModel)]="searchCondition.work"
+							>
+							</cfw-select>
+						</div>
+					</div>
+					<div class="col-lg-10 col-lg-offset-1 mt-3 clearfix">
+						<button
+							class="col-sm-3 col-lg-offset-5 btn btn-default"
+							(click)="onSearchLv()"
+						>
+							{{ "word.search" | translate }}
+						</button>
+						<button
+							class="col-sm-3 col-lg-offset-1 btn btn-default"
+							(click)="onClear()"
+						>
+							{{ "word.clear" | translate }}
+						</button>
+					</div>
+				</div>
+			</widget>
+		</div>
+		<div threePaneCenter class="wh-100">
+		<div class="h-100 w-100" [class.hidden]="!canViewResult">
+			<widget class="widgetouterline" [isShowTitle]="true" [isShowContentButton]="false" >
+				<div title>{{ "manage.lvManage.header.searchresult" | translate }}</div>
+				<div contents class="wh-100">
+					<div class="gridzone">
+						<cfw-grid
+							#ResultGrid
+							[useHeader]="false"
+							[columnDefs]="resultColumnDefs"
+							(rowSelected)="onSelectedRow($event)"
+						>
+						</cfw-grid>
+					</div>
+				</div>
+			</widget>
+		</div >
+		</div>
+
+		<div threePaneRight class="w-100 h-100">
+			<widget class="widgetouterline" [isShowTitle]="true" [isShowContentButton]="false" [class.hidden]="!canViewResult">
+				<div title>{{ "manage.lvManage.header.detail" | translate }}</div>
+				<div contents class="wh-100">
+					<div class="col-lg-10 col-lg-offset-1 mt-3 clearfix">
+						<div class="col-sm-4">{{ "manage.lvManage.detail.model" | translate }}:</div>
+						<div class="col-sm-8">
+							<cfw-select
+								[must]="true"
+								[addNoValue]="true"
+								[option-data]="modelMst"
+								[option-value]="'id'"
+								[option-text]="'name'"
+								[name]="'modelPullDown'"
+								[(ngModel)]="EditedData.model"
+							>
+							</cfw-select>
+						</div>
+					</div>
+					<div class="col-lg-10 col-lg-offset-1 mt-3 clearfix">
+						<div class="col-sm-4">{{ "manage.lvManage.detail.work" | translate }}:</div>
+						<div class="col-sm-8">
+							<cfw-select
+								[must]="true"
+								[addNoValue]="true"
+								[option-data]="workMst"
+								[option-value]="'id'"
+								[option-text]="'name'"
+								[name]="'workPullDown'"
+								[(ngModel)]="EditedData.work"
+							>
+							</cfw-select>
+						</div>
+					</div>
+					<div class="col-lg-10 col-lg-offset-1 mt-3 clearfix">
+						<div class="col-sm-4">{{ "manage.lvManage.detail.lv" | translate }}:</div>
+						<div class="col-sm-8">
+							<cfw-input
+								[must]="true"
+								[isTooltip]="false"
+								[(ngModel)]="EditedData.lv"
+								[pic]="'s9'"
+                                [maxlength]="'2'"
+							></cfw-input>
+						</div>
+					</div>
+					<div class="col-lg-10 col-lg-offset-1 mt-3 clearfix">
+						<div class="col-sm-4">{{ "manage.lvManage.detail.requireCount" | translate }}:</div>
+						<div class="col-sm-8">
+							<cfw-input
+								[must]="true"
+								[isTooltip]="false"
+								[(ngModel)]="EditedData.requireCount"
+								[pic]="'s9'"
+                                [maxlength]="'3'"
+							></cfw-input>
+						</div>
+					</div>
+					<!-- ボタン類 -->
+					<div class="col-lg-11" style="margin-top: 1rem; flex-wrap: wrap; display: flex;">
+						<button
+							style="margin-bottom: 5px"
+							class="btn btn-default pl-4 pr-4 ml-3"
+							(click)="onAdd()"
+							[attr.disabled]="
+								EditedData.model == ''  ||  
+								EditedData.work == ''  ||  
+								EditedData.lv == ''  ||
+								!isInteger(EditedData.lv) ||
+								(EditedData.requireCount.length == 0 ) ||
+								!isInteger(EditedData.requireCount) 
+									? true 
+									: null
+								"
+						>
+							{{ "word.add" | translate }}
+						</button>
+						<button
+							style="margin-bottom: 5px"
+							class="btn btn-default pl-4 pr-4 ml-3"
+							(click)="onUpdate()"
+							[attr.disabled]="
+								EditedData.lvCd == '' ||
+								EditedData.model == ''  ||  
+								EditedData.work == ''  ||  
+								EditedData.lv == ''  ||
+								!isInteger(EditedData.lv) ||
+								(EditedData.requireCount.length == 0 ) ||
+								!isInteger(EditedData.requireCount) 
+									? true 
+									: null
+								"
+						>
+							{{ "word.update" | translate }}
+						</button>
+						<button
+						style="margin-bottom: 5px"
+							class="btn btn-default pl-4 pr-4 ml-3"
+							(click)="onDelete()"
+							[attr.disabled]="
+								EditedData.lvCd == '' 
+									? true 
+									: null
+								"
+						>
+							{{ "word.remove" | translate }}
+						</button>
+					</div>
+				</div>
+			</widget>
+		</div>
+	</three-pane-frame>
+</div>

@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="jp.co.muratec.mapper.dialogs.LcDialogMapper">
+
+	<select id="getLCs" resultType="jp.co.muratec.domain.dialogs.lc.LcDomain">
+        SELECT 
+        	MASTER.LC_CD AS lcCd, 
+        	LCNMJA.LC_NM as LCNMJA,
+        	LCNMEN.LC_NM as LCNMEN,
+        	LCNMZH.LC_NM as LCNMZH,
+        	LCNMZW.LC_NM as LCNMZW
+        FROM CSGM10 MASTER
+        <include refid="csgm25Join"></include>
+        WHERE 
+        	MASTER.DELFLG != '9'
+	       AND ( #{lcCon,jdbcType=VARCHAR,mode=IN} IS NULL
+		        OR (LCNMJA.LC_NM LIKE '%' || #{lcCon,jdbcType=VARCHAR,mode=IN} || '%')
+		       	OR (LCNMEN.LC_NM LIKE '%' || #{lcCon,jdbcType=VARCHAR,mode=IN} || '%')
+		        OR (LCNMZH.LC_NM LIKE '%' || #{lcCon,jdbcType=VARCHAR,mode=IN} || '%')
+		       	OR (LCNMZW.LC_NM LIKE '%' || #{lcCon,jdbcType=VARCHAR,mode=IN} || '%')
+	       	)
+	</select>
+	
+	<sql id="csgm25Join">
+		LEFT JOIN CSGM11 LCNMJA
+			ON MASTER.LC_CD = LCNMJA.LC_CD
+			AND LCNMJA.LANG = 'ja'
+		LEFT JOIN CSGM11 LCNMEN
+			ON MASTER.LC_CD = LCNMEN.LC_CD
+			AND LCNMEN.LANG = 'en'
+		LEFT JOIN CSGM11 LCNMZH
+			ON MASTER.LC_CD = LCNMZH.LC_CD
+			AND LCNMZH.LANG = 'zh'
+		LEFT JOIN CSGM11 LCNMZW
+			ON MASTER.LC_CD = LCNMZW.LC_CD
+			AND LCNMZW.LANG = 'zw'
+	</sql>
+
+    <select id="lcSettingList"  resultType="jp.co.muratec.domain.manage.Column.LcKikaiDomain">
+    	SELECT MDL_CD AS MDLCD,
+    		LC_CD AS LCCD
+    	FROM CSGM25
+    </select>
+    
+    <select id="getLCs2" resultType="jp.co.muratec.domain.manage.Column.LcKikaiDomain">
+        SELECT 
+        	MASTER.LC_CD AS lcCd
+        FROM CSGM10 MASTER
+        <include refid="csgm25Join"></include>
+        WHERE 
+        	MASTER.DELFLG != '9'
+	       	AND (
+		        #{lcCon,jdbcType=VARCHAR,mode=IN} IS NULL
+		        OR (LCNMJA.LC_NM = #{lcCon,jdbcType=VARCHAR,mode=IN})
+		       	OR (LCNMEN.LC_NM = #{lcCon,jdbcType=VARCHAR,mode=IN})
+		        OR (LCNMZH.LC_NM = #{lcCon,jdbcType=VARCHAR,mode=IN})
+		       	OR (LCNMZW.LC_NM = #{lcCon,jdbcType=VARCHAR,mode=IN})
+	       	)
+	</select>
+</mapper>

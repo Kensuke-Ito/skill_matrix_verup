@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<!-- 評価者、期(年度)のプルダウンメニューの内容を取得 -->
+<mapper namespace="jp.co.muratec.mapper.options.EditOptionsMapper">
+    <!-- 評価者 -->
+    <select id="getEval" resultType="jp.co.muratec.domain.options.APIResult.OptionsListDomain">
+    SELECT DISTINCT
+        m03.SYAIN AS ID
+        ,ui.USRNM AS NAME
+    FROM
+        CSGM03 m03
+        INNER JOIN CBV_USRINF ui
+        ON 'C' || m03.SYAIN = ui.USRID
+        INNER JOIN (
+            SELECT 
+                SYAIN
+                ,BUSYONO
+                ,BUSYONO2
+            FROM
+                CSGM04
+            
+            UNION ALL
+            
+            SELECT 
+                SYAIN
+                ,BUSYONO
+                ,BUSYONO2
+            FROM
+                CSGM05
+        ) users
+        ON (
+            m03.BUSYONO = users.BUSYONO
+            OR
+            m03.BUSYONO = users.BUSYONO2
+        )
+    WHERE 
+        users.SYAIN = #{userId}
+    ORDER BY m03.SYAIN
+    
+    </select>   
+
+    <!-- 期(年度) -->
+    <select id="getYear" resultType="Integer">
+    SELECT DISTINCT
+        YEAR AS ID
+    FROM
+        CSG01
+    WHERE 
+        SYAIN = #{userId}
+    ORDER BY YEAR DESC
+    </select>   
+
+
+</mapper>

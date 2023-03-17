@@ -1,0 +1,1277 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<!-- カラムマスタ -->
+<mapper namespace="jp.co.muratec.mapper.manage.ColumnMapper">
+
+<!--********************************************* department ********************************************-->
+	<select id="getDepartmentList" resultType="jp.co.muratec.domain.manage.Column.APIResult.ColumnListDomain">
+        SELECT
+            TEXT.DPM_NM AS columnName,
+            MASTER.ODR AS odr,
+            MASTER.DYUPD AS updateDate,
+            CBV_USRINF.USRNM AS updateUser,
+            MASTER.DPM_CD AS columnCode,
+            
+            TEXTJa.DPM_NM AS nameJa,
+            TEXTEn.DPM_NM AS nameEn,
+            TEXTZh.DPM_NM AS nameZh,
+            TEXTZw.DPM_NM AS nameZw
+
+        FROM
+            CSGM08 MASTER
+            LEFT OUTER JOIN CSGM09 TEXT      
+            ON MASTER.DPM_CD = TEXT.DPM_CD
+            
+            LEFT OUTER JOIN CSGM09 TEXTJa
+            ON MASTER.DPM_CD = TEXTJa.DPM_CD
+            AND TEXTJa.LANG = 'ja'
+            LEFT OUTER JOIN CSGM09 TEXTEn
+            ON MASTER.DPM_CD = TEXTEn.DPM_CD
+            AND TEXTEn.LANG = 'en'
+            LEFT OUTER JOIN CSGM09 TEXTZh
+            ON MASTER.DPM_CD = TEXTZh.DPM_CD
+            AND TEXTZh.LANG = 'zh'
+            LEFT OUTER JOIN CSGM09 TEXTZw
+            ON MASTER.DPM_CD = TEXTZw.DPM_CD
+            AND TEXTZw.LANG = 'zw'
+            
+            LEFT OUTER JOIN CBV_USRINF
+            ON MASTER.USRUPD = CBV_USRINF.USRID
+
+        WHERE
+            TEXT.LANG = #{lang}
+            AND MASTER.DELFLG = '0'
+        ORDER BY
+            MASTER.ODR ASC
+	</select>
+
+	<select id="getDepartmentDetail" resultType="jp.co.muratec.domain.manage.Column.APIResult.ColumnDetailDomain">
+        SELECT
+            TEXTJa.DPM_NM AS nameJa,
+            TEXTEn.DPM_NM AS nameEn,
+            TEXTZh.DPM_NM AS nameZh,
+            TEXTZw.DPM_NM AS nameZw,
+            MASTER.ODR AS odr,
+            MASTER.DPM_CD AS columnCode
+
+        FROM
+            CSGM08 MASTER
+            LEFT OUTER JOIN CSGM09 TEXTJa
+            ON MASTER.DPM_CD = TEXTJa.DPM_CD
+            AND TEXTJa.LANG = 'ja'
+            LEFT OUTER JOIN CSGM09 TEXTEn
+            ON MASTER.DPM_CD = TEXTEn.DPM_CD
+            AND TEXTEn.LANG = 'en'
+            LEFT OUTER JOIN CSGM09 TEXTZh
+            ON MASTER.DPM_CD = TEXTZh.DPM_CD
+            AND TEXTZh.LANG = 'zh'
+            LEFT OUTER JOIN CSGM09 TEXTZw
+            ON MASTER.DPM_CD = TEXTZw.DPM_CD
+            AND TEXTZw.LANG = 'zw'
+
+        WHERE
+            MASTER.DPM_CD = #{columnCode}
+	</select>
+
+	<insert id="insertDepartment">
+        INSERT ALL
+            INTO CSGM08(
+                DPM_CD,
+                ODR,
+                DELFLG,
+                USRSET,
+                USRUPD,
+                PRGUPD
+            )VALUES(
+                REPLACE(TO_CHAR(CSGM08_SEQNO.nextval,'00'),' ',''),
+                odr,
+                '0',
+                userId,
+                userId,
+                programId
+            )
+
+            INTO CSGM09(
+                DPM_CD,
+                DPM_NM,
+                LANG,
+                USRSET,
+                USRUPD,
+                PRGUPD
+            )VALUES(
+                REPLACE(TO_CHAR(CSGM08_SEQNO.currval,'00'),' ',''),
+                nameJa,
+                'ja',
+                userId,
+                userId,
+                programId
+            )
+
+            INTO CSGM09(
+                DPM_CD,
+                DPM_NM,
+                LANG,
+                USRSET,
+                USRUPD,
+                PRGUPD
+            )VALUES(
+                REPLACE(TO_CHAR(CSGM08_SEQNO.currval,'00'),' ',''),
+                nameEn,
+                'en',
+                userId,
+                userId,
+                programId
+            )
+
+            INTO CSGM09(
+                DPM_CD,
+                DPM_NM,
+                LANG,
+                USRSET,
+                USRUPD,
+                PRGUPD
+            )VALUES(
+                REPLACE(TO_CHAR(CSGM08_SEQNO.currval,'00'),' ',''),
+                nameZh,
+                'zh',
+                userId,
+                userId,
+                programId
+            )
+
+            INTO CSGM09(
+                DPM_CD,
+                DPM_NM,
+                LANG,
+                USRSET,
+                USRUPD,
+                PRGUPD
+            )VALUES(
+                REPLACE(TO_CHAR(CSGM08_SEQNO.currval,'00'),' ',''),
+                nameZw,
+                'zw',
+                userId,
+                userId,
+                programId
+            )
+
+        SELECT
+            #{odr} AS odr,
+            #{nameJa} AS nameJa,
+            #{nameEn} AS nameEn,
+            #{nameZh} AS nameZh,
+            #{nameZw} AS nameZw,
+            #{userId} AS userId,
+            #{programId} AS programId
+        FROM DUAL
+	</insert>
+	
+	<update id="updateDepartment">
+        BEGIN
+            UPDATE 
+                CSGM08
+            SET
+                odr = #{odr},
+                USRUPD = #{userId},
+                PRGUPD = #{programId}
+            WHERE
+                DPM_CD = #{columnCode}
+            ;
+
+            UPDATE 
+                CSGM09
+            SET
+                DPM_NM = (CASE 
+                    WHEN LANG = 'ja' THEN #{nameJa}
+                    WHEN LANG = 'en' THEN #{nameEn}
+                    WHEN LANG = 'zh' THEN #{nameZh}
+                    WHEN LANG = 'zw' THEN #{nameZw}
+                END),
+                USRUPD = #{userId},
+                PRGUPD = #{programId}
+            WHERE
+                DPM_CD = #{columnCode}
+            ;
+        END;
+	</update>
+	
+	<update id="deleteDepartment">
+        UPDATE 
+            CSGM08
+        SET
+            DELFLG = '9',
+            USRUPD = #{userId},
+            PRGUPD = #{programId}
+        WHERE
+            DPM_CD = #{columnCode}
+	</update>
+
+
+
+<!--********************************************* LC ********************************************-->
+
+	<select id="getLCList" resultType="jp.co.muratec.domain.manage.Column.APIResult.ColumnListDomain">
+        SELECT
+            TEXT.LC_NM AS columnName,
+            MASTER.ODR AS odr,
+            MASTER.DYUPD AS updateDate,
+            CBV_USRINF.USRNM AS updateUser,
+            MASTER.LC_CD AS columnCode,
+            
+            TEXTJa.LC_NM AS nameJa,
+            TEXTEn.LC_NM AS nameEn,
+            TEXTZh.LC_NM AS nameZh,
+            TEXTZw.LC_NM AS nameZw
+
+        FROM
+            CSGM10 MASTER
+            LEFT OUTER JOIN CSGM11 TEXT
+		    ON MASTER.LC_CD = TEXT.LC_CD
+		    
+		    LEFT OUTER JOIN CSGM11 TEXTJa
+            ON MASTER.LC_CD = TEXTJa.LC_CD
+            AND TEXTJa.LANG = 'ja'
+            LEFT OUTER JOIN CSGM11 TEXTEn
+            ON MASTER.LC_CD = TEXTEn.LC_CD
+            AND TEXTEn.LANG = 'en'
+            LEFT OUTER JOIN CSGM11 TEXTZh
+            ON MASTER.LC_CD = TEXTZh.LC_CD
+            AND TEXTZh.LANG = 'zh'
+            LEFT OUTER JOIN CSGM11 TEXTZw
+            ON MASTER.LC_CD = TEXTZw.LC_CD
+            AND TEXTZw.LANG = 'zw'
+		    
+            LEFT OUTER JOIN CBV_USRINF
+            ON MASTER.USRUPD = CBV_USRINF.USRID
+
+        WHERE
+            TEXT.LANG = #{lang}
+            AND MASTER.DELFLG = '0'
+
+        ORDER BY
+            MASTER.ODR ASC
+	</select>
+	
+	<select id="getLCDetail" resultType="jp.co.muratec.domain.manage.Column.APIResult.ColumnDetailDomain">
+        SELECT
+            TEXTJa.LC_NM AS nameJa,
+            TEXTEn.LC_NM AS nameEn,
+            TEXTZh.LC_NM AS nameZh,
+            TEXTZw.LC_NM AS nameZw,
+            MASTER.ODR AS odr,
+            MASTER.LC_CD AS columnCode
+
+        FROM
+            CSGM10 MASTER
+            LEFT OUTER JOIN CSGM11 TEXTJa
+            ON MASTER.LC_CD = TEXTJa.LC_CD
+            AND TEXTJa.LANG = 'ja'
+            LEFT OUTER JOIN CSGM11 TEXTEn
+            ON MASTER.LC_CD = TEXTEn.LC_CD
+            AND TEXTEn.LANG = 'en'
+            LEFT OUTER JOIN CSGM11 TEXTZh
+            ON MASTER.LC_CD = TEXTZh.LC_CD
+            AND TEXTZh.LANG = 'zh'
+            LEFT OUTER JOIN CSGM11 TEXTZw
+            ON MASTER.LC_CD = TEXTZw.LC_CD
+            AND TEXTZw.LANG = 'zw'
+
+        WHERE
+            MASTER.LC_CD = TO_NUMBER(#{columnCode})
+	</select>
+
+	<insert id="insertLC">
+        INSERT ALL
+            INTO CSGM10(
+                LC_CD,
+                ODR,
+                DELFLG,
+                USRSET,
+                USRUPD,
+                PRGUPD
+            )VALUES(
+                CSGM10_SEQNO.nextval,
+                odr,
+                '0',
+                userId,
+                userId,
+                programId
+            )
+
+            INTO CSGM11(
+                LC_CD,
+                LC_NM,
+                LANG,
+                USRSET,
+                USRUPD,
+                PRGUPD
+            )VALUES(
+                CSGM10_SEQNO.currval,
+                nameJa,
+                'ja',
+                userId,
+                userId,
+                programId
+            )
+
+            INTO CSGM11(
+                LC_CD,
+                LC_NM,
+                LANG,
+                USRSET,
+                USRUPD,
+                PRGUPD
+            )VALUES(
+                CSGM10_SEQNO.currval,
+                nameEn,
+                'en',
+                userId,
+                userId,
+                programId
+            )
+
+            INTO CSGM11(
+                LC_CD,
+                LC_NM,
+                LANG,
+                USRSET,
+                USRUPD,
+                PRGUPD
+            )VALUES(
+                CSGM10_SEQNO.currval,
+                nameZh,
+                'zh',
+                userId,
+                userId,
+                programId
+            )
+
+            INTO CSGM11(
+                LC_CD,
+                LC_NM,
+                LANG,
+                USRSET,
+                USRUPD,
+                PRGUPD
+            )VALUES(
+                CSGM10_SEQNO.currval,
+                nameZw,
+                'zw',
+                userId,
+                userId,
+                programId
+            )
+        SELECT
+            #{odr} AS odr,
+            #{nameJa} AS nameJa,
+            #{nameEn} AS nameEn,
+            #{nameZh} AS nameZh,
+            #{nameZw} AS nameZw,
+            #{userId} AS userId,
+            #{programId} AS programId
+        FROM DUAL
+	</insert>
+	
+	<update id="updateLC">
+        BEGIN
+            UPDATE
+                CSGM10
+            SET
+                odr = #{odr},
+                USRUPD = #{userId},
+                PRGUPD = #{programId}
+            WHERE
+                LC_CD = TO_NUMBER(#{columnCode})
+            ;
+                
+            UPDATE
+                CSGM11
+            SET
+                LC_NM = ( CASE
+                    WHEN LANG = 'ja' THEN #{nameJa}
+                    WHEN LANG = 'en' THEN #{nameEn}
+                    WHEN LANG = 'zh' THEN #{nameZh}
+                    WHEN LANG = 'zw' THEN #{nameZw}
+                END),
+                USRUPD = #{userId},
+                PRGUPD = #{programId}
+            WHERE
+                LC_CD = TO_NUMBER(#{columnCode})
+            ;
+        END;
+
+	</update>
+	
+	<update id="deleteLC">
+        UPDATE 
+            CSGM10
+        SET
+            DELFLG = '9',
+            USRUPD = #{userId},
+            PRGUPD = #{programId}
+        WHERE
+            LC_CD = TO_NUMBER(#{columnCode})
+	</update>
+
+
+
+<!--********************************************* class ********************************************-->
+	<select id="getClassList" resultType="jp.co.muratec.domain.manage.Column.APIResult.ColumnListDomain">
+        SELECT
+            TEXT.CLS_NM AS columnName,
+            MASTER.ODR AS odr,
+            MASTER.DYUPD AS updateDate,
+            CBV_USRINF.USRNM AS updateUser,
+            MASTER.CLS_CD AS columnCode,
+            TEXTJa.CLS_NM AS nameJa,
+            TEXTEn.CLS_NM AS nameEn,
+            TEXTZh.CLS_NM AS nameZh,
+            TEXTZw.CLS_NM AS nameZw
+        FROM
+            CSGM12 MASTER
+            LEFT OUTER JOIN CSGM13 TEXT   
+            ON MASTER.CLS_CD = TEXT.CLS_CD
+            
+            LEFT OUTER JOIN CSGM13 TEXTJa
+            ON MASTER.CLS_CD = TEXTJa.CLS_CD
+            AND TEXTJa.LANG = 'ja'
+            LEFT OUTER JOIN CSGM13 TEXTEn
+            ON MASTER.CLS_CD = TEXTEn.CLS_CD
+            AND TEXTEn.LANG = 'en'
+            LEFT OUTER JOIN CSGM13 TEXTZh
+            ON MASTER.CLS_CD = TEXTZh.CLS_CD
+            AND TEXTZh.LANG = 'zh'
+            LEFT OUTER JOIN CSGM13 TEXTZw
+            ON MASTER.CLS_CD = TEXTZw.CLS_CD
+            AND TEXTZw.LANG = 'zw'
+            
+            LEFT OUTER JOIN CBV_USRINF
+            ON MASTER.USRUPD = CBV_USRINF.USRID
+        WHERE
+            TEXT.LANG = #{lang}
+            AND MASTER.DELFLG = '0'
+        ORDER BY
+            MASTER.ODR ASC
+	</select>
+	
+	<select id="getClassDetail" resultType="jp.co.muratec.domain.manage.Column.APIResult.ColumnDetailDomain">
+        SELECT
+            TEXTJa.CLS_NM AS nameJa,
+            TEXTEn.CLS_NM AS nameEn,
+            TEXTZh.CLS_NM AS nameZh,
+            TEXTZw.CLS_NM AS nameZw,
+            MASTER.ODR AS odr,
+            MASTER.CLS_CD AS columnCode
+        FROM
+            CSGM12 MASTER
+            LEFT OUTER JOIN CSGM13 TEXTJa
+            ON MASTER.CLS_CD = TEXTJa.CLS_CD
+            AND TEXTJa.LANG = 'ja'
+            LEFT OUTER JOIN CSGM13 TEXTEn
+            ON MASTER.CLS_CD = TEXTEn.CLS_CD
+            AND TEXTEn.LANG = 'en'
+            LEFT OUTER JOIN CSGM13 TEXTZh
+            ON MASTER.CLS_CD = TEXTZh.CLS_CD
+            AND TEXTZh.LANG = 'zh'
+            LEFT OUTER JOIN CSGM13 TEXTZw
+            ON MASTER.CLS_CD = TEXTZw.CLS_CD
+            AND TEXTZw.LANG = 'zw'
+        WHERE
+            MASTER.CLS_CD = TO_NUMBER(#{columnCode})
+	</select>
+
+	<insert id="insertClass">
+        INSERT ALL
+            INTO CSGM12(
+                CLS_CD,
+                ODR,
+                DELFLG,
+                USRSET,
+                USRUPD,
+                PRGUPD
+            )VALUES(
+                CSGM12_SEQNO.nextval,
+                odr,
+                '0',
+                userId,
+                userId,
+                programId
+            )
+
+            INTO CSGM13(
+                CLS_CD,
+                CLS_NM,
+                LANG,
+                USRSET,
+                USRUPD,
+                PRGUPD
+            )VALUES(
+                CSGM12_SEQNO.currval,
+                nameJa,
+                'ja',
+                userId,
+                userId,
+                programId
+            )
+
+            INTO CSGM13(
+                CLS_CD,
+                CLS_NM,
+                LANG,
+                USRSET,
+                USRUPD,
+                PRGUPD
+            )VALUES(
+                CSGM12_SEQNO.currval,
+                nameEn,
+                'en',
+                userId,
+                userId,
+                programId
+            )
+
+            INTO CSGM13(
+                CLS_CD,
+                CLS_NM,
+                LANG,
+                USRSET,
+                USRUPD,
+                PRGUPD
+            )VALUES(
+                CSGM12_SEQNO.currval,
+                nameZh,
+                'zh',
+                userId,
+                userId,
+                programId
+            )
+
+            INTO CSGM13(
+                CLS_CD,
+                CLS_NM,
+                LANG,
+                USRSET,
+                USRUPD,
+                PRGUPD
+            )VALUES(
+                CSGM12_SEQNO.currval,
+                nameZw,
+                'zw',
+                userId,
+                userId,
+                programId
+            )
+        SELECT
+            #{odr} AS odr,
+            #{nameJa} AS nameJa,
+            #{nameEn} AS nameEn,
+            #{nameZh} AS nameZh,
+            #{nameZw} AS nameZw,
+            #{userId} AS userId,
+            #{programId} AS programId
+        FROM DUAL
+	</insert>
+	
+	<update id="updateClass">
+        BEGIN
+            UPDATE
+                CSGM12
+            SET
+                odr = #{odr},
+                USRUPD = #{userId},
+                PRGUPD = #{programId}
+            WHERE
+                CLS_CD = TO_NUMBER(#{columnCode})
+            ;
+            
+            UPDATE
+                CSGM13
+            SET
+                CLS_NM = ( CASE
+                    WHEN LANG = 'ja' THEN #{nameJa}
+                    WHEN LANG = 'en' THEN #{nameEn}
+                    WHEN LANG = 'zh' THEN #{nameZh}
+                    WHEN LANG = 'zw' THEN #{nameZw}
+                END),
+                USRUPD = #{userId},
+                PRGUPD = #{programId}
+            WHERE
+                CLS_CD = TO_NUMBER(#{columnCode})
+            ;
+        END;
+	</update>
+	
+	<update id="deleteClass">
+        UPDATE 
+            CSGM12
+        SET
+            DELFLG = '9',
+            USRUPD = #{userId},
+            PRGUPD = #{programId}
+        WHERE
+            CLS_CD = TO_NUMBER(#{columnCode})
+	</update>
+
+
+<!--********************************************* model ********************************************-->
+	<select id="getModelList" resultType="jp.co.muratec.domain.manage.Column.APIResult.ColumnListDomain">
+        SELECT
+            TEXT.MDL_NM AS columnName,
+            MASTER.ODR AS odr,
+            MASTER.DYUPD AS updateDate,
+            CBV_USRINF.USRNM AS updateUser,
+            MASTER.MDL_CD AS columnCode,
+            TEXTJa.MDL_NM AS nameJa,
+            TEXTEn.MDL_NM AS nameEn,
+            TEXTZh.MDL_NM AS nameZh,
+            TEXTZw.MDL_NM AS nameZw
+        FROM
+            CSGM14 MASTER
+            LEFT OUTER JOIN CSGM15 TEXT       
+            	ON MASTER.MDL_CD = TEXT.MDL_CD
+            LEFT OUTER JOIN CSGM15 TEXTJa
+            	ON MASTER.MDL_CD = TEXTJa.MDL_CD
+            	AND TEXTJa.LANG = 'ja'
+            LEFT OUTER JOIN CSGM15 TEXTEn
+	            ON MASTER.MDL_CD = TEXTEn.MDL_CD
+	            AND TEXTEn.LANG = 'en'
+            LEFT OUTER JOIN CSGM15 TEXTZh
+	            ON MASTER.MDL_CD = TEXTZh.MDL_CD
+	            AND TEXTZh.LANG = 'zh'
+            LEFT OUTER JOIN CSGM15 TEXTZw
+	            ON MASTER.MDL_CD = TEXTZw.MDL_CD
+	            AND TEXTZw.LANG = 'zw'
+            LEFT OUTER JOIN CBV_USRINF
+            	ON MASTER.USRUPD = CBV_USRINF.USRID
+            
+            
+        WHERE
+            TEXT.LANG = #{lang}
+            AND MASTER.DELFLG = '0'
+        ORDER BY
+            MASTER.ODR ASC
+	</select>
+	
+	<select id="selectLCkikai" resultType="jp.co.muratec.domain.manage.Column.LcKikaiDomain">
+		SELECT 
+			DISTINCT
+			MASTER.MDL_CD AS mdlCd, 
+			MASTER.LC_CD AS lcCd, 
+			LCNMJA.LC_NM as LCNMJA,
+        	LCNMEN.LC_NM as LCNMEN,
+        	LCNMZH.LC_NM as LCNMZH,
+        	LCNMZW.LC_NM as LCNMZW
+		 FROM (
+			SELECT * FROM CSGM25 WHERE MDL_CD = TO_NUMBER(#{columnId,jdbcType=VARCHAR,mode=IN})
+		) MASTER
+		<include refid="csgm25Join"></include>
+	</select>
+	
+	<sql id="csgm25Join">
+		LEFT JOIN CSGM11 LCNMJA
+			ON MASTER.LC_CD = LCNMJA.LC_CD
+			AND LCNMJA.LANG = 'ja'
+		LEFT JOIN CSGM11 LCNMEN
+			ON MASTER.LC_CD = LCNMEN.LC_CD
+			AND LCNMEN.LANG = 'en'
+		LEFT JOIN CSGM11 LCNMZH
+			ON MASTER.LC_CD = LCNMZH.LC_CD
+			AND LCNMZH.LANG = 'zh'
+		LEFT JOIN CSGM11 LCNMZW
+			ON MASTER.LC_CD = LCNMZW.LC_CD
+			AND LCNMZW.LANG = 'zw'
+	</sql>
+	
+	<delete id='delCSGM25'>
+		DELETE FROM CSGM25 WHERE MDL_CD = TO_NUMBER(#{columnId,jdbcType=VARCHAR,mode=IN})
+	</delete>
+	
+	<insert id="registCSGM25">
+		<bind name="_userId" value="@org.springframework.security.core.context.SecurityContextHolder@getContext().getAuthentication().getName()"/>
+		INSERT ALL INTO CSGM25 (MDL_CD,LC_CD,DYSET,DYUPD,USRSET,USRUPD,PRGUPD)
+		VALUES (
+			columnId,
+			lcId,
+			TO_CHAR(SYSDATE,'YYYMMDDHH24MISS'),
+			TO_CHAR(SYSDATE,'YYYMMDDHH24MISS'),
+			#{_userId,jdbcType=VARCHAR,mode=IN},
+			#{_userId,jdbcType=VARCHAR,mode=IN},
+			#{_prgUpd,jdbcType=VARCHAR,mode=IN}
+		)
+		<include refid="insertLcs"></include>
+	</insert>
+	
+	<sql id="insertLcs">
+		  WITH dataRegist AS ( 
+		   <foreach collection="_list" item="_item" index="index" open="SELECT " separator=" FROM DUAL UNION ALL SELECT " close=" FROM DUAL">
+	   			CAST(#{_item.mdlCd,jdbcType=VARCHAR,mode=IN} AS VARCHAR(200)) columnId,
+	   			CAST(#{_item.lcCd,jdbcType=VARCHAR,mode=IN} AS VARCHAR(200)) lcId
+		   </foreach>
+		  ) 
+		  SELECT * FROM dataRegist
+    </sql>
+    
+    <select id="getCSGM14_SEQNO" resultType="Long">
+    	SELECT CSGM14_SEQNO.nextval FROM DUAL
+    </select>
+	
+	<select id="getModelDetail" resultType="jp.co.muratec.domain.manage.Column.APIResult.ColumnDetailDomain">
+        SELECT
+            TEXTJa.MDL_NM AS nameJa,
+            TEXTEn.MDL_NM AS nameEn,
+            TEXTZh.MDL_NM AS nameZh,
+            TEXTZw.MDL_NM AS nameZw,
+            MASTER.ODR AS odr,
+            MASTER.MDL_CD AS columnCode
+        FROM
+            CSGM14 MASTER
+            LEFT OUTER JOIN CSGM15 TEXTJa
+            ON MASTER.MDL_CD = TEXTJa.MDL_CD
+            AND TEXTJa.LANG = 'ja'
+            LEFT OUTER JOIN CSGM15 TEXTEn
+            ON MASTER.MDL_CD = TEXTEn.MDL_CD
+            AND TEXTEn.LANG = 'en'
+            LEFT OUTER JOIN CSGM15 TEXTZh
+            ON MASTER.MDL_CD = TEXTZh.MDL_CD
+            AND TEXTZh.LANG = 'zh'
+            LEFT OUTER JOIN CSGM15 TEXTZw
+            ON MASTER.MDL_CD = TEXTZw.MDL_CD
+            AND TEXTZw.LANG = 'zw'
+        WHERE
+            MASTER.MDL_CD = TO_NUMBER(#{columnCode})
+	</select>
+
+	<insert id="insertModel">
+        INSERT ALL
+            INTO CSGM14(
+                MDL_CD,
+                ODR,
+                DELFLG,
+                USRSET,
+                USRUPD,
+                PRGUPD
+            )VALUES(
+                #{seq,jdbcType=NUMERIC,mode=IN},
+                odr,
+                '0',
+                userId,
+                userId,
+                programId
+            )
+
+            INTO CSGM15(
+                MDL_CD,
+                MDL_NM,
+                LANG,
+                USRSET,
+                USRUPD,
+                PRGUPD
+            )VALUES(
+                #{seq,jdbcType=NUMERIC,mode=IN},
+                nameJa,
+                'ja',
+                userId,
+                userId,
+                programId
+            )
+
+            INTO CSGM15(
+                MDL_CD,
+                MDL_NM,
+                LANG,
+                USRSET,
+                USRUPD,
+                PRGUPD
+            )VALUES(
+                #{seq,jdbcType=NUMERIC,mode=IN},
+                nameEn,
+                'en',
+                userId,
+                userId,
+                programId
+            )
+
+            INTO CSGM15(
+                MDL_CD,
+                MDL_NM,
+                LANG,
+                USRSET,
+                USRUPD,
+                PRGUPD
+            )VALUES(
+                #{seq,jdbcType=NUMERIC,mode=IN},
+                nameZh,
+                'zh',
+                userId,
+                userId,
+                programId
+            )
+            
+            INTO CSGM15(
+                MDL_CD,
+                MDL_NM,
+                LANG,
+                USRSET,
+                USRUPD,
+                PRGUPD
+            )VALUES(
+                #{seq,jdbcType=NUMERIC,mode=IN},
+                nameZw,
+                'zw',
+                userId,
+                userId,
+                programId
+            )
+        SELECT
+            #{odr} AS odr,
+            #{nameJa} AS nameJa,
+            #{nameEn} AS nameEn,
+            #{nameZh} AS nameZh,
+            #{nameZw} AS nameZw,
+            #{userId} AS userId,
+            #{programId} AS programId
+        FROM DUAL
+	</insert>
+	
+	<update id="updateModel">
+        BEGIN
+            UPDATE
+                CSGM14
+            SET
+                odr = #{odr},
+                USRUPD = #{userId},
+                PRGUPD = #{programId}
+            WHERE
+                MDL_CD = TO_NUMBER(#{columnCode})
+            ;
+
+            UPDATE
+                CSGM15
+            SET
+                MDL_NM = ( CASE
+                    WHEN LANG = 'ja' THEN #{nameJa}
+                    WHEN LANG = 'en' THEN #{nameEn}
+                    WHEN LANG = 'zh' THEN #{nameZh}
+                    WHEN LANG = 'zw' THEN #{nameZw}
+                END),
+                USRUPD = #{userId},
+                PRGUPD = #{programId}
+            WHERE
+                MDL_CD = TO_NUMBER(#{columnCode})
+            ;
+        END;
+	</update>
+	
+	<update id="deleteModel">
+        UPDATE 
+            CSGM14
+        SET
+            DELFLG = '9',
+            USRUPD = #{userId},
+            PRGUPD = #{programId}
+        WHERE
+            MDL_CD = TO_NUMBER(#{columnCode})
+	</update>
+
+
+<!--********************************************* work ********************************************-->
+	<select id="getWorkList" resultType="jp.co.muratec.domain.manage.Column.APIResult.ColumnListDomain">
+        SELECT
+            TEXT.WRK_NM AS columnName,
+            MASTER.ODR AS odr,
+            MASTER.DYUPD AS updateDate,
+            CBV_USRINF.USRNM AS updateUser,
+            MASTER.WRK_CD AS columnCode,
+            TEXTJa.WRK_NM AS nameJa,
+            TEXTEn.WRK_NM AS nameEn,
+            TEXTZh.WRK_NM AS nameZh,
+            TEXTZw.WRK_NM AS nameZw
+        FROM
+            CSGM16 MASTER
+            LEFT OUTER JOIN CSGM17 TEXT  
+            ON MASTER.WRK_CD = TEXT.WRK_CD
+            
+            LEFT OUTER JOIN CSGM17 TEXTJa
+            ON MASTER.WRK_CD = TEXTJa.WRK_CD
+            AND TEXTJa.LANG = 'ja'
+            LEFT OUTER JOIN CSGM17 TEXTEn
+            ON MASTER.WRK_CD = TEXTEn.WRK_CD
+            AND TEXTEn.LANG = 'en'
+            LEFT OUTER JOIN CSGM17 TEXTZh
+            ON MASTER.WRK_CD = TEXTZh.WRK_CD
+            AND TEXTZh.LANG = 'zh'
+            LEFT OUTER JOIN CSGM17 TEXTZw
+            ON MASTER.WRK_CD = TEXTZw.WRK_CD
+            AND TEXTZw.LANG = 'zw'
+            
+            LEFT OUTER JOIN CBV_USRINF
+            ON MASTER.USRUPD = CBV_USRINF.USRID
+        WHERE
+            TEXT.LANG = #{lang}
+            AND MASTER.DELFLG = '0'
+        ORDER BY
+            MASTER.ODR ASC
+	</select>
+	
+	<select id="getWorkDetail" resultType="jp.co.muratec.domain.manage.Column.APIResult.ColumnDetailDomain">
+        SELECT
+            TEXTJa.WRK_NM AS nameJa,
+            TEXTEn.WRK_NM AS nameEn,
+            TEXTZh.WRK_NM AS nameZh,
+            TEXTZw.WRK_NM AS nameZw,
+            MASTER.ODR AS odr,
+            MASTER.WRK_CD AS columnCode
+        FROM
+            CSGM16 MASTER
+            LEFT OUTER JOIN CSGM17 TEXTJa
+            ON MASTER.WRK_CD = TEXTJa.WRK_CD
+            AND TEXTJa.LANG = 'ja'
+            LEFT OUTER JOIN CSGM17 TEXTEn
+            ON MASTER.WRK_CD = TEXTEn.WRK_CD
+            AND TEXTEn.LANG = 'en'
+            LEFT OUTER JOIN CSGM17 TEXTZh
+            ON MASTER.WRK_CD = TEXTZh.WRK_CD
+            AND TEXTZh.LANG = 'zh'
+            LEFT OUTER JOIN CSGM17 TEXTZw
+            ON MASTER.WRK_CD = TEXTZw.WRK_CD
+            AND TEXTZw.LANG = 'zw'
+        WHERE
+            MASTER.WRK_CD = #{columnCode}
+	</select>
+
+	<insert id="insertWork">
+        INSERT ALL
+            INTO CSGM16(
+                WRK_CD,
+                ODR,
+                DELFLG,
+                USRSET,
+                USRUPD,
+                PRGUPD
+            )VALUES(
+                CSGM16_SEQNO.nextval,
+                odr,
+                '0',
+                userId,
+                userId,
+                programId
+            )
+
+            INTO CSGM17(
+                WRK_CD,
+                WRK_NM,
+                LANG,
+                USRSET,
+                USRUPD,
+                PRGUPD
+            )VALUES(
+                CSGM16_SEQNO.currval,
+                nameJa,
+                'ja',
+                userId,
+                userId,
+                programId
+            )
+
+            INTO CSGM17(
+                WRK_CD,
+                WRK_NM,
+                LANG,
+                USRSET,
+                USRUPD,
+                PRGUPD
+            )VALUES(
+                CSGM16_SEQNO.currval,
+                nameEn,
+                'en',
+                userId,
+                userId,
+                programId
+            )
+
+            INTO CSGM17(
+                WRK_CD,
+                WRK_NM,
+                LANG,
+                USRSET,
+                USRUPD,
+                PRGUPD
+            )VALUES(
+                CSGM16_SEQNO.currval,
+                nameZh,
+                'zh',
+                userId,
+                userId,
+                programId
+            )
+
+            INTO CSGM17(
+                WRK_CD,
+                WRK_NM,
+                LANG,
+                USRSET,
+                USRUPD,
+                PRGUPD
+            )VALUES(
+                CSGM16_SEQNO.currval,
+                nameZw,
+                'zw',
+                userId,
+                userId,
+                programId
+            )
+        SELECT
+            #{odr} AS odr,
+            #{nameJa} AS nameJa,
+            #{nameEn} AS nameEn,
+            #{nameZh} AS nameZh,
+            #{nameZw} AS nameZw,
+            #{userId} AS userId,
+            #{programId} AS programId
+        FROM DUAL
+	</insert>
+	
+	<update id="updateWork">
+        BEGIN
+            UPDATE
+                CSGM16
+            SET
+                odr = #{odr},
+                USRUPD = #{userId},
+                PRGUPD = #{programId}
+            WHERE
+                WRK_CD = #{columnCode}
+            ;
+
+            UPDATE
+                CSGM17
+            SET
+                WRK_NM = ( CASE
+                    WHEN LANG = 'ja' THEN #{nameJa}
+                    WHEN LANG = 'en' THEN #{nameEn}
+                    WHEN LANG = 'zh' THEN #{nameZh}
+                    WHEN LANG = 'zw' THEN #{nameZw}
+                END),
+                USRUPD = #{userId},
+                PRGUPD = #{programId}
+            WHERE
+                WRK_CD = TO_NUMBER(#{columnCode})
+            ;
+
+        END;
+	</update>
+	
+	<update id="deleteWork">
+        UPDATE 
+            CSGM16
+        SET
+            DELFLG = '9',
+            USRUPD = #{userId},
+            PRGUPD = #{programId}
+        WHERE
+            WRK_CD = #{columnCode}
+	</update>
+
+
+<!--********************************************* parts ********************************************-->
+	<select id="getPartsList" resultType="jp.co.muratec.domain.manage.Column.APIResult.ColumnListDomain">
+        SELECT
+            TEXT.PT_NM AS columnName,
+            MASTER.ODR AS odr,
+            MASTER.DYUPD AS updateDate,
+            CBV_USRINF.USRNM AS updateUser,
+            MASTER.PT_CD AS columnCode,
+            TEXTJa.PT_NM AS nameJa,
+            TEXTEn.PT_NM AS nameEn,
+            TEXTZh.PT_NM AS nameZh,
+            TEXTZw.PT_NM AS nameZw
+        FROM
+            CSGM18 MASTER
+            LEFT OUTER JOIN CSGM19 TEXT       
+            ON MASTER.PT_CD = TEXT.PT_CD
+            
+            LEFT OUTER JOIN CSGM19 TEXTJa
+            ON MASTER.PT_CD = TEXTJa.PT_CD
+            AND TEXTJa.LANG = 'ja'
+            LEFT OUTER JOIN CSGM19 TEXTEn
+            ON MASTER.PT_CD = TEXTEn.PT_CD
+            AND TEXTEn.LANG = 'en'
+            LEFT OUTER JOIN CSGM19 TEXTZh
+            ON MASTER.PT_CD = TEXTZh.PT_CD
+            AND TEXTZh.LANG = 'zh'
+            LEFT OUTER JOIN CSGM19 TEXTZw
+            ON MASTER.PT_CD = TEXTZw.PT_CD
+            AND TEXTZw.LANG = 'zw'
+            
+            LEFT OUTER JOIN CBV_USRINF
+            ON MASTER.USRUPD = CBV_USRINF.USRID
+        WHERE
+            TEXT.LANG = #{lang}
+            AND MASTER.DELFLG = '0'
+        ORDER BY
+            MASTER.ODR ASC
+	</select>
+	
+	<select id="getPartsDetail" resultType="jp.co.muratec.domain.manage.Column.APIResult.ColumnDetailDomain">
+        SELECT
+            TEXTJa.PT_NM AS nameJa,
+            TEXTEn.PT_NM AS nameEn,
+            TEXTZh.PT_NM AS nameZh,
+            TEXTZw.PT_NM AS nameZw,
+            MASTER.ODR AS odr,
+            MASTER.PT_CD AS columnCode
+        FROM
+            CSGM18 MASTER
+            LEFT OUTER JOIN CSGM19 TEXTJa
+            ON MASTER.PT_CD = TEXTJa.PT_CD
+            AND TEXTJa.LANG = 'ja'
+            LEFT OUTER JOIN CSGM19 TEXTEn
+            ON MASTER.PT_CD = TEXTEn.PT_CD
+            AND TEXTEn.LANG = 'en'
+            LEFT OUTER JOIN CSGM19 TEXTZh
+            ON MASTER.PT_CD = TEXTZh.PT_CD
+            AND TEXTZh.LANG = 'zh'
+            LEFT OUTER JOIN CSGM19 TEXTZw
+            ON MASTER.PT_CD = TEXTZw.PT_CD
+            AND TEXTZw.LANG = 'zw'
+        WHERE
+            MASTER.PT_CD = TO_NUMBER(#{columnCode})
+	</select>
+
+	<insert id="insertParts">
+        INSERT ALL
+            INTO CSGM18(
+                PT_CD,
+                ODR,
+                DELFLG,
+                USRSET,
+                USRUPD,
+                PRGUPD
+            )VALUES(
+                CSGM18_SEQNO.nextval,
+                odr,
+                '0',
+                userId,
+                userId,
+                programId
+            )
+
+            INTO CSGM19(
+                PT_CD,
+                PT_NM,
+                LANG,
+                USRSET,
+                USRUPD,
+                PRGUPD
+            )VALUES(
+                CSGM18_SEQNO.currval,
+                nameJa,
+                'ja',
+                userId,
+                userId,
+                programId
+            )
+
+            INTO CSGM19(
+                PT_CD,
+                PT_NM,
+                LANG,
+                USRSET,
+                USRUPD,
+                PRGUPD
+            )VALUES(
+                CSGM18_SEQNO.currval,
+                nameEn,
+                'en',
+                userId,
+                userId,
+                programId
+            )
+
+            INTO CSGM19(
+                PT_CD,
+                PT_NM,
+                LANG,
+                USRSET,
+                USRUPD,
+                PRGUPD
+            )VALUES(
+                CSGM18_SEQNO.currval,
+                nameZh,
+                'zh',
+                userId,
+                userId,
+                programId
+            )
+
+            INTO CSGM19(
+                PT_CD,
+                PT_NM,
+                LANG,
+                USRSET,
+                USRUPD,
+                PRGUPD
+            )VALUES(
+                CSGM18_SEQNO.currval,
+                nameZw,
+                'zw',
+                userId,
+                userId,
+                programId
+            )
+        SELECT
+            #{odr} AS odr,
+            #{nameJa} AS nameJa,
+            #{nameEn} AS nameEn,
+            #{nameZh} AS nameZh,
+            #{nameZw} AS nameZw,
+            #{userId} AS userId,
+            #{programId} AS programId
+        FROM DUAL
+	</insert>
+	
+	<update id="updateParts">
+        BEGIN
+            UPDATE
+                CSGM18
+            SET
+                odr = #{odr},
+                USRUPD = #{userId},
+                PRGUPD = #{programId}
+            WHERE
+                PT_CD = TO_NUMBER(#{columnCode})
+            ;
+
+            UPDATE
+                CSGM19
+            SET
+                PT_NM = ( CASE
+                    WHEN LANG = 'ja' THEN #{nameJa}
+                    WHEN LANG = 'en' THEN #{nameEn}
+                    WHEN LANG = 'zh' THEN #{nameZh}
+                    WHEN LANG = 'zw' THEN #{nameZw}
+                END),
+                USRUPD = #{userId},
+                PRGUPD = #{programId}
+            WHERE
+                PT_CD = TO_NUMBER(#{columnCode})
+            ;
+        END;
+	</update>
+	
+	<update id="deleteParts">
+        UPDATE 
+            CSGM18
+        SET
+            DELFLG = '9',
+            USRUPD = #{userId},
+            PRGUPD = #{programId}
+        WHERE
+            PT_CD = TO_NUMBER(#{columnCode})
+	</update>
+
+	
+</mapper>

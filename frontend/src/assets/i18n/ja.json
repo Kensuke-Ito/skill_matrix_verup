@@ -1,0 +1,737 @@
+{
+	"message>>": "collaboFramework使用領域******************************************",
+	"collaboFramework": {
+		"selectFile": "選択",
+		"dragDrop": "この枠内にドラッグ&ドロップで追加できます",
+		"fileEncoding": "ファイル変換中…",
+		"today": "今日",
+		"close": "閉じる",
+		"changeFrame": "画面切替",
+		"collaboValidator": {
+			"invalid": "入力したデータが不正です",
+			"must": "必須入力です",
+			"maxlength": "{max}桁以上入力できません",
+			"minlength": "{min}桁以上入力してください",
+			"range": "入力範囲を超えています({min}～{max})"
+		},
+		"collaboGrid": {
+			"showingPage": "表示ページ",
+			"pageSize": "表示行数"
+		},
+		"collaboDialogTitle": {
+            "warning": "警告",
+            "confirm": "確認",
+            "notification": "通知",
+            "error": "エラー"
+        },
+		"tilde": "～"
+	},
+	"<<message": "collaboFramework使用領域******************************************",
+	"systemTitle": "新作業ガイドライン",
+	"tabs": {
+		"skillInput": "個人スキル入力",
+		"checkTarget": "目標設定確認",
+		"checkSkillLv": "スキルレベル確認",
+		"manage": "管理用マスタ",
+		"skillSetting" : "来期スキル設定",
+		"exImSkill" : "一括出力/取込"
+	},
+	"template": {
+		"fiscalYearEnded": "{{value}}年3月期",
+		"jobClass": "職階{{value}}"
+	},
+	"word": {
+		"comment": "コメント",
+		"search": "検索",
+		"searchCondition": "検索条件",
+		"list": "一覧",
+		"show": "表示",
+		"complete": "完了",
+		"clear": "クリア",
+		"registration": "登録",
+		"selection": "選択",
+		"yes": "はい",
+		"no": "いいえ",
+		"ok": "OK",
+		"output": "出力",
+		"add": "追加",
+		"update": "更新",
+		"remove": "削除",
+		"filtering": "絞込",
+		"close": "閉じる",
+		"cancel": "キャンセル",
+		"displaySetting": "表示設定",
+		"leftPane": "左画面",
+		"centerPane": "中央画面",
+		"rightPane": "右画面",
+		"target": "対象",
+		"Setting": "Setting",
+		"excelUpload": "Excelアップロード",
+		"excelOutput": "Excel出力",
+		"all": "全て",
+		"approval": "承認",
+		"return": "返却",
+		"save": "保存",
+
+		"manualName":"名称",
+		"manualUrl":"URL"
+	},
+	"label": {
+		"fiscalYear": "期",
+		"userId": "ユーザーID",
+		"userName": "氏名",
+		"departmentName": "部門",
+		"office": "事業所",
+		"location": "拠点/部署",
+		"userType": "区分",
+		"jobClass": "職階",
+		"skillSheetStatus": "ステータス",
+
+		"excelImport":"Excel取込",
+		"canImport":"この枠内にドラッグ＆ドロップで追加できます。",
+		"fileSelection":"ファイル選択",
+		"import":"取込",
+		"cancel":"キャンセル"
+
+	},
+	"languages": {
+		"ja": "日本語",
+		"en": "英語",
+		"zh": "簡体",
+		"zw": "繁体"
+	},
+	"dialogs": {
+		"searchEvaled": {
+			"title": "被評価者検索",
+			"condition": {
+				"department": "部門",
+				"office": "事業所",
+				"busyo": "拠点/部署",
+				"model": "機種",
+				"status": "ステータス",
+				"usrnm": "社員名",
+				"usrid": "ユーザID",
+				"evalUsrid": "評価者社員番号"
+			},
+			"resultgrid": {
+				"busyoName": "拠点",
+				"employeeCode": "ユーザID",
+				"employeeName": "社員名",
+				"evaluatorName": "評価者",
+				"updateDate": "更新日",
+				"statusName": "ステータス",
+				"modelName": "機種",
+				"lcName": "L/C",
+				"className": "分類"
+			},
+			"titleMessage":"「ユーザーID」もしくは「部門、事業所、拠点/部署」を入力して検索してください。"
+		},
+		"manualManage": {
+			"title": "マニュアル",
+			"delete": "マニュアル削除",
+			"header": {
+				"name": "項目",
+				"lang": "言語"
+			},
+			"fileSelect": "ファイル選択",
+			"fileGrid": {
+				"no": "No.",
+				"fileName": "ファイル名",
+				"dyset": "登録日",
+				"manualName":"名称",
+				"manualUrl":"URL"
+			}
+		},
+		"baseManage": {
+			"title": "スキル対象拠点部署設定",
+			"condition": {
+				"department": "部門",
+				"office": "事業所",
+				"busyo": "拠点/部署",
+				"dspswitch": "表示切替"
+			},
+			"mode": {
+				"all": "全て",
+				"selectonly": "選択済のみ",
+				"deselectonly": "未選択のみ"
+			},
+			"resultgrid": {
+				"dspodr": "表示順",
+				"department": "部門",
+				"office": "事業所",
+				"busyo": "拠点/部署"
+			},
+			"button": {
+				"submit": "確定"
+			}
+		},
+		"lc":{
+			"title":"L/C選択",
+			"label":"L/C",
+			"search":"検索",
+			"clear":"クリア",
+			"select":"確定",
+			"close":"閉じる"
+		}
+	},
+	"skillInput": {
+		"skillInput": "個人スキル入力",
+		"userType": {
+			"1": "社員",
+			"2": "協力会社社員"
+		},
+		"btn": {
+			"evalSearch": "被評価者検索",
+			"changeEvalUser": "評価者変更",
+			"apply": "申請"
+		},
+		"word": {
+			"selectPast": "過去参照",
+			"selectEval": "評価者"
+		},
+		"placeholder": {
+			"evalUser": "評価者を選択"
+		},
+		"gridHeader": {
+			"grp": {
+				"LC": "L/C・分類"
+			},
+			"row": {
+				"model": "機種",
+				"work": "作業",
+				"pt": "部位",
+				"skill": "項目",
+				"detail": "詳細",
+				"init": "期初",
+				"target": "目標",
+				"result": "実績",
+				"training": "トレーニング",
+				"manual": "マニュアル",
+				"skillRequired": "必須"
+			}
+		},
+		"gridGroup": {
+			"initLevel": "期初レベル:{{level}}",
+			"nowLevel": "現在レベル:{{level}}",
+			"nextLevel": "次のレベルまで{{workName}}項目はあと{{nextCount}}つ",
+			"skillRequired": "必須項目はあと{{skillRequired}}つ"
+		}
+	},
+
+	"checkTarget": {
+		"searchcond": "検索条件",
+		"condition": {
+			"department": "部門",
+			"office": "事業所",
+			"busyo": "拠点/部署",
+			"evalUsrid": "評価者社員番号",
+			"evalUsrnm": "評価者名",
+			"usrid": "社員番号",
+			"usrnm": "社員名",
+			"LC": "L/C",
+			"cls": "分類",
+			"model": "機種",
+			"isCompleted": {
+				"isCompleted": "今期の目標",
+				"completed": "完了",
+				"uncompleted": "未完了"
+			}
+		},
+		"header": {
+			"grid": "項目管理"
+		},
+		"gridheader": {
+			"employeeNo": "社員番号",
+			"employeeName": "社員名",
+			"evaluatorName": "評価者",
+			"className": "分類",
+			"modelName": "機種",
+			"workName": "作業",
+			"partsName": "部位",
+			"skillName": "項目",
+			"skillDetail": "詳細",
+			"targetAchieved": "今期の目標",
+			"departmentName": "部門",
+			"officeName": "事業所",
+			"busyoNameA": "拠点/部署",
+			"busyoNameB": "拠点/部署2"
+		},
+		"griddata": {
+			"completed": "完了",
+			"uncompleted": "未"
+		}
+	},
+	"checkSkillLv": {
+		"outputAll": "出力(全データ)",
+		"header": {
+			"grid": "項目管理"
+		},
+		"searchcond": "検索条件",
+		"condition": {
+			"department": "部門",
+			"office": "事業所",
+			"busyo": "拠点/部署",
+			"usrid": "社員番号",
+			"usrnm": "社員名",
+			"cls": "分類",
+			"model": "機種",
+			"level": "レベル",
+            "lcEquipment":"機種：L/C"
+		},
+		"gridheader": {
+			"employeeNo": "社員番号",
+			"employeeName": "社員名",
+			"LC": "L/C",
+			"className": "分類",
+			"modelName": "機種",
+			"level": "レベル",
+			"departmentName": "部門",
+			"officeName": "事業所",
+			"busyoNameA": "拠点/部署",
+			"busyoNameB": "拠点/部署2"
+		}
+	},
+	"manage": {
+		"excel":{
+			"importExcel" : "Excelアップロード",
+			"exportExcel": "Excel出力"
+		},
+		"tabs": {
+			"skillRegister": "スキル登録",
+			"lvManage": "レベル管理",
+			"evaluator": "評価者マスタ",
+			"employee": "社員マスタ",
+			"partner": "社員マスタ(協力会社)",
+			"location": "拠点/部署マスタ",
+			"column": "カラムマスタ"
+		},
+		"skillRegister": {
+			"skillRegister": "スキル登録",
+			"header": {
+				"searchquery": "検索条件",
+				"searchresult": "項目管理",
+				"detail": "項目編集"
+			},
+			"condition": {
+				"lc": "L/C",
+				"cls": "分類",
+				"model": "機種",
+				"work": "作業",
+				"parts": "部位",
+				"skillRequired": "必須"
+			},
+			"createNextYear": "来期スキル作成",
+			"resultgrid": {
+				"lcName": "L/C",
+				"clsName": "分類",
+				"modelName": "機種",
+				"workName": "作業",
+				"partsName": "部位",
+				"skillName": "項目",
+				"skillDetail": "詳細",
+				"odr": "表示順",
+				"enableDate": "スキル反映日",
+				"manual": "マニュアル",
+				"flg": "フラグ",
+				"skillRequired": "必須"
+			},
+			"detail": {
+				"lc": "L/C",
+				"cls": "分類",
+				"model": "機種",
+				"work": "作業",
+				"parts": "部位",
+				"skillName": "項目",
+				"skillDetail": "詳細",
+				"odr": "表示順",
+				"dayEnable": "スキル反映日",
+				"manual": "マニュアル",
+				"flg": "フラグ",
+				"required": "必須"
+			}
+		},
+		"lvManage": {
+			"header": {
+				"searchquery": "検索条件",
+				"searchresult": "項目管理",
+				"detail": "項目編集"				
+			},
+			"condition": {
+				"model": "機種",
+				"work": "作業"
+			},
+			"resultgrid": {
+				"modelName": "機種",
+				"modelCode": "機種コード",
+				"workName": "作業",
+				"workCode": "作業コード",
+				"level": "レベル",
+				"levelCode": "レベルコード",
+				"requireCount": "項目の達成数",
+				"dyupd": "更新日",
+				"usrupd": "更新者"
+			},
+			"detail": {
+				"model": "機種",
+				"work": "作業",
+				"lv": "レベル",
+				"requireCount": "項目の達成数"
+			}
+		},
+		"mstEval": {
+			"header": {
+				"searchquery": "検索条件",
+				"searchresult": "項目",
+				"detail": "項目編集"
+			},
+			"condition": {
+				"evalUsrid": "評価者名",
+				"department": "部門",
+				"office": "事業所",
+				"busyo": "拠点/部署"
+			},
+			"resultgrid": {
+				"busyoNm": "拠点/部署",
+				"odr": "表示順",
+				"evalCd": "社員番号",
+				"evalNm": "社員名",
+				"dyupd": "更新日",
+				"usrupd": "更新者"
+			},
+			"detail": {
+				"busyo": "拠点/部署",
+				"odr": "表示順",
+				"evalCd": "社員番号"
+			}
+		},
+		"mstEmp": {
+			"header": {
+				"searchquery": "検索条件",
+				"searchresult": "項目",
+				"detail": "項目編集"
+			},
+			"condition": {
+				"usrnm": "社員名",
+				"usrid": "社員番号",
+				"department": "部門",
+				"office": "事業所",
+				"busyo": "拠点/部署"
+			},
+			"resultgrid": {
+				"dpmName": "部門",
+				"busyoName1": "拠点/部署",
+				"busyoName2": "拠点/部署2",
+				"usrid": "社員番号",
+				"usrnm": "社員名",
+				"mail": "メールアドレス",
+				"dyupd": "更新日",
+				"usrupd": "更新者"
+			},
+			"detail": {
+				"busyo1": "拠点/部署",
+				"busyo2": "拠点/部署2",
+				"usrid": "社員番号"
+			}
+		},
+		"mstPartner": {
+			"header": {
+				"searchquery": "検索条件",
+				"searchresult": "項目",
+				"detail": "項目編集"
+			},
+			"condition": {
+				"usrnm": "社員名",
+				"usrid": "社員番号",
+				"busyo": "拠点/部署"
+			},
+			"resultgrid": {
+				"busyoName1": "拠点/部署",
+				"busyoName2": "拠点/部署2",
+				"usrid": "社員番号",
+				"usrnm": "社員名",
+				"dyupd": "更新日",
+				"usrupd": "更新者"
+			},
+			"detail": {
+				"busyo1": "拠点/部署",
+				"busyo2": "拠点/部署2",
+				"usrnm": "社員名"
+			}
+		},
+		"mstLocation": {
+			"header": {
+				"searchquery": "検索条件",
+				"searchresult": "項目",
+				"detail": "項目編集"
+			},
+			"condition": {
+				"department": "部門",
+				"office": "事業所",
+				"busyo": "拠点/部署"
+			},
+			"resultgrid": {
+				"departmentName": "部門",
+				"officeName": "事業所",
+				"busyoName": "拠点/部署",
+				"dyupd": "更新日",
+				"usrupd": "更新者",
+				"odr": "表示順"
+			},
+			"detail": {
+				"department": "部門",
+				"office": "事業所",
+				"odr": "表示順",
+				"busyoName": "拠点/部署"
+			}
+		},
+		"mstColumn": {
+			"header": {
+				"searchquery": "検索条件",
+				"searchresult": "項目",
+				"detail": "項目\n編集"
+			},
+			"condition": {
+				"column": "カラム",
+				"item": {
+					"department": "部門",
+					"lc": "L/C",
+					"class": "分類",
+					"model": "機種",
+					"work": "作業",
+					"parts": "部位"
+				}
+			},
+			"resultgrid": {
+				"colName": "項目名",
+				"dyupd": "更新日",
+				"usrupd": "更新者",
+				"odr": "表示順"
+			},
+			"detail": {
+				"odr": "表示順",
+				"columnName": "項目"
+			}
+		},
+
+		"exceluse":{
+			"title":{
+				"title":"EXCEL取込結果"
+			},
+			"label":{
+				"errorLine": "エラー行目：",
+				"errorContents": "エラー内容 : ",
+				"errorColumn": "エラー列:",
+				"importResult":"物件取込が完了しました",
+				"number":"物件数",
+				"no": "No.",
+				"btnOk":"OK",
+				"errorImport":"物件取込でエラーが発生しました。",
+				"countSuccess":"成功",
+				"countError":"エラー",
+				"detailErrorr":"エラー内容",
+				"item":"項目"
+			},	
+			"message":{
+				"E01": "{0}がNULLでデータを更新できません。",
+				"E02": "{0}入力がありません。",
+				"E03": "{0}が存在しません。",
+				"E04": "{0}が整数ではありません。",
+				"E05": "{0}は1～99まで入力して下さい。",
+				"E06": "{0}は1～999まで入力して下さい。",
+				"E07": "{0}は1～9999まで入力して下さい。",
+				"E08": "項目の達成数が必須スキル数より少ないです。"	,
+				"E09": "入力された社員番号は既に登録されています",
+				"E10": "入力された{0}は既に削除されています。"	
+			}
+		}
+	},
+	"exportAndImportSetSkill":{
+		"allmodel": "全機種✔",
+		"clearall": "✔クリア",
+		"export":"出力",
+		"import":"取込",
+		"model" :"機種"
+
+	},
+	
+	"skillSetting": {
+		"department": "部門",
+		"office": "事業所",
+		"busyo": "拠点/部署",
+		"search": "検索",
+		"clear": "クリア",
+		"grid": "項目管理",
+		"edit": "編集",
+		"save": "登録",
+		"officeName":"拠点名",
+		"manual":"手動",
+		"automatic":"自動",
+		"exeDate":"更新日",
+		"ntskillUpdate":"来期スキル手動更新",
+		"update": "更新",
+		"K01": "日付の入力した値が日付ではない。",
+		"K02": "自動がON,かつ、日付の入力がない。",
+		"curPer":"現在の期"
+
+	},
+	"exportExcel": {
+		"skillRegister":{
+			"skillcode"	: "スキルコード",
+			"lcName": "L/C",
+			"className": "分類",
+			"modelName": "機種",
+			"workName": "作業",
+			"partsName": "部位",
+			"odr": "表示順",
+			"dayEnable": "スキル反映日",
+			"skillRequired": "必須",
+			"nameJA" : "Name_JA",
+			"detail_JA" : "Detail_JA",
+			"nameEN" : "Name_EN",
+			"detail_EN" : "Detail_EN",
+			"nameZH" : "Name_ZH",
+			"detail_ZH" : "Detail_ZH",
+			"nameZW" : "Name_ZW",
+			"detail_ZW" : "Detail_ZW",
+			"actionFlg": "ActionFlag",
+
+			"manual" : "マニュアル",
+			"manualNumber" : "マニュアル番号",
+			"manualName" : "名称",
+			"url" : "URL",
+			"lang" : "Lang",
+
+			"flag" : "フラグ",
+			"id" : "Id",
+			"busyo": "拠点/部署"
+			
+		},
+		"lvManage":{
+			"levelnumber": "レベル番号",
+			"model":"機種",
+			"work":"作業",
+			"level":"レベル",
+			"numberofachivementofitems":"項目の達成数",
+			"actionFlg": "ActionFlag"
+		},
+		"mstEval":{
+			"evaluatormanagementnumber": "評価者管理番号",
+			"evaluatoremployeenumber" : "評価者社員番号",
+			"employeename": "社員名",
+			"busyo": "拠点/部署",
+			"odr": "表示順",
+			"actionFlg": "ActionFlag"
+		},
+		"mstEmp":{
+			"employeemanagementnumber": "社員管理番号",
+			"department": "部門",
+			"busyo": "拠点/部署",
+			"busyo2": "拠点/部署2",
+			"employeenumber": "社員番号",
+			"employeename": "社員名",
+			"emailadress": "メールアドレス",
+			"actionFlg": "ActionFlag"
+		},
+		"mstPartner":{
+			"busyo": "拠点/部署",
+			"busyo2": "拠点/部署2",
+			"employeenumber": "社員番号",
+			"employeename": "社員名",
+			"actionFlg": "ActionFlag"
+		},
+		"mstLocation":{
+			"busyoNo": "拠点/部署NO",
+			"odr": "表示順",
+			"department": "部門",
+			"office" : "事業所",
+			"nameJA" : "NameJA",
+			"nameEN" : "NameEN",
+			"nameZH" : "NameZH",
+			"nameZW" : "NameZW",
+			"actionFlg": "ActionFlag"
+		},
+		"mstColumn":{
+			"columnmaster" : "カラムマスタ",
+			"mastercode" : "マスタコード",
+			"itemname": "項目名",
+			"odr": "表示順",
+			"nameJA" : "NameJA",
+			"nameEN" : "NameEN",
+			"nameZH" : "NameZH",
+			"nameZW" : "NameZW",
+			"actionFlg": "ActionFlag"
+		},
+		"skillInput": {
+			"employeeNumber": "社員番号",
+			"division": "事業部",
+			"outputdate" :"出力日",
+			"employeeName": "社員名",
+			"busyo" : "拠点/部署",
+			"department" : "部門",
+			"busyo2": "拠点/部署2",
+			"comment" :"0：空欄　１：✔有",
+			"lc": "L/C",
+			"className": "分類",
+			"modelName": "機種",
+			"level": "レベル",
+			"beginOfTheTerm": "期初",
+			"current" : "現在",
+			"work":"作業",
+			"partsName": "部位",
+			"item" :"項目",
+			"detail" : "詳細",
+			"mandatory": "必須",
+			"status" : "期初",
+			"target" : "目標",
+			"achievement":"実績",
+			"training" : "トレーニング",
+			"manual" :"マニュアル",
+			"skillCode" : "スキルコード"
+		}
+
+	},
+
+	"message": {
+		"I001": "登録しました。",
+		"I002": "更新しました。",
+		"I003": "削除しました。",
+		"I004": "{{currentYear}}年度期の個人スキル入力データを作成しました。",
+		"I005": "下書きとして登録しました。",
+		"I006": "登録が完了しました。",
+		"I007": "該当データがありません。",
+		"Q001": "{{currentYear}}年度期の個人スキル入力を終了し、<br />{{nentYear}}年度期の個人スキル入力データを作成しますか？",
+		"Q002": "個人スキル入力データの編集内容が破棄されますがよろしいでしょうか？",
+		"Q003": "このファイルを削除しますか？",
+		"K001": "日付が正しくありません。",
+		"K002": "日付を入力してください。",
+		"K003": "対象社員が被評価者として登録されていません。<br />評価者として登録するには社員マスタへの登録が必要です。",
+		"K004": "入力された社員番号に該当する社員が存在しません。",
+		"K005": "作業ガイドラインの対象者ではありません。",
+		"K006": "ファイルが正しくありません。",
+		"K007": "ファイルフォーマットが最新ではありません。<br />Excel出力から入手した最新フォーマットに入力後、再度アップロードを行ってください。",
+		"E001": "登録に失敗しました。システム管理者に問い合わせてください。",
+		"E002": "更新に失敗しました。システム管理者に問い合わせてください。",
+		"E003": "削除に失敗しました。システム管理者に問い合わせてください。",
+		"E004": "サーバーに異常が発生しました。<br />システム管理者に問い合わせてください。",
+		"E005": "サーバとの通信中にタイムアウトが発生しました。<br />検索結果が多すぎるため、検索条件を設定してください。",
+		"E006": "Excelファイルを選択してください。",
+		"K010": "社員を選択してください。",
+		"K011":"期を選択してください。",
+		"K012": "スキル取込が完了しました。"
+	},
+	"error": {
+		"error": "エラー",
+		"angularError": "エラーが発生しました。システム管理者に問い合わせてください。",
+		"telegramTimeout": "サーバとの通信中にタイムアウトが発生しました。",
+		"systemError": "サーバで異常が発生しました。",
+		"telegramFormatError": "通信電文に異常が発生しました。",
+		"databaseError": "データベースで異常が発生しました。",
+		"notConnect": "サーバと通信ができません。",
+		"authorityError": "権限がありません。",
+		"uploadFiles": "ファイルのアップロードに失敗しました。",
+		"notExistFile": "ファイルが存在しません。",
+		"readFiles": "ファイルの読み込みに失敗しました。",
+		"uniqueConstraintError": "既に登録されています。",
+		"optimisticLockError": "他のユーザによって変更されました。処理は無効です。"
+	}
+}

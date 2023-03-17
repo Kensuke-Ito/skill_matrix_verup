@@ -1,0 +1,64 @@
+
+:host >>> .widgetCustom > .modal > .modal-dialog {
+	width: 100%;
+	min-width: 250px;
+}
+
+:host >>> .widgetCustom > .modal > .modal-dialog > .modal-content > .modal-header {
+	display: none;
+}
+
+:host >>> .widgetCustom > .modal > .modal-dialog > .modal-content > .modal-footer {
+	display: none;
+}
+
+:host >>> .widgetCustom > .modal > .modal-dialog > .modal-content {
+	height: 100%;
+	background-color: rgba(0,0,0,0.2);
+	color: rgb(255, 255, 255);
+	box-shadow:none;
+}
+
+.content{
+	height: 100%;
+	display: table;
+	width: 100%;
+}
+
+.modal-body {
+	text-align: center;
+	vertical-align: middle;
+	display: table-cell;	
+}
+
+.title-border {
+	display: flex;
+	align-items: center;
+}
+.title-border:before,
+.title-border:after {
+	border-top: 1px solid;
+	content: "";
+	flex-grow: 1;
+}
+.title-border:before {
+	margin-right: 1rem;
+}
+.title-border:after {
+	margin-left: 1rem;
+}
+
+.button {
+	display: inline-block;
+	padding: .5em 4em;
+	border: 2px solid #fff;
+	color: #fff;
+	text-align: center;
+	text-decoration: none;
+	outline: none;
+	transition: all .3s;
+	background-color: rgba(0,0,0,0.2);
+  }
+  .button:hover {
+	box-shadow: 0 0 45px rgba(255,255,255,.6);
+  }

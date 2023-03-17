@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<!-- エクスポート処理時に使用するデータを取得 -->
+<mapper namespace="jp.co.muratec.mapper.skillEdit.SkillEditIOMapper">
+    <!-- LC~機種のラベル -->
+    <select id="getModelInfo" resultType="jp.co.muratec.domain.skillEdit.IO.ModelInfoDomain">
+        SELECT 
+            LCNM, CLSNM, MDLNM
+        FROM (
+                SELECT 
+                    LC_NM AS LCNM 
+                FROM 
+                    CSGM11 
+                WHERE 
+                    LC_CD = #{LCCD} 
+                    AND LANG = #{lang}
+        ) m11
+        CROSS JOIN (
+                SELECT 
+                    CLS_NM AS CLSNM 
+                FROM 
+                    CSGM13 
+                WHERE 
+                    CLS_CD = #{CLSCD} 
+                    AND LANG = #{lang}
+        ) m13
+        CROSS JOIN (
+            SELECT 
+                MDL_NM AS MDLNM 
+            FROM 
+                CSGM15 
+            WHERE 
+                MDL_CD = #{MDLCD} 
+                AND LANG = #{lang}
+        ) m15
+    </select>
+
+
+    <!-- ユーザ情報 -->
+    <select id="getUserInfo" resultType="jp.co.muratec.domain.skillEdit.IO.UserInfoDomain">
+        SELECT 
+            USRNM,
+            m07a.BUSYOMEI AS BUSYONM,
+            m07b.BUSYOMEI AS BUSYONM2,
+            vj.JIGYOSYONM AS OFFICENM,
+            m09.DPM_NM AS DPMNM
+        FROM (
+            SELECT 
+                m04.SYAIN, ui.USRNM, m04.BUSYONO, m04.BUSYONO2
+            FROM
+                CSGM04 m04
+                INNER JOIN CBV_USRINF ui
+                ON ui.USRID = 'C' || m04.SYAIN
+            UNION ALL
+            SELECT 
+                SYAIN, NMSYA, BUSYONO, BUSYONO2
+            FROM
+                CSGM05
+        ) users
+        LEFT OUTER JOIN CSGM06 m06a
+        ON m06a.BUSYONO = users.BUSYONO
+        LEFT OUTER JOIN CSGM07 m07a
+        ON m07a.BUSYONO = m06a.BUSYONO
+        AND m07a.LANG = #{lang}
+        LEFT OUTER JOIN CSGM06 m06b
+        ON m06b.BUSYONO = users.BUSYONO2
+        LEFT OUTER JOIN CSGM07 m07b
+        ON m07b.BUSYONO = m06b.BUSYONO
+        AND m07b.LANG = #{lang}
+
+        LEFT OUTER JOIN CSGV_JIGYOSYO vj
+        ON vj.JIGYOSYONO = m06a.JIGYOSYONO
+        AND vj.LANG = #{lang}
+
+        LEFT OUTER JOIN CSGM08 m08
+        ON m08.DPM_CD = m06a.BUMON
+        LEFT OUTER JOIN CSGM09 m09
+        ON m09.DPM_CD = m08.DPM_CD
+        AND m09.LANG = #{lang}
+
+        WHERE SYAIN = #{targetUserId}
+    </select>
+
+</mapper>

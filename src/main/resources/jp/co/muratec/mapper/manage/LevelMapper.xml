@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+    
+<!-- レベル管理 -->
+<mapper namespace="jp.co.muratec.mapper.manage.LevelMapper">
+
+	<select id="getLevelList" resultType="jp.co.muratec.domain.manage.Level.APIResult.LevelListDomain">
+        SELECT
+            CSGM15Q.MDL_NM AS modelName,
+            CSGM17Q.WRK_NM AS workName,
+            CSGM22.LV AS levelValue,
+            CSGM22.REQNUM AS requestNumber,
+            CSGM22.DYUPD AS updateDay,
+            CBV_USRINF.USRNM AS updateUserName,
+            CSGM22.MDL_CD AS modelCode,
+            CSGM22.WRK_CD AS workCode,
+            CSGM22.LV_SEQNO AS levelSeqNo
+        FROM
+            CSGM22
+            LEFT OUTER JOIN CSGM14
+            ON CSGM22.MDL_CD = CSGM14.MDL_CD
+            LEFT OUTER JOIN (
+                SELECT
+                    *
+                FROM
+                    CSGM15
+                WHERE
+                    LANG = #{lang}
+            )CSGM15Q
+            ON CSGM22.MDL_CD = CSGM15Q.MDL_CD
+            LEFT OUTER JOIN CSGM16
+            ON CSGM22.WRK_CD = CSGM16.WRK_CD
+            LEFT OUTER JOIN (
+                SELECT
+                    *
+                FROM
+                    CSGM17
+                WHERE
+                    LANG = #{lang}
+            )CSGM17Q
+            ON CSGM22.WRK_CD = CSGM17Q.WRK_CD
+            LEFT OUTER JOIN CBV_USRINF
+            ON CSGM22.USRUPD = CBV_USRINF.USRID
+        WHERE
+            CSGM22.DELFLG = '0'
+            <if test="modelCode != null">
+            	AND CSGM22.MDL_CD = TO_NUMBER(#{modelCode})
+            </if>
+            <if test="workCode != null">
+            	AND CSGM22.WRK_CD = TO_NUMBER(#{workCode})
+            </if>
+        ORDER BY
+            CSGM14.ODR ASC,
+            CSGM16.ODR ASC,
+            CSGM22.LV ASC
+	</select>
+	
+	<insert id="insertLevel">
+        INSERT INTO CSGM22(
+        	LV_SEQNO,
+            MDL_CD,
+            LV,
+            WRK_CD,
+            REQNUM,
+            DELFLG,
+            USRSET,
+            USRUPD,
+            PRGUPD
+        )VALUES(
+        	CSGM22_SEQNO.nextval,
+            #{modelCode},
+            #{levelValue},
+            #{workCode},
+            #{requestNumber},
+            '0',
+            #{userId},
+            #{userId},
+            #{programId}
+        )
+	</insert>
+	
+	<update id="updateLevel">
+        UPDATE 
+            CSGM22
+        SET
+            MDL_CD = #{modelCode},
+            LV = #{levelValue},
+            WRK_CD = #{workCode},
+            REQNUM = #{requestNumber},
+            USRUPD = #{UserId},
+            PRGUPD = #{programId}
+        WHERE
+            LV_SEQNO = #{levelSeqNo}
+
+	</update>
+	
+	<select id="checkRequired" resultType="long">
+       SELECT
+    		COUNT(MDL_CD) 
+	   FROM
+    	 	CSGM20 
+	   WHERE
+    		MDL_CD = #{modelCode}
+    	AND WRK_CD = #{workCode}
+    	AND DELFLG = '0'
+    	AND REQUIRED = 1
+	</select>
+	
+	<update id="deleteLevel">
+        UPDATE 
+            CSGM22
+        SET
+            DELFLG = '9',
+            USRUPD = #{userId},
+            PRGUPD = #{programId}
+        WHERE
+            LV_SEQNO = #{levelSeqNo}
+
+	</update>
+	
+</mapper>

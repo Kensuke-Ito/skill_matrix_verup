@@ -1,0 +1,114 @@
+<dialog #dialog class="widgetCustom">
+	<div dialogTitle>
+		{{ "dialogs.baseManage.title" | translate }}
+	</div>
+	<div content class="content h-100 w-100">
+		<div class="flex-container w-100">
+			<div class="w-100 d-flex flex-row mt-3">
+				<div class="w-50 d-flex flex-row">
+					<div class="condlabel">
+						{{
+							"dialogs.baseManage.condition.department"
+								| translate
+						}}:
+					</div>
+					<div class="condobj">
+						<cfw-select
+							[addNoValue]="true"
+							[option-data]="departmentMst"
+							[option-value]="'id'"
+							[option-text]="'name'"
+							[name]="'departmentPullDown'"
+							[(ngModel)]="condition.department"
+							(onChangeSelect)="changeLinkedCond()"
+						>
+						</cfw-select>
+					</div>
+				</div>
+				<div class="w-50 d-flex flex-row">
+					<div class="condlabel">
+						{{ "dialogs.baseManage.condition.office" | translate }}:
+					</div>
+					<div class="condobj">
+						<cfw-select
+							[addNoValue]="true"
+							[option-data]="officeMst"
+							[option-value]="'id'"
+							[option-text]="'name'"
+							[name]="'officePullDown'"
+							[(ngModel)]="condition.office"
+							(onChangeSelect)="changeLinkedCond()"
+						>
+						</cfw-select>
+					</div>
+				</div>
+			</div>
+			<div class="w-100 d-flex flex-row mt-3">
+				<div class="w-50 d-flex flex-row">
+					<div class="condlabel">
+						{{ "dialogs.baseManage.condition.busyo" | translate }}:
+					</div>
+					<div class="condobj">
+						<cfw-select
+							[addNoValue]="true"
+							[option-data]="busyoMst"
+							[option-value]="'id'"
+							[option-text]="'name'"
+							[name]="'busyoPullDown'"
+							[(ngModel)]="condition.busyo"
+						>
+						</cfw-select>
+					</div>
+				</div>
+				<div class="w-50 d-flex flex-row">
+					<div class="condlabel">
+						{{
+							"dialogs.baseManage.condition.dspswitch"
+								| translate
+						}}:
+					</div>
+					<div class="condobj">
+						<cfw-select
+							[addNoValue]="false"
+							[option-data]="modeMst"
+							[option-value]="'id'"
+							[option-text]="'name'"
+							[(ngModel)]="condition.mode"
+						>
+						</cfw-select>
+					</div>
+				</div>
+			</div>
+			<div class="w-100 my-3">
+				<button
+					class="btn btn-default fs-default ml-4"
+					(click)="onSearch()"
+				>
+					{{ "word.search" | translate }}
+				</button>
+				<button
+					class="btn btn-default fs-default ml-4"
+					(click)="onClear()"
+				>
+					{{ "word.clear" | translate }}
+				</button>
+			</div>
+			<cfw-grid
+				#resultGrid
+				class="grid-zone"
+				[columnDefs]="columnDefs"
+				[useHeader]="false"
+				[suppressRowClickSelection]="true"
+				[isMulti]="true"
+			></cfw-grid>
+		</div>
+	</div>
+	<div footer>
+		<button class="btn btn-default fs-default" (click)="onConfirm()">
+			{{ "dialogs.baseManage.button.submit" | translate }}
+		</button>
+		<button class="btn btn-default fs-default" (click)="onClose()">
+			{{ "word.close" | translate }}
+		</button>
+	</div>
+</dialog>

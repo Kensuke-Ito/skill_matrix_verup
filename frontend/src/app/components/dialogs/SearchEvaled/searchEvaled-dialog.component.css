@@ -1,0 +1,59 @@
+:host >>> .modal-content{
+    height:600px !important;
+}
+.mt-2 {
+	margin-top: 2rem;
+}
+.mt-10 {
+	margin-top: 10rem;
+}
+
+.gridzone {
+	width: 95%;
+	margin: auto;
+	height: 350px;
+}
+.us-search-z {
+	height: 80px;
+	width: calc(100% - 20px);
+	margin: 0 auto;
+	overflow-y: auto;
+}
+.content {
+	width: 100%;
+	height: 100%;
+}
+.us-searchbtn-z {
+	height: 30px;
+	width: calc(100% - 50px);
+	margin: 0 auto;
+}
+.c-red {
+	color: red;
+}
+.center {
+	margin: 0 auto;
+  }
+
+/* ダイアログ幅 */
+:host >>> .modal > .modal-dialog {
+	width:850px;
+} 
+
+
+  
+/* 検索欄項目(box)横幅  */
+/* 検索条件欄を横に二つ並べる場合 */
+.paramdual{
+    width:43%;
+    margin:0 auto;
+}
+.condlabel{
+    padding-top: 2px;
+    width:35%;
+
+	text-align:left;
+}
+.condobj{
+    width:70%;
+}

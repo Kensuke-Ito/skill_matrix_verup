@@ -1,0 +1,749 @@
+import { Component, OnInit, Input, ViewChild, Output, EventEmitter, HostListener } from "@angular/core";
+import { ExcelClientService } from "@app/components/exportExcelJS/excelClient/excelClient";
+import { SkillInputTemplate } from "@app/components/exportExcelJS/excelTemplate/skill-input-template";
+import { checkSkillLvGridData } from "@app/data/check-skillLv/check-skillLv-grid-data.model";
+import { exportDataContion } from "@app/data/exportAndImportSetSkill/exportDataCondition";
+import { Globals } from "@app/globals";
+import { exportAndImportSetSkillService } from "@app/services/exportAndImportSetSkill.service";
+import { LoadingManageService } from "@app/services/loading-manage.service";
+import { DialogService, MessageService } from "@cfw/service";
+import { CollaboGridComponent, DialogCore } from "@cfw/ui";
+import { TranslateService } from "@ngx-translate/core";
+import * as moment from "moment";
+import { Subject } from "rxjs";
+import * as JSZip from 'jszip';
+import * as FileSaver from 'file-saver';
+import { CommonCheckbox } from "../../nextTermSkillSetting/commonCheckbox";
+import { CheckboxRender } from "./CheckboxRender";
+import * as Excel from "exceljs";
+import { dataImport } from "@app/data/exportAndImportSetSkill/dataImport";
+import { dataDetailImport } from "@app/data/exportAndImportSetSkill/dataDetailImport";
+import { DomSanitizer } from "@angular/platform-browser";
+import { mdlObj } from "@app/data/exportAndImportSetSkill/modelObj";
+import { exportData } from "@app/data/exportAndImportSetSkill/exportData";
+
+@Component({
+	selector: "exportAndImportSetSkill-grid",
+	templateUrl: "./exportAndImportSetSkill-grid.component.html",
+	styleUrls: ["./exportAndImportSetSkill-grid.component.css"]
+})
+export class exportAndImportSetSkillGridComponent extends DialogCore implements OnInit {
+	@ViewChild("ResultGrid") resultGrid: CollaboGridComponent;
+	@Input("notifyGrid") notifyGrid;
+	@Input("busyo") busyo;
+	// @Input() set notifyGrid(gd: checkSkillLvGridData[]) {
+	// 	this.gridData = gd;
+	// 	this.resultGrid.setData(gd);
+
+	// 	//グリッド内見切れ回避
+	// 	if (!!this.resultGrid.gridApi) {
+	// 		this.resultGrid.gridApi.sizeColumnsToFit();
+	// 	}
+	// }
+	dataImport: dataImport[] = [];
+	modelcdList;
+	notifyGridCLone;
+	searchDataExport: exportDataContion[] = [];
+	arrColumnHeaders;
+	cbKeys = [];
+	dataExport;
+	isDisabled = true;
+	arrWb = [];
+	modelListIsChecked;
+
+	countFile = 0;
+	fileName: string;
+	fileNameZip: string;
+	fileSize: string;
+	fileExt: string;
+	fileUpload: File = null;
+
+	arrayFile = [];
+	listFileNameError = [];
+	listFileNameSuccess = [];
+	frameworkComponents = {
+		commonCheckbox: CheckboxRender
+	};
+	columnDefs = [];
+	$chance: Subject<any> = new Subject<any>();
+	year = (new Date()).getFullYear();
+	constructor(
+		private translateService: TranslateService,
+		private global: Globals,
+		private service: exportAndImportSetSkillService,
+		private loadingService: LoadingManageService,
+		private messageService: MessageService,
+		private excelClientService: ExcelClientService,
+		private dialogService: DialogService,
+		private _sanitizer: DomSanitizer
+
+	) { 
+		super();
+	}
+
+	ngOnInit() {
+		this.$chance.subscribe(field => {
+			let dataLength = this.notifyGrid.emplInfos.length;
+			let change = false;
+			for(let i = 0; i < this.cbKeys.length; i++){
+				let a = this.notifyGrid.emplInfos.filter(x => { return x[this.cbKeys[i]] == true });
+				let headerEl : any = document.querySelector('#'+this.cbKeys[i]);
+				if(headerEl) headerEl.checked = (a.length == dataLength)
+			}
+		})
+
+		this.translateService.onLangChange.subscribe(lang=>{
+			this.global.viewResult = false;
+		})
+	}
+
+	ngOnChanges() {
+		if (this.notifyGrid) {
+			this.processData();
+			if(this.notifyGrid.mterm && this.notifyGrid.mterm.year){
+				this.year = this.notifyGrid.mterm.year
+			}
+		}
+		if (this.global.viewResult == false) {
+			this.resultGrid.setData([]);
+		}
+	}
+	
+	processData() {
+		let dataCol = { syaincb: false };
+		this.cbKeys = [];
+		let coldef: any = [
+			{
+				headerName: this.translateService.instant("checkSkillLv.gridheader.employeeName"),
+				field: "nmsya",
+				tooltipField: "nmsya",
+				cellStyle: { 'text-align': 'left' },
+				cellRenderer: 'commonCheckbox',
+				cellRendererParams: { checkrow: true, colTakeEffect: this.cbKeys, field: "syaincb", sub: this.$chance },
+				width: 150,
+
+			}
+		];
+		for (let i = 0; i < this.notifyGrid.mdls.length; i++) {
+			let col = {
+				headerComponentParams: {
+					template:
+						`<div style="display:flex">
+							<input class="cbheader" type= "checkbox" style="margin:0" id="${"cbmodel" + i}">
+							<span  style="margin-left:5px">${this.translateService.instant("exportAndImportSetSkill.model")}</span>
+						</div>`
+
+				},
+				field: "model" + i,
+				width: 120,
+				cellRenderer: 'commonCheckbox',
+				cellRendererParams: { field: "cbmodel" + i, dataLength: this.notifyGrid.emplInfos.length, sub: this.$chance, colTakeEffect: this.cbKeys, fieldNmsya: "syaincb" } // key header
+			}
+
+			dataCol["model" + i] = this.notifyGrid.mdls[i].mdlnm;
+			dataCol["cbmodel" + i] = false;
+			this.cbKeys.push("cbmodel" + i);
+			coldef.push(col);
+		}
+		for (let j = 0; j < this.notifyGrid.emplInfos.length; j++) {
+			this.notifyGrid.emplInfos[j] = { ...this.notifyGrid.emplInfos[j], ...dataCol }
+		}
+		this.columnDefs = coldef;
+		this.notifyGridCLone = JSON.parse(JSON.stringify(this.notifyGrid));
+		this.resultGrid.setData(this.notifyGrid.emplInfos);
+	}
+
+	setColdef(coldef){
+		this.columnDefs = coldef;
+	}
+
+	handleDataExport() {
+		let isCheckSyain = this.checkCheckedSyain();
+		if (!isCheckSyain) {
+			this.messageService
+				.open(
+					this.translateService.instant(
+						"error.error"
+					),
+					this.translateService.instant(
+						"message.K010"
+					),
+					0,
+					4
+				)
+			return false;
+		}
+		else {
+			for (let i = 0; i < this.notifyGrid.emplInfos.length; i++) {
+				if (!this.notifyGrid.emplInfos[i].syaincb) {
+					continue;
+				}
+				else {
+					let arr = [];
+					let mdlList: mdlObj[] = [];
+					let item :exportDataContion = new exportDataContion;
+					item.syain = this.notifyGrid.emplInfos[i].syain;
+					for (let k = 0; k < this.cbKeys.length; k++) {
+						if (this.notifyGrid.emplInfos[i]['cbmodel' + k] == true) {
+							arr.push(this.notifyGrid.emplInfos[i]['model' + k]);
+						}
+					}
+					let arrListMdlCode = this.getmodelCode(arr);
+					item.model = arrListMdlCode
+					//mdlList.push(arrListMdlCode)
+					//mdlList[i].mdlcd = 
+					// item.model = arrListMdlCode;
+
+					this.searchDataExport.push(item);
+				}
+			}
+		}
+		return true
+	}
+
+	getmodelCode(arr: any[]) {
+		
+		let mdlList : mdlObj[] = [];
+		//let arrListMdlCode = [];
+		for (let j = 0; j < arr.length; j++) {
+			let mdlOb: mdlObj = new mdlObj;
+			for (let k = 0; k < this.notifyGrid.mdls.length; k++) {
+				 
+				if (arr[j] == this.notifyGrid.mdls[k]['mdlnm']) {
+					mdlOb.mdlnm = arr[j];
+					mdlOb.mdlcd = this.notifyGrid.mdls[k]['mdlCd'];
+					// arrListMdlCode.push(this.notifyGrid.mdls[k]['mdlCd'])
+					
+				}			
+			}
+			mdlList.push(mdlOb);
+			
+		}
+		return mdlList;
+	}
+
+	checkCheckedSyain() {
+		let countCheckSyain = 0;
+		for (let i = 0; i < this.notifyGrid.emplInfos.length; i++) {
+			if (this.notifyGrid.emplInfos[i].syaincb == true) {
+				countCheckSyain++;
+			}
+		}
+		if (countCheckSyain == 0) {
+			return false;
+		} else {
+			return true;
+		}
+	}
+
+	async export() {
+		if (!this.handleDataExport()) {
+			return;
+		}
+		this.loadingService.showLoading();
+		this.modelListIsChecked = this.searchDataExport[0].model;
+		let data = await this.service.getDataExport(this.searchDataExport,this.year);
+		this.dataExport = data.dataList
+
+		
+		this.loadingService.hideLoading();
+		this.exportExcel();
+		this.searchDataExport = [];
+	}
+
+	exportExcel() {
+		let arrName = [];
+		let arrWb = [];
+		//console.log(this.dataExport);
+		for (let i = 0; i < this.searchDataExport.length; i++) {
+			let fileName = `${this.searchDataExport[i].syain}_スキルデータ.xlsx`
+			let workbook = this.excelClientService.createWorkBook();
+			let detailSyain = this.dataExport.find(x=>{return x.emplInfo.syain == this.searchDataExport[i].syain});
+			if(detailSyain){
+				for(let j = 0 ; j < this.searchDataExport[i].model.length ; j++){
+					let mdl = this.searchDataExport[i].model[j];
+					let detailsModels = detailSyain.dataDetailList.filter(x=>{return x.mdlcd == mdl.mdlcd});
+					let sheetName = mdl.mdlnm;
+					let worksheet = this.excelClientService.createSheetgridLines(workbook, sheetName);
+					this.processExportExcel(worksheet, detailSyain.emplInfo, detailsModels);
+				}
+			}
+			
+			arrName.push(fileName);
+			arrWb.push(this.createBlobWb(workbook));
+		}
+		// for (let i = 0; i < this.dataExport.length; i++) {
+		// 	//let data = this.extractUniqueKey(this.dataExport[i].dataDetailList, 'mdlcd')
+		// 	let fileName = `${this.dataExport[i].emplInfo.syain}_スキルデータ.xlsx`
+		// 	let workbook = this.excelClientService.createWorkBook();
+
+
+		// 	for (let j = 0; j < this.modelListIsChecked.length; j++) {
+
+		// 		let item = this.dataExport[i].dataDetailList.filter(x => {
+		// 			return x.mdlcd == this.modelListIsChecked[j].mdlcd;
+		// 		})
+		// 		// if(item.length > 0){
+		// 			let sheetName = this.modelListIsChecked[j].mdlnm;
+		// 			let worksheet = this.excelClientService.createSheetgridLines(workbook, sheetName);
+		// 			this.processExportExcel(worksheet, this.dataExport[i].emplInfo, item);
+		// 		// }
+				
+		// 	}
+		// 	arrName.push(fileName);
+		// 	arrWb.push(this.createBlobWb(workbook));
+		// }
+		this.zipFileAndDownload(arrWb, arrName, `${this.busyo}.zip`);
+		this.modelListIsChecked = null;
+	}
+
+	processExportExcel(worksheet, info, item) {
+
+		this.excelClientService.createTemplate(worksheet, SkillInputTemplate);
+		this.setColWidth(worksheet)
+
+		const cellB1 = worksheet.getCell('B1')
+		cellB1.value = info.syain.toString();
+		this.setStyleCell(cellB1)
+
+		const cellD1 = worksheet.getCell('D1')
+		cellD1.value = info.usrnm;
+		this.setStyleCell(cellD1)
+
+		const cellF1 = worksheet.getCell('F1')
+		cellF1.value = info.department;
+		this.setStyleCell(cellF1)
+
+		const cellB2 = worksheet.getCell('B2')
+		cellB2.value = info.psnm;
+		this.setStyleCell(cellB2)
+
+		const cellD2 = worksheet.getCell('D2')
+		cellD2.value = info.busyomei;
+		this.setStyleCell(cellD2)
+
+		const cellF2 = worksheet.getCell('F2')
+		cellF2.value = info.busyomei2;
+		this.setStyleCell(cellF2)
+
+		const cellB3 = worksheet.getCell('B3')
+		cellB3.value = new Date().toLocaleDateString('en-ZA');
+		this.setStyleCell(cellB3)
+
+		const cellO1 = worksheet.getCell('O1')
+		cellO1.value = this.translateService.getDefaultLang().toUpperCase()
+
+		let startRow = 8
+		for (let i = 0; i < item.length; i++,startRow++) {
+			let startColumn = 1;
+			let col = ["lcnm","clsnm","mdlnm","beginLv","nowLv","wrknm","ptnm","sklnm","skldetail","required","init","tgt","rst","trng","countManual","sklcd"];
+			for(let k = 0 ; k < col.length ; k++){
+				const row = worksheet.getRow(startRow);
+				row.getCell(k+1).value = (item[i][col[k]] == null ? "" : item[i][col[k]].toString());
+				this.setStyleCell(row.getCell(k+1))
+			}
+			
+		}
+		// return workbook;
+		//this.excelClientService.saveWorkbook(workbook,filename);
+	}
+
+
+	// writeDataToSheet(worksheet){
+	// 	worksheet.getCell('B1').value = dataExport.emplInfo.syain
+	// }
+	setStyleCell(cell) {
+		cell.border = {
+			top: { style: 'thin', color: { argb: '000000' } },
+			left: { style: 'thin', color: { argb: '000000' } },
+			bottom: { style: 'thin', color: { argb: '000000' } },
+			right: { style: 'thin', color: { argb: '000000' } }
+		};
+	}
+
+	setColWidth(worksheet) {
+		[15,15,15,15,15,25,15,15,20,15,15,15,15,15,15,15].map((x,ind)=>{worksheet.getColumn(ind+1).width = x;})
+	}
+
+
+	clearAll() {
+		this.notifyGrid = JSON.parse(JSON.stringify(this.notifyGridCLone));
+		this.resultGrid.setData(this.notifyGrid.emplInfos);
+		let headerEl: any = document.querySelectorAll('.cbheader');
+		for(let i = 0 ; i < headerEl.length ; i++){
+			headerEl[i].checked = false;
+		}
+		//headerEl.forEach(el => el.checked = "false");
+		this.resultGrid.gridApi.redrawRows();
+
+		//headerEl.checked = true
+		//console.log(this.notifyGrid.emplInfos);
+	}
+
+	checkAllModel() {
+		for (let i = 0; i < this.notifyGrid.emplInfos.length; i++) {
+			for (let j = 0; j < this.notifyGrid.mdls.length; j++) {
+				this.notifyGrid.emplInfos[i]["cbmodel" + j] = true;
+				this.notifyGrid.emplInfos[i].syaincb = true
+			}
+		}
+
+		let headerEl: any = document.querySelectorAll('.cbheader');
+		for(let i = 0; i < headerEl.length; i++){
+			headerEl[i].checked = true;
+		}
+		//headerEl.forEach(el => el.checked = "true");
+		//headerEl.checked = true
+		this.resultGrid.gridApi.redrawRows();
+	}
+
+	@HostListener('document:change', ['$event.target'])
+	cbheadercheck($e: any) {
+		if ($e.className == "cbheader") {
+			let col = $e.getAttribute("id");
+			this.checkIsChecked(col,$e.checked)
+		}
+	}
+
+	checkIsChecked(col,check) {
+		for (let j = 0; j < this.notifyGrid.emplInfos.length; j++) {
+			this.notifyGrid.emplInfos[j][col] = check;
+			if (check) {
+				this.notifyGrid.emplInfos[j].syaincb = true;
+			} else {
+				let isCheck = false;
+				for (let i = 0; i < this.cbKeys.length; i++) {
+					if (this.notifyGrid.emplInfos[j][this.cbKeys[i]] == true) {
+						isCheck = true;
+						break;
+					}
+				}
+				this.notifyGrid.emplInfos[j].syaincb = isCheck;
+			}
+
+		}
+		this.resultGrid.gridApi.redrawRows();
+	}
+
+	extractUniqueKey(data: object[], key: string, join?: string) {
+		if (data.length > 0) {
+			let res = data.map((x: any) => x[key]).filter((v, i, a) => a.indexOf(v) === i);
+			if (join != null) {
+				return (res || []).join(join);
+			}
+			return res;
+		}
+		return data;
+	}
+
+	public zipFileAndDownload(arrBlob: Blob[], arrFileName: string[], zipName: string) {
+		var zip = new JSZip();
+		for (let i = 0; i < arrBlob.length; i++) {
+			const blob = arrBlob[i];
+			const fileName = arrFileName[i];
+			zip.file(fileName, blob, { base64: true });
+		}
+		zip.generateAsync({ type: "blob" }).then(function (img) {
+			// see FileSaver.js
+			FileSaver.saveAs(img, zipName);
+		});
+	}
+
+	async createBlobWb(workbook) {
+		// fileName = `${fileName}`
+		let uint8Array = await workbook.xlsx.writeBuffer()
+		return new Blob([uint8Array], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
+	}
+
+
+	async import() {
+		this.loadingService.showLoading();
+		let res = await this.service.importData(this.dataImport,this.year);
+		this.listFileNameError.concat(res.data.fileNameFail);
+		this.listFileNameSuccess = res.data.fileNameSucces;
+
+		let mess : any = this.getMessageError();
+        //let icon = (this.listFileNameSuccess.length <= 0 && this.listFileNameError.length > 0) ? 4 : 0
+        if(mess != null && mess != ""){
+            this.messageService
+				.open(
+					this.translateService.instant(
+						"collaboFramework.collaboDialogTitle.notification"
+					),
+                    mess,
+					0,
+                    //icon
+				)
+        }
+		this.dataImport = [];
+		this.loadingService.hideLoading();
+	}
+
+	async onSelectFile(e) {
+		this.dataImport = [];
+		this.arrayFile = [];
+		this.listFileNameError = [];
+		this.listFileNameSuccess = [];
+		if (e.target.files[0]) {
+			if (!this.checkExtFile(e.target.files[0])) {
+				e.target.value = null;
+			}
+			else {
+				this.fileUpload = e.target.files[0];
+				this.fileName = e.target.files[0].name;
+				const split = this.fileName.split('.');
+				this.fileExt = split[split.length - 1];
+
+				if (this.fileExt == 'zip') {
+					this.readFileZip(this.fileUpload, (zip) => {
+						this.processZip(zip)
+					});
+				}
+				else {
+					this.countFile = 1;
+					this.arrayFile.push({ file: this.fileUpload, name: this.fileName })
+					await this.readExcel();
+					await this.import();
+				}
+			}
+			e.target.value = null;
+		}
+	}
+	checkExtFile(file) {
+		if (new RegExp("^.*.(xlsx|xls|xlsm|zip)$").test(file.name) == false) {
+			this.messageService
+				.open(
+					this.translateService.instant(
+						"error.error"
+					),
+					this.translateService.instant(
+						"message.K006"
+					),
+					0,
+					4
+				)
+			return false;
+		}
+		return true
+	}
+
+	readFileZip(fileZip, callBack = null) {
+		// console.log("fileZip",fileZip)
+		var reader = new FileReader();
+		reader.onload = (ev) => {
+			JSZip.loadAsync(ev.target.result).then((zip) => {
+				if (callBack) {
+					callBack(zip)
+				}
+			}).catch((err) => {
+				console.error("Failed to open", fileZip.name, " as ZIP file");
+			})
+		};
+		reader.onerror = (err) => {
+			console.error("Failed to read file", err);
+		}
+		reader.readAsArrayBuffer(fileZip);
+	}
+
+	async processZip(zip) {
+		this.arrayFile = [];
+		let keys = Object.keys(zip.files);
+		if (keys) {
+			this.countFile = 0;
+			for (let i = 0; i < keys.length; i++) {
+				if (new RegExp("^.*.(xlsx|xls|xlsm|zip)$").test(keys[i])) {
+					let bolb = await zip.file(keys[i]).async("blob")
+					this.arrayFile.push({ file: bolb, name: keys[i] });
+					this.countFile+=1;
+				}
+			}
+			await this.readExcel();
+			await this.import();
+		}
+	}
+
+	// async readExcel(file,fileName)
+	async readExcel() {
+		for (let k = 0; k < this.arrayFile.length; k++) {
+			//console.log(this.arrayFile.length)
+			let dataItem: dataImport = new dataImport;
+			//let detail: dataDetailImport[] = [];
+			const splitPath = this.arrayFile[k].name.split(/[/]/);
+			let syain = this.arrayFile[k].name.split(/[_]/);
+			if(splitPath && splitPath.length > 0){
+				syain = splitPath[splitPath.length-1].split(/[_]/);
+			}
+			dataItem.fileName = this.arrayFile[k].name;
+			dataItem.syain = syain[0];
+			const workbook = new Excel.Workbook();
+			const arryBuffer = await new Response(this.arrayFile[k].file).arrayBuffer();
+			await workbook.xlsx.load(arryBuffer);
+			// arryBuffer.then( (data) =>{
+			//   workbook.xlsx.load(data)
+			// 	.then( async () => {
+			for (let j = 1; j < workbook["_worksheets"].length; j++) {
+				let sheet = workbook["_worksheets"][j];
+				let detailList: dataDetailImport[] = [];
+				if (sheet == undefined) {
+					this.messageService
+						.open(
+							this.translateService.instant(
+								"error.error"
+							),
+							this.translateService.instant(
+								"message.K007"
+							),
+							0,
+							4
+						)
+					return
+				}
+
+				//validate template
+				// validate LC Header Name
+				const row6 = sheet.getRow(6);
+				const getLcHeaderName =this.getCellValue(1, row6, false)
+
+				// validate UserId
+				const row1 = sheet.getRow(1);
+				const getUserId = this.getCellValue(2, row1, false)
+
+				// validate version 
+				const getVersion = this.getCellValue(15, row1, false)
+				if (this.translateService.getDefaultLang() != null && this.translateService.getDefaultLang().toUpperCase() != getVersion) {
+					// this.messageService
+					// 	.open(
+					// 		this.translateService.instant(
+					// 			"error.error"
+					// 		),
+					// 		this.translateService.instant(
+					// 			"message.K007"
+					// 		),
+					// 		0,
+					// 		4
+					// 	)
+					this.listFileNameError.push(dataItem.fileName);
+					break;
+						continue;
+				}
+				else if (!getLcHeaderName || (!getUserId || (getUserId != null && getUserId != dataItem.syain))) {
+					// this.messageService
+					// 	.open(
+					// 		this.translateService.instant(
+					// 			"error.error"
+					// 		),
+					// 		this.translateService.instant(
+					// 			"error.systemError"
+					// 		),
+					// 		0,
+					// 		4
+					// 	)
+					this.listFileNameError.push(dataItem.fileName);
+					break;
+						continue;
+				}
+				else {
+					for (let i = 8; i <= sheet.rowCount; i++) {
+						const row = sheet.getRow(i);
+						const getLcName = this.getCellValue(1, row, false)
+						if (!getLcName) {
+							break;
+						}
+						let init = row.getCell(11).value.toString();
+							init = init == '1' ? '1' : '0'
+						let tgt = row.getCell(12).value.toString();
+							tgt = tgt == '1' ? '1' : '0'
+						let rst = row.getCell(13).value.toString();
+							rst = rst == '1' ? '1' : '0'
+						let trng = row.getCell(14).value.toString();
+							trng = trng == '1' ? '1' : '0'
+						let item: dataDetailImport = {
+							sheetName: sheet.name,
+							lcName: this.getCellValue(1, row, false),
+							clsName: this.getCellValue(2, row, false),
+							mdlName: this.getCellValue(3, row, false),
+							init,
+							tgt,
+							rst,
+							trng,
+							skillCode: this.getCellValue(16, row, false),
+						}
+						detailList.push(item)
+					}
+					//console.log('data by model',detailList)		
+					dataItem.detail.push(detailList);
+				}
+			}
+			this.dataImport.push(dataItem);
+			
+		}
+		//await this.import();
+		//console.log('data multiple file', this.dataImport)
+		this.arrayFile = [];
+	}
+
+    getCellValue(columnIndex, row,isDate){
+		let cellValue;
+		if (row.getCell(columnIndex).value == null){
+			cellValue = "";
+		} else {
+			if (typeof (row.getCell(columnIndex).value) === 'object'){
+				cellValue = row.getCell(columnIndex).value.text;
+				
+			} else {
+				cellValue = row.getCell(columnIndex).value.toString();
+			}
+		}
+		if(isDate == true){
+			cellValue = moment(cellValue).format('YYYYMMDD')
+		}
+		return cellValue
+    }
+    
+
+	getMessageError(){		
+        let message = ""
+		if(this.listFileNameSuccess.length > 0){
+            message += '<div style="font-size: 15px; margin-bottom: 8px;text-align:left" >' +this.translateService.instant('message.K012') + '</div>'
+            message += '<div style="display:flex">'
+            message +=  '<li class="custom-success">' 
+                        + '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="29"  fill="white" viewBox="0 0 24 24"><path d="M9 21.035l-9-8.638 2.791-2.87 6.156 5.874 12.21-12.436 2.843 2.817z"/></svg>'
+			            + '</li>';
+            message +=  '<div>';
+            message += '<div style="font-size: 15px;text-align:left">'
+            message +=    '◆ ' + this.translateService.instant('manage.exceluse.label.countSuccess') 
+			              + ': ' + this.listFileNameSuccess.length + '/'+ this.countFile;
+             message += '</div>';
+             message += ' <div style="width: 300px;max-height: 100px;overflow: hidden;overflow-y: auto;">';
+                        // + '</div>'
+			for(let i = 0 ; i < this.listFileNameSuccess.length; i++){
+				message += '<span style="text-align:left;display:block;width:100%">' + this.listFileNameSuccess[i] + '</span>';
+			}
+			message +='</div>';
+            message +=  '</div>';
+            message +=  '</div>';
+		}
+		if(this.listFileNameError.length > 0){
+            message += '<div style="display:flex">';
+            message += '<li class="custom-error">' ;
+            message += '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="29" viewBox="0 0 24 24" fill="white" style="position: absolute;left: 5px;size: 11px;"><path d="M24 20.188l-8.315-8.209 8.2-8.282-3.697-3.697-8.212 8.318-8.31-8.203-3.666 3.666 8.321 8.24-8.206 8.313 3.666 3.666 8.237-8.318 8.285 8.203z"/></svg>';
+            message += '</li>'
+            message +=  '<div>';
+            message += '<div style="font-size: 15px;text-align:left">' + '◆ ' + this.translateService.instant('manage.exceluse.label.countError') 
+                        + ': ' + this.listFileNameError.length + '/' + this.countFile +'</div>';
+
+             message +=  ' <div style="width: 300px;max-height: 100px;overflow: hidden;overflow-y: auto;">'
+            // + '</div>'
+            for(let i = 0 ; i < this.listFileNameError.length; i++){
+                message += '<span style="text-align:left;display:block;width:100%">' + this.listFileNameError[i] + '</span>';
+            }
+            message +='</div>';	
+            message +=  '</div>';
+            message +=  '</div>';
+		}
+        if(message != null && message != ""){
+            return this._sanitizer.bypassSecurityTrustHtml(message);
+        }
+        return message;
+    }
+}

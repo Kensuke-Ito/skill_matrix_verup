@@ -1,0 +1,96 @@
+.wh-100 {
+	width: 100%;
+	height: 100%;
+}
+.widgetouterline {
+	height: 100%;
+}
+.widgetouterline >>> .widgetline {
+	height: 100%;
+}
+.widgetouterline >>> .widgetMain {
+	height: calc(100% - 18px);
+}
+.widgetouterline >>> .divGridFrame {
+	height: calc(100% - 3rem);
+}
+:host >>> #contentsHeader {
+	display: none;
+}
+:host >>> .space-left {
+	padding-left: 0px;
+}
+:host >>> .space-top {
+	padding-top: 0px;
+}
+:host >>> .space-right {
+	padding-right: 0px;
+}
+
+.mx-auto {
+	margin: 0 auto;
+}
+label {
+	margin-top: 2px;
+}
+.mt-3 {
+	margin-top: 1rem;
+	/* overflow: hidden; */
+}
+.mt-15 {
+	margin-top: 5rem;
+}
+.grHeaderzone {
+	width: 95%;
+	margin: auto;
+	height: 100px;
+}
+
+.gridzone {
+	width: 95%;
+	margin: auto;
+	height: calc(100% - 100px);
+}
+
+.detailwidth {
+	width: 95%;
+	margin: auto;
+}
+
+
+/* ************************* */
+.w-100 {
+	width: 100%;
+}
+
+.h-90 {
+	height: 90%;
+}
+
+.h-60 {
+	height: 60%;
+}
+
+.h-20 {
+	height: 20%;
+}
+
+.pt-3 {
+	padding-top: 1rem;
+}
+
+.pt-btn {
+	padding-top: 3rem;
+}
+
+.title {
+    width: 75px;
+    min-width: 75px;
+}
+.contentNor {
+    width: calc(100% - 75px);
+}
+
+cfw-input >>> .required{
+	background: rgb(253, 253, 174) !important;
+}

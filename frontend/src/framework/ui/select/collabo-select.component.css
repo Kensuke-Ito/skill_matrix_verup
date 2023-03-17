@@ -1,0 +1,28 @@
+input[type="date"]::-webkit-input-placeholder{ 
+    visibility: hidden !important;
+}
+input::-webkit-calendar-picker-indicator{
+    display: none;
+}
+input[type="date"]::-webkit-calendar-picker-indicator,
+input[type="date"]::-webkit-inner-spin-button{
+    display: none;
+}
+
+:host {
+	/* all: initial; */
+	padding: 0px;
+	border: 0px;
+}
+select{
+	padding-bottom: 0px;
+	padding-top: 0px;
+}
+
+option {
+	color: #333;
+}
+
+.placeholder{
+	color: #a0a0a0;
+}

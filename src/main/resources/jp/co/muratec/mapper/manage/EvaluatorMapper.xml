@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+    
+<!-- 評価者マスタ -->
+<mapper namespace="jp.co.muratec.mapper.manage.EvaluatorMapper">
+	<select id="getEvaluatorList" resultType="jp.co.muratec.domain.manage.Evaluator.APIResult.EvaluatorListDomain">
+        SELECT
+            CSGM03.EVALSEQ AS evaluatorSeqno,
+            CSGM07.BUSYOMEI AS bushoName,
+            CSGM03.ODR AS evaluatorOrder,
+            CSGM03.SYAIN AS evaluatorCode,
+            EvalUsrInf.USRNM AS evaluatorName,
+            CSGM03.DYUPD AS updateDate,
+            UpdateUsrInf.USRNM AS UpdaterName,
+            CSGM06.BUSYONO AS busyoCode
+        FROM
+            CSGM03
+            LEFT OUTER JOIN CBV_USRINF EvalUsrInf
+            ON (EvalUsrInf.USRID = 'C'||CSGM03.SYAIN)
+            LEFT OUTER JOIN CSGM06
+            ON CSGM03.BUSYONO = CSGM06.BUSYONO
+            LEFT OUTER JOIN (
+            <!-- MST02 -->
+            <include refid="jp.co.muratec.mapper.common.FragmentMapper.officeData">
+                <property name="lang" value="${lang}"/>
+            </include>
+            ) MST02
+            ON CSGM06.JIGYOSYONO = MST02.PSSEQ
+            LEFT OUTER JOIN CSGM07
+            ON CSGM06.BUSYONO = CSGM07.BUSYONO
+            LEFT OUTER JOIN CSGM08
+            ON CSGM06.BUMON = CSGM08.DPM_CD
+            LEFT OUTER JOIN CSGM09
+            ON CSGM08.DPM_CD = CSGM09.DPM_CD
+            LEFT OUTER JOIN CBV_USRINF UpdateUsrInf
+            ON CSGM03.USRUPD = UpdateUsrInf.USRID
+        WHERE
+            CSGM06.DELFLG = '0'
+            AND CSGM07.LANG = #{lang}
+            AND CSGM08.DELFLG = '0'
+            AND CSGM09.LANG = #{lang}
+            <if test="evaluatorName != null">
+                AND EvalUsrInf.USRNM LIKE #{evaluatorName}
+            </if>
+            <if test="departmentCode != null">
+                AND CSGM08.DPM_CD = #{departmentCode}
+            </if>
+            <if test="officeId != null">
+                AND MST02.PSSEQ = #{officeId}
+            </if>
+            <if test="busyoCode != null">
+                AND CSGM06.BUSYONO = #{busyoCode}
+            </if>
+        ORDER BY
+            CSGM06.ODR ASC,
+            CSGM03.ODR ASC
+
+	</select>
+	
+	<insert id="insertEvaluator">
+        INSERT 
+        INTO CSGM03( 
+            EVALSEQ
+            ,SYAIN
+            , BUSYONO
+            , ODR
+            , USRSET
+            , USRUPD
+            , PRGUPD
+        )
+        SELECT 
+            CSGM03_SEQNO.nextval, 
+            data.evalCode, 
+            data.busyoCode, 
+            data.odr, 
+            data.userId, 
+            data.userId, 
+            data.programId
+        FROM (
+            SELECT 
+                #{evaluatorCode} AS evalCode, 
+                #{busyoCode} AS busyoCode, 
+                #{evaluatorOrder} AS odr, 
+                #{userId} AS userId, 
+                #{programId} AS programId
+            FROM dual
+        ) data
+        INNER JOIN CSGM04 m04
+        ON m04.SYAIN = data.evalCode
+	</insert>
+	
+	<update id="updateEvaluator">
+        MERGE INTO CSGM03 m03
+        USING (    
+            SELECT 
+                data.*
+            FROM (
+                SELECT 
+                    #{evaluatorSeqno} AS EVALSEQ, 
+                    #{evaluatorCode} AS EVALCD, 
+                    #{busyoCode} AS BUSYONO, 
+                    #{evaluatorOrder} AS ODR, 
+                    #{userId} AS USRUPD, 
+                    #{programId}  AS PRGUPD 
+                FROM dual 
+            )data
+            INNER JOIN CSGM04 m04
+            ON m04.SYAIN = data.EVALCD
+        ) valTbl
+        ON (valTbl.EVALSEQ = m03.EVALSEQ )
+        WHEN MATCHED THEN
+            UPDATE SET
+                m03.SYAIN = valTbl.EVALCD
+                , m03.BUSYONO = valTbl.BUSYONO
+                , m03.ODR = valTbl.ODR
+                , m03.USRUPD = valTbl.USRUPD
+                , m03.PRGUPD = valTbl.PRGUPD
+	</update>
+	
+	<delete id="deleteEvaluator">
+        DELETE 
+        FROM
+            CSGM03 
+        WHERE
+            EVALSEQ = #{evaluatorSeqno}
+	</delete>
+	
+</mapper>

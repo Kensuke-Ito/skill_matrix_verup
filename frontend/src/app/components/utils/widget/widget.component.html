@@ -1,0 +1,22 @@
+
+<div [class.widgetline]="iswidgetline" [ngClass]="isFlex ? 'widget' : ''">
+    <div *ngIf="isShowTitle" class="widgetTitle" >
+      <div class="widgetTitleStr" >
+        <div class="widgetTitleContent" >
+          <ng-content select="[title]"></ng-content>
+        </div>
+        <div class="widgetInfoContent" >
+          <ng-content select="[info]"></ng-content>
+        </div>
+      </div>
+      <div class="widgetButton" *ngIf="isShowContent && !!isShowContentButton">
+        <button class="btn btn-default showButton" (click)="onShowContent(false)">▲</button>
+      </div>
+      <div class="widgetButton" *ngIf="!isShowContent && !!isShowContentButton">
+        <button class="btn btn-default showButton" (click)="onShowContent(true)">▼</button>
+      </div>
+    </div>
+    <div [ngClass]="isGrid ? 'widgetMainGrid' : 'widgetMain'" *ngIf="isShowContent">
+        <ng-content select="[contents]"></ng-content>
+    </div>
+</div>

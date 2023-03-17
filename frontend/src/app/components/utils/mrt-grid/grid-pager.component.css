@@ -1,0 +1,17 @@
+:host {
+	height: 32px;
+	width: 100%;
+	position: absolute;
+	bottom: 0;
+}
+
+.slick-pager {
+	height : auto;
+}
+.slick-pager .slick-pager-status {
+	padding-top : 5px;
+	padding-bottom : 3px;
+}
+.slick-pager .ui-icon {
+	margin-top: -2px;
+}

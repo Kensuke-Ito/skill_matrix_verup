@@ -1,0 +1,17 @@
+.h-28p {
+	height: 28px;
+}
+
+.pxxt-1 {
+	padding-top: 3px;
+}
+
+.ag-icon {
+	cursor: pointer;
+	opacity: 1;
+}
+
+.ag-disabled {
+	opacity: 0.6 !important;
+	cursor: not-allowed !important;
+}

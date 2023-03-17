@@ -1,0 +1,248 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+    
+<!-- 拠点部署マスタ -->
+<mapper namespace="jp.co.muratec.mapper.manage.BusyoMapper">
+	
+	<select id="getBusyoList" resultType="jp.co.muratec.domain.manage.Busyo.APIResult.BusyoListDomain">
+        SELECT
+            m06.ODR AS busyoOdr,
+            m09.DPM_NM AS departmentName,
+            MST02.PSNM AS officeName,
+            m07.BUSYOMEI AS busyoName,
+            m06.DYUPD AS updateDate,
+            ui.USRNM AS updateUser,
+            m08.DPM_CD AS departmentCode,
+            MST02.PSSEQ AS officeId,
+            m06.BUSYONO AS busyoNo,
+            
+            TextJa.BUSYOMEI AS nameJa,
+		    TextEn.BUSYOMEI AS nameEn,
+		    TextZh.BUSYOMEI AS nameZh,
+		    TextZw.BUSYOMEI AS nameZw
+        FROM
+            CSGM06 m06
+            LEFT OUTER JOIN CSGM07 m07
+            ON m06.BUSYONO = m07.BUSYONO
+            
+            LEFT OUTER JOIN CSGM07 TextJa 
+        	ON m06.BUSYONO = TextJa.BUSYONO 
+        	AND TextJa.LANG = 'ja' 
+    		LEFT OUTER JOIN CSGM07 TextEn 
+        	ON m06.BUSYONO = TextEn.BUSYONO 
+       	 	AND TextEn.LANG = 'en' 
+    		LEFT OUTER JOIN CSGM07 TextZh 
+        	ON m06.BUSYONO = TextZh.BUSYONO 
+        	AND TextZh.LANG = 'zh' 
+    		LEFT OUTER JOIN CSGM07 TextZw 
+        	ON m06.BUSYONO = TextZw.BUSYONO 
+        	AND TextZw.LANG = 'zw'
+        	
+            LEFT OUTER JOIN CSGM08 m08
+            ON m06.BUMON = m08.DPM_CD
+            LEFT OUTER JOIN CSGM09 m09
+            ON m08.DPM_CD = m09.DPM_CD
+            LEFT OUTER JOIN (
+            <!-- MST02 -->
+            <include refid="jp.co.muratec.mapper.common.FragmentMapper.officeData">
+                <property name="lang" value="${lang}"/>
+            </include>
+            ) MST02
+            ON m06.JIGYOSYONO = MST02.PSSEQ
+            LEFT OUTER JOIN CBV_USRINF ui
+            ON m06.USRUPD = ui.USRID
+
+        WHERE
+            m06.DELFLG = '0'
+            AND (m07.LANG = #{lang} OR m07.LANG IS NULL)
+            <if test="busyoId != null">
+                AND (m07.BUSYONO = TO_NUMBER(#{busyoId}) OR m07.BUSYONO IS NULL)
+            </if>
+            <if test="departmentCode != null">
+                AND m08.DPM_CD = #{departmentCode}
+            </if>
+            AND (m09.LANG = #{lang} OR m09.LANG IS NULL)
+            <if test="officeId != null">
+                AND MST02.PSSEQ = #{officeId}
+            </if>
+        ORDER BY m06.ODR
+	</select>
+
+	<select id="getBusyoDetail" resultType="jp.co.muratec.domain.manage.Busyo.APIResult.BusyoDetailDomain">
+        SELECT
+            m06.BUSYONO AS busyoNo,
+            m06.BUMON AS departmentCode,
+            m06.JIGYOSYONO AS officeId,
+            TextJa.BUSYOMEI AS nameJa,
+            TextEn.BUSYOMEI AS nameEn,
+            TextZh.BUSYOMEI AS nameZh,
+            TextZw.BUSYOMEI AS nameZw,
+            m06.ODR AS odr
+
+        FROM
+            CSGM06 m06
+            LEFT OUTER JOIN CSGM07 TextJa
+            ON m06.BUSYONO = TextJa.BUSYONO
+            AND TextJa.LANG = 'ja'
+            LEFT OUTER JOIN CSGM07 TextEn
+            ON m06.BUSYONO = TextEn.BUSYONO
+            AND TextEn.LANG = 'en'
+            LEFT OUTER JOIN CSGM07 TextZh
+            ON m06.BUSYONO = TextZh.BUSYONO
+            AND TextZh.LANG = 'zh'
+            LEFT OUTER JOIN CSGM07 TextZw
+            ON m06.BUSYONO = TextZw.BUSYONO
+            AND TextZw.LANG = 'zw'
+
+        WHERE
+        	m06.DELFLG = '0'
+            AND m06.BUSYONO = #{busyoNo} 
+	</select>
+
+	<insert id="insertBusyo">
+        INSERT ALL
+            INTO CSGM06(
+                BUSYONO,
+                BUMON,
+                JIGYOSYONO,
+                ODR,
+                YUKANFLG,
+                DELFLG,
+                USRSET,
+                USRUPD,
+                PRGUPD
+            )VALUES(
+                CSGM06_SEQNO.nextval,
+                departmentCode,
+                officeId,
+                odr,
+                '0',
+                '0',
+                userId,
+                userId,
+                programId
+            )
+
+            INTO CSGM07(
+                BUSYONO,
+                BUSYOMEI,
+                LANG,
+                USRSET,
+                USRUPD,
+                PRGUPD
+            )VALUES(
+                CSGM06_SEQNO.currval,
+                nameJa,
+                'ja',
+                userId,
+                userId,
+                programId
+            )
+
+            INTO CSGM07(
+                BUSYONO,
+                BUSYOMEI,
+                LANG,
+                USRSET,
+                USRUPD,
+                PRGUPD
+            )VALUES(
+                CSGM06_SEQNO.currval,
+                nameEn,
+                'en',
+                userId,
+                userId,
+                programId
+            )
+
+            INTO CSGM07(
+                BUSYONO,
+                BUSYOMEI,
+                LANG,
+                USRSET,
+                USRUPD,
+                PRGUPD
+            )VALUES(
+                CSGM06_SEQNO.currval,
+                nameZh,
+                'zh',
+                userId,
+                userId,
+                programId
+            )
+
+            INTO CSGM07(
+                BUSYONO,
+                BUSYOMEI,
+                LANG,
+                USRSET,
+                USRUPD,
+                PRGUPD
+            )VALUES(
+                CSGM06_SEQNO.currval,
+                nameZw,
+                'zw',
+                userId,
+                userId,
+                programId
+            )
+
+        SELECT
+            #{departmentCode} AS departmentCode,
+            #{officeId} AS officeId,
+            #{odr} AS odr,
+            #{nameJa} AS nameJa,
+            #{nameEn} AS nameEn,
+            #{nameZh} AS nameZh,
+            #{nameZw} AS nameZw,
+            #{userId} AS userId,
+            #{programId} AS programId
+        FROM DUAL
+	</insert>
+	
+	<update id="updateBusyo">
+        BEGIN
+            UPDATE 
+                CSGM06
+            SET
+                BUMON = #{departmentCode},
+                JIGYOSYONO = #{officeId},
+                odr = #{odr},
+                USRUPD = #{userId},
+                PRGUPD = #{programId}
+            WHERE
+                BUSYONO = #{busyoNo}
+            ;
+
+            UPDATE 
+                CSGM07
+            SET
+                BUSYOMEI = (CASE 
+                    WHEN LANG = 'ja' THEN #{nameJa}
+                    WHEN LANG = 'en' THEN #{nameEn}
+                    WHEN LANG = 'zh' THEN #{nameZh}
+                    WHEN LANG = 'zw' THEN #{nameZw}
+                END),
+                USRUPD = #{userId},
+                PRGUPD = #{programId}
+            WHERE
+                BUSYONO = #{busyoNo}
+            ;
+        END;
+	</update>
+	
+	<update id="deleteBusyo">
+        UPDATE 
+            CSGM06
+        SET 
+            DELFLG = '9',
+            USRUPD = #{userId},
+            PRGUPD = #{programId}
+        WHERE 
+            BUSYONO = #{busyoNo}
+
+	</update>
+
+</mapper>

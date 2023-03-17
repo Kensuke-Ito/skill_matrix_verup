@@ -1,0 +1,44 @@
+.mt-2{
+    margin-top: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+.hwrap-100{
+    height:100%;
+}
+.bc-zone{
+    height: 38px;
+}
+a{
+    cursor: pointer;
+}
+a.disabled{
+    pointer-events: none;
+    color: rgb(119, 119, 119);
+}
+.breadcrumb > li + li:before {
+    content: ">";
+}
+.tabactive{
+    color: #555;
+    cursor: default;
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-bottom-color: transparent;
+}
+.contentzone{
+    height:calc(100% - 45px);
+}
+
+.content-inner{
+    height:calc(100% - 26px);
+    border-bottom: 1px solid #ddd;
+    border-left: 1px solid #ddd;
+    border-right: 1px solid #ddd;
+}
+li.innertab{
+    cursor: pointer;
+}
+.wh-100{
+    width: 100%;
+    height: 100%;
+}

@@ -1,0 +1,52 @@
+<dialog #dialog class="widgetCustom {{error ? 'errorHeight' : 'noErrorHeight'}}">
+	<div dialogTitle>{{'manage.exceluse.title.title' | translate}}</div>
+
+	<div content class="content">
+		<div class="messageContainer">
+			<div class="error" *ngIf="error">
+				<span></span>
+				<span></span>
+			</div>
+			<div class="message" *ngIf="error">
+				<div class="">{{'manage.exceluse.label.errorImport' | translate}}</div>
+				<div class="">
+					<span>{{'manage.exceluse.label.countSuccess'|translate}}: {{successCount}}件</span>
+					<span style="margin-left: 20px;">{{'manage.exceluse.label.countError' | translate}}:
+						{{errorCount}}件</span>
+				</div>
+			</div>
+
+			<div class="messageSuccess" *ngIf="!error">
+				<div class="">{{'manage.exceluse.label.importResult' | translate}}</div>
+				<div class="">{{'manage.exceluse.label.number'|translate}}: {{successCount}}件</div>
+			</div>
+		</div>
+		<div class="errorMessageContainer" *ngIf="error">
+			<div class="headerRow">
+				<div class="colFW">
+					{{'manage.exceluse.label.no' |translate}}
+				</div>
+				<div class="colFW">
+					{{'manage.exceluse.label.detailErrorr' |translate}}
+				</div>
+			</div>
+			<div class="bodyContainer">
+				<div class="bodyRow" *ngFor="let item of data.errorContentList; let i = index">
+					<div class="colFW" title="{{i + 1}}">
+						{{i + 1}}
+					</div>
+					<div class="colFW" title="{{getMessageError(item)}}">
+						{{getMessageError(item)}}
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div footer>
+		<button class="btn btn-default" style="font-size: 12px;width: 75px;padding: 1px 0;margin-right: 5px;"
+			(click)="closeDialog()">
+			{{'manage.exceluse.label.btnOk'| translate}}
+		</button>
+	</div>
+</dialog>

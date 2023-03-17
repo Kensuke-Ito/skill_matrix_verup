@@ -1,0 +1,34 @@
+
+::ng-deep :root{
+    --titlef: 100px;
+    --transfCenter: translate(-50% , 50%);
+}
+
+.containerf{
+    padding: 10px;
+    box-sizing: border-box;
+    height: calc(100vh - 70px);
+}
+.rowf{
+    display: flex;
+    margin-bottom: 10px;
+}
+
+.titlef{
+    width: var(--titlef);
+}
+
+.itemf{
+    width: calc(100% - var(--titlef));
+}
+.rightContent{
+    position: absolute;
+    top: 0;
+    right: 0;
+}
+.rightContent2{
+    height: calc(100vh - 70px);
+    overflow: hidden;
+    padding: 20px;
+    width: 100%;
+}

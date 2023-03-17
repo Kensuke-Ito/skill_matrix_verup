@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+    
+<!-- レベル管理 -->
+<mapper namespace="jp.co.muratec.mapper.importExcel.ImportEvaluatorMapper">
+	
+	<insert id="insertEvaluator">
+        INSERT 
+        INTO CSGM03( 
+            EVALSEQ
+            ,SYAIN
+            , BUSYONO
+            , ODR
+            , USRSET
+            , USRUPD
+            , PRGUPD
+        )
+        SELECT 
+            CSGM03_SEQNO.nextval, 
+            data.evalCode, 
+            data.busyoCode, 
+            data.odr, 
+            data.userId, 
+            data.userId, 
+            data.programId
+        FROM (
+            SELECT 
+                #{evaluatorCode} AS evalCode, 
+                #{busyoCode} AS busyoCode, 
+                #{evaluatorOrder} AS odr, 
+                #{userId} AS userId, 
+                #{programId} AS programId
+            FROM dual
+        ) data
+        INNER JOIN CSGM04 m04
+        ON m04.SYAIN = data.evalCode
+	</insert>
+	
+	<update id="updateEvaluator">
+        MERGE INTO CSGM03 m03
+        USING (    
+            SELECT
+                distinct data.*
+            FROM (
+                SELECT 
+                    #{evaluatorSeqno} AS EVALSEQ, 
+                    #{evaluatorCode} AS EVALCD,
+                    #{busyoCode} AS BUSYONO,
+                    <if test ="evaluatorOrder != 0"> #{evaluatorOrder} AS ODR, </if>                                   
+                    #{userId} AS USRUPD, 
+                    #{programId}  AS PRGUPD 
+                FROM dual 
+            )data
+            INNER JOIN CSGM04 m04
+            ON m04.SYAIN = data.EVALCD
+        ) valTbl
+        ON (valTbl.EVALSEQ = m03.EVALSEQ )
+        WHEN MATCHED THEN
+            UPDATE SET
+                m03.SYAIN = valTbl.EVALCD
+                , m03.BUSYONO = valTbl.BUSYONO
+                 <if test ="evaluatorOrder != 0"> , m03.ODR = valTbl.ODR</if>                 
+                , m03.USRUPD = valTbl.USRUPD
+                , m03.PRGUPD = valTbl.PRGUPD
+	</update>
+	
+	<delete id="deleteEvaluator">
+        DELETE 
+        FROM
+            CSGM03 
+        WHERE
+            EVALSEQ = #{evaluatorSeqno}
+	</delete>
+
+	<select id="checkNullEvaluator" resultType="Integer">
+		SELECT CSGM03.EVALSEQ
+		FROM 
+			CSGM03
+		WHERE
+			EVALSEQ = #{evaluatorSeqno}
+	</select>
+</mapper>

@@ -1,0 +1,475 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="jp.co.muratec.mapper.importExcel.ImportSkillMapper">
+	
+	<insert id="insertSkillExcel">
+        BEGIN
+            INSERT ALL
+            INTO
+                CSGM20(
+                    SKL_CD,
+                    LC_CD,
+                    CLS_CD,
+                    MDL_CD,
+                    WRK_CD,
+                    PT_CD,
+                    DYENABLE,
+                    ODR,
+                    DELFLG,
+                    USRSET,
+                    REQUIRED,
+                    USRUPD,
+                    PRGUPD
+                )
+                VALUES(
+                    #{sklCd},
+                    #{lc},
+                    #{cls},
+                    #{model},
+                    #{work},
+                    #{parts},
+                    #{dayEnable},
+                    #{odr},
+                    0,
+                    UsrID,
+                    #{requiredFlag},
+                    UsrID,
+                    programId
+                )
+            INTO
+                CSGM21(
+                    SKL_CD,
+                    SKL_NM,
+                    SKL_DTL,
+                    LANG,
+                    USRSET,
+                    USRUPD,
+                    PRGUPD
+                )
+                VALUES(
+                    #{sklCd},
+                    #{skillNameJA},
+                    #{skillDetailJA},
+                    'ja',
+                    UsrID,
+                    UsrID,
+                    programId
+                )
+            INTO
+                CSGM21(
+                    SKL_CD,
+                    SKL_NM,
+                    SKL_DTL,
+                    LANG,
+                    USRSET,
+                    USRUPD,
+                    PRGUPD
+                )
+                VALUES(
+                    #{sklCd},
+                    #{skillNameEN},
+                    #{skillDetailEN},
+                    'en',
+                    UsrID,
+                    UsrID,
+                    programId
+                )
+            INTO
+                CSGM21(
+                    SKL_CD,
+                    SKL_NM,
+                    SKL_DTL,
+                    LANG,
+                    USRSET,
+                    USRUPD,
+                    PRGUPD
+                )
+                VALUES(
+                    #{sklCd},
+                    #{skillNameZH},
+                    #{skillDetailZH},
+                    'zh',
+                    UsrID,
+                    UsrID,
+                    programId
+                )
+            INTO
+                CSGM21(
+                    SKL_CD,
+                    SKL_NM,
+                    SKL_DTL,
+                    LANG,
+                    USRSET,
+                    USRUPD,
+                    PRGUPD
+                )
+                VALUES(
+                    #{sklCd},
+                    #{skillNameZW},
+                    #{skillDetailZW},
+                    'zw',
+                    UsrID,
+                    UsrID,
+                    programId
+                )
+            SELECT
+                #{userId} AS UsrID,
+                #{programId} AS programId
+            FROM
+                DUAL
+            ;
+
+
+
+            MERGE INTO CSG01
+            USING (
+                SELECT 
+                    CSG01.SYAIN,
+                    CSG01.YEAR,
+                    #{lc} AS LC_CD,
+                    #{cls} AS CLS_CD,
+                    #{model} AS MDL_CD,
+                    1 as STATUS,
+                    #{userId} AS userId,
+                    #{programId} AS programId
+                FROM
+                    CSG01
+                    INNER JOIN (
+                        SELECT 
+                            MAX(YEAR) AS YEAR
+                        FROM
+                            CSG01
+                    ) x
+                    ON x.YEAR = CSG01.YEAR
+                    INNER JOIN (
+                        SELECT SYAIN FROM CSGM04
+                        UNION ALL
+                        SELECT SYAIN FROM CSGM05
+                    ) y
+                    ON CSG01.SYAIN = y.SYAIN
+                GROUP BY 
+                    CSG01.SYAIN,
+                    CSG01.YEAR
+            ) valTbl
+            ON (
+                valTbl.SYAIN = CSG01.SYAIN
+                AND valTbl.YEAR = CSG01.YEAR
+                AND valTbl.LC_CD = CSG01.LC_CD
+                AND valTbl.CLS_CD = CSG01.CLS_CD
+                AND valTbl.MDL_CD = CSG01.MDL_CD
+            )
+            WHEN NOT MATCHED THEN
+                INSERT (
+                    SYAIN,
+                    YEAR,
+                    LC_CD,
+                    CLS_CD,
+                    MDL_CD,
+
+                    STATUS,
+
+                    USRSET,
+                    USRUPD,
+                    PRGUPD
+                )
+                VALUES(
+                    valTbl.SYAIN,
+                    valTbl.YEAR,
+                    valTbl.LC_CD,
+                    valTbl.CLS_CD,
+                    valTbl.MDL_CD,
+                    
+                    valTbl.STATUS,
+                    
+                    valTbl.userId,
+                    valTbl.userId,
+                    valTbl.programId
+                )
+            ;
+        END;
+    </insert>
+    
+    <update id="updateSkillExcel">
+        BEGIN
+            UPDATE 
+                CSGM20
+                 SET 
+                 	<if test ="dayEnable != null">
+					 DYENABLE = #{dayEnable},     
+                  	</if>                	                
+					 LC_CD = #{lc},        
+					 CLS_CD = #{cls},        
+					 MDL_CD = #{model},        
+
+					<if test ="work != null">
+						WRK_CD = #{work},         
+                  	</if>  
+                  	
+                  	 <if test ="parts != null">
+						PT_CD = #{parts},        
+                  	</if>                    
+					               				                  
+                 <if test ="odr != null">
+					 ODR = #{odr},                  
+                  </if>            
+                 <if test ="requiredFlag != null">
+					 REQUIRED = #{requiredFlag},                  
+                  </if> 
+                
+                USRUPD = #{userId},
+                PRGUPD = #{programId}
+            WHERE
+                SKL_CD = #{sklCd}
+            ;
+            
+            UPDATE 
+                CSGM21
+            SET
+           		<if test ="skillNameJA != null and skillNameJA != ''">
+				 	SKL_NM = #{skillNameJA},                   
+               </if>   				                  
+               <if test ="skillDetailJA != null and skillDetailJA != ''">
+				 	SKL_DTL = #{skillDetailJA},                  
+               </if>         
+                USRUPD = #{userId},
+                PRGUPD = #{programId}       
+            WHERE
+                SKL_CD = #{sklCd}
+                AND LANG = 'ja';
+            
+            UPDATE 
+                CSGM21
+          	SET    
+          		<if test ="skillNameEN != null and skillNameEN != ''">
+				 	SKL_NM = #{skillNameEN},                  
+               </if>       					                  
+               <if test ="skillDetailEN != null and skillDetailEN!= ''">
+				 	SKL_DTL = #{skillDetailEN},                  
+               </if>  
+               	USRUPD = #{userId},
+                PRGUPD = #{programId}
+                
+            WHERE
+                SKL_CD = #{sklCd}
+                AND LANG = 'en';
+                
+            UPDATE 
+                CSGM21
+            SET				     
+				<if test ="skillNameZH != null and skillNameZH != ''">
+				 	SKL_NM = #{skillNameZH},                   
+               </if>             
+               <if test ="skillDetailZH != null and skillDetailZH != ''">
+				 	SKL_DTL = #{skillDetailZH},                  
+               </if>  
+                USRUPD = #{userId},
+                PRGUPD = #{programId}
+                
+            WHERE
+                SKL_CD = #{sklCd}
+                AND LANG = 'zh';
+            
+            UPDATE 
+                CSGM21
+            SET       
+            	<if test ="skillNameZW != null and skillNameZW != ''">
+				 	SKL_NM = #{skillNameZW},                 
+               </if>    				 	          
+               <if test ="skillDetailZW != null and skillDetailZW != ''">
+				 	SKL_DTL = #{skillDetailZW},                  
+               </if>  
+                USRUPD = #{userId},
+                PRGUPD = #{programId}
+     
+            WHERE
+                SKL_CD = #{sklCd}
+                AND LANG = 'zw';
+            
+            
+            MERGE INTO CSG01
+            USING (
+                SELECT 
+                    CSG01.SYAIN,
+                    CSG01.YEAR,
+                    #{lc} AS LC_CD,
+                   	#{cls} AS CLS_CD,            
+                    #{model} AS MDL_CD,                 
+                    1 as STATUS,
+                    #{userId} AS userId,
+                    #{programId} AS programId
+                FROM
+                    CSG01
+                    INNER JOIN (
+                        SELECT 
+                            MAX(YEAR) AS YEAR
+                        FROM
+                            CSG01
+                    ) x
+                    ON x.YEAR = CSG01.YEAR
+                    INNER JOIN (
+                        SELECT SYAIN FROM CSGM04
+                        UNION ALL
+                        SELECT SYAIN FROM CSGM05
+                    ) y
+                    ON CSG01.SYAIN = y.SYAIN
+                GROUP BY 
+                    CSG01.SYAIN,
+                    CSG01.YEAR
+            ) valTbl
+            ON (
+                valTbl.SYAIN = CSG01.SYAIN
+                AND valTbl.YEAR = CSG01.YEAR
+                AND valTbl.LC_CD = CSG01.LC_CD   
+                AND valTbl.CLS_CD = CSG01.CLS_CD
+                AND valTbl.MDL_CD = CSG01.MDL_CD               
+            )
+            WHEN NOT MATCHED THEN
+                INSERT (
+                    SYAIN,
+                    YEAR,
+                    LC_CD,
+                    CLS_CD,
+                    MDL_CD,                
+                    STATUS,
+
+                    USRSET,
+                    USRUPD,
+                    PRGUPD
+                )
+                VALUES(
+                    valTbl.SYAIN,
+                    valTbl.YEAR,
+                    valTbl.LC_CD,
+                    valTbl.CLS_CD,
+                    valTbl.MDL_CD,                              
+                    valTbl.STATUS,
+                    
+                    valTbl.userId,
+                    valTbl.userId,
+                    valTbl.programId
+                )
+            ;
+
+        END;
+    </update>
+    
+     <update id="deleteSkillExcel">
+        UPDATE 
+            CSGM20
+        SET
+            DELFLG = '9',
+            USRUPD = #{userId},
+            PRGUPD = #{programId}
+        WHERE
+            SKL_CD = #{sklCd}
+    </update>
+    
+	<insert  id="addManualExcel">
+	   DECLARE
+            newManualSeq NUMBER;
+        BEGIN
+            SELECT CSGM24_SEQNO.nextval INTO newManualSeq FROM DUAL;
+            INSERT INTO CSGM24(
+                SKL_CD,
+                MANUALSEQ,
+                MANUALNM,
+                MANUALURL,
+                LANG,
+                USRSET,
+                USRUPD,
+                PRGUPD
+            ) VALUES (
+                #{sklCd},
+                newManualSeq,
+                #{manualName},
+                #{manualUrl},
+                #{lang},
+                #{userId},
+                #{userId},
+                #{programId}            
+            );
+        END;
+	</insert>
+
+
+	<delete id="removeManualExcel" >
+        DELETE
+		FROM
+		    CSGM24 m24 
+		WHERE
+		    m24.SKL_CD = #{ sklCd } 
+		    AND m24.LANG = #{ lang } 
+		    AND m24.MANUALSEQ = #{ manualSeq }
+	</delete>
+	
+	 <update id="updateManualExcel">
+        UPDATE 
+           CSGM24 m24
+        SET
+            <if test ="manualName != null and manualName != ''"> MANUALNM = #{manualName},</if>
+            <if test ="manualUrl != null and manualUrl != ''"> MANUALURL = #{manualUrl},</if>
+            USRUPD = #{userId},
+            PRGUPD = #{programId}
+        WHERE
+            SKL_CD = #{sklCd}
+            AND  m24.LANG = #{ lang }
+            AND m24.MANUALSEQ = #{ manualSeq }
+    </update>
+    
+    
+    <insert id="skillTargetBusyoRegister">
+        MERGE INTO CSGM23 m23
+        USING (         
+            SELECT 
+                #{sklCd} AS SKL_CD,
+                #{busyoCodes} AS BUSYONO,
+                #{userId} AS USRID,
+                #{programId} AS PRGID
+            FROM DUAL
+        ) valTbl
+        ON (
+            valTbl.SKL_CD = m23.SKL_CD
+            AND
+            valTbl.BUSYONO = m23.BUSYONO
+        )
+        
+        WHEN NOT MATCHED THEN 
+            INSERT (
+                SKL_CD,
+                BUSYONO,
+                USRSET,
+                USRUPD,
+                PRGUPD
+            )
+            VALUES (
+                valTbl.SKL_CD,
+                valTbl.BUSYONO,
+                valTbl.USRID,
+                valTbl.USRID,
+                valTbl.PRGID
+            )
+    </insert>
+    
+    <delete id="skillTargetBusyoRemove">
+        DELETE FROM CSGM23
+        WHERE 
+            SKL_CD = #{sklCd}
+            AND
+            BUSYONO IN (          
+                #{id}        
+            )
+    </delete>
+    
+    <select id="getCSGM20SEQ" resultType="Long" flushCache="true">
+		SELECT CSGM20_SEQNO.NEXTVAL FROM DUAL
+	</select>
+	
+	<select id="getDELFLG" resultType="Integer">
+		SELECT m20.DELFLG 
+		FROM CSGM20 m20
+		WHERE SKL_CD = #{sklCd, jdbcType=NUMERIC, mode=IN}
+	</select>
+</mapper>

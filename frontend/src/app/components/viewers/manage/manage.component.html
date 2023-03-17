@@ -1,0 +1,123 @@
+<!--
+<ng-container *ngIf="isShow">
+-->
+<ng-container>
+	<div class="container-fluid hwrap-100" style="position: relative;">
+		<div class="contentzone">
+			<div class="content-header" style="position: relative;">
+				<ul class="nav nav-tabs space-top space-sideLarge mt-3">
+					<ng-container *ngIf="!!tabAuth.authManageSkill">
+						<li class="innertab" [class.active]="tabMode === 0">
+							<a (click)="onSelectTab(0)">{{ "manage.tabs.skillRegister" | translate }}</a>
+						</li>
+					</ng-container>
+					<ng-container *ngIf="!!tabAuth.authManageLevel">
+						<li class="innertab" [class.active]="tabMode === 1">
+							<a (click)="onSelectTab(1)">{{ "manage.tabs.lvManage" | translate }}</a>
+						</li>
+					</ng-container>
+					<!--
+					<ng-container *ngIf="!!tabAuth.authManageEval">
+						<li class="innertab" [class.active]="tabMode === -1" [class.disabled]="true">
+							<a >{{ "manage.tabs.evaluator" | translate }}</a>
+						</li>
+					</ng-container>
+					<ng-container *ngIf="!!tabAuth.authManageSyain">
+						<li class="innertab" [class.active]="tabMode === -1" [class.disabled]="true">
+							<a >{{ "manage.tabs.employee" | translate }}</a>
+						</li>
+					</ng-container>
+					<ng-container *ngIf="!!tabAuth.authManagePartner">
+						<li class="innertab" [class.active]="tabMode === -1" [class.disabled]="true">
+							<a >{{ "manage.tabs.partner" | translate }}</a>
+						</li>
+					</ng-container>
+					<ng-container *ngIf="!!tabAuth.authManageLocation">
+						<li class="innertab" [class.active]="tabMode === -1" [class.disabled]="true">
+							<a >{{ "manage.tabs.location" | translate }}</a>
+						</li>
+					</ng-container>
+					<ng-container *ngIf="!!tabAuth.authManageColumn">
+						<li class="innertab" [class.active]="tabMode === -1" [class.disabled]="true">
+							<a >{{ "manage.tabs.column" | translate }}</a>
+						</li>
+					</ng-container>
+					-->
+					<ng-container *ngIf="!!tabAuth.authManageEval">
+						<li class="innertab" [class.active]="tabMode === 2">
+							<a (click)="onSelectTab(2)">{{ "manage.tabs.evaluator" | translate }}</a>
+						</li>
+					</ng-container>
+					<ng-container *ngIf="!!tabAuth.authManageSyain">
+						<li class="innertab" [class.active]="tabMode === 3">
+							<a (click)="onSelectTab(3)">{{ "manage.tabs.employee" | translate }}</a>
+						</li>
+					</ng-container>
+					<ng-container *ngIf="!!tabAuth.authManagePartner">
+						<li class="innertab" [class.active]="tabMode === 4">
+							<a (click)="onSelectTab(4)">{{ "manage.tabs.partner" | translate }}</a>
+						</li>
+					</ng-container>
+					<ng-container *ngIf="!!tabAuth.authManageLocation">
+						<li class="innertab" [class.active]="tabMode === 5">
+							<a (click)="onSelectTab(5)">{{ "manage.tabs.location" | translate }}</a>
+						</li>
+					</ng-container>
+					<ng-container *ngIf="!!tabAuth.authManageColumn">
+						<li class="innertab" [class.active]="tabMode === 6">
+							<a (click)="onSelectTab(6)">{{ "manage.tabs.column" | translate }}</a>
+						</li>
+					</ng-container>		
+				</ul>
+				
+				<div style="position: absolute; right: 15px; top: -5px;display: flex;">
+					<button type="button" class="btn btn-default" style="margin-right: 5px" 
+						(click)="exportExcel()"  [attr.disabled]="!globals.requiredExport ? true : null">{{ "manage.excel.exportExcel" | translate }}</button>
+
+					<button type="button" class="btn btn-default" 
+						(click)="importExcel()" [attr.disabled]="!globals.requiredImport ? true : null">{{ "manage.excel.importExcel" | translate }}</button>	
+				</div>			
+			</div>
+			<div class="content-inner">
+				<div class="wh-100">
+					<ng-container *ngIf="tabMode === 0">
+						<app-skill-register				
+							#skillRegisterList
+						></app-skill-register>
+					</ng-container>
+					<ng-container *ngIf="tabMode === 1">
+						<app-lv-manage
+							#lvList
+						></app-lv-manage>
+					</ng-container>
+					<ng-container *ngIf="tabMode === 2">
+						<app-mst-eval
+							#mstEvalList
+						></app-mst-eval>
+					</ng-container>
+					<ng-container *ngIf="tabMode === 3">
+						<app-mst-emp
+							#mstEmpList
+						></app-mst-emp>
+					</ng-container>
+					<ng-container *ngIf="tabMode === 4">
+						<app-mst-partner
+							#mstPartnerList
+						></app-mst-partner>
+					</ng-container>
+					<ng-container *ngIf="tabMode === 5">
+						<app-mst-loc
+							#mstLocList
+						></app-mst-loc>
+					</ng-container>
+					<ng-container *ngIf="tabMode === 6">
+						<app-mst-column
+							#mstColumnList
+						></app-mst-column>
+					</ng-container>
+				</div>
+			</div>
+			<a #a></a>
+		</div>
+	</div>
+</ng-container>

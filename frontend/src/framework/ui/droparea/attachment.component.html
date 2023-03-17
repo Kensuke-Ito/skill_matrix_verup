@@ -1,0 +1,47 @@
+<div
+	id="dropArea"
+	(drop)="onDrop($event)"
+	(dragover)="changeColor()"
+	(dragleave)="changeDefault()"
+>
+	<div class="manualText">{{ "collaboFramework.dragDrop" | translate }}</div>
+	<div>
+		<input
+			*ngIf="!isEncoding && !isViewEncodingText"
+			class="input-sm form-control"
+			id="fileNameText"
+			type="text"
+			[(ngModel)]="editingAttachment.fileName"
+			readonly
+		/>
+		<input
+			*ngIf="isEncoding && !isViewEncodingText"
+			class="input-sm form-control"
+			id="fileNameText"
+			type="text"
+			readonly
+		/>
+		<input
+			*ngIf="isViewEncodingText"
+			class="input-sm form-control"
+			id="fileNameTexat"
+			type="text"
+			value="{{ 'collaboFramework.fileEncoding' | translate }}"
+			readonly
+		/>
+	</div>
+</div>
+<div class="fileSelect">
+	<label
+		class="btn btn-default label"
+		[attr.disabled]="isEncoding ? '' : null"
+		>{{ "collaboFramework.selectFile" | translate }}
+		<input
+			id="selectLocalFileButton"
+			type="file"
+			[accept]="acceptFiles"
+			(change)="onChangeFile()"
+			[attr.disabled]="isEncoding ? '' : null"
+		/>
+	</label>
+</div>

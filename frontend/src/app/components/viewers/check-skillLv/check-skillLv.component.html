@@ -1,0 +1,49 @@
+<ng-container>
+
+	<div class="headerBtn">
+		<div class="p-1 border-bottom-gray">
+			<button
+				class="btn btn-default pl-4 pr-4 mt-1"
+				(click)="onExportAll()"
+				[attr.disabled]="
+					!searchCondPane.isInteger(searchCondPane.searchCondition.level) || !isSearch
+						? true 
+						: null
+					"
+			>
+				{{ "checkSkillLv.outputAll" | translate }}
+			</button>
+		</div>
+	</div>
+    <a id="fileDonwload" #fileDonwload></a>
+    
+	<div class="bodyFrame">
+		<three-pane-frame [ratio]="ratio" [(frameId)]="frameId" [(frameWidth)]="frameWidth">
+			<!--threePaneLeft-->
+			<check-skillLv-search threePaneLeft
+				#search
+				[departmentMst]="departmentMst"
+				[officeMst]="officeMst"
+				[busyoMst]="busyoMst"
+				[clsMst]="clsMst"
+				[modelMst]="modelMst"
+				[lcMst]="lcMst"
+				[years]="years"
+				(changeLinkedCond)="changeLinkedCond($event)"
+				(search)="searchSkillLv($event)"
+			>
+			</check-skillLv-search>
+			<div threePaneCenter class="w-100 h-100" [hidden]="!canShowSearchGrid">
+				<check-skillLv-grid
+					[notifyGrid]="gridData"
+				></check-skillLv-grid>
+			</div>
+			<!--threePaneCenter-->
+			<!-- <xxx threePaneCenter></data-list> -->
+			<!--threePaneRight-->
+			<!-- <xxx threePaneRight></data-detail> -->
+
+		</three-pane-frame>
+	</div>
+	<a #exportData></a>
+</ng-container>

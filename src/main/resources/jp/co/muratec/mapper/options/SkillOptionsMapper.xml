@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<!-- LC～部位のプルダウンメニューの内容を取得 -->
+<mapper namespace="jp.co.muratec.mapper.options.SkillOptionsMapper">
+    <!-- LC -->
+    <select id="getLC" resultType="jp.co.muratec.domain.options.APIResult.OptionsListDomain">
+    SELECT 
+        m10.LC_CD AS ID, 
+        m11.LC_NM AS NAME
+    FROM
+        CSGM10 m10
+        INNER JOIN CSGM11 m11
+        ON m10.LC_CD = m11.LC_CD
+    WHERE 
+        m10.DELFLG &lt;&gt; '9'
+        AND m11.LANG = #{lang}
+    ORDER BY m10.ODR
+    </select>   
+
+    
+    <!-- 分類 -->
+    <select id="getClass" resultType="jp.co.muratec.domain.options.APIResult.OptionsListDomain">
+    SELECT 
+        m12.CLS_CD AS ID, 
+        m13.CLS_NM AS NAME
+    FROM
+        CSGM12 m12
+        INNER JOIN CSGM13 m13
+        ON m12.CLS_CD = m13.CLS_CD
+    WHERE 
+        m12.DELFLG &lt;&gt; '9'
+        AND m13.LANG = #{lang}
+    ORDER BY m12.ODR
+    </select>   
+    
+    <!-- 機種 -->
+    <select id="getModel" resultType="jp.co.muratec.domain.options.APIResult.OptionsListDomain">
+    SELECT 
+        m14.MDL_CD AS ID, 
+        m15.MDL_NM AS NAME,
+        m25.LC_CD AS PARENT
+    FROM
+        CSGM14 m14
+        INNER JOIN CSGM15 m15
+        ON m14.MDL_CD = m15.MDL_CD
+        LEFT JOIN CSGM25 m25 
+        ON m14.MDL_CD = m25.MDL_CD
+    WHERE 
+        m14.DELFLG &lt;&gt; '9'
+        AND m15.LANG = #{lang}
+    ORDER BY m14.ODR
+    </select>   
+
+    <!-- 作業 -->
+    <select id="getWork" resultType="jp.co.muratec.domain.options.APIResult.OptionsListDomain">
+    SELECT 
+        m16.WRK_CD AS ID, 
+        m17.WRK_NM AS NAME
+    FROM
+        CSGM16 m16
+        INNER JOIN CSGM17 m17
+        ON m16.WRK_CD = m17.WRK_CD
+    WHERE 
+        m16.DELFLG &lt;&gt; '9'
+        AND m17.LANG = #{lang}
+    ORDER BY m16.ODR
+    </select>   
+
+    <!-- 部位 -->
+    <select id="getParts" resultType="jp.co.muratec.domain.options.APIResult.OptionsListDomain">
+    SELECT 
+        m18.PT_CD AS ID, 
+        m19.PT_NM AS NAME
+    FROM
+        CSGM18 m18
+        INNER JOIN CSGM19 m19
+        ON m18.PT_CD = m19.PT_CD
+    WHERE 
+        m18.DELFLG &lt;&gt; '9'
+        AND m19.LANG = #{lang}
+    ORDER BY m18.ODR
+    </select>
+    
+    <select id="getYears" resultType="jp.co.muratec.domain.options.APIResult.OptionsListDomain">
+	    SELECT 
+	    	DISTINCT
+	       	year AS ID, 
+	        year AS NAME
+	    FROM
+	        CSG01
+	    ORDER BY year DESC
+    </select>
+    
+</mapper>

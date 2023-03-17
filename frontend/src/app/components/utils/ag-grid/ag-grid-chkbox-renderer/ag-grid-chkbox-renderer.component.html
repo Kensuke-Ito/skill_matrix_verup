@@ -1,0 +1,14 @@
+<div class="ag-cell-wrapper pxxt-1 text-center">
+	<span
+		class="ag-icon ag-icon-checkbox-unchecked"
+		[class.ag-hidden]="this.isShowCheck"
+		[class.ag-disabled]="this.isDisabled"
+		(click)="onClick($event)"
+	></span>
+	<span
+		class="ag-icon ag-icon-checkbox-checked"
+		[class.ag-hidden]="!this.isShowCheck"
+		[class.ag-disabled]="this.isDisabled"
+		(click)="onClick($event)"
+	></span>
+</div>

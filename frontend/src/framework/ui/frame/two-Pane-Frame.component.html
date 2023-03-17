@@ -1,0 +1,36 @@
+<div class="flex-column">
+	<div class="space-top space-sideLarge leftItem line-bottom" id="contentsHeader">
+		<div class="divBtnLeft">
+			<ng-content select="[headerButtonLeft]"></ng-content>
+		</div>
+		<div class="divBtnRight">
+			<ng-content select="[headerButtonRight]"></ng-content>
+			<button type="button" (click)="changeFrame()" class="btn btn-default">{{'collaboFramework.changeFrame' | translate}}</button>
+		</div>
+	</div>
+	<div class="flex flex-row"
+		#contentMain (mouseleave)="stop()" (mouseup)="stop()">
+		<!--left-->
+		<div #left class="flex-row line-container"
+			[style.display]="frameWidth[0] == 0 ? 'none' : ''"
+			[style.width.%]="frameWidth[0]">
+			<div style="height:100%" class="flex space-top no-new-line space-left">
+				<ng-content select="[twoPaneLeft]"></ng-content>
+			</div>
+		</div>
+
+		<div class="flex-row line-container">
+			<div class="line" (mousedown)="start(0)"></div>
+		</div>
+
+		<!--right-->
+		<div #right
+			class="flex-row line-container"
+			[style.display]="frameWidth[1] == 0 ? 'none' : ''"
+			[style.width.%]="frameWidth[1]">
+			<div style="height:100%" class="flex space-top no-new-line space-right">
+				<ng-content select="[twoPaneRight]"></ng-content>
+			</div>
+		</div>
+	</div>
+</div>

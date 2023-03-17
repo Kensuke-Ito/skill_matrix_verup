@@ -1,0 +1,736 @@
+{
+	"message>>": "collaboFramework使用領域******************************************",
+	"collaboFramework": {
+		"selectFile": "Select",
+		"dragDrop": "The file can be added by dragging and dropping in this frame.",
+		"fileEncoding": "File converting…",
+		"today": "Today",
+		"close": "Close",
+		"changeFrame": "Screen switch",
+		"collaboValidator": {
+			"invalid": "Invalid data is entered.",
+			"must": "This item should be entered.",
+			"maxlength": "The {max} digits or more cannot be entered.",
+			"minlength": "The {min} or more should be entered.",
+			"range": "The enter level ({min} to {max}) is exceeded."
+		},
+        "collaboDialogTitle": {
+            "warning": "Warning",
+            "confirm": "Confirm",
+            "notification": "Info",
+            "error": "Error"
+        },
+		"collaboGrid": {
+			"showingPage": "Current page",
+			"pageSize": "Displayed lines"
+		},
+		"tilde": "-"
+	},
+	"<<message": "collaboFramework使用領域******************************************",
+	"systemTitle": "New Work guideline",
+	"tabs": {
+		"skillInput": "Personal skill entry",
+		"checkTarget": "Set goal check",
+		"checkSkillLv": "Skill level check",
+		"manage": "Root table data for management",
+		"skillSetting" : "Next term skill setting",
+		"exImSkill" : "Batch Output/Import"
+	},
+	"template": {
+		"fiscalYearEnded": "FY{{value}}",
+		"jobClass": "Position classification {{value}}"
+	},
+	"word": {
+		"comment": "Comments",
+		"search": "Search",
+		"searchCondition": "Search criteria",
+		"list": "List",
+		"show": "Display",
+		"complete": "Completed",
+		"clear": "Clear",
+		"registration": "Register",
+		"selection": "Select",
+		"yes": "Yes",
+		"no": "No",
+		"ok": "OK",
+		"output": "Output",
+		"add": "Add",
+		"update": "Update",
+		"remove": "Delete",
+		"filtering": "Narrow down",
+		"close": "Close",
+		"cancel": "Cancel",
+		"displaySetting": "表示設定",
+		"leftPane": "左画面",
+		"centerPane": "中央画面",
+		"rightPane": "右画面",
+		"target": "Target",
+		"Setting": "Setting",
+		"excelUpload": "Excel uploading",
+		"excelOutput": "Excel output",
+		"all": "All",
+		"approval": "Approve",
+		"return": "Return",
+		"save": "Save",
+
+		"manualName":"Manual Name",
+		"manualUrl":"URL"
+		
+	},
+	"label": {
+		"fiscalYear": "FY",
+		"userId": "User ID",
+		"userName": "Name",
+		"departmentName": "Department",
+		"office": "Office",
+		"location": "Department/ Branch office",
+		"userType": "Category",
+		"jobClass": "Position classification",
+		"skillSheetStatus": "Status",
+		
+		"excelImport":"Import Excel",
+		"canImport":"You can add it by dragging and dropping in this frame",
+		"fileSelection":"File selection",
+		"import":"Import",
+		"cancel":"Cancel"
+	},
+	"languages": {
+		"ja": "Japanese",
+		"en": "English",
+		"zh": "Simplified Chinese",
+		"zw": "Traditional Chinese"
+	},
+	"dialogs": {
+		"searchEvaled": {
+			"title": "Search for user to be evaluated",
+			"condition": {
+				"department": "Department",
+				"office": "Office",
+				"busyo": "Department/ Branch office",
+				"model": "Equipment model",
+				"status": "Status",
+				"usrnm": "Employee name",
+				"usrid": "User ID",
+				"evalUsrid": "Employee ID of evaluator"
+			},
+			"resultgrid": {
+				"busyoName": "Branch office",
+				"employeeCode": "User ID",
+				"employeeName": "Employee name",
+				"evaluatorName": "evaluator",
+				"updateDate": "Update date",
+				"statusName": "Status",
+				"modelName": "Equipment model",
+				"lcName": "L/C",
+				"className": "Category"
+			},
+			"titleMessage":"Please enter UserID or Department, Office, Location/Department to search."
+		},
+		"manualManage": {
+			"title": "Manual",
+			"delete": "Manual Deletion",
+			"header": {
+				"name": "Item",
+				"lang": "Language"
+			},
+			"fileSelect": "File selection",
+			"fileGrid": {
+				"no": "No.",
+				"fileName": "File name",
+				"dyset": "Registration date",
+				"manualName":"Manual Name",
+				"manualUrl":"URL"
+			}
+		},
+		"baseManage": {
+			"title": "Setup of office and department for skill management",
+			"condition": {
+				"department": "Department",
+				"office": "Office",
+				"busyo": "Department/ Branch office",
+				"dspswitch": "Display change"
+			},
+			"mode": {
+				"all": "All",
+				"selectonly": "Only selected items",
+				"deselectonly": "Only unselected items"
+			},
+			"resultgrid": {
+				"dspodr": "Display order",
+				"department": "Department",
+				"office": "Office",
+				"busyo": "Department/ Branch office"
+			},
+			"button": {
+				"submit": "Set"
+			}
+		},
+		"lc":{
+			"title":"L/C Select",
+			"label":"L/C",
+			"search":"Search",
+			"clear":"Clear",
+			"select":"Set",
+			"close":"Close"
+		}
+	},
+	"skillInput": {
+		"skillInput": "Personal skill entry",
+		"userType": {
+			"1": "Employee",
+			"2": "Cooperative company's employee"
+		},
+		"btn": {
+			"evalSearch": "Search for user to be evaluated",
+			"changeEvalUser": "Change an evaluator.",
+			"apply": "Apply"
+		},
+		"word": {
+			"selectPast": "Refer to past data.",
+			"selectEval": "evaluator"
+		},
+		"placeholder": {
+			"evalUser": "Select an evaluator."
+		},
+		"gridHeader": {
+			"grp": {
+				"LC": "L/C, Category"
+			},
+			"row": {
+				"model": "Equipment model",
+				"work": "Work",
+				"pt": "Component",
+				"skill": "Item",
+				"detail": "Details",
+				"init": "Initial FY",
+				"target": "Goal",
+				"result": "Track record",
+				"training": "Training",
+				"manual": "Manual",
+				"skillRequired": "Required"
+			}
+		},
+		"gridGroup": {
+			"initLevel": "Initial level in FY : {{level}}",
+			"nowLevel": "Current level : {{level}}",
+			"nextLevel": "{{nextCount}} items of {{workName}} are required for the next level.",
+			"skillRequired": "{{skillRequired}} more required items"
+		}
+	},
+
+	"checkTarget": {
+		"searchcond": "Search criteria",
+		"condition": {
+			"department": "Department",
+			"office": "Office",
+			"busyo": "Department/ Branch office",
+			"evalUsrid": "Employee ID of evaluator",
+			"evalUsrnm": "Name of evaluator",
+			"usrid": "Employee ID",
+			"usrnm": "Employee name",
+			"LC": "L/C",
+			"cls": "Category",
+			"model": "Equipment model",
+			"isCompleted": {
+				"isCompleted": "Goals in this FY",
+				"completed": "Completed",
+				"uncompleted": "Not completed"
+			}
+		},
+		"header": {
+			"grid": "Item management"
+		},
+		"gridheader": {
+			"employeeNo": "Employee ID",
+			"employeeName": "Employee name",
+			"evaluatorName": "evaluator",
+			"className": "Category",
+			"modelName": "Equipment model",
+			"workName": "Work",
+			"partsName": "Component",
+			"skillName": "Item",
+			"skillDetail": "Details",
+			"targetAchieved": "Goals in this FY",
+			"departmentName": "Department",
+			"officeName": "Office",
+			"busyoNameA": "Department/ Branch office",
+			"busyoNameB": "Department 2/ Branch office"
+		},
+		"griddata": {
+			"completed": "Completed",
+			"uncompleted": "Not completed"
+		}
+	},
+	"checkSkillLv": {
+		"outputAll": "Output (all data)",
+		"header": {
+			"grid": "Item management"
+		},
+		"searchcond": "Search criteria",
+		"condition": {
+			"department": "Department",
+			"office": "Office",
+			"busyo": "Department/ Branch office",
+			"usrid": "Employee ID",
+			"usrnm": "Employee name",
+			"cls": "Category",
+			"model": "Equipment model",
+			"level": "Level",
+            "lcEquipment":"Equipment model：L/C"
+		},
+		"gridheader": {
+			"employeeNo": "Employee ID",
+			"employeeName": "Employee name",
+			"LC" : "L/C",
+			"className": "Category",
+			"modelName": "Equipment model",
+			"level": "Level",
+			"departmentName": "Department",
+			"officeName": "Office",
+			"busyoNameA": "Department/ Branch office",
+			"busyoNameB": "Department 2/ Branch office"
+		}
+	},
+	"manage": {
+		"excel":{
+			"importExcel" : "Excel Upload",
+			"exportExcel": "Excel Output"
+		},
+		"tabs": {
+			"skillRegister": "Register skills.",
+			"lvManage": "Manage levels.",
+			"evaluator": "Root table data for evaluators",
+			"employee": "Root table data for employees",
+			"partner": "Root table data for employees(Cooperative companies)",
+			"location": "Root table data for departments/ Branch office",
+			"column": "Root table data for columns"
+		},
+		"skillRegister": {
+			"skillRegister": "Register skills.",
+			"header": {
+				"searchquery": "Search criteria",
+				"searchresult": "Item management",
+				"detail": "Edit items."
+			},
+			"condition": {
+				"lc": "L/C",
+				"cls": "Category",
+				"model": "Equipment model",
+				"work": "Work",
+				"parts": "Component",
+				"skillRequired": "Required"
+			},
+			"createNextYear": "Prepare skills for the next FY.",
+			"resultgrid": {
+				"lcName": "L/C",
+				"clsName": "Category",
+				"modelName": "Equipment model",
+				"workName": "Work",
+				"partsName": "Component",
+				"skillName": "Item",
+				"skillDetail": "Details",
+				"odr": "Display order",
+				"enableDate": "Skill reflection date",
+				"manual": "Manual",
+				"flg": "Flag",
+				"skillRequired": "Required"
+
+			},
+			"detail": {
+				"lc": "L/C",
+				"cls": "Category",
+				"model": "Equipment model",
+				"work": "Work",
+				"parts": "Component",
+				"skillName": "Item",
+				"skillDetail": "Details",
+				"odr": "Display order",
+				"dayEnable": "Skill reflection date",
+				"manual": "Manual",
+				"flg": "Flag",
+				"required": "Required"
+			}
+		},
+		"lvManage": {
+			"header": {
+				"searchquery": "Search criteria",
+				"searchresult": "Item management",
+				"detail": "Edit items."
+			},
+			"condition": {
+				"model": "Equipment model",
+				"work": "Work"
+			},
+			"resultgrid": {
+				"modelName": "Equipment model",
+				"modelCode": "Equipment model code",
+				"workName": "Work",
+				"workCode": "Work code",
+				"level": "Level",
+				"levelCode": "Level code",
+				"requireCount": "Number of achieved items",
+				"dyupd": "Update date",
+				"usrupd": "Updated by"
+			},
+			"detail": {
+				"model": "Equipment model",
+				"work": "Work",
+				"lv": "Level",
+				"requireCount": "Number of achieved items"
+			}
+		},
+		"mstEval": {
+			"header": {
+				"searchquery": "Search criteria",
+				"searchresult": "Item",
+				"detail": "Edit items."
+			},
+			"condition": {
+				"evalUsrid": "Name of evaluator",
+				"department": "Department",
+				"office": "Office",
+				"busyo": "Department/ Branch office"
+			},
+			"resultgrid": {
+				"busyoNm": "Department/ Branch office",
+				"odr": "Display order",
+				"evalCd": "Employee ID",
+				"evalNm": "Employee name",
+				"dyupd": "Update date",
+				"usrupd": "Updated by"
+			},
+			"detail": {
+				"busyo": "Department/ Branch office",
+				"odr": "Display order",
+				"evalCd": "Employee ID"
+			}
+		},
+		"mstEmp": {
+			"header": {
+				"searchquery": "Search criteria",
+				"searchresult": "Item",
+				"detail": "Edit items."
+			},
+			"condition": {
+				"usrnm": "Employee name",
+				"usrid": "Employee ID",
+				"department": "Department",
+				"office": "Office",
+				"busyo": "Department/ Branch office"
+			},
+			"resultgrid": {
+				"dpmName": "Department",
+				"busyoName1": "Department/ Branch office",
+				"busyoName2": "Department 2/ Branch office",
+				"usrid": "Employee ID",
+				"usrnm": "Employee name",
+				"mail": "E-mail address",
+				"dyupd": "Update date",
+				"usrupd": "Updated by"
+			},
+			"detail": {
+				"busyo1": "Department/ Branch office",
+				"busyo2": "Department 2/ Branch office",
+				"usrid": "Employee ID"
+			}
+		},
+		"mstPartner": {
+			"header": {
+				"searchquery": "Search criteria",
+				"searchresult": "Item",
+				"detail": "Edit items."
+			},
+			"condition": {
+				"usrnm": "Employee name",
+				"usrid": "Employee ID",
+				"busyo": "Department/ Branch office"
+			},
+			"resultgrid": {
+				"busyoName1": "Department/ Branch office",
+				"busyoName2": "Department 2/ Branch office",
+				"usrid": "Employee ID",
+				"usrnm": "Employee name",
+				"dyupd": "Update date",
+				"usrupd": "Updated by"
+			},
+			"detail": {
+				"busyo1": "Department/ Branch office",
+				"busyo2": "Department 2/ Branch office",
+				"usrnm": "Employee name"
+			}
+		},
+		"mstLocation": {
+			"header": {
+				"searchquery": "Search criteria",
+				"searchresult": "Item",
+				"detail": "Edit items."
+			},
+			"condition": {
+				"department": "Department",
+				"office": "Office",
+				"busyo": "Department/ Branch office"
+			},
+			"resultgrid": {
+				"departmentName": "Department",
+				"officeName": "Office",
+				"busyoName": "Department/ Branch office",
+				"dyupd": "Update date",
+				"usrupd": "Updated by",
+				"odr": "Display order"
+			},
+			"detail": {
+				"department": "Department",
+				"office": "Office",
+				"odr": "Display order",
+				"busyoName": "Department/ Branch office"
+			}
+		},
+		"mstColumn": {
+			"header": {
+				"searchquery": "Search criteria",
+				"searchresult": "Item",
+				"detail": "Edit items."
+			},
+			"condition": {
+				"column": "Column",
+				"item": {
+					"department": "Department",
+					"lc": "L/C",
+					"class": "Category",
+					"model": "Equipment model",
+					"work": "Work",
+					"parts": "Component"
+				}
+			},
+			"resultgrid": {
+				"colName": "Item name",
+				"dyupd": "Update date",
+				"usrupd": "Updated by",
+				"odr": "Display order"
+			},
+			"detail": {
+				"odr": "Display order",
+				"columnName": "Item"
+			}
+		},
+
+		"exceluse":{
+			"title":{
+				"title":"EXCEL Import Result"
+			},
+			"label":{
+				"errorLine": "Error line: ",
+				"errorContents": "Error contents : ",
+				"errorColumn": "Error column:",
+				"importResult":"Property import completed",
+				"number":"Number of properties",
+				"no": "No.",
+				"btnOk":"OK",
+				"errorImport":"An error occurred when importing the property.",
+				"countSuccess":"Success",
+				"countError":"Error",
+				"detailErrorr":"Error details",
+				"item":"item"
+			},	
+			"message":{
+				"E01": "{0}is NULL and the data cannot be updated.",
+				"E02": "{0}there is no input.",
+				"E03": "{0}does not exist.",
+				"E04": "The value you entered is not an integer.",
+				"E05": "Enter {0} from 1 to 99.",
+				"E06": "Enter {0} from 1 to 999.",
+				"E07": "Enter {0} from 1 to 9999.",
+				"E08": "The number of achievements of the item is less than the number of required skills.",
+				"E09": "The entered employee number has already been registered.",
+				"E10": "{0} you entered has already been deleted."	
+			}
+		}
+	},
+	"exportAndImportSetSkill":{
+		"allmodel": "All models ✔",
+		"clearall": "✔ Clear",
+		"export":"Export",
+		"import":"Import",
+		"model" :"Model"
+
+	},
+	"skillSetting": {
+		"department": "Department",
+		"office": "Office",
+		"busyo": "Base/Department",
+		"search": "Search",
+		"clear": "Clear",
+		"grid": "Item management",
+		"edit":"Edit",
+		"save": "Register",
+		"officeName":"Office name",
+		"manual":"Manual",
+		"automatic":"Automatic",
+		"exeDate":"Update date",
+		"ntskillUpdate":"Next term skill manual update",
+		"update": "Update",
+		"K01": "The date entered is not a date.",
+		"K02": "Automatic is ON and there is no date input.",
+		"curPer":"Current period"
+	},
+	"exportExcel": {
+		"skillRegister":{
+			"skillcode"	: "Skill Code",
+			"lcName": "L/C",
+			"className": "Class Name",
+			"modelName": "Model Name",
+			"workName": "Work Name",
+			"partsName": "Parts Name",
+			"odr": "Display Order",
+			"dayEnable": "Skill Reflection Date",
+			"skillRequired": "Mandatory",
+			"nameJA" : "Name_JA",
+			"detail_JA" : "Detail_JA",
+			"nameEN" : "Name_EN",
+			"detail_EN" : "Detail_EN",
+			"nameZH" : "Name_ZH",
+			"detail_ZH" : "Detail_ZH",
+			"nameZW" : "Name_ZW",
+			"detail_ZW" : "Detail_ZW",
+			"actionFlg": "ActionFlag",
+
+			"manual" : "Manual",
+			"manualNumber" : "Manual Number",
+			"manualName" : "Manual Name",
+			"url" : "URL",
+			"lang" : "Lang",
+
+			"flag" : "Flag",
+			"id" : "Id",
+			"busyo": "Base/Department"
+			
+		},
+		"lvManage":{
+			"levelnumber": "Level Number",
+			"model":"Model Name",
+			"work":"Work Name",
+			"level":"Level",
+			"numberofachivementofitems":"Number of achievements of items",
+			"actionFlg": "ActionFlag"
+		},
+		"mstEval":{
+			"evaluatormanagementnumber": "Evaluator management number",
+			"evaluatoremployeenumber" : "Evaluator employee number",
+			"employeename": "Employee Name",
+			"busyo": "Base/Department",
+			"odr": "Display Order",
+			"actionFlg": "ActionFlag"
+		},
+		"mstEmp":{
+			"employeemanagementnumber": "Employee Management Number",
+			"department": "Department",
+			"busyo": "Base/Department",
+			"busyo2": "Base/Department2",
+			"employeenumber": "Employee Number",
+			"employeename": "Employee Name",
+			"emailadress": "Email Address",
+			"actionFlg": "ActionFlag"
+		},
+		"mstPartner":{
+			"busyo": "Base/Department",
+			"busyo2": "Base/Department2",
+			"employeenumber": "Employee Number",
+			"employeename": "Employee Name",
+			"actionFlg": "ActionFlag"
+		},
+		"mstLocation":{
+			"busyoNo": "Base/Department NO",
+			"odr": "Display Order",
+			"department": "Department",
+			"office" : "Office",
+			"nameJA" : "NameJA",
+			"nameEN" : "NameEN",
+			"nameZH" : "NameZH",
+			"nameZW" : "NameZW",
+			"actionFlg": "ActionFlag"
+		},
+		"mstColumn":{
+			"columnmaster" : "Column Master",
+			"mastercode" : "Master Code",
+			"itemname": "Item Name",
+			"odr": "Display Order",
+			"nameJA" : "NameJA",
+			"nameEN" : "NameEN",
+			"nameZH" : "NameZH",
+			"nameZW" : "NameZW",
+			"actionFlg": "ActionFlag"
+		},
+		"skillInput": {
+			"employeeNumber": "Employee ID",
+			"division": "Office",
+			"outputdate" :"Output Date",
+			"employeeName": "Employee Name",
+			"busyo" : "Department/ Branch Office",
+			"department" : "Department",
+			"busyo2": "Department/ Branch Office2",
+			"comment" :"0: Empty  1: Checked",
+			"lc": "L/C",
+			"className": "Category",
+			"modelName": "Equipment Model",
+			"level": "Level",
+			"beginOfTheTerm": "Initial FY",
+			"current" : "Current",
+			"work":"Work",
+			"partsName": "Component",
+			"item" :"Item",
+			"detail" : "Details",
+			"mandatory": "Required",
+			"status" : "Initial FY",
+			"target" : "Goal",
+			"achievement":"Track Record",
+			"training" : "Training",
+			"manual" :"Manual",
+			"skillCode" : "Skill Code"
+		}
+	},
+
+	"message": {
+		"I001": "Registered.",
+		"I002": "Updated.",
+		"I003": "Deleted.",
+		"I004": "Created entered personal skill data for FY. {{currentYear}}",
+		"I005": "Registered as a draft.",
+		"I006": "Registration has been completed.",
+		"I007": "There is no corresponding data.",
+		"Q001": "Do you want to finish the personal skill entry for FY {{currentYear}} and create the entered personal skill data for FY {{nentYear}} ?",
+		"Q002": "Are you sure you want to discard the edited contents of the entered personal skill data?",
+		"Q003": "Do you want to delete this file?",
+		"K001": "The date is wrong.",
+		"K002": "Enter a date.",
+		"K003": "The target employee is not registered as a user to be evaluated. To register the user as an evaluator, he/she needs to register his/her data into the root table for employees.",
+		"K004": "There is no employee for the entered employee ID.",
+		"K005": "The employee is not a target for the work guideline.",
+		"K006": "This file is incorrect.",
+		"K007": "The file format is not the latest.<br />Download an Excel file of the latest format, enter skills to the file, and upload the file again.",
+		"E001": "Failed to register. Contact the system administrator.",
+		"E002": "Failed to update. Contact the system administrator.",
+		"E003": "Failed to delete. Contact the system administrator.",
+		"E004": "An error occurred in the server. Contact the system administrator.",
+		"E005": "A timeout occurred during the communication with the server. There are too many search results. Set search criteria.",
+		"E006": "Please select an Excel file.",
+		"K010": "Please select an employee.",
+		"K011": "Please select a period.",
+		"K012": "Skill acquisition completed."
+		
+	},
+	"error": {
+		"error": "Error",
+		"angularError": "An error occurred. Contact the system administrator.",
+		"telegramTimeout": "A timeout occurred during the communication with the server.",
+		"systemError": "An error occurred in the server.",
+		"telegramFormatError": "An error occurred in a communication message.",
+		"databaseError": "An error occurred in the database.",
+		"notConnect": "Not able to communicate with the server.",
+		"authorityError": "No authority.",
+		"uploadFiles": "Failed to upload the file.",
+		"notExistFile": "The file does not exist.",
+		"readFiles": "Failed to load the file.",
+		"uniqueConstraintError": "The data has already been registered.",
+		"optimisticLockError": "The data was changed by another user. This process is invalid."
+	}
+}

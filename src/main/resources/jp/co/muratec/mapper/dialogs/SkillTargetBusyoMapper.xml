@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="jp.co.muratec.mapper.dialogs.SkillTargetBusyoMapper">
+
+	<select id="getList" resultType="jp.co.muratec.domain.dialogs.skillTargetBusyo.SkillTargetBusyoDomain">
+        SELECT
+            m06.ODR AS Odr,
+            m09.DPM_NM AS DepartmentName,
+            MST02.PSNM AS OfficeName,
+            m07.BUSYOMEI AS BusyoName,
+            m08.DPM_CD AS DepartmentCode,
+            MST02.PSSEQ AS OfficeId,
+            m06.BUSYONO AS BusyoCode,
+            (CASE WHEN m23.BUSYONO IS NULL THEN 0 ELSE 1 END) AS IsSelected
+            
+        FROM
+            CSGM06 m06
+            LEFT OUTER JOIN CSGM07 m07
+            ON m06.BUSYONO = m07.BUSYONO
+            LEFT OUTER JOIN CSGM08 m08
+            ON m06.BUMON = m08.DPM_CD
+            LEFT OUTER JOIN CSGM09 m09
+            ON m08.DPM_CD = m09.DPM_CD
+            LEFT OUTER JOIN (
+            <!-- MST02 -->
+            <include refid="jp.co.muratec.mapper.common.FragmentMapper.officeData">
+                <property name="lang" value="${lang}"/>
+            </include>
+            ) MST02
+            ON m06.JIGYOSYONO = MST02.PSSEQ
+            
+            LEFT OUTER JOIN (
+                SELECT 
+                    m23x.SKL_CD, m23x.BUSYONO
+                FROM CSGM23 m23x
+                WHERE m23x.SKL_CD = #{skillCode}
+            ) m23
+            ON m23.BUSYONO = m06.BUSYONO
+
+        WHERE
+            m06.DELFLG = '0'
+            AND (m07.LANG = #{lang} OR m07.LANG IS NULL)
+            <if test="busyoId != null">
+                AND (m07.BUSYONO = #{busyoId} OR m07.BUSYONO IS NULL)
+            </if>
+            <if test="departmentCode != null">
+                AND m08.DPM_CD = #{departmentCode}
+            </if>
+                AND (m09.LANG = #{lang} OR m09.LANG IS NULL)
+            <if test="officeId != null">
+                AND MST02.PSSEQ = TO_CHAR(#{officeId})
+            </if>
+            <choose>
+                <when test="selectedType == 1">
+                    AND m23.BUSYONO IS NOT NULL
+                </when>
+                <when test="selectedType == 0">
+                    AND m23.BUSYONO IS NULL
+                </when>
+            </choose>
+
+        ORDER BY m06.ODR
+	</select>
+
+
+
+    <insert id="register">
+        MERGE INTO CSGM23 m23
+        USING (
+            <foreach item="busyoCode" collection="registerBusyoCodes" separator=" UNION ALL ">
+            SELECT 
+                #{skillCode} AS SKL_CD,
+                #{busyoCode} AS BUSYONO,
+                #{userId} AS USRID,
+                #{programId} AS PRGID
+            FROM DUAL
+            </foreach>
+        ) valTbl
+        ON (
+            valTbl.SKL_CD = m23.SKL_CD
+            AND
+            valTbl.BUSYONO = m23.BUSYONO
+        )
+        
+        WHEN NOT MATCHED THEN 
+            INSERT (
+                SKL_CD,
+                BUSYONO,
+                USRSET,
+                USRUPD,
+                PRGUPD
+            )
+            VALUES (
+                valTbl.SKL_CD,
+                valTbl.BUSYONO,
+                valTbl.USRID,
+                valTbl.USRID,
+                valTbl.PRGID
+            )
+    </insert>
+
+
+    <delete id="remove">
+        DELETE FROM CSGM23
+        WHERE 
+            SKL_CD = #{skillCode}
+            AND
+            BUSYONO IN (
+            <foreach item="busyoCode" collection="removeBusyoCodes" separator=" , ">
+                #{busyoCode}
+            </foreach>
+            )
+
+    </delete>
+</mapper>

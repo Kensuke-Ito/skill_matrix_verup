@@ -1,0 +1,20 @@
+<widget class="widgetouterline" [isShowTitle]="true" [isShowContentButton]="false">
+	<div title>{{ "checkSkillLv.header.grid" | translate }}</div>
+	<div contents class="w-100 h-100">
+		<cfw-grid #ResultGrid 
+			[columnDefs]="columnDefs" 
+			[useHeader]="false"
+		>
+			<!--
+			<span gridHeader class="gridFilter w-100">
+				<button
+					class="btn btn-default pl-4 pr-4 ml-2 mr-2 mt-1 pull-right"
+					(click)="onClickAdd()"
+				>
+					{{ "word.add" | translate }}
+				</button>
+			</span>
+			-->
+		</cfw-grid>
+	</div>
+</widget>

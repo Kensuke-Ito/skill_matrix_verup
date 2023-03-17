@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="jp.co.muratec.mapper.common.FragmentMapper">
+
+    <!--///////////////////////////////////////////////////////////////
+        事業所データの抽出
+
+        元テーブルには事業所以外のデータが含まれるので
+        共通処理時点で不要データをはじく
+        {lang}:言語指定
+    //////////////////////////////////////////////////////////////////-->
+    <sql id="officeData">
+        SELECT
+            PSSEQ,
+            PSNM,
+            PSDNO
+        FROM
+            MST02
+        WHERE
+            SYSTEM_ID = 'LSG'
+            AND PDSEQ = '3001'
+            AND LANG = #{lang}
+    </sql>
+
+    <!--///////////////////////////////////////////////////////////////
+        マニュアル件数の取得
+
+        {lang}:言語指定
+    //////////////////////////////////////////////////////////////////-->
+    <sql id="manualCount">
+        SELECT 
+            m24.SKL_CD
+            ,COUNT(m24.MANUALSEQ) AS mnlCnt
+        FROM
+            CSGM24 m24
+        WHERE          
+            m24.LANG = #{lang}
+        GROUP BY m24.SKL_CD
+    </sql>
+
+    <!--///////////////////////////////////////////////////////////////
+        部門+事業所+拠点部署の取得
+
+        {lang}:言語指定
+    //////////////////////////////////////////////////////////////////-->
+    <sql id="affiliationData">
+        SELECT
+            CSGM06.BUSYONO,
+            CSGM07.BUSYOMEI,
+            CSGM06.ODR AS busyoOdr,
+            CSGM08.DPM_CD,
+            CSGM09.DPM_NM,
+            CSGM08.ODR AS departmentOdr,
+            MST02.PSSEQ AS officeId,
+            MST02.PSNM AS officeName,
+            MST02.PSDNO AS officeOdr
+
+        FROM
+            CSGM06
+            LEFT OUTER JOIN CSGM07
+            ON CSGM06.BUSYONO = CSGM07.BUSYONO
+            AND CSGM07.LANG = #{lang}
+            LEFT OUTER JOIN CSGM08
+            ON CSGM06.BUMON = CSGM08.DPM_CD
+            LEFT OUTER JOIN CSGM09
+            ON CSGM08.DPM_CD = CSGM09.DPM_CD
+            AND CSGM09.LANG = #{lang}
+            LEFT OUTER JOIN (
+            <!-- MST02 -->
+            <include refid="jp.co.muratec.mapper.common.FragmentMapper.officeData">
+                <property name="lang" value="${lang}"/>
+            </include>
+            )MST02
+            ON CSGM06.JIGYOSYONO = MST02.PSSEQ
+    </sql>
+
+</mapper>

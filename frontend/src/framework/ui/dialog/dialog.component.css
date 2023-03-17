@@ -1,0 +1,88 @@
+:host {
+	display: inline;
+	border-width: 0px;
+	padding: initial;
+}
+.modal-dialog {
+	position: absolute;
+	top: 0;
+	right: 0;
+	bottom: 0;
+	left: 0;
+}
+
+.modal-content{
+	height : 100%;
+	display: flex;
+	flex-direction: column;
+}
+
+.modal-footer{
+	text-align: center;
+}
+
+.modal-body{
+	padding : 10px;
+	flex : 1;
+	display: flex;
+	flex-direction: column;
+	overflow-y: auto;
+}
+
+:host >>> .modal > .modal-dialog > .modal-content {
+	min-width : 400px;
+} 
+
+:host >>> .modal-dialog.grid > .modal-content > .modal-body{
+	padding: 0;
+}
+
+:host >>> .modal-dialog.grid > .modal-content > .modal-body > *:first-child{
+	display: flex;
+	flex : 1; 
+	flex-direction: column;
+}
+
+:host >>> .modal-dialog.grid > .modal-content > .modal-body > *:first-child div.ag-fresh{
+	flex : 1; 
+}
+
+.modal-header {
+	background-color: #557ebe;
+	color : #FFFFFF;
+	font-weight: bold;
+	
+	padding-top: 5px;
+    padding-right: 15px;
+    padding-bottom: 5px;
+    padding-left: 15px;
+
+	border-top-left-radius: 4px;
+    border-top-right-radius: 4px;
+    border-bottom-right-radius: 0px;
+	border-bottom-left-radius: 0px;
+	
+	-ms-user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;   
+}
+
+i.white {
+	color: #fff;
+}
+button
+{
+	opacity:1;
+}
+
+.modal-footer{
+	padding-top: 10px;
+	padding-bottom: 10px;
+}
+
+:host-context >>> button:not(.close)
+{
+	font-size: 120%;
+	padding-left: 1rem;
+	padding-right: 1rem;
+}

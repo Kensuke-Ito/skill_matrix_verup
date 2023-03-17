@@ -1,0 +1,20 @@
+<div class="flex-column">
+	<div class="space-top space-sideLarge leftItem line-bottom" id="contentsHeader">
+		<div class="divBtnLeft">
+			<ng-content select="[headerButtonLeft]"></ng-content>
+		</div>
+		<div class="divBtnRight">
+			<ng-content select="[headerButtonRight]"></ng-content>
+		</div>
+	</div>
+	<div class="flex flex-row" #contentMain>
+
+		<div #center
+			class="flex-row line-container"
+			[style.width.%]="100">
+			<div style="height:100%" class="flex space-top no-new-line space-right space-left">
+				<ng-content select="[onePaneCenter]"></ng-content>
+			</div>
+		</div>
+	</div>
+</div>

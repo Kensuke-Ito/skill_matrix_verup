@@ -1,0 +1,255 @@
+<ng-container *ngIf="!!funcAuth.isShow" [ngSwitch]="displayStatus">
+	<div *ngSwitchCase="enumDisplayStatus.Ready"></div>
+
+	<div
+		*ngSwitchCase="enumDisplayStatus.YearNotFound"
+		class="container-fluid text-danger pt-3"
+	>
+		{{ "message.K005" | translate }}
+	</div>
+
+	<div *ngSwitchCase="enumDisplayStatus.SkillSheetNotFound">
+		<ng-container *ngIf="canClickCallSearchEvaled()">
+			<div class="p-1 border-bottom-gray">
+				<button
+					class="btn btn-default pl-4 pr-4 mt-1"
+					(click)="onCallSearchEvaled()"
+				>
+					{{ "skillInput.btn.evalSearch" | translate }}
+				</button>
+			</div>
+		</ng-container>
+		<div class="container-fluid text-danger pt-3">
+			{{ "message.K005" | translate }}
+		</div>
+	</div>
+
+	<div *ngSwitchCase="enumDisplayStatus.Ok" class="w-100 h-100">
+		<div class="w-100 h-header border-bottom-gray-nopad">
+			<ng-container *ngIf="canClickCallSearchEvaled()">
+				<div
+					class="space-top space-sideLarge leftItem border-bottom-gray"
+				>
+					<div class="w-100 h-22p">
+						<ng-container *ngIf="canClickCallSearchEvaled()">
+							<button
+								class="btn btn-default pl-4 pr-4 mt-1"
+								(click)="onCallSearchEvaled()"
+							>
+								{{ "skillInput.btn.evalSearch" | translate }}
+							</button>
+						</ng-container>
+					</div>
+				</div>
+			</ng-container>
+			<div class="space-sideLarge col-auto d-flex flex-row">
+				<h5 class="text-nowrap font-weight-bold">
+					{{ "label.fiscalYear" | translate }}：{{
+						"template.fiscalYearEnded"
+							| translate
+								: {
+										value: displayYear ? displayYear : "---"
+								  }
+					}}
+				</h5>
+				<h5 class="ml-4 text-nowrap font-weight-bold">
+					{{ "label.skillSheetStatus" | translate }}：{{
+						!!status ? status?.stsNm : "---"
+					}}
+				</h5>
+			</div>
+
+			<div class="space-sideLarge col-auto d-flex flex-row my-1">
+				<div class="text-nowrap">
+					{{ "label.userId" | translate }}：{{ summary?.SYAIN }}
+				</div>
+				<div class="ml-3 text-nowrap">
+					{{ "label.userName" | translate }}：{{ summary?.USRNM }}
+				</div>
+				<div class="ml-3 text-nowrap">
+					{{ "label.departmentName" | translate }}：{{
+						summary?.DPMNM
+					}}
+				</div>
+				<div class="ml-3 text-nowrap">
+					{{ "label.office" | translate }}：{{ summary?.JIGYOSYONM }}
+				</div>
+				<div class="ml-3 text-nowrap">
+					{{ "label.location" | translate }}：{{ summary?.BUSYONM }}
+				</div>
+				<div class="ml-3 text-nowrap">
+					{{ "label.userType" | translate }}：{{
+						"skillInput.userType." + empType | translate
+					}}
+				</div>
+				<!-- <div class="ml-3 text-nowrap">
+					{{ "label.jobClass" | translate }}：{{ summary?.SYKI }}
+				</div> -->
+			</div>
+			<div class="space-sideLarge my-1 d-flex flex-row col-auto">
+				<div class="space-sideLarge my-1 d-flex flex-row col-auto" style="min-width: 550px;">
+					<div class="text-nowrap mt-1">
+						{{ "skillInput.word.selectPast" | translate }}：
+					</div>
+					<cfw-select
+						[class]="'mxw-200p'"
+						[addNoValue]="false"
+						[option-data]="yearPulldown"
+						[option-value]="'id'"
+						[option-text]="'name'"
+						[(ngModel)]="selectedYear"
+					>
+					</cfw-select>
+					<button
+						class="btn btn-default ml-1 pl-4 pr-4"
+						(click)="onViewPast()"
+					>
+						{{ "word.show" | translate }}
+					</button>
+					<div class="btn-group ml-4">
+						<button
+							class="btn btn-default"
+							[attr.disabled]="!canPushExportExcel() ? true : null"
+							(click)="onExportExcel()"
+						>
+							{{ "word.excelOutput" | translate }}
+						</button>
+						<button
+							class="btn btn-default"
+							[attr.disabled]="!canPushImportExcel() ? true : null"
+							(click)="onImportExcel()"
+						>
+							{{ "word.excelUpload" | translate }}
+						</button>
+					</div>
+					<input
+						type="file"
+						style="display: none"
+						#fileInput
+						accept="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+						(change)="importExcel(fileInput.files)"
+						[attr.disabled]="!canPushImportExcel() ? true : null"
+					/>
+					<button
+						class="btn btn-default ml-4 mr-1 pl-4 pr-4"
+						[attr.disabled]="!canPushSave() ? true : null"
+						(click)="onSave()"
+					>
+						{{ "word.save" | translate }}
+					</button>
+				</div>
+				
+				<div class="text-nowrap mt-1 ml-4 font-weight-bold">
+					{{ strLevelIgr }}
+				</div>
+
+				<!--
+				<div class="text-nowrap mt-1">
+					{{ "skillInput.word.selectEval" | translate }}：
+				</div>
+				<cfw-select
+					[class]="'mxw-200p'"
+					[addNoValue]="true"
+					[option-data]="evalUserPulldown"
+					[option-value]="'id'"
+					[option-text]="'name'"
+					[(ngModel)]="selectedEvalUser"
+					[readonly]="!canChangeEvalUserPullDown()"
+				>
+				</cfw-select>
+
+				<ng-container *ngIf="!!dspEvalMode">
+					<button
+						class="btn btn-default ml-1 pl-4 pr-4"
+						(click)="onChangeEval()"
+						[attr.disabled]="
+							!canPushChangeEval() || !isSelectedEvalUser()
+								? true
+								: null
+						"
+					>
+						{{ "skillInput.btn.changeEvalUser" | translate }}
+					</button>
+				</ng-container>
+				<ng-container *ngIf="!dspEvalMode">
+					<button
+						class="btn btn-default ml-1 pl-4 pr-4"
+						(click)="onApply()"
+						[attr.disabled]="
+							!canPushApply() || !isSelectedEvalUser()
+								? true
+								: null
+						"
+					>
+						{{ "skillInput.btn.apply" | translate }}
+					</button>
+				</ng-container>
+				<ng-container *ngIf="!!dspEvalMode">
+					<button
+						class="btn btn-default ml-4 pl-4 pr-4"
+						(click)="onApprove()"
+						[attr.disabled]="!canPushApprove() ? true : null"
+					>
+						{{ "word.approval" | translate }}
+					</button>
+					<button
+						class="btn btn-default ml-2 pl-4 pr-4"
+						(click)="onRetract()"
+						[attr.disabled]="!canPushRetract() ? true : null"
+					>
+						{{ "word.return" | translate }}
+					</button>
+				</ng-container>
+				-->
+			</div>
+		</div>
+		<div class="w-100 h-body">
+			<three-pane-frame
+				[ratio]="ratio"
+				[(frameId)]="frameId"
+				[(frameWidth)]="frameWidth"
+				(frameWidthChange)="changeThreePaneWidth($event)"
+			>
+				<div class="w-100 h-100 tp-l" threePaneLeft>
+					<app-skill-input-selector
+						#selectgrid
+						class="flex-1 w-100 h-100"
+						[isEvaluator]="dspEvalMode"
+						[canPushApply]="canPushApply()"
+						[canPushApprove]="canPushApprove()"
+						[canPushChangeEval]="canPushChangeEval()"
+						[canPushRetract]="canPushRetract()"
+						[gridData]="selectorData"
+						[evalUserMstData]="this.evalUserPulldown"
+						[isChangedGridData]="isChangedGridData()"
+						(selectRowData)="onSelectModelRow($event)"
+						(onApply)="this.onApply($event)"
+						(onApprove)="this.onApprove($event)"
+						(onChangeEval)="this.onChangeEval($event)"
+						(onRetract)="this.onRetract($event)"
+					></app-skill-input-selector>
+				</div>
+				<div
+					class="h-100 d-flex flex-column no-gutters p-1 of-hidden tp-c"
+					threePaneCenter
+				>
+					<ng-container *ngIf="!!status">
+						<app-skill-input-grid
+							#grid
+							class="flex-1 w-100 h-100"
+							[isEvaluator]="dspEvalMode"
+							[isPast]="isPast"
+							[status]="status"
+							[gridData]="gridData"
+							(onOpenManualFileDialog)="
+								showManualFileDialog($event)
+							"
+						></app-skill-input-grid
+					></ng-container>
+				</div>
+				<div class="w-100 h-100 tp-r" threePaneRight></div>
+			</three-pane-frame>
+		</div>
+	</div>
+</ng-container>
+<a #fileOutput></a>

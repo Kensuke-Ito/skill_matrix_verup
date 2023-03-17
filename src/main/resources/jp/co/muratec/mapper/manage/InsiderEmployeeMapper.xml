@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+    
+<!-- 社員マスタ -->
+<mapper namespace="jp.co.muratec.mapper.manage.InsiderEmployeeMapper">
+
+	<select id="getInsiderEmployeeList" resultType="jp.co.muratec.domain.manage.InsiderEmployee.APIResult.InsiderEmployeeListDomain">
+        WITH UnionBusyo AS(
+            <include refid="jp.co.muratec.mapper.common.FragmentMapper.affiliationData">
+                <property name="lang" value="${lang}"/>
+            </include>
+        )
+        SELECT
+            BusyoA.DPM_NM AS departmentName,
+            BusyoA.BUSYONO AS busyoNoA,
+            BusyoA.BUSYOMEI AS busyoNameA,
+            BusyoB.BUSYONO AS busyoNoB,
+            BusyoB.BUSYOMEI AS busyoNameB,
+            CSGM04.SYAINSEQ AS employeeSeqno,
+            CSGM04.SYAIN AS employeeCode,
+            UserInf.USRNM AS employeeName,
+            UserInf.MAIL AS mailAddress,
+            CSGM04.DYUPD AS dayUpdate,
+            UpdaterInf.USRNM AS userUpdate
+        FROM
+            CSGM04
+            LEFT OUTER JOIN CBV_USRINF UserInf
+            ON 'C'||CSGM04.SYAIN = UserInf.USRID
+            LEFT OUTER JOIN UnionBusyo BusyoA
+            ON CSGM04.BUSYONO = BusyoA.BUSYONO
+            LEFT OUTER JOIN UnionBusyo BusyoB
+            ON CSGM04.BUSYONO2 = BusyoB.BUSYONO
+            LEFT OUTER JOIN CBV_USRINF UpdaterInf
+            ON CSGM04.USRUPD = UpdaterInf.USRID
+        <where>
+            <if test="employeeCode != null">
+                AND CSGM04.SYAIN LIKE #{employeeCode}
+            </if>
+            <if test="employeeName != null">
+                AND UserInf.USRNM LIKE #{employeeName}
+            </if>
+            <if test="departmentCode != null">
+                AND BusyoA.DPM_CD = #{departmentCode}
+            </if>
+            <if test="officeId != null">
+                AND BusyoA.officeId = #{officeId}
+            </if>
+            <if test="busyoNo != null">
+                AND (
+                    BusyoA.BUSYONO = #{busyoNo}
+                    OR
+                    BusyoB.BUSYONO = #{busyoNo}
+                )
+            </if>
+        </where>
+        ORDER BY
+            BusyoA.departmentOdr ASC,
+            BusyoA.busyoOdr ASC,
+            BusyoB.busyoOdr ASC,
+            CSGM04.SYAIN ASC
+	</select>
+    
+    <!--
+    ①：対象ユーザがコラボシステム上に存在するかの確認
+    ②：本システム上の最新年度を取得
+    ③：ユーザを登録
+    -->
+	<insert id="insertInsiderEmployee">
+        DECLARE 
+            param_employeeCode VARCHAR2(10 BYTE) := #{employeeCode} ;
+            
+            param_busyoNoA NUMBER(5,0) := #{busyoNoA} ;
+            param_busyoNoB NUMBER(5,0) := #{busyoNoB, jdbcType=INTEGER} ;
+            param_userId VARCHAR2(10 BYTE) := #{userId} ;
+            param_programId VARCHAR2(10 BYTE) := #{programId} ;
+            
+            exists_user NUMBER;
+            max_year NUMBER(4,0);
+        BEGIN
+        
+            SELECT
+                COUNT(USRID) INTO exists_user
+            FROM
+                CBV_USRINF
+            WHERE
+                USRID = 'C' || param_employeeCode
+            ;
+            IF exists_user = 0 THEN
+                dbms_output.put_line(exists_user);
+                RAISE_APPLICATION_ERROR(-20001, 'user not found.');
+            END IF;
+
+            SELECT
+                MAX(YEAR) INTO max_year
+            FROM
+                CSG01
+            ;
+            IF max_year IS NULL THEN
+                SELECT EXTRACT(YEAR FROM ADD_MONTHS(SYSDATE,9)) INTO max_year FROM DUAL;
+            END IF;
+
+            INSERT INTO CSGM04(
+                SYAINSEQ,
+                SYAIN,
+                BUSYONO,
+                BUSYONO2,
+                USRSET,
+                USRUPD,
+                PRGUPD
+            )
+            VALUES(
+                CSGM04_SEQNO.nextval,
+                param_employeeCode,
+                param_busyoNoA,
+                param_busyoNoB,
+                param_userId,
+                param_userId,
+                param_programId
+            );
+            
+            MERGE INTO CSG01
+            USING (
+                SELECT
+                    param_employeeCode AS param_employeeCode,
+                    max_year AS max_year,
+                    m20.LC_CD,
+                    m20.CLS_CD,
+                    m20.MDL_CD,
+                    1 AS STATUS,
+                    param_userId AS param_userId,
+                    param_programId AS param_programId
+                FROM DUAL
+                CROSS JOIN CSGM20 m20
+                GROUP BY 
+                    m20.LC_CD,
+                    m20.CLS_CD,
+                    m20.MDL_CD
+            )valTbl
+            ON (
+                valTbl.param_employeeCode = CSG01.SYAIN
+                AND valTbl.max_year = CSG01.YEAR
+            )
+            WHEN NOT MATCHED THEN 
+                INSERT (
+                    SYAIN,
+                    YEAR,
+                    LC_CD,
+                    CLS_CD,
+                    MDL_CD,
+
+                    STATUS,
+
+                    USRSET,
+                    USRUPD,
+                    PRGUPD
+                )
+                VALUES(
+                    valTbl.param_employeeCode,
+                    valTbl.max_year,
+                    valTbl.LC_CD,
+                    valTbl.CLS_CD,
+                    valTbl.MDL_CD,
+
+                    valTbl.STATUS,
+                    
+                    valTbl.param_userId,
+                    valTbl.param_userId,
+                    valTbl.param_programId
+                );
+                
+        END;
+	</insert>
+	
+	<update id="updateInsiderEmployee">        
+        MERGE INTO CSGM04 m04
+        USING (    
+            SELECT 
+                 data.*
+            FROM (
+                SELECT 
+                    #{employeeSeqno} AS SYAINSEQ, 
+                    #{employeeCode} AS SYAIN, 
+                    #{busyoNoA} AS BUSYONO, 
+                    #{busyoNoB, jdbcType=INTEGER} AS BUSYONO2, 
+                    #{userId} AS USRUPD, 
+                    #{programId}  AS PRGUPD 
+                FROM dual 
+            )data
+            INNER JOIN CSGM04 m04
+            ON m04.SYAIN = data.SYAIN
+        ) valTbl
+        ON (valTbl.SYAINSEQ = m04.SYAINSEQ )
+        WHEN MATCHED THEN
+            UPDATE SET
+                m04.SYAIN = valTbl.SYAIN
+                , m04.BUSYONO = valTbl.BUSYONO
+                , m04.BUSYONO2 = valTbl.BUSYONO2
+                , m04.USRUPD = valTbl.USRUPD
+                , m04.PRGUPD = valTbl.PRGUPD
+                
+	</update>
+
+	<delete id="deleteInsiderEmployee">
+        DELETE 
+        FROM
+            CSGM04 
+        WHERE
+            SYAINSEQ = #{employeeSeqno}
+	</delete>
+
+</mapper>

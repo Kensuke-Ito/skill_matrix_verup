@@ -1,0 +1,29 @@
+:host >>> #contentsHeader {
+	display: none;
+}
+
+:host >>> .space-left {
+	padding-left: 0px;
+}
+:host >>> .space-top {
+	padding-top: 0px;
+}
+:host >>> .space-right {
+	padding-right: 0px;
+}
+.widgetouterline {
+	height: 100%;
+}
+.widgetouterline >>> .widgetline {
+	height: 100%;
+}
+.widgetouterline >>> .widgetMain {
+	height: calc(100% - 18px);
+}
+.widgetouterline >>> .divGridFrame {
+	height: calc(100% - 3rem);
+}
+
+.searchzone >>> .widgetline {
+	height: 100%;
+}

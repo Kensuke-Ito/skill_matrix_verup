@@ -1,0 +1,573 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="jp.co.muratec.mapper.exportAndImportSetSkill.exportAndImportSetSkillDataMapper">
+	<select id="getEmplInfo" resultType="jp.co.muratec.domain.exportAndImportSetSkill.EmplInfoResponse">
+		SELECT DISTINCT
+		    CSG01.SYAIN AS syain
+		    , SYAIN_MST.NMSYA AS nmsya 
+		FROM
+		    ( 
+		        SELECT
+		            SYAIN
+		            , LC_CD 
+		        FROM
+		            CSG01 
+		        WHERE
+		            (
+						(TO_NUMBER(#{year, jdbcType = VARCHAR, mode = IN }) IS NOT NULL AND YEAR = TO_NUMBER(#{year, jdbcType = VARCHAR, mode = IN }))
+						OR
+						(TO_NUMBER(#{year, jdbcType = VARCHAR, mode = IN }) IS NULL AND YEAR = TO_NUMBER(sysdate, 'YYYY'))
+					)
+		            AND ( 
+		                #{lcCode, jdbcType = NUMERIC, mode = IN } IS NULL 
+		                OR CSG01.LC_CD = #{lcCode, jdbcType = NUMERIC, mode = IN }
+		            )
+		    ) CSG01 
+		    INNER JOIN ( 
+		        SELECT DISTINCT
+		            SYAIN_MST.SYAIN
+		            , SYAIN_MST.NMSYA 
+		        FROM
+		            ( 
+		                SELECT
+		                    BUSYONO 
+		                FROM
+		                    CSGM06 
+		                WHERE
+						 	CSGM06.DELFLG != '9'
+		                    AND ( 
+		                        #{departmentCode, jdbcType = VARCHAR, mode = IN } IS NULL 
+		                        OR CSGM06.BUMON = #{departmentCode, jdbcType = VARCHAR, mode = IN }
+		                    ) 
+		                    AND ( 
+		                        #{officeId, jdbcType = VARCHAR, mode = IN } IS NULL 
+		                        OR CSGM06.JIGYOSYONO = #{officeId, jdbcType = VARCHAR, mode = IN }
+		                    ) 
+		                    AND ( 
+		                        #{busyoNo, jdbcType = NUMERIC, mode = IN } IS NULL 
+		                        OR CSGM06.BUSYONO = #{busyoNo, jdbcType = NUMERIC, mode = IN }
+		                    )
+		            ) BUSYO_MST 
+		            INNER JOIN ( 
+		                SELECT
+		                    SYAIN
+		                    , CBV_USRINF.USRNM NMSYA
+		                    , BUSYONO 
+		                FROM
+		                    CSGM04 
+		                    LEFT JOIN CBV_USRINF 
+		                        ON CBV_USRINF.USRID = 'C' || CSGM04.SYAIN 
+		                UNION ALL 
+		                SELECT
+		                    SYAIN
+		                    , NMSYA
+		                    , BUSYONO 
+		                FROM
+		                    CSGM05
+		            ) SYAIN_MST 
+		                ON SYAIN_MST.BUSYONO = BUSYO_MST.BUSYONO
+		    ) SYAIN_MST 
+		        ON CSG01.SYAIN = SYAIN_MST.SYAIN 
+		ORDER BY
+		    SYAIN_MST.NMSYA
+
+	</select>
+	
+	<select id="getMaxTerm" resultType="jp.co.muratec.domain.exportAndImportSetSkill.MaxTermResponse">
+		SELECT
+			SYAIN_MST.BUMON
+			, SYAIN_MST.JIGYOSYONO
+			, SYAIN_MST.BUSYONO
+			, MAX(YEAR) AS YEAR
+		FROM
+			( 
+				SELECT DISTINCT
+					BUSYO_MST.BUMON
+					, BUSYO_MST.JIGYOSYONO
+					, SYAIN_MST.BUSYONO
+					, SYAIN_MST.SYAIN 
+				FROM
+					( 
+						SELECT
+							BUMON
+							, JIGYOSYONO
+							, BUSYONO 
+						FROM
+							CSGM06 
+						WHERE
+							CSGM06.DELFLG != '9' 
+							AND ( 
+		                        #{departmentCode, jdbcType = VARCHAR, mode = IN } IS NULL 
+		                        OR BUMON = #{departmentCode, jdbcType = VARCHAR, mode = IN }
+		                    ) 
+		                    AND ( 
+		                        #{officeId, jdbcType = VARCHAR, mode = IN } IS NULL 
+		                        OR JIGYOSYONO = #{officeId, jdbcType = VARCHAR, mode = IN }
+		                    ) 
+		                    AND ( 
+		                        #{busyoNo, jdbcType = NUMERIC, mode = IN } IS NULL 
+		                        OR BUSYONO = #{busyoNo, jdbcType = NUMERIC, mode = IN }
+		                    )
+					) BUSYO_MST 
+					INNER JOIN ( 
+						SELECT
+							SYAIN
+							, BUSYONO 
+						FROM
+							CSGM04 
+						UNION ALL 
+						SELECT
+							SYAIN
+							, BUSYONO 
+						FROM
+							CSGM05
+					) SYAIN_MST 
+						ON SYAIN_MST.BUSYONO = BUSYO_MST.BUSYONO
+			) SYAIN_MST 
+			INNER JOIN CSG01 
+				ON CSG01.SYAIN = SYAIN_MST.SYAIN
+		GROUP BY
+			SYAIN_MST.BUMON
+			, SYAIN_MST.JIGYOSYONO
+			, SYAIN_MST.BUSYONO
+
+
+	</select>
+
+	<select id="getModel" resultType="jp.co.muratec.domain.exportAndImportSetSkill.ModelReponse">
+		SELECT DISTINCT
+		    CSG01.MDL_CD AS mdlCd
+		    , CSGM15.MDL_NM AS mdlnm
+		    , CSGM14.ODR
+		FROM
+		    ( 
+		        SELECT
+		            SYAIN , MDL_CD
+		        FROM
+		            CSG01 
+		        WHERE
+		            (
+						(TO_NUMBER(#{year, jdbcType = VARCHAR, mode = IN }) IS NOT NULL AND YEAR = TO_NUMBER(#{year, jdbcType = VARCHAR, mode = IN }))
+						OR
+						(TO_NUMBER(#{year, jdbcType = VARCHAR, mode = IN }) IS NULL AND YEAR = TO_NUMBER(sysdate, 'YYYY'))
+					)
+		            AND ( 
+		                #{lcCode, jdbcType = NUMERIC, mode = IN } IS NULL 
+		                OR CSG01.LC_CD = #{lcCode, jdbcType = NUMERIC, mode = IN }
+		            ) 
+		            AND EXISTS ( 
+		                SELECT
+		                    MDL_CD 
+		                FROM
+		                    CSGM20 
+		                WHERE
+		                    CSGM20.DELFLG != '9' 
+		                    AND CSGM20.MDL_CD = CSG01.MDL_CD
+		            )
+		    ) CSG01 
+		    INNER JOIN ( 
+		        SELECT DISTINCT
+		            SYAIN_MST.SYAIN
+		            , SYAIN_MST.NMSYA 
+		        FROM
+		            ( 
+		                SELECT
+		                    BUSYONO 
+		                FROM
+		                    CSGM06 
+		                WHERE
+		                    ( 
+		                        #{departmentCode, jdbcType = VARCHAR, mode = IN } IS NULL 
+		                        OR CSGM06.BUMON = #{departmentCode, jdbcType = VARCHAR, mode = IN }
+		                    ) 
+		                    AND ( 
+		                        #{officeId, jdbcType = VARCHAR, mode = IN } IS NULL 
+		                        OR CSGM06.JIGYOSYONO = #{officeId, jdbcType = VARCHAR, mode = IN }
+		                    ) 
+		                    AND ( 
+		                        #{busyoNo, jdbcType = NUMERIC, mode = IN } IS NULL 
+		                        OR CSGM06.BUSYONO = #{busyoNo, jdbcType = NUMERIC, mode = IN }
+		                    )
+		            ) BUSYO_MST 
+		            INNER JOIN ( 
+		                SELECT
+		                    SYAIN
+		                    , CBV_USRINF.USRNM NMSYA
+		                    , BUSYONO 
+		                FROM
+		                    CSGM04 
+		                    LEFT JOIN CBV_USRINF 
+		                        ON CBV_USRINF.USRID = 'C' || CSGM04.SYAIN 
+		                UNION ALL 
+		                SELECT
+		                    SYAIN
+		                    , NMSYA
+		                    , BUSYONO 
+		                FROM
+		                    CSGM05
+		            ) SYAIN_MST 
+		                ON SYAIN_MST.BUSYONO = BUSYO_MST.BUSYONO
+		    ) SYAIN_MST 
+		        ON CSG01.SYAIN = SYAIN_MST.SYAIN 
+		    LEFT JOIN CSGM14 
+		        ON CSG01.MDL_CD = CSGM14.MDL_CD
+		    LEFT JOIN CSGM15 
+		        ON CSGM14.MDL_CD = CSGM15.MDL_CD 
+		        AND CSGM15.LANG = #{lang, jdbcType = VARCHAR, mode = IN }
+		WHERE CSGM14.DELFLG != '9' 
+		ORDER BY
+		    CSGM14.ODR
+	</select>
+	
+	<select id="getEmplInfoExport1" resultType="jp.co.muratec.domain.exportAndImportSetSkill.employeeInfoExport">
+	SELECT DISTINCT
+            users.SYAIN AS syain,
+            m07a.BUSYOMEI AS busyomei,
+            users.USRNM AS usrnm,
+            m07b.BUSYOMEI AS busyomei2,
+            vj.JIGYOSYONM AS psnm,
+            m09.DPM_NM AS department
+        FROM (
+            SELECT 
+                m04.SYAIN, ui.USRNM, m04.BUSYONO, m04.BUSYONO2
+            FROM
+                CSGM04 m04
+                INNER JOIN CBV_USRINF ui
+                ON ui.USRID = 'C' || m04.SYAIN
+            UNION ALL
+            SELECT 
+                SYAIN, NMSYA, BUSYONO, BUSYONO2
+            FROM
+                CSGM05
+        ) users
+        LEFT OUTER JOIN CSGM06 m06a
+        	ON m06a.BUSYONO = users.BUSYONO 
+        	
+        LEFT OUTER JOIN CSGM07 m07a
+        	ON m07a.BUSYONO = m06a.BUSYONO
+        AND m07a.LANG = #{lang,jdbcType=VARCHAR,mode=IN}
+        LEFT OUTER JOIN CSGM06 m06b
+        	ON m06b.BUSYONO = users.BUSYONO2
+        	
+        LEFT OUTER JOIN CSGM07 m07b
+       		ON m07b.BUSYONO = m06b.BUSYONO
+        AND m07b.LANG = #{lang,jdbcType=VARCHAR,mode=IN}
+
+        LEFT OUTER JOIN CSGV_JIGYOSYO vj
+        	ON vj.JIGYOSYONO = m06a.JIGYOSYONO
+        AND vj.LANG = #{lang,jdbcType=VARCHAR,mode=IN}
+
+        LEFT OUTER JOIN CSGM08 m08
+        	ON m08.DPM_CD = m06a.BUMON
+        	
+        LEFT OUTER JOIN CSGM09 m09
+        	ON m09.DPM_CD = m08.DPM_CD
+        AND m09.LANG = #{lang,jdbcType=VARCHAR,mode=IN}
+
+        WHERE SYAIN = #{syain,jdbcType=VARCHAR,mode=IN} 
+        	  AND ROWNUM = 1
+        	  AND m06a.DELFLG != '9'
+        	  AND m06b.DELFLG != '9'
+        	  AND m08.DELFLG != '9'
+	</select>
+	
+	<select id="getEmplInfoExport" resultType="jp.co.muratec.domain.exportAndImportSetSkill.employeeInfoExport">
+		SELECT DISTINCT
+		   SYAIN_MST.SYAIN AS syain
+		    , SYAIN_MST.NMSYA AS usrnm
+		    , CSGM09.DPM_NM AS department
+		    , MST02.PSNM AS psnm
+		    , CSGM07.BUSYOMEI AS busyomei
+		FROM
+		    ( 
+		        SELECT
+		            SYAIN
+		            , CBV_USRINF.USRNM NMSYA
+		            , BUSYONO
+		        FROM
+		            CSGM04 
+		            LEFT JOIN CBV_USRINF 
+		                ON CBV_USRINF.USRID = 'C' || CSGM04.SYAIN
+		        WHERE
+		            CSGM04.SYAIN = #{syain,jdbcType=VARCHAR,mode=IN} 
+		        UNION ALL 
+		        SELECT
+		            SYAIN
+		            , NMSYA
+		            , BUSYONO
+		        FROM
+		            CSGM05 
+		        WHERE
+		            CSGM05.SYAIN = #{syain,jdbcType=VARCHAR,mode=IN}
+		    ) SYAIN_MST 
+		    LEFT JOIN CSGM06 
+		        ON SYAIN_MST.BUSYONO = CSGM06.BUSYONO 
+		    LEFT JOIN CSGM09 
+		        ON CSGM06.BUMON = CSGM09.DPM_CD
+		        AND CSGM09.LANG = #{lang,jdbcType=VARCHAR,mode=IN}
+		    LEFT JOIN MST02 
+		       ON  MST02.PSSEQ = CSGM06.JIGYOSYONO																		
+		        AND MST02.LANG = #{lang,jdbcType=VARCHAR,mode=IN}
+		        AND MST02.PDSEQ = '3001' 
+		        AND MST02.SYSTEM_ID = 'LSG'
+		    LEFT JOIN CSGM07 CSGM07 
+		        ON SYAIN_MST.BUSYONO = CSGM07.BUSYONO 
+		        AND CSGM07.LANG = #{lang,jdbcType=VARCHAR,mode=IN}
+		WHERE ROWNUM = 1
+			  AND CSGM06.DELFLG != '9'
+	</select>
+	
+	<select id="getDataDetail" resultType="jp.co.muratec.domain.exportAndImportSetSkill.getDetailDataExport">
+		SELECT
+		    CSGM11.LC_NM AS lcnm
+		    , CSGM13.CLS_NM AS clsnm
+		    , CSGM15.MDL_NM AS mdlnm
+		    , CSGM20.mdl_cd AS mdlcd
+		    , CSGM17.WRK_NM AS wrknm
+		    , CSGM19.PT_NM AS ptnm
+		    , CSGM21.SKL_NM AS sklnm
+		    , CSGM21.SKL_DTL AS skldetail
+		    , CSGM20.REQUIRED AS required
+		    , CSGM20.sklcd AS sklcd
+		       ,  '※' ||  NVL(CSGM24.SUM_MANUAL,0) AS countManual
+		    , CASE 
+		        WHEN CSG02_NOW.SKL_CD IS NULL 
+		            THEN CASE 
+		            WHEN CSG02_LAST.INIT = 1 
+		            OR CSG02_LAST.TGT = 2 
+		                THEN 1 
+		            ELSE 0 
+		            END 
+		        ELSE CSG02_NOW.INIT 
+		        END INIT
+		    , CASE 
+		        WHEN CSG02_NOW.SKL_CD IS NULL 
+		            THEN 0 
+		        ELSE CSG02_NOW.TGT 
+		        END TGT
+		    , CASE 
+		        WHEN CSG02_NOW.SKL_CD IS NULL 
+		            THEN 0 
+		        ELSE CSG02_NOW.RST 
+		        END RST
+		    , CASE 
+		        WHEN CSG02_NOW.SKL_CD IS NULL 
+		            THEN 0 
+		        ELSE CSG02_NOW.TRNG 
+		        END TRNG
+		FROM
+		    (SELECT
+				CSGM20.REQUIRED AS required
+				, CSGM20.SKL_CD AS sklcd
+				, CSGM20.LC_CD as lc_cd
+				, CSGM20.CLS_CD as cls_cd
+				, CSGM20.MDL_CD as mdl_cd
+				, CSGM20.WRK_CD as wrk_cd
+				, CSGM20.PT_CD as pt_cd
+				, CSGM20.ODR
+		     FROM CSGM20
+		     WHERE  CSGM20.DELFLG != '9' 
+		     		AND
+		     		<if test="model != null and model.size() > 0">
+		        		MDL_CD IN 
+			        	<foreach item="_el" collection="model" open="(" separator="," close=")" >
+		    	    		#{_el.mdlcd,jdbcType=NUMERIC,mode=IN}
+		        		</foreach>
+	        		</if>
+		     ) CSGM20 
+		    LEFT JOIN CSGM21 
+		        ON CSGM20.sklcd = CSGM21.SKL_CD 
+		        AND CSGM21.LANG = #{lang,jdbcType=VARCHAR,mode=IN}
+		    LEFT JOIN CSGM10 m10 
+		        ON CSGM20.lc_cd = m10.LC_CD 
+		        
+		    INNER JOIN CSGM11
+		    	ON m10.LC_CD = CSGM11.LC_CD
+		        AND CSGM11.LANG = #{lang,jdbcType=VARCHAR,mode=IN}
+		        
+		    LEFT JOIN CSGM12 m12
+		        ON CSGM20.cls_cd = m12.CLS_CD
+		       	        
+		    INNER JOIN CSGM13
+		    	ON m12.CLS_CD = CSGM13.CLS_CD
+		        AND CSGM13.LANG = #{lang,jdbcType=VARCHAR,mode=IN}
+		        
+		    LEFT JOIN CSGM14 m14 
+		        ON CSGM20.mdl_cd = m14.MDL_CD
+		       
+		    INNER JOIN CSGM15
+                ON m14.MDL_CD = CSGM15.MDL_CD 
+		        AND CSGM15.LANG = #{lang,jdbcType=VARCHAR,mode=IN}
+		        
+		    LEFT JOIN CSGM16 m16 
+		        ON CSGM20.wrk_cd = m16.WRK_CD
+		        
+		    INNER JOIN CSGM17
+		    	ON m16.WRK_CD = CSGM17.WRK_CD
+		        AND CSGM17.LANG = #{lang,jdbcType=VARCHAR,mode=IN}
+		        
+		    LEFT JOIN CSGM18 m18
+		        ON CSGM20.pt_cd = m18.PT_CD 
+		        
+		     INNER JOIN CSGM19
+		     	 ON m18.PT_CD = CSGM19.PT_CD
+		        AND CSGM19.LANG = #{lang,jdbcType=VARCHAR,mode=IN}
+		    LEFT JOIN ( 
+		        SELECT
+		            SKL_CD
+		            , INIT
+		            , TGT
+		            , RST
+		            , TRNG 
+		        FROM
+		            CSG02 
+		        WHERE
+		            SYAIN = #{syain,jdbcType=VARCHAR,mode=IN}
+		            AND YEAR = #{year, jdbcType = NUMERIC, mode = IN }
+		    ) CSG02_NOW 
+		        ON CSGM20.sklcd = CSG02_NOW.SKL_CD 
+		    LEFT JOIN ( 
+		        SELECT
+		            SKL_CD
+		            , INIT
+		            , TGT
+		            , RST
+		            , TRNG 
+		        FROM
+		            CSG02 
+		        WHERE
+		            SYAIN = #{syain,jdbcType=VARCHAR,mode=IN}
+		            AND YEAR = #{year, jdbcType = NUMERIC, mode = IN } - 1
+		    ) CSG02_LAST 
+		        ON CSGM20.sklcd = CSG02_LAST.SKL_CD 
+		    LEFT JOIN ( 
+		        SELECT
+		            SKL_CD
+		            , COUNT(*) SUM_MANUAL 
+		        FROM
+		            CSGM24 
+		        GROUP BY
+		            SKL_CD
+		    ) CSGM24 
+		        ON CSGM20.sklcd = CSGM24.SKL_CD 
+	WHERE  m10.DELFLG != '9' 
+		  AND m12.DELFLG != '9' 
+		  AND m14.DELFLG != '9'
+		  AND m16.DELFLG != '9'
+		  AND m18.DELFLG != '9'
+	ORDER BY 
+		m10.ODR ASC,
+		m12.ODR ASC,
+		m14.ODR ASC,
+		m16.ODR ASC,
+		m18.ODR ASC,
+		CSGM20.ODR ASC
+
+	</select>
+	
+	<select id="checkExistSyain" resultType="String">
+		SELECT 
+		    STATUS 
+		FROM
+		    CSG01 
+		WHERE
+		    SYAIN = #{syain,jdbcType=VARCHAR,mode=IN}
+		    AND YEAR = #{year, jdbcType = VARCHAR, mode = IN }
+		    AND ROWNUM = 1
+	</select>
+	
+	<select id="checkExistCSG02" resultType="String">
+		SELECT
+		    CSG02.SYAIN
+		FROM
+		    CSG02
+		WHERE
+		    SYAIN = #{syain,jdbcType=VARCHAR,mode=IN}
+		    AND YEAR = #{year, jdbcType = NUMERIC, mode = IN }
+		    AND SKL_CD = #{sklcd,jdbcType=NUMERIC,mode=IN}	
+	</select>
+	
+	<insert id="register">
+		INSERT INTO CSG02(
+             SYAIN
+             ,YEAR
+             ,SKL_CD
+             ,INIT
+             ,TGT
+             ,DYTGT
+             ,RST
+             ,DYRST
+             ,TRNG
+             ,USRSET
+             ,USRUPD
+             ,PRGUPD
+         )
+         VALUES(
+             #{_item.syain,jdbcType=VARCHAR,mode=IN}
+             ,#{year, jdbcType = VARCHAR, mode = IN }
+             ,#{_item.skl_cd,jdbcType=NUMERIC,mode=IN}
+             ,#{_item.init,jdbcType=NUMERIC,mode=IN}
+             ,#{_item.tgt,jdbcType=NUMERIC,mode=IN}
+             , NULL
+             ,#{_item.rst,jdbcType=NUMERIC,mode=IN}
+             , NULL
+             ,#{_item.trng,jdbcType=NUMERIC,mode=IN}
+             ,#{_item.userid,jdbcType=VARCHAR,mode=IN}
+             ,#{_item.userid,jdbcType=VARCHAR,mode=IN}
+             ,'AKM0901'
+         )	
+	</insert>
+	
+	<update id="update">
+		 UPDATE 
+            CSG02
+        SET
+			<if test="_item.init != null">
+				INIT = #{_item.init,jdbcType=NUMERIC,mode=IN},
+			</if>  
+			<if test="_item.tgt != null">
+				TGT = #{_item.tgt,jdbcType=NUMERIC,mode=IN},
+			</if> 
+			<if test="_item.rst != null">
+				RST = DECODE(RST,2,2,#{_item.rst,jdbcType=NUMERIC,mode=IN}),
+			</if>  
+			<if test="_item.trng != null">
+				TRNG = #{_item.trng,jdbcType=NUMERIC,mode=IN},
+			</if>                
+            DYUPD = TO_CHAR(SYSDATE, 'YYYYMMDDHH24MISS'),
+            USRUPD = #{_item.userid,jdbcType=VARCHAR,mode=IN},
+            PRGUPD = 'AKM0901'
+        WHERE
+            SYAIN = #{_item.syain,jdbcType=VARCHAR,mode=IN}
+            AND YEAR = #{year, jdbcType = NUMERIC, mode = IN }
+            AND SKL_CD = #{_item.skl_cd,jdbcType=NUMERIC,mode=IN}
+	</update>
+	<select id="getDataCheckImport" resultType="jp.co.muratec.domain.exportAndImportSetSkill.listDataCheckImport">
+		SELECT
+		    CSG01.LC_CD as lccd
+		    , CSG01.CLS_CD as clscd
+		    ,  CSG01.MDL_CD as mdlcd
+		    , STATUS
+		    , CSGM11.LC_NM as lcnm
+		    , CSGM13.CLS_NM as clsnm
+		    , CSGM15.MDL_NM as mdlnm
+		FROM
+		    CSG01 
+		    LEFT JOIN CSGM11 
+		        ON CSG01.LC_CD = CSGM11.LC_CD 
+		        AND CSGM11.LANG = #{lang,jdbcType=VARCHAR,mode=IN}
+		    LEFT JOIN CSGM13 
+		        ON CSG01.CLS_CD = CSGM13.CLS_CD 
+		        AND CSGM13.LANG = #{lang,jdbcType=VARCHAR,mode=IN}
+		    LEFT JOIN CSGM15 
+		        ON CSG01.MDL_CD = CSGM15.MDL_CD 
+		        AND CSGM15.LANG = #{lang,jdbcType=VARCHAR,mode=IN}
+		WHERE
+		    SYAIN = #{syain,jdbcType=VARCHAR,mode=IN}
+		    AND YEAR = #{year, jdbcType = NUMERIC, mode = IN }
+		
+	</select>
+</mapper>

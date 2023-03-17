@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<!-- 拠点部署～部門のプルダウンメニューの内容を取得 -->
+<mapper namespace="jp.co.muratec.mapper.options.BelongOptionsMapper">
+
+    <!-- 部門 -->
+    <select id="getDepartment" resultType="jp.co.muratec.domain.options.APIResult.OptionsListDomain">
+        SELECT 
+            m08.DPM_CD AS ID, 
+            m09.DPM_NM AS NAME
+        FROM
+            CSGM08 m08
+            INNER JOIN CSGM09 m09
+            ON m08.DPM_CD = m09.DPM_CD
+        WHERE 
+            m08.DELFLG &lt;&gt; '9'
+            AND m09.LANG = #{lang}
+        ORDER BY m08.ODR
+    </select>   
+    
+    <!-- 事業所 -->
+    <select id="getJigyosyo" resultType="jp.co.muratec.domain.options.APIResult.OptionsListDomain">
+        SELECT 
+            vj.JIGYOSYONO AS ID, 
+            vj.JIGYOSYONM AS NAME
+        FROM
+            CSGV_JIGYOSYO vj
+        WHERE 
+            vj.LANG = #{lang}
+        ORDER BY vj.ODR
+    </select>
+    <select id="getJigyosyo2" resultType="jp.co.muratec.domain.options.APIResult.OptionsList2Domain">
+        SELECT 
+            m06.BUMON AS PARENT,
+            vj.JIGYOSYONO AS ID, 
+            vj.JIGYOSYONM AS NAME
+        FROM
+            CSGV_JIGYOSYO vj
+            LEFT OUTER JOIN CSGM06 m06
+            ON m06.JIGYOSYONO = vj.JIGYOSYONO
+        WHERE 
+            vj.LANG = #{lang}
+        GROUP BY 
+            m06.BUMON,
+            vj.JIGYOSYONO, 
+            vj.JIGYOSYONM,
+            vj.ODR
+        ORDER BY vj.ODR
+    </select>   
+
+    <!-- 拠点部署 -->
+    <select id="getBusyo" resultType="jp.co.muratec.domain.options.APIResult.OptionsListDomain">
+        SELECT 
+            m06.BUSYONO AS ID, 
+            m07.BUSYOMEI AS NAME
+        FROM
+            CSGM06 m06
+            INNER JOIN CSGM07 m07
+            ON m06.BUSYONO = m07.BUSYONO
+        WHERE 
+            m06.DELFLG &lt;&gt; '9'
+            AND m07.LANG = #{lang}
+        ORDER BY m06.ODR
+    </select>   
+    <select id="getBusyo2" resultType="jp.co.muratec.domain.options.APIResult.OptionsList2Domain">
+        SELECT 
+            m06.BUSYONO AS ID, 
+            m07.BUSYOMEI AS NAME,
+            m06.JIGYOSYONO AS PARENT
+        FROM
+            CSGM06 m06
+            INNER JOIN CSGM07 m07
+            ON m06.BUSYONO = m07.BUSYONO
+        WHERE 
+            m06.DELFLG &lt;&gt; '9'
+            AND m07.LANG = #{lang}
+        ORDER BY m06.ODR
+    </select>   
+
+
+</mapper>

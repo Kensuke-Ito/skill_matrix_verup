@@ -1,0 +1,27 @@
+.input-group{
+	width : 100px;
+}
+:host > div > *:nth-last-child(6) {
+	margin-left : auto;
+}
+
+:host > div{
+	background-color: #557ebe;
+}
+
+:host > div > :not(.input-group):not(.btn){
+	color : #FFFFFF;
+	font-weight: bold;
+}
+
+.title{
+	font-size: 125%;
+}
+
+p{
+	margin: 0px;
+}
+
+.version{
+	margin-right: 15px;
+}

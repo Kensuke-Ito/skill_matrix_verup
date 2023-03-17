@@ -1,0 +1,28 @@
+<dialog #dialog class="widgetCustom">
+	<div dialogTitle>{{'dialogs.lc.title'| translate}}</div>
+
+	<div content class="content" style="height: 100%;">
+		<div class="Searchctn">
+			<div class="sleft"><input class="form-control" type="text" name="LCSear" [(ngModel)]="search"></div>
+			<div class="sright">
+				<button class="btn btn-default" style="font-size: 12px;width: 75px;padding: 1px 0;margin-right: 5px;" (click)="onSearch()">{{'dialogs.lc.search'| translate}}</button>
+				<button class="btn btn-default" style="font-size: 12px;width: 75px;padding: 1px 0;" (click)="search = ''">{{'dialogs.lc.clear'| translate}}</button>
+			</div>
+		</div>
+		<div class="gridLc">
+			<cfw-grid
+				#lcGrid
+				class="grid-zone"
+				[columnDefs]="columnDefs"
+				[useHeader]="false"
+				[isMulti]="true"
+				[isPagination]="false"
+			></cfw-grid>
+		</div>
+	</div>
+
+	<div footer>
+		<button class="btn btn-default" style="font-size: 12px;width: 75px;padding: 1px 0;margin-right: 5px;" (click)="select()">{{'dialogs.lc.select'| translate}}</button>
+		<button class="btn btn-default" style="font-size: 12px;width: 75px;padding: 1px 0;" (click)="close()">{{'dialogs.lc.close'| translate}}</button>
+	</div>
+</dialog>

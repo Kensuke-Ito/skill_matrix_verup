@@ -1,0 +1,527 @@
+<div class="wh-100" style="overflow: hidden;">
+	<three-pane-frame [ratio]="ratio" [(frameId)]="frameId" [(frameWidth)]="frameWidth">
+		<div threePaneLeft class="wh-100">
+			<widget class="widgetouterline" [isShowTitle]="true" [isShowContentButton]="false">
+				<div title>{{ "manage.skillRegister.header.searchquery" | translate }}</div>
+				<div contents class="wh-100">
+					<div class="col-lg-10 col-lg-offset-1 mt-3 clearfix">
+						<div class="col-sm-4">{{ "manage.skillRegister.condition.lc" | translate }}:</div>
+						<div class="col-sm-8">
+							<cfw-select
+								[addNoValue]="true"
+								[option-data]="lcMst"
+								[option-value]="'id'"
+								[option-text]="'name'"
+								[name]="'lcPullDown'"
+								[(ngModel)]="searchCondition.lc"
+								(ngModelChange)="getModelList()"
+								(onChangeSelect)="onChangeLinkedCond()"
+							>
+							</cfw-select>
+						</div>
+					</div>
+					<div class="col-lg-10 col-lg-offset-1 mt-3 clearfix">
+						<div class="col-sm-4">{{ "manage.skillRegister.condition.cls" | translate }}:</div>
+						<div class="col-sm-8">
+							<cfw-select
+								[addNoValue]="true"
+								[option-data]="clsMst"
+								[option-value]="'id'"
+								[option-text]="'name'"
+								[name]="'clsPullDown'"
+								[(ngModel)]="searchCondition.cls"
+							>
+							</cfw-select>
+						</div>
+					</div>
+					<div class="col-lg-10 col-lg-offset-1 mt-3 clearfix">
+						<div class="col-sm-4">{{ "manage.skillRegister.condition.model" | translate }}:</div>
+						<div class="col-sm-8">
+							<cfw-select
+								[addNoValue]="true"
+								[option-data]="modelMst"
+								[option-value]="'id'"
+								[option-text]="'name'"
+								[name]="'modelPullDown'"
+								[(ngModel)]="searchCondition.model"
+							>
+							</cfw-select>
+						</div>
+					</div>
+					<div class="col-lg-10 col-lg-offset-1 mt-3 clearfix">
+						<div class="col-sm-4">{{ "manage.skillRegister.condition.work" | translate }}:</div>
+						<div class="col-sm-8">
+							<cfw-select
+								[addNoValue]="true"
+								[option-data]="workMst"
+								[option-value]="'id'"
+								[option-text]="'name'"
+								[name]="'workPullDown'"
+								[(ngModel)]="searchCondition.work"
+							>
+							</cfw-select>
+						</div>
+					</div>
+					<div class="col-lg-10 col-lg-offset-1 mt-3 clearfix">
+						<div class="col-sm-4">{{ "manage.skillRegister.condition.parts" | translate }}:</div>
+						<div class="col-sm-8">
+							<cfw-select
+								[addNoValue]="true"
+								[option-data]="partsMst"
+								[option-value]="'id'"
+								[option-text]="'name'"
+								[name]="'partsPullDown'"
+								[(ngModel)]="searchCondition.parts"
+							>
+							</cfw-select>
+						</div>
+					</div>
+					<div class="col-lg-10 col-lg-offset-1 mt-3 clearfix" >
+						<div class="col-sm-4">{{ "manage.skillRegister.condition.skillRequired" | translate }}:</div>
+						<div class="col-sm-8">
+							<input type="checkbox" [(ngModel)]="searchCondition.skillRequired" name="skillRequired" (change)="ChangeCheckbox($event)">	
+						</div>
+					</div>
+					<div class="col-lg-10 col-lg-offset-1 mt-3 clearfix">
+						<button
+							class="col-sm-3 col-lg-offset-5 btn btn-default"
+							(click)="onSearchSkill()"
+						>
+							{{ "word.search" | translate }}
+						</button>
+						<button
+							class="col-sm-3 col-lg-offset-1 btn btn-default"
+							(click)="onClear()"
+						>
+							{{ "word.clear" | translate }}
+						</button>
+					</div>
+					<!-- <div class="col-lg-10 col-lg-offset-1 mt-3 clearfix">
+						<button
+							class="btn btn-default center-block px-4"
+							(click)="onCreateNextYear()"
+							[attr.disabled]="!fiscalYear ? true : null"
+						>
+							{{ "manage.skillRegister.createNextYear" | translate }}
+						</button>
+					</div> -->
+				</div>
+			</widget>
+		</div>
+		
+		<div threePaneCenter class="wh-100" >			
+		<div class="h-100 w-100" [class.hidden]="!canViewResult">
+			<widget class="widgetouterline" [isShowTitle]="true" [isShowContentButton]="false" >
+				<div title>{{ "manage.skillRegister.header.searchresult" | translate }}</div>
+				<div contents class="wh-100">
+					<div class="gridzone">
+						<cfw-grid
+							#ResultGrid
+							[useHeader]="false"
+							[columnDefs]="resultColumnDefs"
+							(rowSelected)="onSelectedRow($event)"
+						>
+						</cfw-grid>
+					</div>
+				</div>
+			</widget>
+		</div >
+		</div>
+
+		<div threePaneRight class="w-100 h-100">
+			
+			<widget class="widgetouterline" [isShowTitle]="true" [isShowContentButton]="false" [class.hidden]="!canViewResult">
+				<div title>{{ "manage.skillRegister.header.detail" | translate }}</div>
+				<div contents class="wh-100">
+					<div class="col-lg-10 col-lg-offset-1 mt-3 clearfix">
+						<div class="col-sm-4">{{ "manage.skillRegister.detail.lc" | translate }}:</div>
+						<div class="col-sm-8">
+							<cfw-select
+								[must]="true"
+								[addNoValue]="true"
+								[option-data]="lcMst"
+								[option-value]="'id'"
+								[option-text]="'name'"
+								[name]="'lcPullDown'"
+								[(ngModel)]="EditedData.lc"
+								(onChangeSelect)="onChangeLinkedCondEdit()"
+							>
+							</cfw-select>
+						</div>
+					</div>
+					<div class="col-lg-10 col-lg-offset-1 mt-3 clearfix">
+						<div class="col-sm-4">{{ "manage.skillRegister.detail.cls" | translate }}:</div>
+						<div class="col-sm-8">
+							<cfw-select
+								[must]="true"
+								[addNoValue]="true"
+								[option-data]="clsMst"
+								[option-value]="'id'"
+								[option-text]="'name'"
+								[name]="'clsPullDown'"
+								[(ngModel)]="EditedData.cls"
+							>
+							</cfw-select>
+						</div>
+					</div>
+					<div class="col-lg-10 col-lg-offset-1 mt-3 clearfix">
+						<div class="col-sm-4">{{ "manage.skillRegister.detail.model" | translate }}:</div>
+						<div class="col-sm-8">
+							<cfw-select
+								[must]="true"
+								[addNoValue]="true"
+								[option-data]="modelMstEdit"
+								[option-value]="'id'"
+								[option-text]="'name'"
+								[name]="'modelPullDown'"
+								[(ngModel)]="EditedData.model"
+							>
+							</cfw-select>
+						</div>
+					</div>
+					<div class="col-lg-10 col-lg-offset-1 mt-3 clearfix">
+						<div class="col-sm-4">{{ "manage.skillRegister.detail.work" | translate }}:</div>
+						<div class="col-sm-8">
+							<cfw-select
+								[must]="true"
+								[addNoValue]="true"
+								[option-data]="workMst"
+								[option-value]="'id'"
+								[option-text]="'name'"
+								[name]="'workPullDown'"
+								[(ngModel)]="EditedData.work"
+							>
+							</cfw-select>
+						</div>
+					</div>
+					<div class="col-lg-10 col-lg-offset-1 mt-3 clearfix">
+						<div class="col-sm-4">{{ "manage.skillRegister.detail.parts" | translate }}:</div>
+						<div class="col-sm-8">
+							<cfw-select
+								[must]="true"
+								[addNoValue]="true"
+								[option-data]="partsMst"
+								[option-value]="'id'"
+								[option-text]="'name'"
+								[name]="'partsPullDown'"
+								[(ngModel)]="EditedData.parts"
+							>
+							</cfw-select>
+						</div>
+					</div>
+					<!-- 言語別 -->
+					<div class="col-lg-10 col-lg-offset-1 mt-4 clearfix">
+						<div class="content-header">
+							<ul class="nav nav-tabs space-top space-sideLarge ">
+								<li class="innertab" [class.active]="langTabMode === 0">
+									<a (click)="onSelectLangTab(0)">{{ "languages.ja" | translate }}</a>
+								</li>
+								<li class="innertab" [class.active]="langTabMode === 1">
+									<a (click)="onSelectLangTab(1)">{{ "languages.en" | translate }}</a>
+								</li>
+								<li class="innertab" [class.active]="langTabMode === 2">
+									<a (click)="onSelectLangTab(2)">{{ "languages.zh" | translate }}</a>
+								</li>
+								<li class="innertab" [class.active]="langTabMode === 3">
+									<a (click)="onSelectLangTab(3)">{{ "languages.zw" | translate }}</a>
+								</li>
+							</ul>
+						</div>
+						<div class="content-inner border">
+							<div class="wh-100"  [class.hidden]="langTabMode !== 0">
+								<div class="detailwidth mt-3 d-flex flex-row">
+									<div class="">{{ "manage.skillRegister.detail.skillName" | translate }}:</div>
+								</div>
+								<div class="detailwidth mt-3 d-flex flex-row">
+									<div class="w-100">
+										<cfw-textarea
+											[must]="true"
+											[isTooltip]="false"
+											[(ngModel)]="EditedData.skillNameJA"
+											[rows]="'3'"
+										></cfw-textarea>
+									</div>
+								</div>
+								<div class="detailwidth mt-3 d-flex flex-row">
+									<div class="">{{ "manage.skillRegister.detail.skillDetail" | translate }}:</div>
+								</div>
+								<div class="detailwidth mt-3 mb-3 d-flex flex-row">
+									<div class="w-100">
+										<cfw-textarea
+											[isTooltip]="false"
+											[(ngModel)]="EditedData.skillDetailJA"
+											[rows]="'3'"
+										></cfw-textarea>
+									</div>
+								</div>
+								<div class="detailwidth my-3 d-flex flex-row justify-content-between">
+									<div class="">{{ "manage.skillRegister.detail.manual" | translate }}:</div>
+									<button
+										class="btn btn-default pl-4 pr-4 mr-3 ml-3 pull-right"
+										(click)="onCallManageManual(EditedData.skillNameJA,'ja')"
+										[attr.disabled]="
+											EditedData.sklCd == '' 
+												? true 
+												: null
+											"
+									>
+										{{ "word.show" | translate }}
+									</button>
+								</div>
+							</div>
+							<div class="wh-100" [class.hidden]="langTabMode !== 1">
+								<div class="detailwidth mt-3 d-flex flex-row">
+									<div class="">{{ "manage.skillRegister.detail.skillName" | translate }}:</div>
+								</div>
+								<div class="detailwidth mt-3 d-flex flex-row">
+									<div class="w-100">
+										<cfw-textarea
+											[must]="true"
+											[isTooltip]="false"
+											[(ngModel)]="EditedData.skillNameEN"
+											[rows]="'3'"
+										></cfw-textarea>
+									</div>
+								</div>
+								<div class="detailwidth mt-3 d-flex flex-row">
+									<div class="">{{ "manage.skillRegister.detail.skillDetail" | translate }}:</div>
+								</div>
+								<div class="detailwidth mt-3 mb-3 d-flex flex-row">
+									<div class="w-100">
+										<cfw-textarea
+											[isTooltip]="false"
+											[(ngModel)]="EditedData.skillDetailEN"
+											[rows]="'3'"
+										></cfw-textarea>
+									</div>
+								</div>
+								<div class="detailwidth my-3 d-flex flex-row justify-content-between">
+									<div class="">{{ "manage.skillRegister.detail.manual" | translate }}:</div>
+									<button
+										class="btn btn-default pl-4 pr-4 mr-3 ml-3 pull-right"
+										(click)="onCallManageManual(EditedData.skillNameEN,'en')"
+										[attr.disabled]="
+											EditedData.sklCd == '' 
+												? true 
+												: null
+											"
+									>
+										{{ "word.show" | translate }}
+									</button>
+								</div>
+							</div>
+							<div class="wh-100" [class.hidden]="langTabMode !== 2">
+								<div class="detailwidth mt-3 d-flex flex-row">
+									<div class="">{{ "manage.skillRegister.detail.skillName" | translate }}:</div>
+								</div>
+								<div class="detailwidth mt-3 d-flex flex-row">
+									<div class="w-100">
+										<cfw-textarea
+											[must]="true"
+											[isTooltip]="false"
+											[(ngModel)]="EditedData.skillNameZH"
+											[rows]="'3'"
+										></cfw-textarea>
+									</div>
+								</div>
+								<div class="detailwidth mt-3 d-flex flex-row">
+									<div class="">{{ "manage.skillRegister.detail.skillDetail" | translate }}:</div>
+								</div>
+								<div class="detailwidth mt-3 mb-3 d-flex flex-row">
+									<div class="w-100">
+										<cfw-textarea
+											[isTooltip]="false"
+											[(ngModel)]="EditedData.skillDetailZH"
+											[rows]="'3'"
+										></cfw-textarea>
+									</div>
+								</div>
+								<div class="detailwidth my-3 d-flex flex-row justify-content-between">
+									<div class="">{{ "manage.skillRegister.detail.manual" | translate }}:</div>
+									<button
+										class="btn btn-default pl-4 pr-4 mr-3 ml-3 pull-right"
+										(click)="onCallManageManual(EditedData.skillNameZH,'zh')"
+										[attr.disabled]="
+											EditedData.sklCd == '' 
+												? true 
+												: null
+											"
+									>
+										{{ "word.show" | translate }}
+									</button>
+								</div>
+							</div>
+							<div class="wh-100" [class.hidden]="langTabMode !== 3">
+								<div class="detailwidth mt-3 d-flex flex-row">
+									<div class="">{{ "manage.skillRegister.detail.skillName" | translate }}:</div>
+								</div>
+								<div class="detailwidth mt-3 d-flex flex-row">
+									<div class="w-100">
+										<cfw-textarea
+											[must]="true"
+											[isTooltip]="false"
+											[(ngModel)]="EditedData.skillNameZW"
+											[rows]="'3'"
+										></cfw-textarea>
+									</div>
+								</div>
+								<div class="detailwidth mt-3 d-flex flex-row">
+									<div class="">{{ "manage.skillRegister.detail.skillDetail" | translate }}:</div>
+								</div>
+								<div class="detailwidth mt-3 mb-3 d-flex flex-row">
+									<div class="w-100">
+										<cfw-textarea
+											[isTooltip]="false"
+											[(ngModel)]="EditedData.skillDetailZW"
+											[rows]="'3'"
+										></cfw-textarea>
+									</div>
+								</div>
+								<div class="detailwidth my-3 d-flex flex-row justify-content-between">
+									<div class="">{{ "manage.skillRegister.detail.manual" | translate }}:</div>
+									<button
+										class="btn btn-default pl-4 pr-4 mr-3 ml-3 pull-right"
+										(click)="onCallManageManual(EditedData.skillNameZW,'zw')"
+										[attr.disabled]="
+											EditedData.sklCd == '' 
+												? true 
+												: null
+											"
+									>
+										{{ "word.show" | translate }}
+									</button>
+								</div>
+							</div>
+						</div>
+					</div>
+					
+					<!-- 下部入力欄 -->
+					<div class="col-lg-10 col-lg-offset-1 mt-4 clearfix">
+						<div class="col-sm-4">{{ "manage.skillRegister.detail.odr" | translate }}:</div>
+						<div class="col-sm-8">
+							<cfw-input
+								[must]="true"
+								[isTooltip]="false"
+								[(ngModel)]="EditedData.odr"
+								[pic]="'s9'"
+                                [maxlength]="'4'"
+							></cfw-input>
+						</div>
+					</div>
+					<div class="col-lg-10 col-lg-offset-1 mt-3 clearfix">
+						<div class="col-sm-4">{{ "manage.skillRegister.detail.dayEnable" | translate }}:</div>
+						<div class="col-sm-8">
+							<input
+								class="date-input form-control"
+								[matDatepicker]="startPicker"
+								(click)="startPicker.open()"
+								[(ngModel)]="EditedData.dayEnable"
+							/>
+							<mat-datepicker #startPicker></mat-datepicker>
+						</div>
+					</div>
+					<div class="col-lg-10 col-lg-offset-1 mt-3 clearfix">
+						<div class="col-sm-4">{{ "manage.skillRegister.detail.flg" | translate }}:</div>
+						<div class="col-sm-8">
+							<cfw-input [isGroup]="true" [readonly]="true" [(ngModel)]="EditedData.busyoNm">
+								<span
+									right
+									class="btn input-group-addon"
+									(click)="onCallSettingTargetBusyo()"
+								>
+									<div 
+										class="glyphicon glyphicon-search"
+										[attr.disabled]="
+										EditedData.sklCd == '' 
+											? true 
+											: null
+										"
+									></div>
+								</span>
+							</cfw-input>
+						</div>
+					</div>
+
+					<div class="col-lg-10 col-lg-offset-1 mt-3 clearfix">
+						<div class="col-sm-4">{{ "manage.skillRegister.detail.required" | translate }}:</div>
+							<div class="col-sm-8">
+								<input id="requiredFlg" type="checkbox" name="requiredFlg" (change)="CheckRequired($event)">
+						</div>
+					</div>
+
+					<!-- <div class="col-lg-10 col-lg-offset-1 mt-3" style="position: relative;">
+						<div class="col-sm-4">必須:</div>
+							<div class="col-sm-8">
+								<input type="checkbox" style="position: absolute; right: 108px;">
+						</div>
+					</div>
+					 -->
+					<!-- ボタン類 -->
+				
+					<div class="col-lg-12" style="margin-top: 1rem; flex-wrap: wrap; display: flex;">
+						<button
+							style="margin-bottom: 5px"
+							class="btn btn-default pl-4 pr-4 ml-3"
+							(click)="onAdd()"
+							[attr.disabled]="
+								EditedData.lc == ''  ||  
+								EditedData.cls == ''  ||  
+								EditedData.model == ''  ||  
+								EditedData.work == ''  ||  
+								EditedData.parts == ''  ||
+								EditedData.skillNameJA == ''  ||  
+								EditedData.skillNameEN == ''  ||  
+								EditedData.skillNameZH == ''  ||  
+								EditedData.skillNameZW == ''  ||  
+								!isInteger(EditedData.odr) ||
+								(EditedData.odr.length == 0 ) ||
+								!isDateFormat(EditedData.dayEnable)
+									? true 
+									: null
+								"
+						>
+							{{ "word.add" | translate }}
+						</button>
+						<button
+							style="margin-bottom: 5px"
+							class="btn btn-default pl-4 pr-4 ml-3"
+							(click)="onUpdate()"
+						
+							[attr.disabled]="
+								EditedData.sklCd == '' ||
+								EditedData.lc == ''  ||  
+								EditedData.cls == ''  ||  
+								EditedData.model == ''  ||  
+								EditedData.work == ''  ||  
+								EditedData.parts == ''  ||
+								EditedData.skillNameJA == ''  ||  
+								EditedData.skillNameEN == ''  ||  
+								EditedData.skillNameZH == ''  ||  
+								EditedData.skillNameZW == ''  ||  
+								!isInteger(EditedData.odr) ||
+								(EditedData.odr.length == 0 ) ||
+								!isDateFormat(EditedData.dayEnable)
+									? true 
+									: null
+								"
+						>
+							{{ "word.update" | translate }}
+						</button>
+						<button
+							style="margin-bottom: 5px"
+							class="btn btn-default pl-4 pr-4 ml-3"
+							(click)="onDelete()"
+							[attr.disabled]="
+								EditedData.sklCd == '' 
+									? true 
+									: null
+								"
+						>
+							{{ "word.remove" | translate }}
+						</button>
+					</div>
+				</div>
+			</widget>
+		</div>
+	</three-pane-frame>
+</div>

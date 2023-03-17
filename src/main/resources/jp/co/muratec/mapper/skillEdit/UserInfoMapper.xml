@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<!-- 個人スキル入力画面の表示内容を取得 -->
+<mapper namespace="jp.co.muratec.mapper.skillEdit.UserInfoMapper">
+    <!-- 画面表示データのユーザ(社員)情報 -->
+    <select id="getSyainInfo" resultType="jp.co.muratec.domain.skillEdit.APIResult.UserInfoDomain">
+        SELECT
+            CSG01.SYAIN,
+            ui.USRNM,
+            m09.DPM_NM AS DPMNM,
+            jg1.JIGYOSYONM,
+            jg2.JIGYOSYONM AS JIGYOSYONM2,
+            m07.BUSYOMEI AS BUSYONM,
+            TRIM(TO_CHAR(ui.SYKIID, 'RN')) AS SYKI,
+            1 AS employeeKind
+        FROM
+            CSG01
+            INNER JOIN CBV_USRINF ui 
+            ON ui.USRID = 'C' || CSG01.SYAIN
+            INNER JOIN CSGM04 m04 
+            ON m04.SYAIN = CSG01.SYAIN
+            INNER JOIN CSGM06 m06 
+            ON m06.BUSYONO = m04.BUSYONO
+            INNER JOIN CSGM07 m07 
+            ON m07.BUSYONO = m06.BUSYONO
+            INNER JOIN CSGV_JIGYOSYO jg1 
+            ON jg1.JIGYOSYONO = m06.JIGYOSYONO
+            LEFT OUTER JOIN CSGM06 m06a 
+            ON m06.BUSYONO = m04.BUSYONO2
+            LEFT OUTER JOIN CSGV_JIGYOSYO jg2 
+            ON jg2.JIGYOSYONO = m06a.JIGYOSYONO
+            INNER JOIN CSGM08 m08 
+            ON m08.DPM_CD = m06.BUMON
+            INNER JOIN CSGM09 m09 
+            ON m09.DPM_CD = m08.DPM_CD
+        WHERE
+            jg1.LANG = #{lang}
+            AND (
+                jg2.LANG IS NULL
+                OR
+                jg2.LANG = #{lang}
+            )
+            AND m07.LANG = #{lang}
+            AND m09.LANG = #{lang}
+            AND CSG01.YEAR = #{year}
+            AND CSG01.SYAIN = #{targetUserId}
+        ORDER BY
+            STATUS
+    </select>
+
+    <!-- 画面表示データのユーザ(協力会社社員)情報 -->
+    <select id="getPartnerInfo" resultType="jp.co.muratec.domain.skillEdit.APIResult.UserInfoDomain">
+        SELECT
+            CSG01.SYAIN,
+            m05.NMSYA AS USRNM,
+            m09.DPM_NM AS DPMNM,
+            jg1.JIGYOSYONM,
+            jg2.JIGYOSYONM AS JIGYOSYONM2,
+            m07.BUSYOMEI AS BUSYONM,
+            '-' AS SYKI,
+            2 AS employeeKind
+        FROM
+            CSG01
+            INNER JOIN CSGM05 m05 
+            ON m05.SYAIN = CSG01.SYAIN
+            INNER JOIN CSGM06 m06 
+            ON m06.BUSYONO = m05.BUSYONO
+            INNER JOIN CSGM07 m07 
+            ON m07.BUSYONO = m06.BUSYONO
+            INNER JOIN CSGV_JIGYOSYO jg1 
+            ON jg1.JIGYOSYONO = m06.JIGYOSYONO
+            LEFT OUTER JOIN CSGM06 m06a 
+            ON m06a.BUSYONO = m05.BUSYONO2
+            LEFT OUTER JOIN CSGV_JIGYOSYO jg2 
+            ON jg2.JIGYOSYONO = m06a.JIGYOSYONO
+            INNER JOIN CSGM08 m08 
+            ON m08.DPM_CD = m06.BUMON
+            INNER JOIN CSGM09 m09 
+            ON m09.DPM_CD = m08.DPM_CD
+        WHERE
+            jg1.LANG = #{lang}
+            AND (
+                jg2.LANG IS NULL
+                OR
+                jg2.LANG = #{lang}
+            )
+            AND m07.LANG = #{lang}
+            AND m09.LANG = #{lang}
+            AND CSG01.YEAR = #{year}
+            AND CSG01.SYAIN = #{targetUserId}
+        ORDER BY
+            STATUS
+
+    </select>
+
+</mapper>

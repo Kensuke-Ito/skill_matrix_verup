@@ -1,0 +1,192 @@
+<dialog #dialog class="widgetCustom">
+	<div dialogTitle>
+		{{ "dialogs.searchEvaled.title" | translate }}
+	</div>
+	<div content class="content" style="overflow: hidden;">
+		<!-- 検索条件 -->
+		<div>
+			<div class="w-sq pt-3 pl-4 d-flex flex-row">
+				<div class="d-flex flex-row paramdual">
+					<div class="condlabel">
+						{{ "dialogs.searchEvaled.condition.department" | translate }}:
+					</div>
+					<div class="condobj">
+						<cfw-select
+							[addNoValue]="true"
+							[option-data]="departmentMst"
+							[option-value]="'id'"
+							[option-text]="'name'"
+							[name]="'departmentPullDown'"
+							[(ngModel)]="searchCondition.department"
+							(onChangeSelect)="changeLinkedCond()"
+						>
+						</cfw-select>
+					</div>
+				</div>
+				<div class="d-flex flex-row paramdual">
+					<div class="condlabel">
+						{{ "dialogs.searchEvaled.condition.office" | translate }}:
+					</div>
+					<div class="condobj">
+						<cfw-select
+							[addNoValue]="true"
+							[option-data]="officeMst"
+							[option-value]="'id'"
+							[option-text]="'name'"
+							[name]="'officePullDown'"
+							[(ngModel)]="searchCondition.office"
+							(onChangeSelect)="changeLinkedCond()"
+						>
+						</cfw-select>
+					</div>
+				</div>
+			</div>
+
+			<div class="w-sq pt-3 pl-4 d-flex flex-row">
+				<div class="d-flex flex-row paramdual">
+					<div class="condlabel">
+						{{ "dialogs.searchEvaled.condition.busyo" | translate }}:
+					</div>
+					<div class="condobj">
+						<cfw-select
+							[addNoValue]="true"
+							[option-data]="busyoMst"
+							[option-value]="'id'"
+							[option-text]="'name'"
+							[name]="'busyoPullDown'"
+							[(ngModel)]="searchCondition.busyo"
+						>
+						</cfw-select>
+					</div>
+				</div>
+				<div class="d-flex flex-row paramdual">
+					<div class="condlabel">
+						{{ "dialogs.searchEvaled.condition.model" | translate }}:
+					</div>
+					<div class="condobj">
+						<cfw-select
+							[addNoValue]="true"
+							[option-data]="modelMst"
+							[option-value]="'id'"
+							[option-text]="'name'"
+							[name]="'busyoPullDown'"
+							[(ngModel)]="searchCondition.model"
+						>
+						</cfw-select>
+					</div>
+				</div>
+			</div>
+			<div class="w-sq pt-3 pl-4 d-flex flex-row">
+				<div class="d-flex flex-row paramdual">
+					<div class="condlabel">
+						{{ "dialogs.searchEvaled.condition.status" | translate }}:
+					</div>
+					<div class="condobj">
+						<cfw-select
+							[addNoValue]="true"
+							[option-data]="statusMst"
+							[option-value]="'id'"
+							[option-text]="'name'"
+							[name]="'statusPullDown'"
+							[(ngModel)]="searchCondition.status"
+						>
+						</cfw-select>
+					</div>
+				</div>
+				<div class="d-flex flex-row paramdual">
+					<div class="condlabel">
+						{{ "dialogs.searchEvaled.condition.usrnm" | translate }}:
+					</div>
+					<div class="condobj">
+						<cfw-input 
+							[(ngModel)]="searchCondition.usrnm"
+							[name]="'usrnmTextbox'"
+						>
+						</cfw-input>
+					</div>
+				</div>
+			</div>
+			<div class="w-sq pt-3 pl-4 d-flex flex-row">
+				<div class="d-flex flex-row paramdual">
+					<div class="condlabel">
+						{{ "dialogs.searchEvaled.condition.usrid" | translate }}:
+					</div>
+					<div class="condobj">
+						<cfw-input 
+							[(ngModel)]="searchCondition.usrid"
+							[name]="'usridTextbox'"
+						>
+						</cfw-input>
+					</div>
+				</div>
+				<div class="d-flex flex-row paramdual">
+					<div class="condlabel">
+						{{ "dialogs.searchEvaled.condition.evalUsrid" | translate }}:
+					</div>
+					<div class="condobj">
+						<cfw-input 
+							[(ngModel)]="searchCondition.evalUsrid"
+							[name]="'evalUsridTextbox'"
+						>
+						</cfw-input>
+					</div>
+				</div>
+			</div>
+		</div>	
+		<div style="
+			color: red;
+			margin-top: 10px;
+			padding-left: 20px;
+		">{{'dialogs.searchEvaled.titleMessage'|translate}}</div>
+		<!-- ボタン -->
+		<div class="us-searchbtn-z mt-2 d-flex flex-row">
+			<div class="pr-4 pt-2">
+				<button
+					class="btn btn-default pl-4 pr-4"
+					(click)="onSearch()"
+					[attr.disabled]="
+						searchCondition.usrid == '' && (
+						searchCondition.department == ''  ||
+						searchCondition.busyo == ''  ||  
+						searchCondition.office == ''  )
+							? true 
+							: null
+						"
+				>
+					{{ "word.search" | translate }}
+				</button>
+			</div>
+			<div class="pr-4 pt-2">
+				<button class="btn btn-default pl-4 pr-4" (click)="onClear()">
+					{{ "word.clear" | translate }}
+				</button>
+			</div>
+			<!--
+			<div class="pr-4 pt-2 c-red" [class.hidden]="!isNotFound">
+				{{ "message.Kxxx" | translate }}
+			</div>
+			-->
+		</div>
+		<!-- 検索結果 -->
+		<div class="gridzone mt-2 pt-2">
+			<cfw-grid
+				#ResultGrid
+				[useHeader]="false"
+				[columnDefs]="resultColumnDefs"
+				(rowSelected)="onSelectedRow($event)"
+			>
+			</cfw-grid>
+		</div>
+	</div>
+
+	<div footer>
+		<button
+			class="btn btn-default"
+			[attr.disabled]="!!selectedUser.userId ? null : ''"
+			(click)="onSelect()"
+		>
+			{{ "word.selection" | translate }}
+		</button>
+		<button class="btn btn-default" (click)="onClose()">{{ "word.close" | translate }}</button>
+	</div>
+</dialog>

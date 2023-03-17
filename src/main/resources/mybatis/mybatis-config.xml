@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE configuration
+        PUBLIC "-//mybatis.org//DTD Config 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-config.dtd">
+<configuration>
+    <settings>
+        <setting name="mapUnderscoreToCamelCase" value="true" />
+        <setting name="defaultFetchSize" value="100" />
+        <setting name="defaultStatementTimeout" value="30" />
+    </settings>
+    <mappers>
+        <mapper resource="./jp/co/muratec/mapper/common/LoginCheckMapper.xml" />
+        <mapper resource="./jp/co/muratec/mapper/common/UserMapper.xml" />
+
+        <mapper resource="./jp/co/muratec/mapper/common/FragmentMapper.xml" />
+
+        <mapper resource="./jp/co/muratec/mapper/checker/CheckSkillLvMapper.xml" />
+        <mapper resource="./jp/co/muratec/mapper/checker/CheckTargetMapper.xml" />
+        <mapper resource="./jp/co/muratec/mapper/checker/ExportMapper.xml" />
+        
+        <mapper resource="./jp/co/muratec/mapper/manage/BusyoMapper.xml" />
+        <mapper resource="./jp/co/muratec/mapper/manage/ColumnMapper.xml" />
+        <mapper resource="./jp/co/muratec/mapper/manage/EvaluatorMapper.xml" />
+        <mapper resource="./jp/co/muratec/mapper/manage/InsiderEmployeeMapper.xml" />
+        <mapper resource="./jp/co/muratec/mapper/manage/LevelMapper.xml" />
+        <mapper resource="./jp/co/muratec/mapper/manage/PartnerEmployeeMapper.xml" />
+        <mapper resource="./jp/co/muratec/mapper/manage/SkillMapper.xml" />
+
+        <mapper resource="./jp/co/muratec/mapper/options/BelongOptionsMapper.xml" />
+        <mapper resource="./jp/co/muratec/mapper/options/EditOptionsMapper.xml" />
+        <mapper resource="./jp/co/muratec/mapper/options/SkillOptionsMapper.xml" />
+        <mapper resource="./jp/co/muratec/mapper/options/StatusOptionsMapper.xml" />
+
+        <mapper resource="./jp/co/muratec/mapper/dialogs/EvaledUserMapper.xml" />
+        <mapper resource="./jp/co/muratec/mapper/dialogs/SkillTargetBusyoMapper.xml" />
+
+        <mapper resource="./jp/co/muratec/mapper/skillEdit/SkillEditDataMapper.xml" />
+        <mapper resource="./jp/co/muratec/mapper/skillEdit/UserInfoMapper.xml" />
+        <mapper resource="./jp/co/muratec/mapper/skillEdit/SkillEditIOMapper.xml" />
+        
+
+        <mapper resource="./jp/co/muratec/mapper/skillEval/SkillEvalMapper.xml" />
+
+    </mappers>
+</configuration>

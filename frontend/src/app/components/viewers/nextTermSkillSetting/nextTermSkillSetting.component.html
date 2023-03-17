@@ -1,0 +1,97 @@
+<ng-container>
+
+    <two-pane-frame [(frameWidth)]="frameWidth">
+        <div twoPaneLeft>
+            <widget id="widgetouterline" [isShowTitle]="true" [isShowContentButton]="false">
+                <div title>{{'checkTarget.searchcond'|translate}}</div>
+                <div contents style="width:100%;height:100%">
+                    <div class="containerf">
+                        <div class="rowf">
+                            
+                            <!-- (onChangeSelect)="onChangedepartment('busyoList','officeId')" -->
+                            <div class="titlef">{{'skillSetting.department' | translate}}</div>
+                            <div class="itemf">
+                                <cfw-select
+                                    [addNoValue]="true"
+                                    [option-data]="options.departmentList"
+                                    [option-value]="'id'"
+                                    [option-text]="'name'"
+                                    [name]="'departmentPullDown'"
+                                    [(ngModel)]="searchCondition.departmentId"
+                                    [disabled]="is1112"
+                                    [readonly]="is1112"
+                                    (onChangeSelect)="onChangedepartment('officeList','departmentId')"
+                                >
+                                </cfw-select>
+                            </div>
+                        </div>
+                        <div class="rowf">
+                            <div class="titlef">{{'skillSetting.office' | translate}}</div>
+                            <div class="itemf">
+                                <cfw-select
+                                    [addNoValue]="true"
+                                    [option-data]="options.officeList"
+                                    [option-value]="'id'"
+                                    [option-text]="'name'"
+                                    [name]="'officeListPullDown'"
+                                    [(ngModel)]="searchCondition.officeId"
+                                    [disabled]="is1112"
+                                    [readonly]="is1112"
+                                    (onChangeSelect)="onChangedepartment('busyoList','officeId')"
+                                >
+                                </cfw-select>
+                            </div>
+                        </div>
+                        <div class="rowf">
+                            <div class="titlef">{{'skillSetting.busyo' | translate}}</div>
+                            <div class="itemf">
+                                <cfw-select
+                                    [addNoValue]="true"
+                                    [option-data]="options.busyoList"
+                                    [option-value]="'id'"
+                                    [option-text]="'name'"
+                                    [name]="'busyoListPullDown'"
+                                    [(ngModel)]="searchCondition.busyoId"
+                                    [disabled]="is1112"
+                                    [readonly]="is1112"
+                                >
+                                </cfw-select>
+                            </div>
+                        </div>
+                        <div class="rowf" style="position: relative;height:20px">
+                            <div class="rightContent">
+                                <button class="btn btn-default" style="font-size: 12px;margin-right: 5px;width: 75px;" (click)="onSearch()">{{'skillSetting.search' | translate}}</button>
+                                <button class="btn btn-default" style="font-size: 12px;width: 75px;" (click)="refresh();show = false" [disabled]="is1112">{{'skillSetting.clear' | translate}}</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </widget>
+
+
+        </div>
+        <div twoPaneRight>
+            <widget id="widgetouterline" [isShowTitle]="true" [isShowContentButton]="false" [ngStyle]="{display: show ? '' : 'none'}">
+                <div title>{{'skillSetting.grid'|translate}}</div>
+                <div contents style="width:100%;height:100%">
+                    <div class="rightContent2">
+                        <div style="margin-bottom: 20px;">
+                            <button class="btn btn-default" style="font-size: 12px;margin-right: 5px;width: 75px;" (click)="onEdit()">{{ (!isEdit ? 'skillSetting.edit' : 'skillSetting.save') | translate }}</button>
+                        </div>
+                        <div class="gridMain" style="height: 100%">
+                            <cfw-grid #mainGrid 
+                                [columnDefs]="columnDefs" 
+                                [useHeader]="false"
+                                [suppressRowClickSelection]="true"
+                                [frameworkComponents]="frameworkComponents"
+                                (cellEditingStopped)="onCellEditingStopped($event)"
+                                [pageSize]="50"
+                            >
+                            </cfw-grid>
+                        </div>
+                    </div>
+                </div>
+            </widget>
+        </div>
+    </two-pane-frame>
+</ng-container>

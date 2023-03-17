@@ -1,0 +1,84 @@
+.divGridFrame{
+    flex-direction: column;
+    flex:1;
+}
+.divGridFrame-pagination{
+	height : calc(100% - 6rem);
+}
+.divGridFrame-nopagination{
+	height : calc(100% - 3rem);
+}
+
+.divGridHeader{
+    width : 100%;
+	height : 2rem;
+	margin-bottom: 0.5em;
+    display: flex;
+    flex-direction: row;
+}
+.divGridFooter{
+    width : 100%;
+    padding-top: 0.5em;
+    height : 3rem;
+    display: flex;
+    flex-direction: row;
+}
+
+.btnPaging{
+    width : 18px;
+    height : 18px;
+    background-repeat: no-repeat;
+}
+
+.btnFirst{
+    background-position: -80px -160px;
+}
+.btnPrev{
+    background-position: -48px -160px;
+}
+.btnNext{
+    background-position: -32px -160px;
+}
+.btnLast{
+    background-position: -64px -160px;
+}
+
+.divGridFooterPaging{
+    width : 250px;
+    display: inline-block;
+    padding-left: 20px;
+}
+
+.divGridFooterButton{
+    width : 100px;
+    display: inline-block;
+}
+
+.divGridPagingChange{
+    text-align: right;
+    flex : 1;
+    display: inline-block;
+    padding-right: 10px;
+}
+
+.spanPageSize{
+    margin-left: 5px;
+}
+
+:host >>> .agGrid .glyphicon{
+    display: inline;
+}
+
+:host >>> .agGrid file-download {
+    letter-spacing:-0.1em;
+}
+
+:host >>> a.rowDelete{
+	display: inline-block;
+	position: absolute;
+	top : 0;
+	left : 3px;
+	font-size: 12pt;
+	color : #FF0000;
+	font-weight: bold;
+}

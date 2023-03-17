@@ -1,0 +1,40 @@
+<div class="slick-pager">
+	<span class='slick-pager-nav'>
+		<span class="ui-state-default ui-corner-all ui-icon-container">
+			<span [class]="'ui-icon ui-icon-seek-first' + (state && !state.canGotoFirst ? ' ui-state-disabled' : '')"
+				  (click)="gotoFirst()"></span>
+		</span>
+		<span class="ui-state-default ui-corner-all ui-icon-container">
+			<span [class]="'ui-icon ui-icon-seek-prev' + (state && !state.canGotoPrev ? ' ui-state-disabled' : '')"
+				  (click)="gotoPrev()"></span>
+		</span>
+		<span class="ui-state-default ui-corner-all ui-icon-container">
+			<span [class]="'ui-icon ui-icon-seek-next' + (state && !state.canGotoNext ? ' ui-state-disabled' : '')"
+				  (click)="gotoNext()"></span>
+		</span>
+		<span class="ui-state-default ui-corner-all ui-icon-container">
+			<span [class]="'ui-icon ui-icon-seek-end' + (state && !state.canGotoLast ? ' ui-state-disabled' : '')"
+				  (click)="gotoLast()"></span>
+		</span>
+	</span>
+	<span class='slick-pager-settings'>
+		<span class='slick-pager-settings-expanded' [style.display]="!settingsExpanded ? 'none' : ''">
+			Show:
+			<a (click)="setPageSize(0)">All</a>
+			<a (click)="setPageSize(25)">25</a>
+			<a (click)="setPageSize(50)">50</a>
+			<a (click)="setPageSize(100)">100</a>
+		</span>
+		<span class="ui-state-default ui-corner-all ui-icon-container" (click)="settingsExpandedChange()">
+			<span class="ui-icon ui-icon-lightbulb"></span>
+		</span>
+	</span>
+	<span class='slick-pager-status'>
+		<ng-container *ngIf="state && state.pagingInfo.pageSize === 0">
+			Showing all {{state.pagingInfo.totalRows}} rows
+		</ng-container>
+		<ng-container *ngIf="state && state.pagingInfo.pageSize !== 0">
+			Showing page {{state.pagingInfo.pageNum + 1}} of {{state.pagingInfo.totalPages}}
+		</ng-container>
+	</span>
+</div>

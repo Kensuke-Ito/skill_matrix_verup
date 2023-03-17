@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<!-- ステータスのプルダウンメニューの内容を取得 -->
+<mapper namespace="jp.co.muratec.mapper.options.StatusOptionsMapper">
+    <!-- ステータス -->
+    <select id="getStatus" resultType="jp.co.muratec.domain.options.APIResult.OptionsListDomain">
+    SELECT 
+        STATUS AS ID
+        ,STSNM AS NAME
+    FROM
+        CSGM02
+    WHERE 
+        LANG = #{lang}
+    ORDER BY STATUS
+    </select>   
+
+
+</mapper>

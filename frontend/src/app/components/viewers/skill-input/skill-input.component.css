@@ -1,0 +1,40 @@
+:host() >>> #contentsHeader {
+	display: none;
+}
+
+:host() >>> .divBtnRight {
+	display: none;
+}
+
+.h-header {
+	height: 110px;
+}
+
+.h-body {
+	height: calc(100% - 110px);
+}
+
+.h-22p {
+	height: 22px;
+}
+
+.font-weight-bold {
+	font-weight: bold;
+}
+
+:host() >>> .mxw-200p {
+	max-width: 200px;
+}
+
+.border-bottom-gray {
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+	border-bottom-color: #c0c0c0;
+	padding-bottom: 5px;
+}
+
+.border-bottom-gray-nopad {
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+	border-bottom-color: #c0c0c0;
+}

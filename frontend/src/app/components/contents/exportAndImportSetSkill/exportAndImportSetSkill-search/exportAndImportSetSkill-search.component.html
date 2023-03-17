@@ -1,0 +1,84 @@
+<div class="searchzone h-100">
+    <widget id="widgetouterline" [isShowTitle]="true" [isShowContentButton]="false">
+        <div title>{{'checkSkillLv.searchcond'|translate}}</div>
+        <div contents style="width:100%;height:100%">
+            <div class="containerf">
+                <div class="rowf">
+                    <div class="titlef">{{ "checkSkillLv.condition.department" | translate }}:</div>
+                    <div class="itemf">
+                            <cfw-select
+                                [addNoValue]="true"
+                                [option-data]="departmentMst"
+                                [option-value]="'id'"
+                                [option-text]="'name'"
+                                [name]="'departmentPullDown'"
+                                [(ngModel)]="searchCondition.department"
+                                (onChangeSelect)="onChangeLinkedCond()"
+                                [must] ="true"
+                                [isTooltip]="false"
+                            >
+                            </cfw-select>
+                        </div>
+                    </div>
+                    <div class="rowf">
+                        <div class="titlef">{{ "checkSkillLv.condition.office" | translate }}:</div>
+                        <div class="itemf">
+                            <cfw-select
+                                [addNoValue]="true"
+                                [option-data]="officeMst"
+                                [option-value]="'id'"
+                                [option-text]="'name'"
+                                [name]="'officePullDown'"
+                                [(ngModel)]="searchCondition.office"
+                                (onChangeSelect)="onChangeLinkedCond()"
+                                [must] ="true"
+                                [isTooltip]="false"
+                            >
+                            </cfw-select>
+                        </div>
+                    </div>
+                    <div class="rowf">
+                        <div class="titlef">{{ "checkSkillLv.condition.busyo" | translate }}:</div>
+                        <div class="itemf">
+                            <cfw-select
+                                [addNoValue]="true"
+                                [option-data]="busyoMst"
+                                [option-value]="'id'"
+                                [option-text]="'name'"
+                                [name]="'busyoPullDown'"
+                                [(ngModel)]="searchCondition.busyo"
+                                (onChangeSelect)="onChangeLinkedCond()"
+                                [must] ="true"
+                                [isTooltip]="false"
+                            >
+                            </cfw-select>
+                        </div>
+                    </div>
+
+                    <div class="rowf">
+                        <div class="titlef">
+                            {{ "checkSkillLv.condition.lcEquipment" | translate }}:
+                        </div>
+                        <div class="itemf">
+                            <cfw-select
+                            [addNoValue]="true"
+                            [option-data]="lcMst"
+                            [option-value]="'id'"
+                            [option-text]="'name'"
+                            [name]="'lcPullDown'"
+                            [(ngModel)]="searchCondition.lcCode"
+                            >
+                        </cfw-select>
+                        </div>
+                    </div>
+                <div class="rowf" style="position: relative;height:20px;">
+                    <div class="rightContent">
+                        <button class="btn btn-default" style="font-size: 12px;margin-right: 5px;width: 75px;" (click)="onSearch()" [disabled]="globals.isDisabledSearch ? true : null">{{ "word.search" | translate }}</button>
+                        <button class="btn btn-default" style="font-size: 12px;width: 75px;" (click)="onClear()" >{{ "word.clear" | translate }}</button>
+                    </div>
+                </div>
+            </div>
+            <div class="widgetpadding"></div>
+        </div>
+    </widget>
+</div>

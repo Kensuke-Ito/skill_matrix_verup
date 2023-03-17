@@ -1,0 +1,43 @@
+<div class="flex-column">
+	<div class="space-top space-sideLarge leftItem line-bottom" id="contentsHeader">
+		<div class="divBtnLeft">
+			<ng-content select="[headerButtonLeft]"></ng-content>
+		</div>
+		<div class="divBtnRight">
+			<ng-content select="[headerButtonRight]"></ng-content>
+			<button type="button" (click)="changeFrame()" class="btn btn-default">{{'collaboFramework.changeFrame' | translate}}</button>
+		</div>
+	</div>
+	<div class="flex flex-row"
+		#contentMain (mouseleave)="stop()" (mouseup)="stop()">
+		<!--left-->
+		<div #left class="flex-row line-container"
+			[style.display]="frameWidth[0] == 0 ? 'none' : ''"
+			[style.width.%]="frameWidth[0]">
+			<div style="height:100%" class="flex space-top no-new-line space-left">
+				<ng-content select="[threePaneLeft]"></ng-content>
+			</div>
+			<div class="line" (mousedown)="start(0)"></div>
+		</div>
+
+		<!--center-->
+		<div #center
+			class="auto-scroll space-top {{frameWidth[0] == 0 ? ' space-left' : ''}}{{frameWidth[2] == 0 ? ' space-right' : ''}}"
+			[style.display]="frameWidth[1] == 0 ? 'none' : ''"
+			[style.width.%]="frameWidth[1]">
+			<div style="height:100%" class="flex space-top no-new-line">
+				<ng-content select="[threePaneCenter]"></ng-content>
+			</div>
+		</div>
+
+		<!--right-->
+		<div class="flex-row line-container"
+			[style.display]="frameWidth[2] == 0 ? 'none' : ''"
+			[style.width.%]="frameWidth[2]">
+			<div class="line" (mousedown)="start(1)" ></div>
+			<div style="height:100%" class="flex space-top no-new-line space-right">
+				<ng-content select="[threePaneRight]"></ng-content>
+			<div>
+		</div>
+	</div>
+</div>

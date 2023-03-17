@@ -1,0 +1,187 @@
+<div class="wh-100">
+	<three-pane-frame [ratio]="ratio" [(frameId)]="frameId" [(frameWidth)]="frameWidth">
+		<div threePaneLeft class="wh-100">
+			<widget class="widgetouterline" [isShowTitle]="true" [isShowContentButton]="false">
+				<div title>{{ "manage.mstEval.header.searchquery" | translate }}</div>
+				<div contents class="wh-100">
+                    <div class="col-lg-10 col-lg-offset-1 mt-3 clearfix">
+						<div class="col-sm-4">{{ "manage.mstEval.condition.evalUsrid" | translate }}:</div>
+						<div class="col-sm-8">
+                            <cfw-input 
+                                [(ngModel)]="searchCondition.evalUsrnm"
+                                [name]="'evalUsridTextbox'"
+                            >
+                            </cfw-input>
+                        </div>
+					</div>
+					<div class="col-lg-10 col-lg-offset-1 mt-3 clearfix">
+						<div class="col-sm-4">{{ "manage.mstEval.condition.department" | translate }}:</div>
+						<div class="col-sm-8">
+							<cfw-select
+								[addNoValue]="true"
+								[option-data]="departmentMst"
+								[option-value]="'id'"
+								[option-text]="'name'"
+								[name]="'departmentPullDown'"
+								[(ngModel)]="searchCondition.department"
+                                (onChangeSelect)="changeLinkedCond()"
+							>
+							</cfw-select>
+						</div>
+					</div>
+					<div class="col-lg-10 col-lg-offset-1 mt-3 clearfix">
+						<div class="col-sm-4">{{ "manage.mstEval.condition.office" | translate }}:</div>
+						<div class="col-sm-8">
+							<cfw-select
+								[addNoValue]="true"
+								[option-data]="officeMst"
+								[option-value]="'id'"
+								[option-text]="'name'"
+								[name]="'officePullDown'"
+								[(ngModel)]="searchCondition.office"
+                                (onChangeSelect)="changeLinkedCond()"
+							>
+							</cfw-select>
+						</div>
+					</div>
+					<div class="col-lg-10 col-lg-offset-1 mt-3 clearfix">
+						<div class="col-sm-4">{{ "manage.mstEval.condition.busyo" | translate }}:</div>
+						<div class="col-sm-8">
+							<cfw-select
+								[addNoValue]="true"
+								[option-data]="busyoMst"
+								[option-value]="'id'"
+								[option-text]="'name'"
+								[name]="'busyoPullDown'"
+								[(ngModel)]="searchCondition.busyo"
+							>
+							</cfw-select>
+						</div>
+					</div>
+					<div class="col-lg-10 col-lg-offset-1 mt-3 clearfix">
+						<button
+							class="col-sm-3 col-lg-offset-5 btn btn-default"
+							(click)="onSearchEval()"
+						>
+							{{ "word.search" | translate }}
+						</button>
+						<button
+							class="col-sm-3 col-lg-offset-1 btn btn-default"
+							(click)="onClear()"
+						>
+							{{ "word.clear" | translate }}
+						</button>
+					</div>
+				</div>
+			</widget>
+		</div>
+		<div threePaneCenter class="wh-100">
+		<div class="h-100 w-100" [class.hidden]="!canViewResult">
+			<widget class="widgetouterline" [isShowTitle]="true" [isShowContentButton]="false" >
+				<div title>{{ "manage.mstEval.header.searchresult" | translate }}</div>
+				<div contents class="wh-100">
+					<div class="gridzone">
+						<cfw-grid
+							#ResultGrid
+							[useHeader]="false"
+							[columnDefs]="resultColumnDefs"
+							(rowSelected)="onSelectedRow($event)"
+						>
+						</cfw-grid>
+					</div>
+				</div>
+			</widget>
+		</div >
+		</div>
+
+		<div threePaneRight class="w-100 h-100">
+			<widget class="widgetouterline" [isShowTitle]="true" [isShowContentButton]="false" [class.hidden]="!canViewResult">
+				<div title>{{ "manage.mstEval.header.detail" | translate }}</div>
+				<div contents class="wh-100">
+					<div class="col-lg-10 col-lg-offset-1 mt-3 clearfix">
+						<div class="col-sm-4">{{ "manage.mstEval.detail.busyo" | translate }}:</div>
+						<div class="col-sm-8">
+							<cfw-select
+								[must]="true"
+								[addNoValue]="true"
+								[option-data]="busyoEditMst"
+								[option-value]="'id'"
+								[option-text]="'name'"
+								[name]="'busyoCdPullDown'"
+								[(ngModel)]="EditedData.busyoCd"
+							>
+							</cfw-select>
+						</div>
+					</div>
+					<!-- 下部入力欄 -->
+					<div class="col-lg-10 col-lg-offset-1 mt-3 clearfix">
+						<div class="col-sm-4">{{ "manage.mstEval.detail.odr" | translate }}:</div>
+						<div class="col-sm-8">
+							<cfw-input
+								[isTooltip]="false"
+								[(ngModel)]="EditedData.odr"
+								[pic]="'s9'"
+                                [maxlength]="'4'"
+							></cfw-input>
+						</div>
+					</div>
+					<div class="col-lg-10 col-lg-offset-1 mt-4 clearfix">
+						<div class="col-sm-4">{{ "manage.mstEval.detail.evalCd" | translate }}:</div>
+						<div class="col-sm-8">
+							<cfw-input
+								[must]="true"
+								[isTooltip]="false"
+								[(ngModel)]="EditedData.evalCd"
+                                [maxlength]="'6'"
+							></cfw-input>
+						</div>
+					</div>
+					<!-- ボタン類 -->
+					<div class="col-lg-11" style="margin-top: 1rem; flex-wrap: wrap; display: flex;">
+						<button
+							style="margin-bottom: 5px"
+							class="btn btn-default pl-4 pr-4 ml-3"
+							(click)="onAdd()"
+							[attr.disabled]="
+								EditedData.busyoCd == ''  || 
+								EditedData.evalCd == ''  || 
+								!isInteger(EditedData.odr) 
+									? true 
+									: null
+								"
+						>
+							{{ "word.add" | translate }}
+						</button>
+						<button
+							style="margin-bottom: 5px"
+							class="btn btn-default pl-4 pr-4 ml-3"
+							(click)="onUpdate()"
+							[attr.disabled]="
+								EditedData.evalSeq == '' ||
+								EditedData.evalCd == '' || 
+								EditedData.busyoCd == ''  || 
+								!isInteger(EditedData.odr) 
+									? true 
+									: null
+								"
+						>
+							{{ "word.update" | translate }}
+						</button>
+						<button
+							style="margin-bottom: 5px"
+							class="btn btn-default pl-4 pr-4 ml-3"
+							(click)="onDelete()"
+							[attr.disabled]="
+								EditedData.evalSeq == '' 
+									? true 
+									: null
+								"
+						>
+							{{ "word.remove" | translate }}
+						</button>
+					</div>
+				</div>
+			</widget>
+		</div>
+	</three-pane-frame>
+</div>

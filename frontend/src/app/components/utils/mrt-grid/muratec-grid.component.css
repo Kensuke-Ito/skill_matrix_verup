@@ -1,0 +1,54 @@
+:host{
+  width: 99.9%;
+  height: 100%;
+  position: relative;
+  display: block;
+}
+:host > .grid-container {
+	border : 1px solid gray;
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+}
+:host > .grid-container > .muratec-grid {
+  height: 100%;
+}
+
+:host >>> .slick-header-column {
+  padding-top: 1px;
+  padding-bottom: 2px;
+  padding-left: 2px;
+  padding-right: 2px;
+}
+
+:host >>> .slick-sort-indicator {
+  float: right;
+}
+
+:host >>> .slick-cell .glyphicon {
+	display: inline;
+}
+
+/***************************************************************************************************
+ * Plugin
+ */
+
+/* Checkbox Selector */
+:host >>> .slick-header-column.checkbox-selector {
+  text-align: center !important;
+}
+:host >>> .slick-header-column.checkbox-selector > .slick-column-name > input {
+  vertical-align: bottom !important;
+}
+:host >>> .slick-cell.checkbox-selector {
+  text-align: center !important;
+}
+:host >>> .slick-cell.checkbox-selector > input {
+  vertical-align: text-bottom !important;
+}
+/* IEでコンボボックスがへこんで見えるバグ対応 */
+:host >>> .slick-cell >>> select {
+	border-width: 1px;
+}

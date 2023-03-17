@@ -1,0 +1,697 @@
+{
+	"message>>": "collaboFramework使用領域******************************************",
+	"collaboFramework": {
+		"selectFile": "選擇",
+		"dragDrop": "拖放至此框內即可新增檔案",
+		"fileEncoding": "檔案轉換中……",
+		"today": "今天",
+		"close": "關閉",
+		"changeFrame": "畫面切換",
+		"collaboValidator": {
+			"invalid": "輸入資料有誤",
+			"must": "必填欄位",
+			"maxlength": "{max}位數以上無法輸入",
+			"minlength": "請輸入{min}位數以上",
+			"range": "已超過輸入範圍({min}～{max})"
+		},
+		"collaboDialogTitle": {
+            "warning": "警告",
+            "confirm": "確認",
+            "notification": "通知",
+            "error": "錯誤"
+        },
+		"collaboGrid": {
+			"showingPage": "顯示頁碼",
+			"pageSize": "顯示行數"
+		},
+		"tilde": "-"
+	},
+	"<<message": "collaboFramework使用領域******************************************",
+	"systemTitle": "新的作業準則",
+	"tabs": {
+		"skillInput": "輸入個人技能",
+		"checkTarget": "確認設定目標",
+		"checkSkillLv": "確認技能級別",
+		"manage": "管理用主資料",
+		"skillSetting" : "下学期技能设置",
+		"exImSkill":"批量输出/导入"
+	},
+	"template": {
+		"fiscalYearEnded": "{{value}}年3月期",
+		"jobClass": "職級{{value}}"
+	},
+	"word": {
+		"comment": "評語",
+		"search": "搜尋",
+		"searchCondition": "搜尋條件",
+		"list": "一覽",
+		"show": "顯示",
+		"complete": "完成",
+		"clear": "清除",
+		"registration": "登錄",
+		"selection": "選擇",
+		"yes": "是",
+		"no": "否",
+		"ok": "OK",
+		"output": "匯出",
+		"add": "追加",
+		"update": "更新",
+		"remove": "刪除",
+		"filtering": "篩選",
+		"close": "關閉",
+		"cancel": "取消",
+		"displaySetting": "表示設定",
+		"leftPane": "左画面",
+		"centerPane": "中央画面",
+		"rightPane": "右画面",
+		"target": "對象",
+		"Setting": "組態",
+		"excelUpload": "上傳Excel",
+		"excelOutput": "匯出Excel",
+		"all": "全部",
+		"approval": "通過",
+		"return": "退回",
+		"save": "儲存",
+
+		"manualName":"姓名",
+		"manualUrl":"URL"
+	},
+	"label": {
+		"fiscalYear": "期",
+		"userId": "使用者ID",
+		"userName": "姓名",
+		"departmentName": "部門",
+		"office": "事業所",
+		"location": "據點／部署",
+		"userType": "區分",
+		"jobClass": "職級",
+		"skillSheetStatus": "狀態"
+	},
+	"languages": {
+		"ja": "日語",
+		"en": "英語",
+		"zh": "簡體中文",
+		"zw": "繁體中文"
+	},
+	"dialogs": {
+		"searchEvaled": {
+			"title": "搜尋被考核人",
+			"condition": {
+				"department": "部門",
+				"office": "事業所",
+				"busyo": "據點／部署",
+				"model": "機種",
+				"status": "狀態",
+				"usrnm": "職員姓名",
+				"usrid": "使用者ID",
+				"evalUsrid": "考核人職員編號"
+			},
+			"resultgrid": {
+				"busyoName": "據點",
+				"employeeCode": "使用者ID",
+				"employeeName": "職員姓名",
+				"evaluatorName": "考核人",
+				"updateDate": "更新日期",
+				"statusName": "狀態",
+				"modelName": "機種",
+				"lcName": "L/C",
+				"className": "分類"
+			},
+			"titleMessage":"請輸入“用戶名”或“部門、辦公室、地點/部門”進行搜索。"
+		},
+		"manualManage": {
+			"title": "手冊",
+			"delete": "刪除手冊",
+			"header": {
+				"name": "項目",
+				"lang": "語言"
+			},
+			"fileSelect": "選擇檔案",
+			"fileGrid": {
+				"no": "編號",
+				"fileName": "檔案名稱",
+				"dyset": "登錄日期",
+				"manualName":"姓名",
+				"manualUrl":"URL"
+			}
+		},
+		"baseManage": {
+			"title": "技能目標據點部門單位設定",
+			"condition": {
+				"department": "部門",
+				"office": "事業所",
+				"busyo": "據點／部署",
+				"dspswitch": "切換顯示"
+			},
+			"mode": {
+				"all": "全部",
+				"selectonly": "僅顯示已選擇選項",
+				"deselectonly": "僅顯示未選擇選項"
+			},
+			"resultgrid": {
+				"dspodr": "顯示順序",
+				"department": "部門",
+				"office": "事業所",
+				"busyo": "據點／部署"
+			},
+			"button": {
+				"submit": "確定"
+			}
+		},
+		"lc":{
+			"title":"信用證選擇",
+			"label":"信用證",
+			"search":"搜索",
+			"clear":"清晰",
+			"select":"確認",
+			"close":"關閉"
+		}
+	},
+	"skillInput": {
+		"skillInput": "輸入個人技能",
+		"userType": {
+			"1": "職員",
+			"2": "協作公司職員"
+		},
+		"btn": {
+			"evalSearch": "搜尋被考核人",
+			"changeEvalUser": "變更考核人",
+			"apply": "申請"
+		},
+		"word": {
+			"selectPast": "參照過去",
+			"selectEval": "考核人"
+		},
+		"placeholder": {
+			"evalUser": "選擇考核人"
+		},
+		"gridHeader": {
+			"grp": {
+				"LC": "L/C・分類"
+			},
+			"row": {
+				"model": "機種",
+				"work": "作業",
+				"pt": "部位",
+				"skill": "項目",
+				"detail": "詳情",
+				"init": "期初",
+				"target": "目標",
+				"result": "實績",
+				"training": "訓練",
+				"manual": "手冊"
+			}
+		},
+		"gridGroup": {
+			"initLevel": "期初級別：{{level}}",
+			"nowLevel": "現在級別：{{level}}",
+			"nextLevel": "到下一級別，還需要{{workName}}項目{{nextCount}}個"
+		}
+	},
+
+	"checkTarget": {
+		"searchcond": "搜尋條件",
+		"condition": {
+			"department": "部門",
+			"office": "事業所",
+			"busyo": "據點／部署",
+			"evalUsrid": "考核人職員編號",
+			"evalUsrnm": "考核人姓名",
+			"usrid": "職員編號",
+			"usrnm": "職員姓名",
+			"LC": "L/C",
+			"cls": "分類",
+			"model": "機種",
+			"isCompleted": {
+				"isCompleted": "本期目標",
+				"completed": "完成",
+				"uncompleted": "未完成"
+			}
+		},
+		"header": {
+			"grid": "項目管理"
+		},
+		"gridheader": {
+			"employeeNo": "職員編號",
+			"employeeName": "職員姓名",
+			"evaluatorName": "考核人",
+			"className": "分類",
+			"modelName": "機種",
+			"workName": "作業",
+			"partsName": "部位",
+			"skillName": "項目",
+			"skillDetail": "詳情",
+			"targetAchieved": "本期目標",
+			"departmentName": "部門",
+			"officeName": "事業所",
+			"busyoNameA": "據點／部署",
+			"busyoNameB": "據點／部署2"
+		},
+		"griddata": {
+			"completed": "完成",
+			"uncompleted": "未完成"
+		}
+	},
+	"checkSkillLv": {
+		"outputAll": "匯出（所有資料）",
+		"header": {
+			"grid": "項目管理"
+		},
+		"searchcond": "搜尋條件",
+		"condition": {
+			"department": "部門",
+			"office": "事業所",
+			"busyo": "據點／部署",
+			"usrid": "職員編號",
+			"usrnm": "職員姓名",
+			"cls": "分類",
+			"model": "機種",
+			"level": "級別",
+            "lcEquipment":"型號：L/C"
+		},
+		"gridheader": {
+			"employeeNo": "職員編號",
+			"employeeName": "職員姓名",
+			"className": "分類",
+			"modelName": "機種",
+			"level": "級別",
+			"LC": "L/C",
+			"departmentName": "部門",
+			"officeName": "事業所",
+			"busyoNameA": "據點／部署",
+			"busyoNameB": "據點／部署2"
+		}
+	},
+	"manage": {
+		"excel":{
+			"importExcel" : "Excel 上傳",
+			"exportExcel": "Excel 輸出"
+		},
+		"tabs": {
+			"skillRegister": "登錄技能",
+			"lvManage": "級別管理",
+			"evaluator": "考核人主資料",
+			"employee": "職員主資料",
+			"partner": "職員主資料（協作公司）",
+			"location": "據點／部署主資料",
+			"column": "欄目主資料"
+		},
+		"skillRegister": {
+			"skillRegister": "登錄技能",
+			"header": {
+				"searchquery": "搜尋條件",
+				"searchresult": "項目管理",
+				"detail": "項目編輯"
+			},
+			"condition": {
+				"lc": "L/C",
+				"cls": "分類",
+				"model": "機種",
+				"work": "作業",
+				"parts": "部位",
+				"skillRequired": "強制的"
+			},
+			"createNextYear": "創建下期技能資料",
+			"resultgrid": {
+				"lcName": "L/C",
+				"clsName": "分類",
+				"modelName": "機種",
+				"workName": "作業",
+				"partsName": "部位",
+				"skillName": "項目",
+				"skillDetail": "詳情",
+				"odr": "顯示順序",
+				"enableDate": "技能成效日",
+				"manual": "手冊",
+				"flg": "旗標",
+				"skillRequired": "強制的"
+			},
+			"detail": {
+				"lc": "L/C",
+				"cls": "分類",
+				"model": "機種",
+				"work": "作業",
+				"parts": "部位",
+				"skillName": "項目",
+				"skillDetail": "詳情",
+				"odr": "顯示順序",
+				"dayEnable": "技能成效日",
+				"manual": "手冊",
+				"flg": "旗幟",
+				"required": "強制的"
+			}
+		},
+		"lvManage": {
+			"header": {
+				"searchquery": "搜尋條件",
+				"searchresult": "項目管理",
+				"detail": "項目編輯"
+			},
+			"condition": {
+				"model": "機種",
+				"work": "作業"
+			},
+			"resultgrid": {
+				"modelName": "機種",
+				"modelCode": "機種代碼",
+				"workName": "作業",
+				"workCode": "作業代碼",
+				"level": "級別",
+				"levelCode": "級別代碼",
+				"requireCount": "項目達成數",
+				"dyupd": "更新日期",
+				"usrupd": "更新者"
+			},
+			"detail": {
+				"model": "機種",
+				"work": "作業",
+				"lv": "級別",
+				"requireCount": "項目達成數"
+			}
+		},
+		"mstEval": {
+			"header": {
+				"searchquery": "搜尋條件",
+				"searchresult": "項目",
+				"detail": "項目編輯"
+			},
+			"condition": {
+				"evalUsrid": "考核人姓名",
+				"department": "部門",
+				"office": "事業所",
+				"busyo": "據點／部署"
+			},
+			"resultgrid": {
+				"busyoNm": "據點／部署",
+				"odr": "顯示順序",
+				"evalCd": "職員編號",
+				"evalNm": "職員姓名",
+				"dyupd": "更新日期",
+				"usrupd": "更新者"
+			},
+			"detail": {
+				"busyo": "據點／部署",
+				"odr": "顯示順序",
+				"evalCd": "職員編號"
+			}
+		},
+		"mstEmp": {
+			"header": {
+				"searchquery": "搜尋條件",
+				"searchresult": "項目",
+				"detail": "項目編輯"
+			},
+			"condition": {
+				"usrnm": "職員姓名",
+				"usrid": "職員編號",
+				"department": "部門",
+				"office": "事業所",
+				"busyo": "據點／部署"
+			},
+			"resultgrid": {
+				"dpmName": "部門",
+				"busyoName1": "據點／部署",
+				"busyoName2": "據點／部署2",
+				"usrid": "職員編號",
+				"usrnm": "職員姓名",
+				"mail": "郵件地址",
+				"dyupd": "更新日期",
+				"usrupd": "更新者"
+			},
+			"detail": {
+				"busyo1": "據點／部署",
+				"busyo2": "據點／部署2",
+				"usrid": "職員編號"
+			}
+		},
+		"mstPartner": {
+			"header": {
+				"searchquery": "搜尋條件",
+				"searchresult": "項目",
+				"detail": "項目編輯"
+			},
+			"condition": {
+				"usrnm": "職員姓名",
+				"usrid": "職員編號",
+				"busyo": "據點／部署"
+			},
+			"resultgrid": {
+				"busyoName1": "據點／部署",
+				"busyoName2": "據點／部署2",
+				"usrid": "職員編號",
+				"usrnm": "職員姓名",
+				"dyupd": "更新日期",
+				"usrupd": "更新者"
+			},
+			"detail": {
+				"busyo1": "據點／部署",
+				"busyo2": "據點／部署2",
+				"usrnm": "職員姓名"
+			}
+		},
+		"mstLocation": {
+			"header": {
+				"searchquery": "搜尋條件",
+				"searchresult": "項目",
+				"detail": "項目編輯"
+			},
+			"condition": {
+				"department": "部門",
+				"office": "事業所",
+				"busyo": "據點／部署"
+			},
+			"resultgrid": {
+				"departmentName": "部門",
+				"officeName": "事業所",
+				"busyoName": "據點／部署",
+				"dyupd": "更新日期",
+				"usrupd": "更新者",
+				"odr": "顯示順序"
+			},
+			"detail": {
+				"department": "部門",
+				"office": "事業所",
+				"odr": "顯示順序",
+				"busyoName": "據點／部署"
+			}
+		},
+		"mstColumn": {
+			"header": {
+				"searchquery": "搜尋條件",
+				"searchresult": "項目",
+				"detail": "項目編輯"
+			},
+			"condition": {
+				"column": "欄目",
+				"item": {
+					"department": "部門",
+					"lc": "L/C",
+					"class": "分類",
+					"model": "機種",
+					"work": "作業",
+					"parts": "部位"
+				}
+			},
+			"resultgrid": {
+				"colName": "項目名稱",
+				"dyupd": "更新日期",
+				"usrupd": "更新者",
+				"odr": "顯示順序"
+			},
+			"detail": {
+				"odr": "顯示順序",
+				"columnName": "項目"
+			}
+		},
+		"exceluse":{
+			"title":{
+				"title":"EXCEL 導入結果"
+			},
+			"label":{
+				"errorLine": "錯誤行：",
+				"errorContents": "錯誤內容：",
+				"errorColumn": "錯誤欄：",
+				"importResult":"物業導入完成",
+				"number":"物業數量",
+				"no": "No.",
+				"btnOk":"OK",
+				"errorImport":"導入屬性時出錯。",
+				"countSuccess":"成功",
+				"countError":"錯誤",
+				"detailErrorr":"錯誤內容",
+				"item":"物品"
+			},	
+			"message":{
+				"E01": "{0} 為 NULL，無法更新數據。",
+				"E02": "{0} 沒有輸入。",
+				"E03": "{0} 不存在。",
+				"E04": "{0} 不是整數。",
+				"E05": "輸入從 1 到 99 的 {0}。",
+				"E06": "輸入從 1 到 999 的 {0}。",
+				"E07": "輸入從 1 到 9999 的 {0}。",
+				"E08": "該物品的成就數量少於所需技能的數量。",
+				"E09": "輸入的員工編號已經註冊",
+				"E10": "輸入的 {0} 已被刪除。"	
+			}
+		}
+	},
+	"exportExcel": {
+		"skillRegister":{
+			"skillcode"	: "技能代碼",
+			"lcName": "L/C",
+			"className": "分類",
+			"modelName": "模型",
+			"workName": "工作",
+			"partsName": "地點",
+			"odr": "顯示順序",
+			"dayEnable": "技能反映日期",
+			"skillRequired": "強制的",
+			"nameJA" : "Name_JA",
+			"detail_JA" : "Detail_JA",
+			"nameEN" : "Name_EN",
+			"detail_EN" : "Detail_EN",
+			"nameZH" : "Name_ZH",
+			"detail_ZH" : "Detail_ZH",
+			"nameZW" : "Name_ZW",
+			"detail_ZW" : "Detail_ZW",
+			"actionFlg": "ActionFlag",
+
+			"manual" : "手動的",
+			"manualNumber" : "手動編號",
+			"manualName" : "姓名",
+			"url" : "URL",
+			"lang" : "Lang",
+
+			"flag" : "旗幟",
+			"id" : "Id",
+			"busyo": "基地/部門"
+			
+		},
+		"lvManage":{
+			"levelnumber": "層數",
+			"model":"模型",
+			"work":"工作",
+			"level":"等級",
+			"numberofachivementofitems":"項目成就數",
+			"actionFlg": "ActionFlag"
+		},
+		"mstEval":{
+			"evaluatormanagementnumber": "評價員管理編號",
+			"evaluatoremployeenumber" : "評估員員工編號",
+			"employeename": "員工姓名",
+			"busyo": "基地/部門",
+			"odr": "顯示順序",
+			"actionFlg": "ActionFlag"
+		},
+		"mstEmp":{
+			"employeemanagementnumber": "員工管理編號",
+			"department": "部門",
+			"busyo": "基地/部門",
+			"busyo2": "基地/部門2",
+			"employeenumber": "員工編號",
+			"employeename": "員工姓名",
+			"emailadress": "電子郵件地址",
+			"actionFlg": "ActionFlag"
+		},
+		"mstPartner":{
+			"busyo": "基地/部門",
+			"busyo2": "基地/部門2",
+			"employeenumber": "員工編號",
+			"employeename": "員工姓名",
+			"actionFlg": "ActionFlag"
+		},
+		"mstLocation":{
+			"busyoNo": "基地/部門編號",
+			"odr": "顯示順序",
+			"department": "部門",
+			"office" : "辦公室",
+			"nameJA" : "NameJA",
+			"nameEN" : "NameEN",
+			"nameZH" : "NameZH",
+			"nameZW" : "NameZW",
+			"actionFlg": "ActionFlag"
+		},
+		"mstColumn":{
+			"columnmaster" : "列主",
+			"mastercode" : "主碼",
+			"itemname": "項目名",
+			"odr": "顯示順序",
+			"nameJA" : "NameJA",
+			"nameEN" : "NameEN",
+			"nameZH" : "NameZH",
+			"nameZW" : "NameZW",
+			"actionFlg": "ActionFlag"
+		},
+		"skillInput": {
+			"employeeNumber": "社員番号",
+			"division": "事業部",
+			"outputdate" :"出力日",
+			"employeeName": "社員名",
+			"busyo" : "拠点/部署",
+			"department" : "部門",
+			"busyo2": "拠点/部署2",
+			"comment" :"0：空欄　１：✔有",
+			"lc": "L/C",
+			"className": "分類",
+			"modelName": "機種",
+			"level": "レベル",
+			"beginOfTheTerm": "期初",
+			"current" : "現在",
+			"work":"作業",
+			"partsName": "部位",
+			"item" :"項目",
+			"detail" : "詳細",
+			"mandatory": "強制的",
+			"status" : "現状",
+			"target" : "目標",
+			"achievement":"実績",
+			"training" : "トレーニング",
+			"manual" :"マニュアル",
+			"skillCode" : "スキルコード"
+		}
+	},
+
+
+	"message": {
+		"I001": "已登錄。",
+		"I002": "已更新。",
+		"I003": "已刪除。",
+		"I004": "已創建{{currentYear}}年度期個人技能輸入資料。",
+		"I005": "已登錄為暫存檔。",
+		"I006": "已完成登錄。",
+		"I007": "沒有相應的數據。",
+		"Q001": "完成{{currentYear}}年度期個人技能輸入資料，是否繼續創建{{nentYear}}年度期個人技能輸入資料？",
+		"Q002": "個人技能輸入資料編輯內容即將丟棄，是否確認丟棄？",
+		"Q003": "是否刪除此檔案？",
+		"K001": "日期不正確。",
+		"K002": "請輸入日期。",
+		"K003": "對象職員未登入為被考核人。如欲登錄為考核人，必須先登錄職員主資料。",
+		"K004": "輸入的職員編號不存在其職員。",
+		"K005": "該名職員未列入作業準則管理對象。",
+		"K006": "檔案不正確。",
+		"K007": "檔案格式並非最新版本。<br />請在以Excel匯出的最新格式中輸入後，再次上傳。",
+		"E001": "登錄失敗。請聯絡系統管理者。",
+		"E002": "更新失敗。請聯絡系統管理者。",
+		"E003": "刪除失敗。請聯絡系統管理者。",
+		"E004": "服務器發生異常。請聯絡系統管理者。",
+		"E005": "服務器連線發生逾時。搜尋結果數量過多，因此請設定搜尋條件。",
+		"K010": "請選擇一名員工。",
+		"K011":"請選擇期間。",
+		"K012": "技能獲取完成。"
+	},
+	"error": {
+		"error": "Error",
+		"angularError": "發生Error。請聯絡系統管理者。",
+		"telegramTimeout": "服務器連線發生逾時。",
+		"systemError": "服務器發生異常。",
+		"telegramFormatError": "通訊封包發生異常。",
+		"databaseError": "資料庫發生異常。",
+		"notConnect": "服務器無法連線。",
+		"authorityError": "無權限。",
+		"uploadFiles": "檔案上傳失敗。",
+		"notExistFile": "檔案不存在。",
+		"readFiles": "檔案讀取失敗。",
+		"uniqueConstraintError": "已登錄。",
+		"optimisticLockError": "已被其他使用者變更。處理無效。"
+	}
+}

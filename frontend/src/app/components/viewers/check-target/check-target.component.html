@@ -1,0 +1,27 @@
+<ng-container>
+	<three-pane-frame [ratio]="ratio" [(frameId)]="frameId" [(frameWidth)]="frameWidth">
+		<!--threePaneLeft-->
+		<check-target-search threePaneLeft
+			[departmentMst]="departmentMst"
+			[officeMst]="officeMst"
+			[busyoMst]="busyoMst"
+			[clsMst]="clsMst"
+			[lcList]="lcList"
+			[modelMst]="modelMst"
+			[isCompleted]="isCompleted"
+			(changeLinkedCond)="changeLinkedCond($event)"
+			(search)="searchTarget($event)"
+		>
+		</check-target-search>
+		<div threePaneCenter class="w-100 h-100" [hidden]="!canShowSearchGrid">
+			<check-target-grid
+				[notifyGrid]="gridData"
+			></check-target-grid>
+		</div>
+		<!--threePaneCenter-->
+		<!-- <xxx threePaneCenter></data-list> -->
+		<!--threePaneRight-->
+		<!-- <xxx threePaneRight></data-detail> -->
+
+	</three-pane-frame>
+</ng-container>

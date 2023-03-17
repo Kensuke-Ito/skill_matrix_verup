@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="jp.co.muratec.mapper.importExcel.CheckSkillMapper">
+	<select id="getLC" resultType="Long">
+	SELECT
+	    A.LC_CD 
+	FROM
+	    ( 
+	        SELECT
+	            LC_CD 
+	        FROM
+	            CSGM11
+	        WHERE
+	            LC_NM = #{nameLc}
+	    ) A 
+	    LEFT JOIN CSGM10 
+	        ON CSGM10.LC_CD = A.LC_CD 
+	WHERE
+	    CSGM10.DELFLG = '0'
+	    AND ROWNUM = 1
+
+	</select>
+	
+	<select id="getClass" resultType="Long">
+	
+	SELECT
+	    A.CLS_CD
+	FROM
+	    ( 
+	        SELECT
+	            CLS_CD 
+	        FROM
+	            CSGM13 
+	        WHERE
+	            CLS_NM = #{className}
+	    ) A 
+	    LEFT JOIN CSGM12 
+	        ON CSGM12.CLS_CD = A.CLS_CD 
+	WHERE
+	    CSGM12.DELFLG = '0' 
+	    AND ROWNUM = 1
+
+	</select>
+	
+	<select id="getModel" resultType="Long">
+	SELECT
+	    A.MDL_CD
+	FROM
+	    ( 
+	        SELECT
+	            MDL_CD 
+	        FROM
+	            CSGM15 
+	        WHERE
+	            MDL_NM = #{modelName}
+	    ) A 
+	    LEFT JOIN CSGM14 
+	        ON CSGM14.MDL_CD = A.MDL_CD 
+	WHERE
+	    CSGM14.DELFLG = '0' 
+	    AND ROWNUM = 1
+	</select>
+	
+	<select id="getWork" resultType="Long">
+	
+	SELECT
+	    A.WRK_CD
+	FROM
+	    ( 
+	        SELECT
+	            WRK_CD 
+	        FROM
+	            CSGM17 
+	        WHERE
+	            WRK_NM = #{workName}
+	    ) A 
+	    LEFT JOIN CSGM16 
+	        ON CSGM16.WRK_CD = A.WRK_CD 
+	WHERE
+	    CSGM16.DELFLG = '0' 
+	    AND ROWNUM = 1
+
+	</select>
+	
+	<select id="getParts" resultType="Long">
+	SELECT
+	    A.PT_CD
+	FROM
+	    ( 
+	        SELECT
+	            PT_CD 
+	        FROM
+	            CSGM19 
+	        WHERE
+	            PT_NM = #{partName}
+	    ) A 
+	    LEFT JOIN CSGM18 
+	        ON CSGM18.PT_CD = A.PT_CD 
+	WHERE
+	    CSGM18.DELFLG = '0' 
+	    AND ROWNUM = 1
+	</select>
+	
+	<select id="getBusyo" resultType="Long">
+	
+	SELECT
+	    A.BUSYONO
+	FROM
+	    ( 
+	        SELECT
+	            BUSYONO 
+	        FROM
+	            CSGM07 
+	        WHERE
+	            BUSYOMEI = #{busyoName}
+	    ) A 
+	    LEFT JOIN CSGM06 
+	        ON CSGM06.BUSYONO = A.BUSYONO 
+	WHERE
+	    CSGM06.DELFLG = '0' 
+	    AND ROWNUM = 1
+
+	</select>
+	
+	<select id="getEmployee" resultType="String">	
+	SELECT
+	    CSGM04.SYAIN
+	FROM (
+         SELECT
+	            USRID 
+	        FROM
+	            CBV_USRINF 
+	        WHERE
+	            USRNM = #{employeeName}
+                AND CBV_USRINF.DELFLG = '0'
+	    ) A 
+	    LEFT JOIN CSGM04
+	        ON (A.USRID = 'C'||CSGM04.SYAIN)
+    WHERE 
+	     ROWNUM = 1
+
+	</select>
+	
+	<select id="getEmployeeByCode" resultType="String">	
+		SELECT
+		    CSGM04.SYAIN
+		FROM CSGM04
+	    WHERE CSGM04.SYAIN = #{syain}
+	</select>
+	
+	<select id="getEmployeeCode" resultType="String">
+		SELECT
+		   CBV_USRINF.USRID 
+		FROM
+		    CBV_USRINF 
+		WHERE
+		    USRNM =  #{employeeName} 
+		    AND CBV_USRINF.DELFLG = '0' 
+		    AND ROWNUM = 1
+	</select>
+	
+	<select id="checkExistEmployeeCode" resultType="Integer">
+		SELECT
+		    COUNT(CBV_USRINF.USRID) 
+		FROM
+		    CBV_USRINF 
+		WHERE
+		    USRID = 'C' || #{employeeCode} 
+		    AND CBV_USRINF.DELFLG = '0' 
+		    AND ROWNUM = 1
+	</select>
+	
+	<select id="getDepartment" resultType="String">
+	SELECT
+	    A.DPM_CD 
+	FROM
+	    ( 
+	        SELECT
+	            DPM_CD 
+	        FROM
+	            CSGM09 
+	        WHERE
+	            DPM_NM = #{department}
+	    ) A 
+	    LEFT JOIN CSGM08 
+	        ON CSGM08.DPM_CD = A.DPM_CD 
+	WHERE
+	    CSGM08.DELFLG = '0' 
+	    AND ROWNUM = 1
+		
+	</select>
+	
+	
+	<select id="getOffice" resultType="String">
+		SELECT
+		    JIGYOSYONO 
+		FROM
+		    CSGV_JIGYOSYO 
+		WHERE
+		    JIGYOSYONM = #{office} AND ROWNUM = 1
+	</select>
+	
+	<select id="checkRegistedEmployeeCode" resultType="Integer">
+		SELECT
+		    COUNT(CSGM04.SYAIN)
+		FROM
+		    CSGM04
+		WHERE
+		    SYAIN = #{syain}
+	</select>
+	
+	
+	<select id="getSyain" resultType="String">
+		SELECT
+		    CSGM04.SYAIN 
+		FROM
+		   CSGM04
+		WHERE
+		   CSGM04.SYAINSEQ = #{syainseq}
+	</select>
+	
+	
+	<select id="getSequenceForUpdateSkill" resultType="jp.co.muratec.domain.importExcel.SkillDetailForUpdate">
+		SELECT
+   		 	LC_CD AS lcCd,
+   		 	CLS_CD AS clsCd,
+   		 	MDL_CD AS mdlCd
+		FROM
+    		CSGM20 
+		WHERE
+   			SKL_CD = #{skillCode}
+	</select>
+	
+	<select id="getSequenceForUpdateLevel" resultType="jp.co.muratec.domain.importExcel.LevelForUpdateDomain">
+		SELECT			  
+ 			MDL_CD AS modelCode,
+ 			WRK_CD AS workCode		
+		FROM
+   			 CSGM22
+		WHERE
+    		LV_SEQNO = #{lv_seqNo}
+	</select>
+	
+	<select id="getSequenceForUpdateEvaluator" resultType="jp.co.muratec.domain.importExcel.EvaluatorForUpdateDomain">
+		SELECT
+   			 SYAIN AS evaluatorCode
+    		, BUSYONO AS busyoCode
+		FROM
+   		 	CSGM03 
+		WHERE
+    		EVALSEQ = #{evaluatorSeqno}
+	</select>
+	
+	<select id="getSequenceForUpdateInsiderEmployee" resultType="jp.co.muratec.domain.importExcel.InsiderEmployeeForUpdateDomain">
+		SELECT
+   		 	SYAIN AS employeeCode
+    		, BUSYONO AS busyoNoA
+		FROM
+    		CSGM04
+		WHERE
+   		 SYAINSEQ = #{employeeSeqno}
+
+	</select>
+</mapper>

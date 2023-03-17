@@ -1,0 +1,708 @@
+{
+	"message>>": "collaboFramework使用領域******************************************",
+	"collaboFramework": {
+		"selectFile": "选择",
+		"dragDrop": "在此框内可通过拖放进行文件追加",
+		"fileEncoding": "正在切换文件……",
+		"today": "今天",
+		"close": "关闭",
+		"changeFrame": "画面切换",
+		"collaboValidator": {
+			"invalid": "所输入的数据不正确",
+			"must": "必填项目",
+			"maxlength": "无法输入{max}位以上",
+			"minlength": "请输入{min}位以上",
+			"range": "超出输入范围({min}～{max})"
+		},
+		"collaboDialogTitle": {
+            "warning": "警告",
+            "confirm": "确认",
+            "notification": "通知",
+            "error": "错误"
+        },
+		"collaboGrid": {
+			"showingPage": "显示页码",
+			"pageSize": "显示行数"
+		},
+		"tilde": "-"
+	},
+	"<<message": "collaboFramework使用領域******************************************",
+	"systemTitle": "新的作业指南",
+	"tabs": {
+		"skillInput": "输入个人技能",
+		"checkTarget": "确认目标设定",
+		"checkSkillLv": "确认技能等级",
+		"manage": "管理用主数据",
+		"skillSetting" : "下學期技能設置",
+		"exImSkill":"批量輸出/導入"
+	},
+	"template": {
+		"fiscalYearEnded": "{{value}}年3月期",
+		"jobClass": "职务等级{{value}}"
+	},
+	"word": {
+		"comment": "备注",
+		"search": "检索",
+		"searchCondition": "检索条件",
+		"list": "一览",
+		"show": "显示",
+		"complete": "完成",
+		"clear": "清除",
+		"registration": "登录",
+		"selection": "选取",
+		"yes": "是",
+		"no": "否",
+		"ok": "OK",
+		"output": "输出",
+		"add": "增加",
+		"update": "更新",
+		"remove": "删除",
+		"filtering": "详细检索",
+		"close": "关闭",
+		"cancel": "取消",
+		"displaySetting": "表示設定",
+		"leftPane": "左画面",
+		"centerPane": "中央画面",
+		"rightPane": "右画面",
+		"target": "对象",
+		"Setting": "组态",
+		"excelUpload": "上传Excel",
+		"excelOutput": "输出Excel",
+		"all": "全部",
+		"approval": "批准",
+		"return": "退回",
+		"save": "保存",
+
+		"manualName":"姓名",
+		"manualUrl":"URL"
+
+
+	},
+	"label": {
+		"fiscalYear": "期",
+		"userId": "用户ID",
+		"userName": "姓名",
+		"departmentName": "部门",
+		"office": "事业所",
+		"location": "据点/岗位",
+		"userType": "区分",
+		"jobClass": "职务等级",
+		"skillSheetStatus": "状态"
+	},
+	"languages": {
+		"ja": "日语",
+		"en": "英语",
+		"zh": "简体中文",
+		"zw": "繁体中文"
+	},
+	"dialogs": {
+		"searchEvaled": {
+			"title": "检索被评估人",
+			"condition": {
+				"department": "部门",
+				"office": "事业所",
+				"busyo": "据点/岗位",
+				"model": "机型",
+				"status": "状态",
+				"usrnm": "员工姓名",
+				"usrid": "用户ID",
+				"evalUsrid": "评估人员工编号"
+			},
+			"resultgrid": {
+				"busyoName": "据点",
+				"employeeCode": "用户ID",
+				"employeeName": "员工姓名",
+				"evaluatorName": "评估人",
+				"updateDate": "更新日期",
+				"statusName": "状态",
+				"modelName": "机型",
+				"lcName": "L/C",
+				"className": "分类"
+			},
+			"titleMessage":"请输入“用户名”或“部门、办公室、地点/部门”进行搜索。"
+		},
+		"manualManage": {
+			"title": "手册",
+			"delete": "删除手册",
+			"header": {
+				"name": "项目",
+				"lang": "语言"
+			},
+			"fileSelect": "选择文件",
+			"fileGrid": {
+				"no": "编号",
+				"fileName": "文件名",
+				"dyset": "登记日期",
+				"manualName":"姓名",
+				"manualUrl":"URL"
+			}
+		},
+		"baseManage": {
+			"title": "设置技能对象网点部门",
+			"condition": {
+				"department": "部门",
+				"office": "事业所",
+				"busyo": "据点/岗位",
+				"dspswitch": "切换显示"
+			},
+			"mode": {
+				"all": "全部",
+				"selectonly": "仅显示已选中项目",
+				"deselectonly": "仅显示未选中项目"
+			},
+			"resultgrid": {
+				"dspodr": "显示顺序",
+				"department": "部门",
+				"office": "事业所",
+				"busyo": "据点/岗位"
+			},
+			"button": {
+				"submit": "确定"
+			}
+		},
+		"lc":{
+			"title":"信用證選擇",
+			"label":"信用證",
+			"search":"搜索",
+			"clear":"清晰",
+			"select":"確認",
+			"close":"關閉"
+		}
+	},
+	"skillInput": {
+		"skillInput": "输入个人技能",
+		"userType": {
+			"1": "员工",
+			"2": "合作公司员工"
+		},
+		"btn": {
+			"evalSearch": "检索被评估人",
+			"changeEvalUser": "变更评估人",
+			"apply": "申请"
+		},
+		"word": {
+			"selectPast": "参照历史数据",
+			"selectEval": "评估人"
+		},
+		"placeholder": {
+			"evalUser": "选取评估人"
+		},
+		"gridHeader": {
+			"grp": {
+				"LC": "L/C、分类"
+			},
+			"row": {
+				"model": "机型",
+				"work": "作业",
+				"pt": "部位",
+				"skill": "项目",
+				"detail": "详情",
+				"init": "期初",
+				"target": "目标",
+				"result": "实际业绩",
+				"training": "培训",
+				"manual": "手册"
+			}
+		},
+		"gridGroup": {
+			"initLevel": "期初等级:{{level}}",
+			"nowLevel": "当前等级:{{level}}",
+			"nextLevel": "达到下一个等级之前，还有{{nextCount}}个{{workName}}项目"
+		}
+	},
+
+	"checkTarget": {
+		"searchcond": "检索条件",
+		"condition": {
+			"department": "部门",
+			"office": "事业所",
+			"busyo": "据点/岗位",
+			"evalUsrid": "评估人员工编号",
+			"evalUsrnm": "评估人姓名",
+			"usrid": "员工编号",
+			"usrnm": "员工姓名",
+			"LC": "L/C",
+			"cls": "分类",
+			"model": "机型",
+			"isCompleted": {
+				"isCompleted": "本期的目标",
+				"completed": "完成",
+				"uncompleted": "未完成"
+			}
+		},
+		"header": {
+			"grid": "项目管理"
+		},
+		"gridheader": {
+			"employeeNo": "员工编号",
+			"employeeName": "员工姓名",
+			"evaluatorName": "评估人",
+			"className": "分类",
+			"modelName": "机型",
+			"workName": "作业",
+			"partsName": "部位",
+			"skillName": "项目",
+			"skillDetail": "详情",
+			"targetAchieved": "本期的目标",
+			"departmentName": "部门",
+			"officeName": "事业所",
+			"busyoNameA": "据点/岗位",
+			"busyoNameB": "据点/岗位2"
+		},
+		"griddata": {
+			"completed": "完成",
+			"uncompleted": "未完成"
+		}
+	},
+	"checkSkillLv": {
+		"outputAll": "输出（所有数据）",
+		"header": {
+			"grid": "项目管理"
+		},
+		"searchcond": "检索条件",
+		"condition": {
+			"department": "部门",
+			"office": "事业所",
+			"busyo": "据点/岗位",
+			"usrid": "员工编号",
+			"usrnm": "员工姓名",
+			"cls": "分类",
+			"model": "机型",
+			"level": "等级",
+            "lcEquipment":"型号：L/C"
+		},
+		"gridheader": {
+			"employeeNo": "员工编号",
+			"employeeName": "员工姓名",
+			"className": "分类",
+			"modelName": "机型",
+			"level": "等级",
+			"LC": "L/C",
+			"departmentName": "部门",
+			"officeName": "事业所",
+			"busyoNameA": "据点/岗位",
+			"busyoNameB": "据点/岗位2"
+		}
+	},
+	"manage": {
+		"excel":{
+			"importExcel" : "Excel 上传",
+			"exportExcel": "Excel 输出"
+		},
+		"tabs": {
+			"skillRegister": "技能登录",
+			"lvManage": "等级管理",
+			"evaluator": "评估人主数据",
+			"employee": "员工主数据",
+			"partner": "员工主数据（合作公司）",
+			"location": "据点/岗位主数据",
+			"column": "列主数据"
+		},
+		"skillRegister": {
+			"skillRegister": "技能登录",
+			"header": {
+				"searchquery": "检索条件",
+				"searchresult": "项目管理",
+				"detail": "编辑项目"
+			},
+			"condition": {
+				"lc": "L/C",
+				"cls": "分类",
+				"model": "机型",
+				"work": "作业",
+				"parts": "部位",
+				"skillRequired": "强制的"
+			},
+			"createNextYear": "作成下期技能",
+			"resultgrid": {
+				"lcName": "L/C",
+				"clsName": "分类",
+				"modelName": "机型",
+				"workName": "作业",
+				"partsName": "部位",
+				"skillName": "项目",
+				"skillDetail": "详情",
+				"odr": "显示顺序",
+				"enableDate": "技能反映日期",
+				"manual": "手册",
+				"flg": "标记",
+				"skillRequired": "强制的"
+			},
+			"detail": {
+				"lc": "L/C",
+				"cls": "分类",
+				"model": "机型",
+				"work": "作业",
+				"parts": "部位",
+				"skillName": "项目",
+				"skillDetail": "详情",
+				"odr": "显示顺序",
+				"dayEnable": "技能反映日期",
+				"manual": "手册",
+				"flg": "标记",
+				"required": "强制的"
+			}
+		},
+		"lvManage": {
+			"header": {
+				"searchquery": "检索条件",
+				"searchresult": "项目管理",
+				"detail": "编辑项目"
+			},
+			"condition": {
+				"model": "机型",
+				"work": "作业"
+			},
+			"resultgrid": {
+				"modelName": "机型",
+				"modelCode": "机型代码",
+				"workName": "作业",
+				"workCode": "作业代码",
+				"level": "等级",
+				"levelCode": "等级代码",
+				"requireCount": "项目的完成数量",
+				"dyupd": "更新日期",
+				"usrupd": "更新人"
+			},
+			"detail": {
+				"model": "机型",
+				"work": "作业",
+				"lv": "等级",
+				"requireCount": "项目的完成数量"
+			}
+		},
+		"mstEval": {
+			"header": {
+				"searchquery": "检索条件",
+				"searchresult": "项目",
+				"detail": "编辑项目"
+			},
+			"condition": {
+				"evalUsrid": "评估人姓名",
+				"department": "部门",
+				"office": "事业所",
+				"busyo": "据点/岗位"
+			},
+			"resultgrid": {
+				"busyoNm": "据点/岗位",
+				"odr": "显示顺序",
+				"evalCd": "员工编号",
+				"evalNm": "员工姓名",
+				"dyupd": "更新日期",
+				"usrupd": "更新人"
+			},
+			"detail": {
+				"busyo": "据点/岗位",
+				"odr": "显示顺序",
+				"evalCd": "员工编号"
+			}
+		},
+		"mstEmp": {
+			"header": {
+				"searchquery": "检索条件",
+				"searchresult": "项目",
+				"detail": "编辑项目"
+			},
+			"condition": {
+				"usrnm": "员工姓名",
+				"usrid": "员工编号",
+				"department": "部门",
+				"office": "事业所",
+				"busyo": "据点/岗位"
+			},
+			"resultgrid": {
+				"dpmName": "部门",
+				"busyoName1": "据点/岗位",
+				"busyoName2": "据点/岗位2",
+				"usrid": "员工编号",
+				"usrnm": "员工姓名",
+				"mail": "邮件地址",
+				"dyupd": "更新日期",
+				"usrupd": "更新人"
+			},
+			"detail": {
+				"busyo1": "据点/岗位",
+				"busyo2": "据点/岗位2",
+				"usrid": "员工编号"
+			}
+		},
+		"mstPartner": {
+			"header": {
+				"searchquery": "检索条件",
+				"searchresult": "项目",
+				"detail": "编辑项目"
+			},
+			"condition": {
+				"usrnm": "员工姓名",
+				"usrid": "员工编号",
+				"busyo": "据点/岗位"
+			},
+			"resultgrid": {
+				"busyoName1": "据点/岗位",
+				"busyoName2": "据点/岗位2",
+				"usrid": "员工编号",
+				"usrnm": "员工姓名",
+				"dyupd": "更新日期",
+				"usrupd": "更新人"
+			},
+			"detail": {
+				"busyo1": "据点/岗位",
+				"busyo2": "据点/岗位2",
+				"usrnm": "员工姓名"
+			}
+		},
+		"mstLocation": {
+			"header": {
+				"searchquery": "检索条件",
+				"searchresult": "项目",
+				"detail": "编辑项目"
+			},
+			"condition": {
+				"department": "部门",
+				"office": "事业所",
+				"busyo": "据点/岗位"
+			},
+			"resultgrid": {
+				"departmentName": "部门",
+				"officeName": "事业所",
+				"busyoName": "据点/岗位",
+				"dyupd": "更新日期",
+				"usrupd": "更新人",
+				"odr": "显示顺序"
+			},
+			"detail": {
+				"department": "部门",
+				"office": "事业所",
+				"odr": "显示顺序",
+				"busyoName": "据点/岗位"
+			}
+		},
+		"mstColumn": {
+			"header": {
+				"searchquery": "检索条件",
+				"searchresult": "项目",
+				"detail": "编辑项目"
+			},
+			"condition": {
+				"column": "列",
+				"item": {
+					"department": "部门",
+					"lc": "L/C",
+					"class": "分类",
+					"model": "机型",
+					"work": "作业",
+					"parts": "部位"
+				}
+			},
+			"resultgrid": {
+				"colName": "项目名称",
+				"dyupd": "更新日期",
+				"usrupd": "更新人",
+				"odr": "显示顺序"
+			},
+			"detail": {
+				"odr": "显示顺序",
+				"columnName": "项目"
+			}
+		},
+		"exceluse":{
+			"title":{
+				"title":"EXCEL 导入结果"
+			},
+			"label":{
+				"errorLine": "错误行：",
+				"errorContents": "错误内容：",
+				"errorColumn": "错误栏：",
+				"importResult":"物业导入完成",
+				"number":"物业数量",
+				"no": "No.",
+				"btnOk":"OK",
+				"errorImport":"导入属性时出错。",
+				"countSuccess":"成功",
+				"countError":"错误",
+				"detailErrorr":"错误内容",
+				"item":"物品"
+			},	
+			"message":{
+				"E01": "{0} 为 NULL，无法更新数据。",
+				"E02": "{0} 没有输入。",
+				"E03": "{0} 不存在。",
+				"E04": "{0} 不是整数。",
+				"E05": "输入从 1 到 99 的 {0}。",
+				"E06": "输入从 1 到 999 的 {0}。",
+				"E07": "输入从 1 到 9999 的 {0}。",
+				"E08": "该物品的成就数量少于所需技能的数量。",
+				"E09": "输入的员工编号已经注册",
+				"E10": "输入的 {0} 已被删除。"
+			}
+		}
+
+	},
+	"exportAndImportSetSkill":{
+		"allmodel": "所有型号✔",
+		"clearall": "✔ 清除",
+		"export":"输出",
+		"import":"捕获",
+		"model" :"模型"
+
+	},
+	"exportExcel": {
+		"skillRegister":{
+			"skillcode"	: "技能代码",
+			"lcName": "L/C",
+			"className": "分类",
+			"modelName": "模型",
+			"workName": "工作",
+			"partsName": "地点",
+			"odr": "显示顺序",
+			"dayEnable": "技能反映日期",
+			"skillRequired": "强制的",
+			"nameJA" : "Name_JA",
+			"detail_JA" : "Detail_JA",
+			"nameEN" : "Name_EN",
+			"detail_EN" : "Detail_EN",
+			"nameZH" : "Name_ZH",
+			"detail_ZH" : "Detail_ZH",
+			"nameZW" : "Name_ZW",
+			"detail_ZW" : "Detail_ZW",
+			"actionFlg": "ActionFlag",
+
+			"manual" : "手动的",
+			"manualNumber" : "手动编号",
+			"manualName" : "姓名",
+			"url" : "URL",
+			"lang" : "Lang",
+
+			"flag" : "旗帜",
+			"id" : "Id",
+			"busyo": "基地/部门"
+			
+		},
+		"lvManage":{
+			"levelnumber": "层数",
+			"model":"模型",
+			"work":"工作",
+			"level":"等级",
+			"numberofachivementofitems":"项目成就数",
+			"actionFlg": "ActionFlag"
+		},
+		"mstEval":{
+			"evaluatormanagementnumber": "评价员管理编号",
+			"evaluatoremployeenumber" : "评估员员工编号",
+			"employeename": "员工姓名",
+			"busyo": "基地/部门",
+			"odr": "显示顺序",
+			"actionFlg": "ActionFlag"
+		},
+		"mstEmp":{
+			"employeemanagementnumber": "员工管理编号",
+			"department": "部门",
+			"busyo": "基地/部门",
+			"busyo2": "基地/部门2",
+			"employeenumber": "员工编号",
+			"employeename": "员工姓名",
+			"emailadress": "电子邮件地址",
+			"actionFlg": "ActionFlag"
+		},
+		"mstPartner":{
+			"busyo": "基地/部门",
+			"busyo2": "基地/部门2",
+			"employeenumber": "员工编号",
+			"employeename": "员工姓名",
+			"actionFlg": "ActionFlag"
+		},
+		"mstLocation":{
+			"busyoNo": "基地/部门编号",
+			"odr": "显示顺序",
+			"department": "部门",
+			"office" : "办公室",
+			"nameJA" : "NameJA",
+			"nameEN" : "NameEN",
+			"nameZH" : "NameZH",
+			"nameZW" : "NameZW",
+			"actionFlg": "ActionFlag"
+		},
+		"mstColumn":{
+			"columnmaster" : "列主",
+			"mastercode" : "主码",
+			"itemname": "项目名",
+			"odr": "显示顺序",
+			"nameJA" : "NameJA",
+			"nameEN" : "NameEN",
+			"nameZH" : "NameZH",
+			"nameZW" : "NameZW",
+			"actionFlg": "ActionFlag"
+		},
+		"skillInput": {
+			"employeeNumber": "社員番号",
+			"division": "事業部",
+			"outputdate" :"出力日",
+			"employeeName": "社員名",
+			"busyo" : "拠点/部署",
+			"department" : "部門",
+			"busyo2": "拠点/部署2",
+			"comment" :"0：空欄　１：✔有",
+			"lc": "L/C",
+			"className": "分类",
+			"modelName": "机型",
+			"level": "等级",
+			"beginOfTheTerm": "期初",
+			"current" : "当前的",
+			"work":"作业",
+			"partsName": "部位",
+			"item" :"項目",
+			"detail" : "詳細",
+			"mandatory": "强制的",
+			"status" : "期初",
+			"target" : "目標",
+			"achievement":"実績",
+			"training" : "トレーニング",
+			"manual" :"マニュアル",
+			"skillCode" : "スキルコード"
+		}
+
+	},
+
+	"message": {
+		"I001": "已登录。",
+		"I002": "已更新。",
+		"I003": "已删除。",
+		"I004": "已作成{{currentYear}}年度期的个人技能输入数据。",
+		"I005": "已登录草稿。",
+		"I006": "已完成登记。",
+		"I007": "没有相应的数据。",
+		"Q001": "{{currentYear}}年度期的个人技能输入完成后，作成{{nentYear}}年度期的个人技能输入数据吗？",
+		"Q002": "个人技能输入数据的编辑内容将被废弃，可以吗？",
+		"Q003": "是否删除此文件？",
+		"K001": "日期不正确。",
+		"K002": "请输入日期。",
+		"K003": "对象员工未作为被评估人登录。作为评估人登录需要登录到员工主数据中。",
+		"K004": "所输入的员工编号对应的员工不存在。",
+		"K005": "不属于作业指南的对象。",
+		"K006": "文件不正确。",
+		"K007": "文件格式不是最新版本。<br />请在Excel导出的最新格式中输入后再次上传。",
+		"E001": "登录失败。请咨询系统管理员。",
+		"E002": "更新失败。请咨询系统管理员。",
+		"E003": "删除失败。请咨询系统管理员。",
+		"E004": "服务器发生异常。请咨询系统管理员。",
+		"E005": "与服务器进行通信的过程中发生超时。检索结果过多，因此请设定检索条件。",
+		"K010": "请选择一名员工。",
+		"K011":"请选择期间。",
+		"K012": "技能获取完成。"
+	},
+	"error": {
+		"error": "错误",
+		"angularError": "发生错误。请咨询系统管理员。",
+		"telegramTimeout": "与服务器进行通信的过程中发生超时。",
+		"systemError": "服务器发生异常。",
+		"telegramFormatError": "通信消息发生异常。",
+		"databaseError": "数据库发生异常。",
+		"notConnect": "无法与服务器通信。",
+		"authorityError": "没有权限。",
+		"uploadFiles": "上传文件失败。",
+		"notExistFile": "文件不存在。",
+		"readFiles": "读入文件失败。",
+		"uniqueConstraintError": "已登录。",
+		"optimisticLockError": "已被其他用户变更。处理无效。"
+	}
+}

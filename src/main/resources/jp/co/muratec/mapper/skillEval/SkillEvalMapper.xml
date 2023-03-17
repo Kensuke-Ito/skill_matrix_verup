@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<!-- レベル計算にのみ使用するデータ取得 -->
+<mapper namespace="jp.co.muratec.mapper.skillEval.SkillEvalMapper">
+
+	<select id="GetCsgvScore" resultType="jp.co.muratec.domain.skillEval.DBRecord.CsgvScoreDomain">
+        SELECT
+        	SYAIN AS syain
+            ,"YEAR" AS "year"
+            , MDL_CD AS mdlCd
+            , WRK_CD AS wrkCd
+            , BEGIN_SCORE AS beginScore
+            , NOW_SCORE AS nowScore
+        FROM
+            CSGV_SCORE 
+        <where>
+        	<if test="syain != null and syain.size() > 0">
+        		SYAIN IN 
+	        	<foreach item="syainVal" collection="syain" open="(" separator="," close=")" >
+    	    		#{syainVal}
+        		</foreach>
+        	</if>
+        	<if test="year != null">
+        		AND "YEAR" = #{year}
+        	</if>
+       	</where>
+        ORDER BY
+            "YEAR" ASC,
+            MDL_CD ASC,
+            WRK_CD ASC
+	</select>
+	
+	<select id="GetCsgvLv" resultType="jp.co.muratec.domain.skillEval.DBRecord.CsgvLvDomain">
+        SELECT
+            CSGV_LV.MDL_CD AS mdlCd,
+            CSGV_LV.WRK_CD AS wrkCd,
+            CSGV_LV.LV AS lv,
+            CSGV_LV.REQNUM AS reqNum,
+            CSGM17.WRK_NM AS wrkName
+        FROM
+            CSGV_LV
+            LEFT OUTER JOIN CSGM17
+            ON CSGV_LV.WRK_CD = CSGM17.WRK_CD
+        WHERE
+            CSGM17.lang = #{lang}
+        ORDER BY
+            CSGV_LV.MDL_CD ASC,
+            CSGV_LV.LV ASC,
+            CSGV_LV.WRK_CD ASC
+	</select>
+	
+</mapper>

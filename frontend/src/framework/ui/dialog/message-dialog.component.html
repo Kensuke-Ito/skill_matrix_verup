@@ -1,0 +1,38 @@
+<dialog #dialog [cssClass]="''" class="widgetCustom">
+	<div dialogTitle>{{title}}</div>
+	<div content>
+		<div class="modal-body">
+			<ng-container *ngIf="iconType==messageIconTypeList.Info">
+				<li class="info"></li>
+			</ng-container>
+			<ng-container *ngIf="iconType==messageIconTypeList.Question">
+				<li class="Question"></li>
+			</ng-container>
+			<ng-container *ngIf="iconType==messageIconTypeList.Warning">
+				<li class="warning"></li>
+			</ng-container>
+			<ng-container *ngIf="iconType==messageIconTypeList.Error">
+				<li class="error"></li>
+			</ng-container>
+			<div [innerHTML]="message" class="message"></div>
+		</div>
+	</div>
+	<div footer>
+		<ng-container *ngIf="openType==messageDialogTypeList.Ok">
+			<button class="btn btn-default right" (click)="onOK()">OK</button>
+		</ng-container>
+		<ng-container *ngIf="openType==messageDialogTypeList.OkCancel">
+			<button class="btn btn-default right" (click)="onOK()">OK</button>
+			<button class="btn btn-default right" (click)="onCancel()">{{'cancel'| translate}}</button>
+		</ng-container>
+		<ng-container *ngIf="openType==messageDialogTypeList.YesNo">
+			<button class="btn btn-default right" (click)="onYes()">Yes</button>
+			<button class="btn btn-default right" (click)="onNo()">No</button>
+		</ng-container>
+		<ng-container *ngIf="openType==messageDialogTypeList.YesNoCancel">
+			<button class="btn btn-default right" (click)="onYes()">Yes</button>
+			<button class="btn btn-default right" (click)="onNo()">No</button>
+			<button class="btn btn-default right" (click)="onCancel()">{{'cancel'| translate}}</button>
+		</ng-container>
+	</div>
+</dialog>
