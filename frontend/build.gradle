@@ -23,7 +23,7 @@ task clean(type: Delete) {
 	delete "dist"
 }
 
-task compileNpm(type:NpmTask) {
+task compileNpm(type:NpmTask, dependsOn:npm_install) {
 	inputs.files fileTree(dir: 'src')
 	outputs.dir file('dist')
 	args = ['run', 'build']
