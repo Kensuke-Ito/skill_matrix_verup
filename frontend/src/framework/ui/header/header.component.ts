@@ -10,7 +10,7 @@ import { Version } from '@cfw/version';
 
 import { FrameworkInfo } from "./frameworkInfo.component";
 import { LanguageCore } from '@cfw/datas/LanguageCore'
-import { DialogService } from '@cfw/service/DialogService';
+import { DialogService } from '@cfw/service/dialogService';
 
 @Component({
 	selector: 'header',

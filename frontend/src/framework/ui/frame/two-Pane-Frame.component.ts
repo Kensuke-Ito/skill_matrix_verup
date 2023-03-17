@@ -14,7 +14,7 @@ import { FrameCore } from '../script/frameCore'
 
 @Component({
 	selector: 'two-pane-frame',
-	templateUrl: 'two-pane-frame.component.html',
+	templateUrl: 'two-Pane-Frame.component.html',
 	styleUrls: ['./frame.component.css'],
 	changeDetection: ChangeDetectionStrategy.OnPush
 })

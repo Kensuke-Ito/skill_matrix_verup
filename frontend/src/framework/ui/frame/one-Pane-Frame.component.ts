@@ -12,7 +12,7 @@ import { FrameCore } from '../script/frameCore'
 
 @Component({
 	selector: 'one-pane-frame',
-	templateUrl: 'one-pane-frame.component.html',
+	templateUrl: 'one-Pane-Frame.component.html',
 	styleUrls: ['./frame.component.css'],
 	changeDetection: ChangeDetectionStrategy.OnPush
 })
