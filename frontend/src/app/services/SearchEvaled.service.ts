@@ -5,7 +5,7 @@ import { TranslateService } from "@ngx-translate/core";
 import { Observable } from 'rxjs';
 import 'rxjs/add/operator/map';
 import { HttpParams, HttpHeaders } from "@angular/common/http";
-import {EvaledUserConditionDomain} from '@app/data/SearchEvaled/evaledUserConditionDomain'
+import {EvaledUserConditionDomain} from '@app/data/SearchEvaled/EvaledUserConditionDomain'
 import { raceStatic } from 'rxjs/operator/race';
 import { environment } from "environments/environment";
 
