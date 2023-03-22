@@ -20,9 +20,9 @@ buildscript {
 apply plugin: 'java'
 apply plugin: 'eclipse-wtp'
 apply plugin: 'org.springframework.boot'
-apply plugin: 'war'
+// apply plugin: 'war'
 
-version = '0.0.1-SNAPSHOT'
+// version = '0.0.1-SNAPSHOT'
 sourceCompatibility = 1.8
 
 repositories {
@@ -66,9 +66,5 @@ task copyFrontend(type: Copy, dependsOn:'frontend:build') {
 // 	archiveName = 'CSG.war'
 // 	dependsOn(copyFrontend)
 // }
-
-// AWS
-war {
-	archiveName = 'CSG.jar'
-	dependsOn(copyFrontend)
-}
+project.processResources.dependsOn(copyFrontend)
+archivesBaseName = 'CSG'

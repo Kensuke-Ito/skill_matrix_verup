@@ -5,11 +5,13 @@ buildscript {
 		}
 	}
 	dependencies {
-		classpath("com.moowork.gradle:gradle-node-plugin:1.1.0")
+		// classpath("com.moowork.gradle:gradle-node-plugin:1.1.0")
+        classpath "com.github.node-gradle:gradle-node-plugin:2.2.4"
 	}
 }
 
-apply plugin: 'com.moowork.node'
+// apply plugin: 'com.moowork.node'
+apply plugin: 'com.github.node-gradle.node'
 
 node {
 	download = true

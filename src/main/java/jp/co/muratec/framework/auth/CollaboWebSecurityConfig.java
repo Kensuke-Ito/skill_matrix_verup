@@ -90,6 +90,7 @@ public class CollaboWebSecurityConfig extends WebSecurityConfigurerAdapter {
 		
 		http.authorizeRequests()
 		.antMatchers(LOGIN_CHECKPAGE).permitAll()
+        .antMatchers("/aws_healthPath").permitAll()
 		.antMatchers("/login/index.html").permitAll()
 		.antMatchers("/api/**").hasRole("ADMIN")
 		.anyRequest().authenticated();
