@@ -3,12 +3,14 @@ package jp.co.muratec.service.exportExcelMaster;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.IOException;
+import java.io.InputStream;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import org.apache.commons.io.FileUtils;
 import org.apache.log4j.Logger;
 import org.apache.poi.ss.usermodel.BorderStyle;
 import org.apache.poi.ss.usermodel.Cell;
@@ -29,6 +31,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.PlatformTransactionManager;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.ResourceUtils;
+import org.springframework.core.io.ClassPathResource;
 
 import jp.co.muratec.Util.service.ApachePOI.WriteExcelUtil;
 import jp.co.muratec.common.CollaboConst;
@@ -130,7 +133,11 @@ public class ExportExcelMasterService extends BaseExcelOutput{
 			String lang) throws Exception{
 		ResErrorExcel resObj = new ResErrorExcel();
 		List<SkillListDomain> skillLists = new ArrayList<SkillListDomain>();		
-		File file = ResourceUtils.getFile(CollaboConst.TEMPLATE_XLSX_FILE_PATH_MASTER_1);
+		// File file = ResourceUtils.getFile(CollaboConst.TEMPLATE_XLSX_FILE_PATH_MASTER_1);
+        InputStream fileRoot = new ClassPathResource(CollaboConst.TEMPLATE_XLSX_FILE_PATH_MASTER_1).getInputStream();
+        File file = new File(CollaboConst.TEMPLATE_XLSX_FILE_PATH_MASTER_1);
+        FileUtils.copyInputStreamToFile(fileRoot, file);
+
 		FileInputStream in = new FileInputStream(file);
 		Workbook wbTemp= new XSSFWorkbook(in);
 		Workbook wb= new XSSFWorkbook();

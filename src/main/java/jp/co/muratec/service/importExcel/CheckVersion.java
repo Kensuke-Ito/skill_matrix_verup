@@ -1,6 +1,8 @@
 package jp.co.muratec.service.importExcel;
 
 import java.io.File;
+import org.apache.commons.io.FileUtils;
+import java.io.InputStream;
 import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
@@ -13,6 +15,7 @@ import org.apache.poi.xssf.usermodel.XSSFSheet;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 import org.springframework.stereotype.Service;
 import org.springframework.util.ResourceUtils;
+import org.springframework.core.io.ClassPathResource;
 
 import jp.co.muratec.common.CollaboConst;
 import jp.co.muratec.domain.importExcel.UploadReq;
@@ -123,7 +126,11 @@ public class CheckVersion {
 	}
 	public String getVersionTemp(String temp,String cellName) throws InvalidFormatException, IOException {
 		File file;
-		file = ResourceUtils.getFile(temp);
+		// file = ResourceUtils.getFile(temp);
+        InputStream fileRoot = new ClassPathResource(pathFile).getInputStream();
+        File file = new File(pathFile);
+        FileUtils.copyInputStreamToFile(fileRoot, file);
+
 		InputStream inputStream = new FileInputStream(file);
 		String verUpload = getVersion(inputStream,cellName);
 		return verUpload;
