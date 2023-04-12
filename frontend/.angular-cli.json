@@ -67,7 +67,12 @@
 			"environmentSource": "environments/environment.ts",
 			"environments": {
 				"dev": "environments/environment.ts",
-				"prod": "environments/environment.prod.ts"
+				"prod": "environments/environment.prod.ts",
+
+				"awsdev": "environments/environment.awsdev.ts",
+				"awstest": "environments/environment.awstest.ts",
+				"awsprod": "environments/environment.awsprod.ts",
+				"pub": "environments/environment.pub.ts"
 			}
 		}
 	],

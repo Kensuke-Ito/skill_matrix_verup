@@ -26,10 +26,18 @@ task clean(type: Delete) {
 }
 
 task compileNpm(type:NpmTask, dependsOn:npm_install) {
+	def cmd = 'build';
+	if(project.hasProperty('profile')) {
+		cmd += '-' + project.profile
+	}else{
+		cmd += '-' + "$activeEnv".split(",")[0]
+	}
+	println "frontend buildoption = ${cmd}";
 	inputs.files fileTree(dir: 'src')
 	outputs.dir file('dist')
-	args = ['run', 'build']
+	args = ['run', cmd,"$href"]
 }
+
 
 task build(dependsOn:compileNpm) {
 }

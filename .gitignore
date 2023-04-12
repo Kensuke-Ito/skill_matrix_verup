@@ -1,0 +1,12 @@
+.gradle
+.project
+.settings
+.classpath
+bin
+frontend/dist
+frontend/.vscode
+frontend/.project
+frontend/.settings
+frontend/package-lock.json
+node_modules
+build
