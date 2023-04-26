@@ -57,7 +57,7 @@ public class FolderFileUtil {
 	ResourceLoader resourceLoader;
 	
 	public String pathCombine(String... fragments){
-		final String pathSeparator = "\\";
+		final String pathSeparator = "/";
 
         StringBuilder sb = new StringBuilder();
         for (String fragment : fragments) {
