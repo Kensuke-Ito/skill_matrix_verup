@@ -6,6 +6,12 @@
 		"ng": "ng",
 		"start": "ng serve",
 		"build": "ng build --aot --environment=prod --prod --base-href=/CSG/",
+
+		"build-pub": "ng build --aot --prod --environment=pub --base-href",
+		"build-awsdev": "ng build --aot --prod --environment=awsdev --base-href",
+		"build-awstest": "ng build --aot --prod --environment=awstest --base-href",
+		"build-awsprod": "ng build --aot --prod --environment=awsprod --base-href",
+
 		"test": "ng test",
 		"lint": "ng lint",
 		"e2e": "ng e2e"

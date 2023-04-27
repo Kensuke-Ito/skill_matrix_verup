@@ -22,8 +22,36 @@ apply plugin: 'eclipse-wtp'
 apply plugin: 'org.springframework.boot'
 // apply plugin: 'war'
 
-// version = '0.0.1-SNAPSHOT'
-sourceCompatibility = 1.8
+// propertie取得
+def pro = getProperties()
+ext{
+	activeEnv = pro.environment
+	baseName = pro.baseName
+	href = pro.indexHref
+	buildByWar = pro.buildByWar
+	javaVersion = pro.javaVersion
+}
+//--------------出力-------------------------------------
+println 'You are building in '+activeEnv
+println 'Generating '+ (buildByWar ? 'War' :'Jar')
+println 'index href  is '+ href
+println 'baseName is '+ baseName
+//-----------------warを作成する場合はこちら---------------
+if(buildByWar){
+	apply plugin: 'war'
+	war {
+		archiveName = "${baseName}.war"
+	}
+}
+//-----------------jarを作成する場合はこちら----------------
+else{
+	jar {
+		archiveName = "${baseName}.jar"
+	}
+}
+
+
+sourceCompatibility = javaVersion
 
 repositories {
 	mavenCentral()
@@ -68,4 +96,46 @@ task copyFrontend(type: Copy, dependsOn:'frontend:build') {
 // 	dependsOn(copyFrontend)
 // }
 project.processResources.dependsOn(copyFrontend)
-archivesBaseName = 'CSG'
+
+
+/*******************************************************************
+**application.ymlからproperty値を取得
+********************************************************************/
+def Map getProperties(){
+	Map<String, String> properties = null
+
+	// application.ymlから読み取る
+	def props = loadProperties("$rootDir/src/main/resources/application.properties");
+	// application.ymlの設定を代入
+	def indexHref = props["build-config.index-href"]
+	def baseName = props["build-config.archives-baseName"]
+	def buildByWar = props["build-config.build-war"]
+	def javaVersion = props["build-config.java-version"]
+    // application.ymlのprofiles.activeに指定したymlを読み取る
+	for (env in props["spring.profiles.active"].split(",")) {
+		// application-${env}.ymlから読み取る。　　
+		def envprops = loadProperties("$rootDir/src/main/resources/application-"+"$env"+".properties");
+		// application-${env}.ymlの設定を代入(application.ymlよりもこちらが優先)
+		if(envprops["build-config.index-href"]) indexHref = envprops["build-config.index-href"]
+		if(envprops["build-config.archives-baseName"]) baseName = envprops["build-config.archives-baseName"]
+		if(envprops["build-config.build-war"]) buildByWar = envprops["build-config.build-war"]
+		if(envprops["build-config.java-version"]) javaVersion = envprops["build-config.java-version"]
+    }
+
+	properties = [
+		environment:props["spring.profiles.active"],
+		indexHref:indexHref,
+		baseName:baseName,
+		buildByWar:buildByWar.toBoolean(),
+		javaVersion:javaVersion
+	]
+	return properties
+}
+
+def loadProperties(filename) {
+    def props = new Properties()
+    file(filename).withInputStream {
+        props.load(it)
+    }
+    ext.props = props
+}
