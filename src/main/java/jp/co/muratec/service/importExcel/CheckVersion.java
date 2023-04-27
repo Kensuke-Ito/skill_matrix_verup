@@ -125,10 +125,10 @@ public class CheckVersion {
 		
 	}
 	public String getVersionTemp(String temp,String cellName) throws InvalidFormatException, IOException {
-		File file;
+		// File file;
 		// file = ResourceUtils.getFile(temp);
-        InputStream fileRoot = new ClassPathResource(pathFile).getInputStream();
-        File file = new File(pathFile);
+        InputStream fileRoot = new ClassPathResource(temp).getInputStream();
+        File file = new File(temp);
         FileUtils.copyInputStreamToFile(fileRoot, file);
 
 		InputStream inputStream = new FileInputStream(file);
