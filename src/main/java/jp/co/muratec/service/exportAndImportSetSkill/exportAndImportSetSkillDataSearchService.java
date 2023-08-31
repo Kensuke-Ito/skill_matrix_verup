@@ -272,9 +272,9 @@ public class exportAndImportSetSkillDataSearchService {
 		for (int i = 0; i < modelsForm.getUserModelData().length; i++) {
 			listConditionExportData item = modelsForm.getUserModelData()[i];
 			for (int j = 0; j < item.getModel().size(); j++) {
-				List<listDataCheckImport> listDataCSG01 = mapper.getListCSG01(item.getModel().get(i).getMdlcd(), item.getSyain(), modelsForm.getYear());
+				List<listDataCheckImport> listDataCSG01 = mapper.getListCSG01(item.getModel().get(j).getMdlcd(), item.getSyain(), modelsForm.getYear());
 				for (int k = 0; k < listDataCSG01.size(); k++) {
-					listDataCheckImport itemSearchCSG01 = listDataCSG01.get(i);
+					listDataCheckImport itemSearchCSG01 = listDataCSG01.get(k);
 					List<SkillStatusDomain> listSkillData = mapper.getListCSG02(itemSearchCSG01.getLccd(), itemSearchCSG01.getClscd(), 
 																				itemSearchCSG01.getMdlcd(), item.getSyain(), modelsForm.getYear());
 					String year = Long.toString(modelsForm.getYear());
