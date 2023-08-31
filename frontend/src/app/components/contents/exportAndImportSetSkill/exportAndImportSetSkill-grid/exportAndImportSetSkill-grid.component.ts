@@ -771,9 +771,10 @@ export class exportAndImportSetSkillGridComponent extends DialogCore implements 
 			let data = new exportDataContion();
 			data.model = [];
 			data.syain = x.syain;
-			for (let index = 0; index < 2; index++) {
+			for (let index = 0; index < this.notifyGrid.mdls.length; index++) {
 				if (x[`cbmodel${index}`]) {
-					const model = this.notifyGrid.mdls.find(model => model.mdlnm == x[`model${index}`]);
+					// const model = this.notifyGrid.mdls.find(model => model.mdlnm == x[`model${index}`]);
+					const model = this.notifyGrid.mdls[index];
 					let copy = new mdlObj();
 					copy.mdlcd = model.mdlCd;
 					copy.mdlnm = model.mdlnm;
