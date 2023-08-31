@@ -5,7 +5,7 @@ import { Router, ActivatedRoute, ParamMap, RouterLink } from "@angular/router";
 import * as moment from "moment";
 
 import { LoginInfo } from "@cfw/datas";
-import { LoginInfoService, StorageService, MessageService} from "@cfw/service";
+import { LoginInfoService, StorageService, MessageService, LocalStorageService} from "@cfw/service";
 import { UserService } from "@app/services/user.service";
 import { LoadingManageService } from "@app/services/loading-manage.service";
 import { ConfigService } from "@app/services/configService";
@@ -49,24 +49,27 @@ export class AppComponent {
 		private messageService: MessageService,
 		private configService: ConfigService,
 		public 	globals: Globals,
+		private storage: LocalStorageService
 	) {
 		let params = new URLSearchParams(window.location.search.slice(1));
 		// モード遷移
 		let mode = params.get("MODE");
 		let targetUserId = params.get("SYAIN");
 
+		let location = storage.getStore("lang")
+
 		//日本時間を設定
-		moment.locale("ja");
+		moment.locale(location);
 
 		//システムの言語初期設定
-		this.setLanguage("ja");
+		this.setLanguage(location);
 
 		//ログイン情報の取得
 		this.userService.findUserData().subscribe(
 			(x) => {
 				this.userId = !!x.userid ? "C" + x.userid : "";
 				this.setTabAuth();
-				
+				this.globals.usrId = this.userId;
 				this.loadingService.hideLoading();
 				if (this.tabAuth.TopPage) {
 					this.isShowSystem = true;
@@ -141,5 +144,7 @@ export class AppComponent {
 		this.globals.viewResult = false;
 	}
 	
-
+	public onLangChange(event){
+		this.storage.setStore("lang", event);
+	}
 }

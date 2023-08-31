@@ -61,8 +61,8 @@ export class CheckboxRender implements ICellRendererAngularComp{
         if(this.params['checkrow']){
             this.setSelect();
         }
-        this.params.sub.next(this.field);
         this.params.data[this.params["fieldNmsya"]] = this.checkIsChecked();
+        this.params.sub.next(this.field);
         this.params.api.redrawRows();
     }
     afterGuiAttached?(params?: IAfterGuiAttachedParams): void {

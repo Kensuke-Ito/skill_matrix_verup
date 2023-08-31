@@ -521,9 +521,9 @@ export class SkillInputComponent implements OnInit, AfterViewInit {
 									targetActive: v.init != 2,
 									resultActive: v.rst != 2,
 									manual: v.mnlCnt,
-									training: v.trng == 1,
+									training: v.trng != 0,
 									trainingBase: v.trng == 1,
-									trainingActive: true,
+									trainingActive: v.trng !=2,
 									requiredFlg: v.requiredFlg,
 								} as SkillInputRow;
 							}
@@ -951,22 +951,15 @@ export class SkillInputComponent implements OnInit, AfterViewInit {
 							)
 						return
 					}
-
 					//validate template
 						// validate LC Header Name
 						const row6 = worksheet.getRow(6);
 						const getLcHeaderName = this.getCellValue(1, row6, false)
-
-                        
-
 						// validate UserId
 						const row1 =  worksheet.getRow(1);
 						const getUserId = this.getCellValue(2, row1, false)
-
-                        
 						// validate version 
 						const getVersion = this.getCellValue(15, row1, false)
-                        
 						if(this.translateService.getDefaultLang() != null && this.translateService.getDefaultLang().toUpperCase() != getVersion){
 								this.messageService
 										.open(
@@ -1134,7 +1127,6 @@ export class SkillInputComponent implements OnInit, AfterViewInit {
 					v.result = v.resultBase;
 				}
 			}
-
 			if (v.trainingActive) {
 				if (!!ipdt) {
 					v.training = ipdt.trng == "1";
@@ -1147,8 +1139,6 @@ export class SkillInputComponent implements OnInit, AfterViewInit {
 			// 		v.requiredFlg = 1;
 			// 	}				
 			// }
-
-
 		});
 		if (!!this.grid) {
 			this.grid.updateData();

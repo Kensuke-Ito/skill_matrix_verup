@@ -1,5 +1,5 @@
 <div class="flex-column" *ngIf="!!this.userId && !!isShowSystem">
-	<header [userId]="userId"></header>
+	<header [userId]="userId" (onLangChange)="onLangChange($event)"></header>
 
 	<ul class="nav nav-tabs space-top space-sideLarge">
 		<ng-container *ngIf="!isEvalLink()">

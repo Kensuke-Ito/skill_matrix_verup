@@ -20,7 +20,9 @@ import jp.co.muratec.common.ApiStatus;
 import jp.co.muratec.common.ErrorCode;
 import jp.co.muratec.common.Tip;
 import jp.co.muratec.common.domain.ApiListResponseDomain;
+import jp.co.muratec.common.domain.ApiResponse;
 import jp.co.muratec.common.domain.ApiResponseDomain;
+import jp.co.muratec.domain.exportAndImportSetSkill.ModelsForm;
 import jp.co.muratec.domain.exportAndImportSetSkill.ResponseImport;
 import jp.co.muratec.domain.exportAndImportSetSkill.dataExport;
 import jp.co.muratec.domain.exportAndImportSetSkill.dataImport;
@@ -104,6 +106,33 @@ public class exportAndImportSetSkillController {
 		ApiResponseDomain<ResponseImport> res = new ApiResponseDomain<ResponseImport>();
 		try {
 			res.setResult(service.importDataSetSkill(data, lang, year));
+			res.setStatusCode(ApiStatus.Successed.toString());
+		} catch (Exception e) {
+			log.error("", e);
+			if (e instanceof SQLException || e instanceof SQLSyntaxErrorException || e instanceof BadSqlGrammarException
+					|| e instanceof PersistenceException) {
+				res.setTip(Tip.DBException.toString());
+				res.setErrorCode(ErrorCode.DBException.toString());
+				return new ResponseEntity<>(res, HttpStatus.BAD_REQUEST);
+			} else {
+				res.setTip(Tip.Exception.toString());
+				res.setErrorCode(ErrorCode.Exception.toString());
+				return new ResponseEntity<>(res, HttpStatus.INTERNAL_SERVER_ERROR);
+			}
+		} finally {
+			log.debug("Response:" + res.toString());
+			log.debug("Finished Api Get repair");
+		}
+		return ResponseEntity.ok(res);
+	}
+
+	@RequestMapping(value = "/api/approve-user-model", method = RequestMethod.POST)
+	private ResponseEntity<ApiResponse> approveModelsForm(
+			@RequestBody ModelsForm modelsForm
+			) {
+		ApiResponse res = new ApiResponse();
+		try {
+			service.approveModelsForm(modelsForm);
 			res.setStatusCode(ApiStatus.Successed.toString());
 		} catch (Exception e) {
 			log.error("", e);

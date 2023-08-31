@@ -11,7 +11,6 @@ import { TranslateService } from "@ngx-translate/core";
 import { CollaboGridComponent, DialogCore } from "@cfw/ui";
 import { LoadingManageService } from "@app/services/loading-manage.service";
 import { ErrorService } from "@app/services/error.service";
-import { ColDef } from "ag-grid";
 import { Subscription } from "rxjs";
 import { Mst } from "@app/data/mst";
 import { MstChild } from "@app/data/check-target/mst-child"; //連動プルダウン用クラス

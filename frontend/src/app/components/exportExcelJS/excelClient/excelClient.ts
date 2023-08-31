@@ -1,7 +1,6 @@
 import { Injectable } from "@angular/core";
 import { TranslateService } from "@ngx-translate/core";
 import * as Excel from "exceljs";
-import * as ExcelConst from "./excelConst"
 import { Subject } from "rxjs";
 
 interface cellNum {
@@ -94,7 +93,6 @@ export class ExcelClientService {
                 mapColDefToCell.push(
                     param
                 );
-                
             }
         }
         return mapColDefToCell;
@@ -126,8 +124,6 @@ export class ExcelClientService {
 			a.click();
 		}
 	}
-
-    
 
     getDataGrid(mainGrid){
         let data = [];
@@ -179,7 +175,6 @@ export class ExcelClientService {
                         this.setStyleCell(cell,headerParams);
                     }
                 }
-                
             }
         }
         

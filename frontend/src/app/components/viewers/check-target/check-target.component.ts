@@ -1,5 +1,4 @@
-import { Component, OnInit, Input, ViewContainerRef, NgZone, ViewChild } from '@angular/core';
-import { EventService, FrameSelectChangeEventData, FrameSizeChangeEventData, TabMoveEventData } from "@cfw/event";
+import { Component, Input } from '@angular/core';
 import { TranslateService } from "@ngx-translate/core";
 import { LoadingManageService } from "@app/services/loading-manage.service";
 import { ErrorService } from "@app/services/error.service";
@@ -13,9 +12,6 @@ import { MstChild } from "@app/data/check-target/mst-child"; //連動プルダ�
 import { checkTargetService } from "@app/services/check-target.service";
 import { checkTargetSearchCondition } from "@app/data/check-target/check-target-search-condition";
 import { checkTargetGridData } from "@app/data/check-target/check-target-grid-data.model";
-import { stringify } from 'querystring';
-
-import { checkTargetSearchComponent } from '@app/components/contents/check-target/check-target-search/check-target-search.component';
 
 @Component({
 	selector: 'check-target',

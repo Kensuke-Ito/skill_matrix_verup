@@ -501,6 +501,7 @@
              ,RST
              ,DYRST
              ,TRNG
+             ,DYTRNG
              ,USRSET
              ,USRUPD
              ,PRGUPD
@@ -515,6 +516,7 @@
              ,#{_item.rst,jdbcType=NUMERIC,mode=IN}
              , NULL
              ,#{_item.trng,jdbcType=NUMERIC,mode=IN}
+			 , NULL
              ,#{_item.userid,jdbcType=VARCHAR,mode=IN}
              ,#{_item.userid,jdbcType=VARCHAR,mode=IN}
              ,'AKM0901'
@@ -535,7 +537,7 @@
 				RST = DECODE(RST,2,2,#{_item.rst,jdbcType=NUMERIC,mode=IN}),
 			</if>  
 			<if test="_item.trng != null">
-				TRNG = #{_item.trng,jdbcType=NUMERIC,mode=IN},
+				TRNG = DECODE(TRNG,2,2,#{_item.trng,jdbcType=NUMERIC,mode=IN}),
 			</if>                
             DYUPD = TO_CHAR(SYSDATE, 'YYYYMMDDHH24MISS'),
             USRUPD = #{_item.userid,jdbcType=VARCHAR,mode=IN},
@@ -547,27 +549,385 @@
 	</update>
 	<select id="getDataCheckImport" resultType="jp.co.muratec.domain.exportAndImportSetSkill.listDataCheckImport">
 		SELECT
-		    CSG01.LC_CD as lccd
-		    , CSG01.CLS_CD as clscd
-		    ,  CSG01.MDL_CD as mdlcd
-		    , STATUS
-		    , CSGM11.LC_NM as lcnm
-		    , CSGM13.CLS_NM as clsnm
-		    , CSGM15.MDL_NM as mdlnm
+			CSG01.LC_CD as lccd
+			, CSG01.CLS_CD as clscd
+			,  CSG01.MDL_CD as mdlcd
+			, STATUS
+			, CSGM11.LC_NM as lcnm
+			, CSGM13.CLS_NM as clsnm
+			, CSGM15.MDL_NM as mdlnm
 		FROM
-		    CSG01 
-		    LEFT JOIN CSGM11 
-		        ON CSG01.LC_CD = CSGM11.LC_CD 
-		        AND CSGM11.LANG = #{lang,jdbcType=VARCHAR,mode=IN}
-		    LEFT JOIN CSGM13 
-		        ON CSG01.CLS_CD = CSGM13.CLS_CD 
-		        AND CSGM13.LANG = #{lang,jdbcType=VARCHAR,mode=IN}
-		    LEFT JOIN CSGM15 
-		        ON CSG01.MDL_CD = CSGM15.MDL_CD 
-		        AND CSGM15.LANG = #{lang,jdbcType=VARCHAR,mode=IN}
+			CSG01 
+			LEFT JOIN CSGM11 
+				ON CSG01.LC_CD = CSGM11.LC_CD 
+				AND CSGM11.LANG = #{lang,jdbcType=VARCHAR,mode=IN}
+			LEFT JOIN CSGM13 
+				ON CSG01.CLS_CD = CSGM13.CLS_CD 
+				AND CSGM13.LANG = #{lang,jdbcType=VARCHAR,mode=IN}
+			LEFT JOIN CSGM15 
+				ON CSG01.MDL_CD = CSGM15.MDL_CD 
+				AND CSGM15.LANG = #{lang,jdbcType=VARCHAR,mode=IN}
 		WHERE
-		    SYAIN = #{syain,jdbcType=VARCHAR,mode=IN}
-		    AND YEAR = #{year, jdbcType = NUMERIC, mode = IN }
+			SYAIN = #{syain,jdbcType=VARCHAR,mode=IN}
+			AND YEAR = #{year, jdbcType = NUMERIC, mode = IN }
 		
 	</select>
+
+	<select id="getListCSG01" resultType="jp.co.muratec.domain.exportAndImportSetSkill.listDataCheckImport">
+		SELECT CSG01.LC_CD as lccd
+			, CSG01.CLS_CD as clscd
+			, CSG01.MDL_CD as mdlcd
+			, CSG01.STATUS
+		FROM CSG01
+		LEFT JOIN CSGM25 ON CSG01.MDL_CD = CSGM25.MDL_CD AND CSG01.LC_CD = CSGM25.LC_CD
+		WHERE CSGM25.MDL_CD IS NOT NULL AND CSGM25.LC_CD IS NOT NULL 
+			AND CSG01.SYAIN = #{syain,jdbcType=VARCHAR,mode=IN}
+			AND YEAR =  #{year, jdbcType = NUMERIC, mode = IN } 
+			AND CSG01.MDL_CD = #{modelId, jdbcType = NUMERIC, mode = IN } 
+	</select>
+
+	<select id="getListCSG02" resultType="jp.co.muratec.domain.exportAndImportSetSkill.SkillStatusDomain">
+		SELECT
+			CASE 
+				WHEN CSG02_NOW.SKL_CD IS NULL 
+					THEN CASE 
+					WHEN CSG02_LAST.INIT = 1 
+					OR CSG02_LAST.TGT = 2 
+						THEN 1 
+					ELSE 0 
+					END 
+				ELSE CSG02_NOW.INIT 
+				END INIT
+			, CASE 
+				WHEN CSG02_NOW.SKL_CD IS NULL 
+					THEN 0 
+				ELSE CSG02_NOW.TGT 
+				END TGT
+			, CASE 
+				WHEN CSG02_NOW.SKL_CD IS NULL 
+					THEN 0 
+				ELSE CSG02_NOW.RST 
+				END RST
+			, CASE 
+				WHEN CSG02_NOW.SKL_CD IS NULL 
+					THEN 0 
+				ELSE CSG02_NOW.TRNG 
+				END TRNG
+			, CSGM20.SKL_CD as skillCode
+			, CSG02_NOW.DYTRNG
+		FROM
+			( 
+				SELECT
+					SKL_CD
+					, LC_CD
+					, CLS_CD
+					, MDL_CD
+					, WRK_CD
+					, PT_CD
+					, REQUIRED
+					, ODR 
+				FROM
+					CSGM20 
+				WHERE
+					CSGM20.DELFLG != 9
+					AND CSGM20.LC_CD = #{lcCode, jdbcType = NUMERIC, mode = IN }
+					AND CSGM20.CLS_CD = #{clsCode, jdbcType = NUMERIC, mode = IN }
+					AND CSGM20.MDL_CD = #{mdlCode, jdbcType = NUMERIC, mode = IN }
+			) CSGM20 
+		LEFT JOIN ( 
+				SELECT
+					SKL_CD
+					, INIT
+					, TGT
+					, RST
+					, TRNG
+					, DYTRNG
+				FROM
+					CSG02 
+				WHERE
+					SYAIN = #{syain,jdbcType=VARCHAR,mode=IN}
+					AND YEAR = #{year, jdbcType = NUMERIC, mode = IN }
+			) CSG02_NOW ON CSGM20.SKL_CD = CSG02_NOW.SKL_CD 
+		LEFT JOIN ( 
+				SELECT
+					SKL_CD
+					, INIT
+					, TGT
+					, RST
+					, TRNG 
+				FROM
+					CSG02 
+				WHERE
+					SYAIN = #{syain,jdbcType=VARCHAR,mode=IN}
+					AND YEAR = #{year, jdbcType = NUMERIC, mode = IN } - 1
+			) CSG02_LAST ON CSGM20.SKL_CD = CSG02_LAST.SKL_CD 
+		ORDER BY CSGM20.ODR
+	</select>
+
+	<update id="updateEvalEditData">
+		MERGE INTO CSG02
+		USING (
+			<include refid="EditData2">
+			</include>
+		) valTbl
+		ON (
+			CSG02.SKL_CD = valTbl.SKL_CD
+			AND CSG02.SYAIN = valTbl.SYAIN
+			AND CSG02.YEAR = valTbl.YEAR
+		)
+		WHEN MATCHED THEN
+			UPDATE SET
+				CSG02.INIT = valTbl.INIT
+				,CSG02.TGT = valTbl.TGT
+				,CSG02.DYTGT =
+					/*承認：目標承認日・更新*/
+					(CASE
+						WHEN
+							/*最新期のの目標チェックボックスが空白でないならシステム日付*/
+							valTbl.TGT = 1
+							THEN
+								CASE
+									WHEN
+										(CSG02.DYTGT IS NULL OR CSG02.DYTGT = valTbl.OLD_DYTGT)
+									THEN
+										TO_CHAR(SYSDATE, 'YYYYMMDDHH24MISS')
+									ELSE
+										CSG02.DYTGT
+								END
+						WHEN
+						/*前期の目標チェックボックスが空白でないなら前期の承認日*/
+							valTbl.OLD_DYTGT IS NOT NULL
+						THEN
+							valTbl.OLD_DYTGT
+						ELSE
+							/*前期及び最新の期の目標チェックボックスが空白であるなら空白*/
+							NULL
+					END)
+				,CSG02.RST =
+					(CASE
+						WHEN valTbl.RST = 1 THEN 2
+						ELSE valTbl.RST
+					END)
+				,CSG02.DYRST =
+					/*実績承認日追加*/
+					(CASE
+						WHEN
+							/*最新の期の期初・実績のチェックボックスが空白でないなら前期の承認日*/
+							valTbl.RST = 1
+						THEN 
+							TO_CHAR(SYSDATE, 'YYYYMMDDHH24MISS')
+						WHEN
+							valTbl.RST = 2
+						THEN
+							CSG02.DYRST
+						WHEN
+							/*前期の期初・実績のチェックボックスが空白でないなら前期の承認日*/
+							valTbl.OLD_DYRST IS NOT NULL
+						THEN
+							valTbl.OLD_DYRST
+						ELSE
+							/*前期および最新の期の対応チェックボックスが空白であるなら空白*/
+							NULL
+					END)
+				,CSG02.TRNG =
+					(CASE
+						WHEN valTbl.TRNG = 1 THEN 2
+						ELSE valTbl.TRNG
+					END)
+				,CSG02.DYTRNG =
+					/*実績承認日追加*/
+					(CASE
+						WHEN
+							/*最新の期の期初・実績のチェックボックスが空白でないなら前期の承認日*/
+							valTbl.TRNG = 1
+						THEN 
+							TO_CHAR(SYSDATE, 'YYYYMMDDHH24MISS')
+						WHEN
+							valTbl.TRNG = 2
+						THEN
+							CSG02.DYTRNG
+						ELSE NULL
+					END)
+				,CSG02.USRUPD = valTbl.USRID
+				,CSG02.PRGUPD = valTbl.PRGID
+		WHEN NOT MATCHED THEN
+			INSERT(
+				SYAIN
+				,YEAR
+				,SKL_CD
+				,INIT
+				,TGT
+				,DYTGT
+				,RST
+				,DYRST
+				,TRNG
+				,DYTRNG
+				,USRSET
+				,USRUPD
+				,PRGUPD
+			)
+			VALUES(
+				valTbl.SYAIN
+				,valTbl.YEAR
+				,valTbl.SKL_CD
+				,valTbl.INIT
+				,valTbl.TGT
+				/*目標承認日追加*/
+				,(CASE
+					WHEN
+						/*最新期のの目標チェックボックスが空白でないならシステム日付*/
+						valTbl.TGT = 1
+					THEN 
+						TO_CHAR(SYSDATE, 'YYYYMMDDHH24MISS')
+					WHEN
+						/*前期の目標チェックボックスが空白でないなら前期の承認日*/
+						valTbl.OLD_DYTGT IS NOT NULL
+					THEN
+						valTbl.OLD_DYTGT
+					ELSE
+						/*前期及び最新の期の目標チェックボックスが空白であるなら空白*/
+						NULL
+				END)
+				/*実績*/
+				,(CASE
+					WHEN valTbl.RST = 1 THEN 2
+					ELSE valTbl.RST
+				END)
+				/*実績承認日追加*/
+				,(CASE
+					WHEN
+						/*最新の期の期初・実績のチェックボックスが空白でないなら前期の承認日*/                       
+							valTbl.RST = 1
+					THEN 
+						TO_CHAR(SYSDATE, 'YYYYMMDDHH24MISS')							
+					WHEN
+						/*前期の期初・実績のチェックボックスが空白でないなら前期の承認日*/
+						valTbl.OLD_DYRST IS NOT NULL
+						AND valTbl.RST != 2
+					THEN
+						valTbl.OLD_DYRST
+					ELSE
+						/*前期および最新の期の対応チェックボックスが空白であるなら空白*/
+						NULL
+				END)
+				,(CASE
+					WHEN valTbl.TRNG = 1 THEN 2
+					ELSE valTbl.TRNG
+				END)
+				/*実績承認日追加*/
+				,(CASE
+					WHEN
+						/*最新の期の期初・実績のチェックボックスが空白でないなら前期の承認日*/
+						valTbl.TRNG = 1
+					THEN 
+						TO_CHAR(SYSDATE, 'YYYYMMDDHH24MISS')
+					WHEN
+						valTbl.TRNG = 2
+					THEN
+						/*前期および最新の期の対応チェックボックスが空白であるなら空白*/
+						valTbl.OLD_DYTRNG
+					ELSE NULL
+				END)
+				,valTbl.USRID
+				,valTbl.USRID
+				,valTbl.PRGID
+			)
+	</update>
+
+	<sql id="EditData2">
+		SELECT
+			data.SKL_CD
+			,data.INIT
+			,data.TGT
+			,data.RST
+			,data.TRNG
+			,sts.SYAIN
+			,sts.YEAR
+			,sts.STATUS
+			,oldData.OLD_INIT
+			,oldData.OLD_TGT
+			,oldData.OLD_DYTGT
+			,oldData.OLD_RST
+			,oldData.OLD_DYRST
+			,oldData.OLD_DYTRNG
+			,#{userId} AS USRID
+			,#{programId} AS PRGID
+		FROM (
+			<foreach item="skillData" collection="skillDataList" separator=" UNION ALL ">
+				SELECT
+					#{skillData.skillCode} AS SKL_CD
+					,#{skillData.INIT} AS INIT
+					,#{skillData.TGT} AS TGT
+					,#{skillData.RST} AS RST
+					,#{skillData.TRNG} AS TRNG
+				FROM DUAL
+			</foreach>
+		) data
+		LEFT OUTER JOIN CSGM20 m20
+		ON m20.SKL_CD = data.SKL_CD
+		LEFT OUTER JOIN (
+			SELECT
+				SYAIN
+				,YEAR
+				,LC_CD
+				,CLS_CD
+				,MDL_CD
+				,STATUS
+			FROM
+				CSG01
+			WHERE
+				CSG01.SYAIN = #{targetUserId}
+				AND CSG01.YEAR = #{year}
+		) sts
+		ON sts.LC_CD = m20.LC_CD
+		AND sts.CLS_CD = m20.CLS_CD
+		AND sts.MDL_CD = m20.MDL_CD
+		LEFT OUTER JOIN (
+			SELECT
+				CSG02.SYAIN
+				,CSG02.SKL_CD
+				,CSG02.INIT AS OLD_INIT
+				,CSG02.TGT AS OLD_TGT
+				,CSG02.DYTGT AS OLD_DYTGT
+				,CSG02.RST AS OLD_RST
+				,CSG02.DYRST AS OLD_DYRST
+				,CSG02.DYTRNG AS OLD_DYTRNG
+			FROM
+				CSG02
+			INNER JOIN (
+				SELECT
+					SYAIN
+					,MAX(YEAR) AS YEAR
+				FROM
+					CSG02
+				WHERE CSG02.YEAR != #{year}
+				GROUP BY SYAIN
+			) temp
+			ON temp.SYAIN = CSG02.SYAIN
+			AND temp.YEAR = CSG02.YEAR
+		) oldData
+		ON oldData.SKL_CD = data.SKL_CD
+		AND oldData.SYAIN = sts.SYAIN
+		WHERE
+			TO_DATE(m20.DYENABLE, 'YYYYMMDD') &lt;= SYSDATE
+			AND m20.DELFLG &lt;&gt; '9'
+    </sql>
+
+	<update id="updateForApprove">
+        UPDATE 
+            CSG01
+        SET
+            STATUS = 3,
+            USRUPD = #{userId},
+            PRGUPD = #{programId},
+            EVALSYAIN = #{evaluator},
+            DYAPLY = TO_CHAR(SYSDATE, 'YYYYMMDDHH24MISS')
+        WHERE
+            SYAIN = #{syain}
+            AND YEAR = #{year}
+            AND LC_CD = #{LCCD}
+            AND CLS_CD = #{CLSCD}
+            AND MDL_CD = #{MDLCD}
+    </update>
+
 </mapper>

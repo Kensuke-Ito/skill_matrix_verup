@@ -40,6 +40,22 @@ export class SkillInputService {
 			});
 	}
 
+
+	public getBasicInfoOfCSG01(mdlcd:string):Observable<any> {
+		let urlExtend = new HttpParams();
+		urlExtend = urlExtend.append("mdlcd", mdlcd);
+		return this.httpService
+			.get<any>(environment.contextPath + "/api/userSkill/getCSG01", {
+				withCredentials: true,
+				params: urlExtend,
+			})
+			.timeout(20000)
+			.map((x) => {
+				return x.data;
+			});
+	}
+
+
 	/** 中央Gridデータ表示 */
 	public getMainGridData(
 		target: string,
@@ -110,7 +126,7 @@ export class SkillInputService {
 					INIT: val.init ? 1 : 0,
 					TGT: val.target ? 1 : 0,
 					RST: val.resultActive ? (val.result ? 1 : 0) : 2,
-					TRNG: val.training ? 1 : 0,
+					TRNG: val.trainingActive ? (val.training ? 1 : 0) : 2,
 				};
 			}),
 			lang: this.translate.getDefaultLang(),

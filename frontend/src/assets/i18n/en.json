@@ -27,7 +27,7 @@
 		"tilde": "-"
 	},
 	"<<message": "collaboFramework使用領域******************************************",
-	"systemTitle": "New Work guideline",
+	"systemTitle": "Guideline System",
 	"tabs": {
 		"skillInput": "Personal skill entry",
 		"checkTarget": "Set goal check",
@@ -228,7 +228,7 @@
 			"evalUsrnm": "Name of evaluator",
 			"usrid": "Employee ID",
 			"usrnm": "Employee name",
-			"LC": "L/C",
+			"LC": "model:L/C",
 			"cls": "Category",
 			"model": "Equipment model",
 			"isCompleted": {
@@ -281,7 +281,7 @@
 		"gridheader": {
 			"employeeNo": "Employee ID",
 			"employeeName": "Employee name",
-			"LC" : "L/C",
+			"LC" : "Equipment model：L/C",
 			"className": "Category",
 			"modelName": "Equipment model",
 			"level": "Level",
@@ -313,7 +313,7 @@
 				"detail": "Edit items."
 			},
 			"condition": {
-				"lc": "L/C",
+				"lc": "Model:L/C",
 				"cls": "Category",
 				"model": "Equipment model",
 				"work": "Work",
@@ -322,7 +322,7 @@
 			},
 			"createNextYear": "Prepare skills for the next FY.",
 			"resultgrid": {
-				"lcName": "L/C",
+				"lcName": "Model:L/C",
 				"clsName": "Category",
 				"modelName": "Equipment model",
 				"workName": "Work",
@@ -337,7 +337,7 @@
 
 			},
 			"detail": {
-				"lc": "L/C",
+				"lc": "Model:L/C",
 				"cls": "Category",
 				"model": "Equipment model",
 				"work": "Work",
@@ -697,6 +697,7 @@
 		"I005": "Registered as a draft.",
 		"I006": "Registration has been completed.",
 		"I007": "There is no corresponding data.",
+		"I008": "Approved",
 		"Q001": "Do you want to finish the personal skill entry for FY {{currentYear}} and create the entered personal skill data for FY {{nentYear}} ?",
 		"Q002": "Are you sure you want to discard the edited contents of the entered personal skill data?",
 		"Q003": "Do you want to delete this file?",

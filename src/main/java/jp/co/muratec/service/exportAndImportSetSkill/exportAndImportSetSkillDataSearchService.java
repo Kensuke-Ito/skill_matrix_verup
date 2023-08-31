@@ -14,9 +14,11 @@ import org.springframework.transaction.annotation.Transactional;
 import com.google.common.collect.Lists;
 import com.google.common.collect.Sets;
 
+import jp.co.muratec.Util.domain.programIdEnum;
 import jp.co.muratec.domain.exportAndImportSetSkill.EmplInfoResponse;
 import jp.co.muratec.domain.exportAndImportSetSkill.MaxTermResponse;
 import jp.co.muratec.domain.exportAndImportSetSkill.ModelReponse;
+import jp.co.muratec.domain.exportAndImportSetSkill.ModelsForm;
 import jp.co.muratec.domain.exportAndImportSetSkill.ResponseImport;
 import jp.co.muratec.domain.exportAndImportSetSkill.dataDetailImport;
 import jp.co.muratec.domain.exportAndImportSetSkill.dataExport;
@@ -28,9 +30,11 @@ import jp.co.muratec.domain.exportAndImportSetSkill.getDetailDataExport;
 import jp.co.muratec.domain.exportAndImportSetSkill.listConditionExportData;
 import jp.co.muratec.domain.exportAndImportSetSkill.listDataCheckImport;
 import jp.co.muratec.domain.exportAndImportSetSkill.listLevelInfo;
+import jp.co.muratec.domain.skillEdit.APIParam.RequestTypeEnum;
+import jp.co.muratec.domain.exportAndImportSetSkill.SkillStatusDomain;
 import jp.co.muratec.domain.skillEval.InternalUse.SkillEvalResultDomain;
-import jp.co.muratec.mapper.checker.CheckSkillLvMapper;
 import jp.co.muratec.mapper.exportAndImportSetSkill.exportAndImportSetSkillDataMapper;
+import jp.co.muratec.mapper.skillEdit.SkillEditDataMapper;
 import jp.co.muratec.service.common.UserService;
 import jp.co.muratec.service.importExcel.CheckSkillOption;
 import jp.co.muratec.service.skillEval.SkillEvalService;
@@ -41,18 +45,22 @@ public class exportAndImportSetSkillDataSearchService {
 		
 	@Autowired
 	private exportAndImportSetSkillDataMapper mapper;
+
+	@Autowired
+	private SkillEditDataMapper SkillEditDataMapper;
 	
 	@Autowired
 	private SkillEvalService skillEvalService;
-	
-	@Autowired
-	private CheckSkillLvMapper checkSkillLvMapper;
 	
 	@Autowired
 	private CheckSkillOption checkSkillOption;
 	
 	@Autowired
 	private UserService userService;
+	
+	private String getProgramId_eval(){
+        return programIdEnum.CSG_EVAL.name();
+	}
 	
 	public exportAndImportSetSkillDataSearch getData(String lang,String departmentCode,String officeId,Long busyoNo,Long lcCode) {
 		exportAndImportSetSkillDataSearch dataReponse = new exportAndImportSetSkillDataSearch();
@@ -212,7 +220,7 @@ public class exportAndImportSetSkillDataSearchService {
 	public void UpdateByStatus(Integer status,dataRow data, Integer year) {
 		if(status == 1 || status == 2) {
 			data.setRst(null);
-//			data.setTrng(null);
+			data.setTrng(null);
 		}
 		else if(status == 3 || status == 4) {
 			data.setInit(null);
@@ -224,7 +232,7 @@ public class exportAndImportSetSkillDataSearchService {
 	public void RegisterByStatus(Integer status, dataRow data, Integer year) {
 		if(status == 1 || status == 2) {
 			data.setRst(null);
-//			data.setTrng(null);
+			data.setTrng(null);
 		}
 		else if(status == 3 || status == 4) {
 			data.setInit(null);
@@ -260,4 +268,27 @@ public class exportAndImportSetSkillDataSearchService {
 	
 	//public getDataRow()
 
+	public void approveModelsForm(ModelsForm modelsForm) throws Exception {
+		for (int i = 0; i < modelsForm.getUserModelData().length; i++) {
+			listConditionExportData item = modelsForm.getUserModelData()[i];
+			for (int j = 0; j < item.getModel().size(); j++) {
+				List<listDataCheckImport> listDataCSG01 = mapper.getListCSG01(item.getModel().get(i).getMdlcd(), item.getSyain(), modelsForm.getYear());
+				for (int k = 0; k < listDataCSG01.size(); k++) {
+					listDataCheckImport itemSearchCSG01 = listDataCSG01.get(i);
+					List<SkillStatusDomain> listSkillData = mapper.getListCSG02(itemSearchCSG01.getLccd(), itemSearchCSG01.getClscd(), 
+																				itemSearchCSG01.getMdlcd(), item.getSyain(), modelsForm.getYear());
+					String year = Long.toString(modelsForm.getYear());
+					String LCCD = Long.toString(itemSearchCSG01.getLccd());
+					String CLSCD = Long.toString(itemSearchCSG01.getClscd());
+					String MDLCD = Long.toString(itemSearchCSG01.getMdlcd());
+					if(listSkillData !=null && listSkillData.size() > 0) {
+						mapper.updateEvalEditData(listSkillData, item.getSyain(), Integer.parseInt(year), modelsForm.getUsrId(), getProgramId_eval());
+					}
+					mapper.updateForApprove(modelsForm.getUsrId(), modelsForm.getEvaluate(), getProgramId_eval(), item.getSyain(), Integer.parseInt(year), 
+							Integer.parseInt(LCCD), Integer.parseInt(CLSCD), Integer.parseInt(MDLCD), itemSearchCSG01.getStatus());
+				}
+			}
+			
+		}
+	}
 }

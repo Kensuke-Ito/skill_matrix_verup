@@ -17,6 +17,6 @@ export class Globals {
     versionMaster05: string;
     versionMaster06: string;
     versionMaster07: string;
-
+    usrId: string;
 
 }

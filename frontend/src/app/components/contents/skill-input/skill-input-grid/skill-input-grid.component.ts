@@ -386,14 +386,14 @@ export class SkillInputGridComponent implements OnInit, OnDestroy {
 					this.status.stsCd == 1 || this.status.stsCd == 2,
 					this.status.stsCd == 1 || this.status.stsCd == 2,
 					this.status.stsCd == 3 || this.status.stsCd == 4,
-					true,
+					this.status.stsCd == 3 || this.status.stsCd == 4,
 				];
 			} else {
 				return [
 					this.status.stsCd == 1,
 					this.status.stsCd == 1,
 					this.status.stsCd == 3,
-					true,
+					this.status.stsCd == 3,
 				];
 			}
 		}

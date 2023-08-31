@@ -284,13 +284,13 @@ public class ImportDataService {
 				// check value for LC_NAME
 				cellValue = skillMasterDataImport.get(i).getSkill().getLcNm();
 				if (cellValue.equals("")) {				
-						errorList.add(this.createItemError("L/C", rowDataIndex, ExcelConst.REQUIRED));
+						errorList.add(this.createItemError("\u6A5F\u7A2E:L/C", rowDataIndex, ExcelConst.REQUIRED));
 						rowData.setRegisFlag(false);
 						errorCount += 1;								
 				} else {
 					Long checkExist = CheckExitsData(cellValue, 1);
 					if (checkExist == 0L) {		
-						errorList.add(this.createItemError("L/C", rowDataIndex, ExcelConst.NOT_EXIST));
+						errorList.add(this.createItemError("\u6A5F\u7A2E:L/C", rowDataIndex, ExcelConst.NOT_EXIST));
 						rowData.setRegisFlag(false);
 						errorCount += 1;				
 					}else {

@@ -1,12 +1,8 @@
 import { Component, OnInit, EventEmitter, Output, ViewChild, ElementRef } from "@angular/core";
-import { ManageModule } from "@app/modules/manage/manage.module";
-import { Mst } from "@app/data/mst";
 import { UserService } from "@app/services/user.service";
 import { DialogService, MessageService } from "@cfw/service";
 import { TranslateService } from "@ngx-translate/core";
-import { take } from "rxjs/operator/take";
 import { Router } from "@angular/router";
-
 
 import { LvManageComponent } from "@app/components/contents/manage/lv-manage/lv-manage.component";
 import { SkillRegisterComponent } from "@app/components/contents/manage/skill-register/skill-register.component";
@@ -20,10 +16,7 @@ import { Globals } from "@app/globals";
 import { LoadingManageService } from "@app/services/loading-manage.service";
 import { ExportMasterService } from "@app/services/export-master.service";
 import { ErrorService } from "@app/services/error.service";
-import { saveDownloadFile } from "@cfw/datas/DownloadFile";
-import { SkillRegisterGridData } from "@app/data/manage/skill-register/skill-register-grid-data.model";
 import { ExportDataMaster } from "@app/data/export-master/export-master-data-model";
-import { SkillRegisterSearchCondition } from "@app/data/manage/skill-register/skill-register-search-condition";
 import { ExcelClientService } from '@app/components/exportExcelJS/excelClient/excelClient';
 
 

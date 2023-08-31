@@ -1,8 +1,5 @@
 import {
 	Component,
-	OnInit,
-	AfterViewInit,
-	ViewChild,
 	ElementRef,
 	Input,
 } from "@angular/core";
@@ -15,16 +12,16 @@ import { checkSkillLvService } from "@app/services/check-skillLv.service";
 import { exportAndImportSetSkillService } from "@app/services/exportAndImportSetSkill.service";
 import { MessageService } from "@cfw/service";
 import { TranslateService } from "@ngx-translate/core";
-import { exportAndImportSetSkillGridData } from "@app/data/exportAndImportSetSkill/exportAndImportSetSkillComponent-grid-data.model";
-import { MatGridTileHeaderCssMatStyler } from "@angular/material";
 import { Globals } from "@app/globals";
+import { MstEvalService } from "@app/services/manage/mst-eval.service";
+import * as _ from "lodash"
 
 @Component({
 	selector: "exportAndImportSetSkill",
 	templateUrl: "./exportAndImportSetSkill.component.html",
 	styleUrls: ["./exportAndImportSetSkill.component.css"],
 })
-export class exportAndImportSetSkillComponent{
+export class exportAndImportSetSkillComponent {
 	@Input() departmentMst: Mst[] = [];
 	/** 事業所コンボボックスデータ */
 	@Input() _officeMst: MstChild[] = [];
@@ -34,11 +31,12 @@ export class exportAndImportSetSkillComponent{
 	@Input() busyoMst: Mst[] = [];
 	@Input() lcMst: Mst[] = [];
 
+	public evaluatorList = [];
 	private element: HTMLElement;
 	frameId: number;
-	frameWidth: number[] = [25,75];
+	frameWidth: number[] = [25, 75];
 	busyo;
-	
+
 	constructor(
 		private elementRef: ElementRef,
 		private loadingService: LoadingManageService,
@@ -47,10 +45,10 @@ export class exportAndImportSetSkillComponent{
 		private exportAndImportSetSkillService: exportAndImportSetSkillService,
 		private messageService: MessageService,
 		private translateService: TranslateService,
+		private MstEvalService: MstEvalService,
 		public globals: Globals
-		
 	) {
-		
+
 	}
 
 	ngOnInit() {
@@ -82,86 +80,83 @@ export class exportAndImportSetSkillComponent{
 			);
 	}
 
-	changeLinkedCond(cond : exportAndImportSetSkillSearchCondition){
+	changeLinkedCond(cond: exportAndImportSetSkillSearchCondition) {
 		this.loadingService.showLoading();
-
 		let tmp_busyoMst = this._busyoMst;
-		if(!!cond.department) {
-			this.officeMst = this._officeMst.filter(r  =>
-									r.parent == cond.department
-								).map(r =>{
-								let x = new Mst();
-								x.id = r.id;
-								x.name = r.name
-								return x;
-							}).filter((item, index, self) =>
-								self.findIndex(_item =>
-									_item.id === item.id
-								) === index
-							);
+		if (!!cond.department) {
+			this.officeMst = this._officeMst.filter(r =>
+				r.parent == cond.department
+			).map(r => {
+				let x = new Mst();
+				x.id = r.id;
+				x.name = r.name
+				return x;
+			}).filter((item, index, self) =>
+				self.findIndex(_item =>
+					_item.id === item.id
+				) === index
+			);
 
 			const officeIDs: string[] = this.officeMst.map(r => r.id);
 			//対象事業所がなければ無選択状態にリセット
-			if(officeIDs.indexOf(cond.office) == -1){
+			if (officeIDs.indexOf(cond.office) == -1) {
 				cond.office = "";
 			}
 			//孫要素の絞り込み
-			tmp_busyoMst = tmp_busyoMst.filter(r  =>
-				{
-					return (officeIDs.indexOf(r.parent) >= 0);
-				}
+			tmp_busyoMst = tmp_busyoMst.filter(r => {
+				return (officeIDs.indexOf(r.parent) >= 0);
+			}
 			);
-		}else {
-			this.officeMst = this._officeMst.map(r =>{
-								let x = new Mst();
-								x.id = r.id;
-								x.name = r.name
-								return x;
-							}).filter((item, index, self) =>
-								self.findIndex(_item =>
-									_item.id === item.id
-								) === index
-							);
+		} else {
+			this.officeMst = this._officeMst.map(r => {
+				let x = new Mst();
+				x.id = r.id;
+				x.name = r.name
+				return x;
+			}).filter((item, index, self) =>
+				self.findIndex(_item =>
+					_item.id === item.id
+				) === index
+			);
 		}
 
-		if(!!cond.office) {
-			tmp_busyoMst = tmp_busyoMst.filter(r  =>
-								r.parent == cond.office
-							);
+		if (!!cond.office) {
+			tmp_busyoMst = tmp_busyoMst.filter(r =>
+				r.parent == cond.office
+			);
 		}
-		
+
 		//対象拠点部署がなければ無選択状態にリセット
-		if(tmp_busyoMst.map(r => r.id).indexOf(cond.busyo) == -1){
+		if (tmp_busyoMst.map(r => r.id).indexOf(cond.busyo) == -1) {
 			cond.busyo = "";
 		}
-		this.busyoMst = tmp_busyoMst.map(r =>{
-							let x = new Mst();
-							x.id = r.id;
-							x.name = r.name
-							return x;
-						}).filter((item, index, self) =>
-							self.findIndex(_item =>
-								_item.id === item.id
-							) === index
-						);
+		this.busyoMst = tmp_busyoMst.map(r => {
+			let x = new Mst();
+			x.id = r.id;
+			x.name = r.name
+			return x;
+		}).filter((item, index, self) =>
+			self.findIndex(_item =>
+				_item.id === item.id
+			) === index
+		);
 
 		this.loadingService.hideLoading();
-	}	
+	}
 
-	getBusyoNm(busyo){
+	getBusyoNm(busyo) {
 		//console.log(this._busyoMst);
 		let obj;
-		obj = this._busyoMst.filter((item)=>{
+		obj = this._busyoMst.filter((item) => {
 			return item.id == busyo
 		})
 		this.busyo = obj[0].name
 	}
 	gridData;
-	searchDataSetSkill(cond : exportAndImportSetSkillSearchCondition){
+	searchDataSetSkill(cond: exportAndImportSetSkillSearchCondition) {
 		//this.canShowSearchGrid = true;
 		this.getBusyoNm(cond.busyo);
 		this.loadingService.showLoading();
-		
 		this.exportAndImportSetSkillService
 			.exportAndImportSetSkillData(cond)
 			.take(1)
@@ -170,9 +165,8 @@ export class exportAndImportSetSkillComponent{
 			})
 			.subscribe(
 				(x) => {
-					//this.gridData = x;
 					this.gridData = x;
-					if(this.gridData.emplInfos.length == 0 || this.gridData.mdls.length == 0){
+					if (this.gridData.emplInfos.length == 0 || this.gridData.mdls.length == 0) {
 						this.messageService
 							.open(
 								this.translateService.instant(
@@ -184,17 +178,16 @@ export class exportAndImportSetSkillComponent{
 								0,
 								4
 							)
-							this.globals.viewResult = false;
+						this.globals.viewResult = false;
 					}
-					else{
+					else {
 						this.globals.viewResult = true
 					}
-					//console.log(this.gridData);
+					this.getEvaluatorList(cond);
 				},
 				(error) => {
 					console.error(error);
 					this.loadingService.hideLoading();
-					
 					console.log(error.name)
 					if (!!error.name && error.name == "TimeoutError") {
 						this.messageService
@@ -208,14 +201,13 @@ export class exportAndImportSetSkillComponent{
 							.subscribe(x => {
 								console.error(error);
 							});
-					}else{
+					} else {
 						this.errorService.showBackEndError(error);
 					}
 				}
-				
 			);
-			
-			//this.globals.viewResult = true
+
+		//this.globals.viewResult = true
 	}
 
 	// setDataForGrid(){
@@ -225,5 +217,15 @@ export class exportAndImportSetSkillComponent{
 	// 		}
 	// 	}
 	// }
-	
+
+	private getEvaluatorList(condition: exportAndImportSetSkillSearchCondition) {
+		this.MstEvalService.getEval(condition.busyo).toPromise().then(res=>{
+				this.evaluatorList = res.evaluatorList ?? this.evaluatorList;
+			}
+		).catch(error=>{
+			console.log(error);
+			return;
+		});
+	}
+
 }

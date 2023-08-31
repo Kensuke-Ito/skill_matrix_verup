@@ -17,6 +17,7 @@ import jp.co.muratec.domain.manage.Evaluator.APIParam.InsertEvaluatorParamDomain
 import jp.co.muratec.domain.manage.Evaluator.APIParam.UpdateEvaluatorParamDomain;
 import jp.co.muratec.domain.manage.Evaluator.APIResult.EvaluatorListDomain;
 import jp.co.muratec.domain.options.APIResult.*;
+import jp.co.muratec.mapper.options.EditOptionsMapper;
 import jp.co.muratec.service.manage.EvaluatorService;
 import jp.co.muratec.service.options.BelongOptionsService;
 import lombok.AllArgsConstructor;
@@ -92,6 +93,21 @@ public class EvaluatorController {
 	//////////評価者社員情報 取得//////////
 	//現状、表示情報は全て検索結果の情報の流用で賄えるため詳細表示APIは廃止
 	
+	
+	@Data
+	@AllArgsConstructor
+	class EvaluatorList{
+		List<OptionsListDomain> EvaluatorList;
+	}
+	@GetMapping("/api/manage/evaluator/get")
+	public ResponseEntity<EvaluatorList> getEval(
+		@RequestParam(name="busyoCode", required=false) String busyoCode
+	) throws Exception{
+		return ResponseEntity.ok(
+			new EvaluatorList(evaluatorService.getEval(busyoCode))
+		);
+	}
+
 	
 	@ApiOperation(
 		value = "評価者設定追加", 

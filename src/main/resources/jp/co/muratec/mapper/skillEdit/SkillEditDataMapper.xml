@@ -120,7 +120,7 @@
             ,NVL((CASE WHEN CSG02.SKL_CD IS NULL THEN oldData.ACHIEVED ELSE CSG02.INIT END),0) AS init
             ,NVL(CSG02.TGT,0) AS tgt
             ,NVL(CSG02.RST,0) AS rst
-            ,NVL((CASE WHEN CSG02.SKL_CD IS NULL THEN oldData.TRAINING ELSE CSG02.TRNG END),0) AS trng
+            ,NVL(CSG02.TRNG,0) AS trng
             ,'※' || NVL(m24.mnlCnt, 0) AS mnlCnt
         FROM
             CSGM20 m20
@@ -327,6 +327,7 @@
             ,oldData.OLD_DYTGT
             ,oldData.OLD_RST
             ,oldData.OLD_DYRST
+            ,oldData.OLD_DYTRNG
             ,#{userId} AS USRID
             ,#{programId} AS PRGID
         FROM (
@@ -368,6 +369,7 @@
                 ,CSG02.DYTGT AS OLD_DYTGT
                 ,CSG02.RST AS OLD_RST
                 ,CSG02.DYRST AS OLD_DYRST
+                ,CSG02.DYTRNG AS OLD_DYTRNG
             FROM
                 CSG02
             INNER JOIN (
@@ -422,6 +424,7 @@
                 ,RST
                 ,DYRST
                 ,TRNG
+                ,DYTRNG
                 ,USRSET
                 ,USRUPD
                 ,PRGUPD
@@ -436,6 +439,7 @@
                 ,valTbl.RST
                 ,CASE WHEN valTbl.OLD_DYRST IS NOT NULL THEN valTbl.OLD_DYRST ELSE NULL END
                 ,valTbl.TRNG
+                ,NULL
                 ,valTbl.USRID
                 ,valTbl.USRID
                 ,valTbl.PRGID
@@ -454,8 +458,7 @@
             CSG02.SKL_CD = valTbl.SKL_CD
             AND CSG02.SYAIN = valTbl.SYAIN
             AND CSG02.YEAR = valTbl.YEAR
-        )
-        
+        )     
         WHEN MATCHED THEN
             UPDATE SET
                 CSG02.INIT = valTbl.INIT
@@ -465,56 +468,73 @@
                         ,CSG02.DYTGT =
                             /*承認：目標承認日・更新*/
                             (CASE              
-                            	WHEN
-									/*最新期のの目標チェックボックスが空白でないならシステム日付*/
-									valTbl.TGT = 1
-									THEN
-										CASE
-											WHEN
-												(CSG02.DYTGT IS NULL OR CSG02.DYTGT = valTbl.OLD_DYTGT)
-											THEN
-												TO_CHAR(SYSDATE, 'YYYYMMDDHH24MISS')
-											ELSE
-												CSG02.DYTGT
-										END                                                                                   
+                                WHEN
+                                    /*最新期のの目標チェックボックスが空白でないならシステム日付*/
+                                    valTbl.TGT = 1
+                                    THEN
+                                        CASE
+                                            WHEN
+                                                (CSG02.DYTGT IS NULL OR CSG02.DYTGT = valTbl.OLD_DYTGT)
+                                            THEN
+                                                TO_CHAR(SYSDATE, 'YYYYMMDDHH24MISS')
+                                            ELSE
+                                                CSG02.DYTGT
+                                        END                                                                                   
                                 WHEN
                                 /*前期の目標チェックボックスが空白でないなら前期の承認日*/
-	                             	valTbl.OLD_DYTGT IS NOT NULL
-	                            THEN
-	                                valTbl.OLD_DYTGT
-	                            ELSE
-	                                /*前期及び最新の期の目標チェックボックスが空白であるなら空白*/
-	                                NULL
+                                    valTbl.OLD_DYTGT IS NOT NULL
+                                THEN
+                                    valTbl.OLD_DYTGT
+                                ELSE
+                                    /*前期及び最新の期の目標チェックボックスが空白であるなら空白*/
+                                    NULL
                             END)
-
                         ,CSG02.RST =
                             (CASE
                                 WHEN valTbl.RST = 1 THEN 2
                                 ELSE valTbl.RST
                             END)
-
                         ,CSG02.DYRST =
                             /*実績承認日追加*/
-	                        (CASE
-	                            WHEN
-	                                /*最新の期の期初・実績のチェックボックスが空白でないなら前期の承認日*/
-	                                valTbl.RST = 1                               
-								THEN 
-									TO_CHAR(SYSDATE, 'YYYYMMDDHH24MISS')
-								WHEN
-									 valTbl.RST = 2
-								THEN
-									 CSG02.DYRST
-								WHEN
-	                                /*前期の期初・実績のチェックボックスが空白でないなら前期の承認日*/
-	                                 valTbl.OLD_DYRST IS NOT NULL
-	                                
-	                            THEN
-	                                valTbl.OLD_DYRST                            
-	                            ELSE
-	                                /*前期および最新の期の対応チェックボックスが空白であるなら空白*/
-	                                NULL
-	                        END)
+                            (CASE
+                                WHEN
+                                    /*最新の期の期初・実績のチェックボックスが空白でないなら前期の承認日*/
+                                    valTbl.RST = 1                               
+                                THEN 
+                                    TO_CHAR(SYSDATE, 'YYYYMMDDHH24MISS')
+                                WHEN
+                                        valTbl.RST = 2
+                                THEN
+                                        CSG02.DYRST
+                                WHEN
+                                    /*前期の期初・実績のチェックボックスが空白でないなら前期の承認日*/
+                                        valTbl.OLD_DYRST IS NOT NULL
+                                    
+                                THEN
+                                    valTbl.OLD_DYRST                            
+                                ELSE
+                                    /*前期および最新の期の対応チェックボックスが空白であるなら空白*/
+                                    NULL
+                            END)
+                        ,CSG02.TRNG =
+                            (CASE
+                                WHEN valTbl.TRNG = 1 THEN 2
+                                ELSE valTbl.TRNG
+                            END)
+                        ,CSG02.DYTRNG =
+                            /*実績承認日追加*/
+                            (CASE
+                                WHEN
+                                    /*最新の期の期初・実績のチェックボックスが空白でないなら前期の承認日*/
+                                    valTbl.TRNG = 1
+                                THEN 
+                                    TO_CHAR(SYSDATE, 'YYYYMMDDHH24MISS')
+                                WHEN
+                                    valTbl.TRNG = 2
+                                THEN
+                                    CSG02.DYTRNG
+                                ELSE NULL
+                            END)
                     </when>
                     <when test="reqType == @jp.co.muratec.domain.skillEdit.APIParam.RequestTypeEnum@asRetract">
                         /*更新：返却ボタン押下時のみ*/
@@ -530,9 +550,7 @@
                                     /*そうでないなら変更しない*/
                                     CSG02.DYTGT
                             END)
-
                         ,CSG02.RST = valTbl.RST
-
                         ,CSG02.DYRST =
                             /*返却：実績承認日・更新*/
                             (CASE
@@ -546,19 +564,29 @@
                                     /*そうでないなら変更しない*/
                                     CSG02.DYRST
                             END)
+                        ,CSG02.TRNG = valTbl.TRNG
+                        ,CSG02.DYTRNG =
+                            /*実績承認日追加*/
+                            (CASE
+                                WHEN 
+                                    valTbl.TRNG = 0
+                                THEN
+                                    NULL
+                                ELSE
+                                    /*そうでないなら変更しない*/
+                                    CSG02.DYTRNG
+                            END)
                     </when>
                     <otherwise>
                         /*
-			                            保存または評価者変更・更新　変更しない
-			                            目標承認日・実績承認日共に変更しない、実績チェックボックスも承認しない
+                                        保存または評価者変更・更新　変更しない
+                                        目標承認日・実績承認日共に変更しない、実績チェックボックスも承認しない
                         */
                         ,CSG02.RST = valTbl.RST
                     </otherwise>
                 </choose>
-                ,CSG02.TRNG = valTbl.TRNG
                 ,CSG02.USRUPD = valTbl.USRID
                 ,CSG02.PRGUPD = valTbl.PRGID
-        
         WHEN NOT MATCHED THEN
             INSERT(
                 SYAIN
@@ -570,6 +598,7 @@
                 ,RST
                 ,DYRST
                 ,TRNG
+                ,DYTRNG
                 ,USRSET
                 ,USRUPD
                 ,PRGUPD
@@ -586,11 +615,11 @@
                         /*目標承認日追加*/
                         ,(CASE
                             WHEN
-                            	/*最新期のの目標チェックボックスが空白でないならシステム日付*/
-                            	valTbl.TGT = 1
+                                /*最新期のの目標チェックボックスが空白でないならシステム日付*/
+                                valTbl.TGT = 1
                             THEN 
-                           		TO_CHAR(SYSDATE, 'YYYYMMDDHH24MISS')
-                           	WHEN
+                                TO_CHAR(SYSDATE, 'YYYYMMDDHH24MISS')
+                            WHEN
                                 /*前期の目標チェックボックスが空白でないなら前期の承認日*/
                                 valTbl.OLD_DYTGT IS NOT NULL
                             THEN
@@ -599,7 +628,6 @@
                                 /*前期及び最新の期の目標チェックボックスが空白であるなら空白*/
                                 NULL
                         END)
-
                         /*実績*/
                         ,(CASE
                             WHEN valTbl.RST = 1 THEN 2
@@ -609,19 +637,36 @@
                         /*実績承認日追加*/
                         ,(CASE
                             WHEN
-                                /*最新の期の期初・実績のチェックボックスが空白でないなら前期の承認日*/                       
+                                /*最新の期の期初・実績のチェックボックスが空白でないなら前期の承認日*/
                                     valTbl.RST = 1
-							THEN 
-								TO_CHAR(SYSDATE, 'YYYYMMDDHH24MISS')							
-							WHEN
+                            THEN 
+                                TO_CHAR(SYSDATE, 'YYYYMMDDHH24MISS')
+                            WHEN
                                 /*前期の期初・実績のチェックボックスが空白でないなら前期の承認日*/
-                               valTbl.OLD_DYRST IS NOT NULL
-                               AND valTbl.RST != 2                         
+                                valTbl.OLD_DYRST IS NOT NULL
+                                AND valTbl.RST != 2
                             THEN
-                                valTbl.OLD_DYRST                            
+                                valTbl.OLD_DYRST
                             ELSE
                                 /*前期および最新の期の対応チェックボックスが空白であるなら空白*/
                                 NULL
+                        END)
+                        ,(CASE
+                            WHEN valTbl.TRNG = 1 THEN 2
+                            ELSE valTbl.TRNG
+                        END)
+                        /*実績承認日追加*/
+                        ,(CASE
+                            WHEN
+                                /*最新の期の期初・実績のチェックボックスが空白でないなら前期の承認日*/
+                                valTbl.TRNG = 1
+                            THEN 
+                                TO_CHAR(SYSDATE, 'YYYYMMDDHH24MISS')
+                            WHEN
+                                valTbl.TRNG = 2
+                            THEN
+                                valTbl.OLD_DYTRNG
+                            ELSE NULL
                         END)
                     </when>
                     <!--返却または評価者変更-->
@@ -636,6 +681,8 @@
                         ,valTbl.RST
                         /*実績承認日空白*/
                         ,NULL
+                        ,valTbl.TRNG
+                        ,NULL
                     </when>
                     <!--保存-->
                     <otherwise>
@@ -643,7 +690,7 @@
                         ,(CASE
                             WHEN
                                 /*前期の目標のチェックボックスが空白でないなら前期の承認日*/
-                               valTbl.OLD_DYTGT IS NOT NULL
+                                valTbl.OLD_DYTGT IS NOT NULL
                             THEN
                                 valTbl.OLD_DYTGT 
                             ELSE
@@ -663,9 +710,10 @@
                                 /*そうでないなら空白*/
                                 NULL
                         END)
+                        ,valTbl.TRNG
+                        ,NULL
                     </otherwise>
                 </choose>
-                ,valTbl.TRNG
                 ,valTbl.USRID
                 ,valTbl.USRID
                 ,valTbl.PRGID

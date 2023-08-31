@@ -14,8 +14,8 @@ export class SkillRegisterTemplate {
 				title : "exportExcel.skillRegister.skillcode",
                 font : ExcelConst.fontMerioBold,
                 fill: ExcelConst.sequencebackground,
-                border: ExcelConst.borderThinBlack,     
-                alignment: ExcelConst.alignMiddleLeft,          
+                border: ExcelConst.borderThinBlack,
+                alignment: ExcelConst.alignMiddleLeft,
 			},
 			{
 				cellId : "B1",
@@ -155,27 +155,26 @@ export class SkillRegisterTemplate {
 
             },         
 
+            // {
+			// 	cellId : "S1",
+			// 	title : "exportExcel.skillRegister.manual",
+            //     font : ExcelConst.fontMerioBold,
+            //     fill: ExcelConst.greenbackground,
+            //     border: ExcelConst.borderThinBlack,
+            //     alignment: ExcelConst.alignMiddleLeft,
+            //     merge: "S1:W1"
+            // }, 
+            // {
+			// 	cellId : "X1",
+			// 	title : "exportExcel.skillRegister.flag",
+            //     font : ExcelConst.fontMerioBold,
+            //     fill: ExcelConst.greenbackground,
+            //     border: ExcelConst.borderThinBlack,
+            //     alignment: ExcelConst.alignMiddleLeft,
+            //     merge: "X1:Z1"
+            // }, 
             {
 				cellId : "S1",
-				title : "exportExcel.skillRegister.manual",
-                font : ExcelConst.fontMerioBold,
-                fill: ExcelConst.greenbackground,
-                border: ExcelConst.borderThinBlack,
-                alignment: ExcelConst.alignMiddleLeft,
-                merge: "S1:W1"
-            }, 
-            {
-				cellId : "X1",
-				title : "exportExcel.skillRegister.flag",
-                font : ExcelConst.fontMerioBold,
-                fill: ExcelConst.greenbackground,
-                border: ExcelConst.borderThinBlack,
-                alignment: ExcelConst.alignMiddleLeft,
-                merge: "X1:Z1"
-            }, 
-
-            {
-				cellId : "AA1",
                 title : (this.globals.versionMaster01),
             },
         ]

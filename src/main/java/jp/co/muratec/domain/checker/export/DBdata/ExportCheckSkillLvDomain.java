@@ -37,6 +37,7 @@ public class ExportCheckSkillLvDomain extends ExportDomain {
 
 	public String DYTGT;
 	public String DYRST;
+	public String DYTRNG;
 
 	public int level;
 
@@ -63,7 +64,8 @@ public class ExportCheckSkillLvDomain extends ExportDomain {
 				SKLDTL, 
                 String.valueOf(HASSKL),
 				DYTGT, 
-				DYRST
+				DYRST,
+				DYTRNG
 			);
 	}
 }

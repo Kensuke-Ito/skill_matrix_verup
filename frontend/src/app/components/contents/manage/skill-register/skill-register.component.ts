@@ -5,13 +5,11 @@ import {
 	Output,
 	EventEmitter,
 	ViewChild,
-	
 } from "@angular/core";
 import { TranslateService } from "@ngx-translate/core";
 import { CollaboGridComponent,SelectDialogCore } from "@cfw/ui";
 import { LoadingManageService } from "@app/services/loading-manage.service";
 import { ErrorService } from "@app/services/error.service";
-import { ColDef } from "ag-grid";
 import { Subscription, Subject } from "rxjs";
 import { Mst } from "@app/data/mst";
 import * as moment from "moment";
@@ -25,7 +23,6 @@ import { SkillRegisterGridData } from "@app/data/manage/skill-register/skill-reg
 import { SkillRegisterDetailData } from "@app/data/manage/skill-register/skill-register-detail-data.model";
 import { ManualManageDialogComponent } from "@app/components/dialogs/manual-manage/manual-manage.component";
 import { BaseManageDialogComponent } from "@app/components/dialogs/base-manage/base-manage.component";
-import { ImportExcelDialogComponent } from "@app/components/dialogs/importExcelDialog/importExcelDialog.component";
 import { BaseManageService } from "@app/services/manage/base-manage.service";
 import { Globals } from "@app/globals";
 import { ExcelClientService } from "@app/components/exportExcelJS/excelClient/excelClient";
@@ -641,7 +638,7 @@ implements OnInit{
 			excelParams:{
 					alwaysIsHide:true,
 					startRow:2,
-					colIndex:27,
+					colIndex:19,
 					hidden : true,
 					colWidth : 13,
 					cellParams : {
@@ -1111,9 +1108,7 @@ implements OnInit{
 			skillCodeList
 		)
 		this.skillList = request.dataList;
-		
 		this.writeDataToExcel(sheet)
-		//console.log(this.skillList);
 	}
 
 	writeDataToExcel(worksheet){
@@ -1213,12 +1208,12 @@ implements OnInit{
 				row.getCell(startColumn).value = 2;
 				this.setStyleCell(row.getCell(startColumn))
 				
-				this.createHeader(startRow,worksheet);
+				// this.createHeader(startRow,worksheet);
 				startColumn++;
 								
 			}
-			//startRow++;
-			startRow = this.writeDataForManualAndBusyo(worksheet,startRow + 1,this.gridData[i].sklCd);
+			startRow++;
+			// startRow = this.writeDataForManualAndBusyo(worksheet,startRow + 1,this.gridData[i].sklCd);
 		}
 	}
 
@@ -1228,7 +1223,6 @@ implements OnInit{
 		const obj = this.skillList.filter((res)=>{
 			return res.skillCode == sklCd;
 		});
-	//	console.log(obj)
 		
 		let countSize = obj[0].manualLists.length >=  obj[0].busyoLists.length ? obj[0].manualLists.length : obj[0].busyoLists.length
 		let rowEnd = countSize + row;
@@ -1499,14 +1493,14 @@ implements OnInit{
 		worksheet.getColumn(16).width = 25;
 		worksheet.getColumn(17).width = 25;
 		worksheet.getColumn(18).width = 15;
-		worksheet.getColumn(19).width = 15;
-		worksheet.getColumn(20).width = 25;
-		worksheet.getColumn(21).width = 25;
-		worksheet.getColumn(22).width = 10;
-		worksheet.getColumn(23).width = 15;
-		worksheet.getColumn(24).width = 10;
-		worksheet.getColumn(25).width = 25;
-		worksheet.getColumn(26).width = 15;
+		// worksheet.getColumn(19).width = 15;
+		// worksheet.getColumn(20).width = 25;
+		// worksheet.getColumn(21).width = 25;
+		// worksheet.getColumn(22).width = 10;
+		// worksheet.getColumn(23).width = 15;
+		// worksheet.getColumn(24).width = 10;
+		// worksheet.getColumn(25).width = 25;
+		// worksheet.getColumn(26).width = 15;
 		
 	}
 
@@ -1534,7 +1528,7 @@ implements OnInit{
 							return
 						}
 						let c = worksheet.rowCount || 1
-						const version = worksheet.getCell('AA1').value;
+						const version = worksheet.getCell('S1').value;
 						if(version == null || version != this.globals.versionMaster01){
 							this.messageService
 								.open(
@@ -1554,60 +1548,83 @@ implements OnInit{
 								let busyoLists: SkillTargetBusyoExcelData[] = [];
 								const row = worksheet.getRow(i);
 								let cellValue = this.getCellValue(19, row,false)
-								if(cellValue == 'マニュアル番号' || cellValue == 'Manual Number' || cellValue == '手动编号' || cellValue == '手動編號'){
-									const skill : SkillRegisterExcelData = {
-										sklCd: this.getCellValue(1, row, false),
-										lcNm: this.getCellValue(2, row, false),
-										clsNm: this.getCellValue(3, row, false),
-										mdlNm: this.getCellValue(4, row, false),
-										wrkNm: this.getCellValue(5, row, false),
-										ptNm: this.getCellValue(6, row, false),
-										odr: this.getCellValue(7, row, false),
-										dyEnable: this.getCellValue(8,row, false),
-										requiredFlg: this.getCellValue(9, row, false),
-										skillNameJA: this.getCellValue(10, row, false),
-										skillDetailJA: this.getCellValue(11, row, false),
-										skillNameEN: this.getCellValue(12, row, false),
-										skillDetailEN: this.getCellValue(13, row, false),
-										skillNameZH: this.getCellValue(14, row, false),
-										skillDetailZH: this.getCellValue(15, row, false),
-										skillNameZW: this.getCellValue(16, row, false),
-										skillDetailZW: this.getCellValue(17, row, false),
-										actionFlag: this.getCellValue(18, row, false)										
-									}			
+								// if(cellValue == 'マニュアル番号' || cellValue == 'Manual Number' || cellValue == '手动编号' || cellValue == '手動編號'){
+								// 	const skill : SkillRegisterExcelData = {
+								// 		sklCd: this.getCellValue(1, row, false),
+								// 		lcNm: this.getCellValue(2, row, false),
+								// 		clsNm: this.getCellValue(3, row, false),
+								// 		mdlNm: this.getCellValue(4, row, false),
+								// 		wrkNm: this.getCellValue(5, row, false),
+								// 		ptNm: this.getCellValue(6, row, false),
+								// 		odr: this.getCellValue(7, row, false),
+								// 		dyEnable: this.getCellValue(8,row, false),
+								// 		requiredFlg: this.getCellValue(9, row, false),
+								// 		skillNameJA: this.getCellValue(10, row, false),
+								// 		skillDetailJA: this.getCellValue(11, row, false),
+								// 		skillNameEN: this.getCellValue(12, row, false),
+								// 		skillDetailEN: this.getCellValue(13, row, false),
+								// 		skillNameZH: this.getCellValue(14, row, false),
+								// 		skillDetailZH: this.getCellValue(15, row, false),
+								// 		skillNameZW: this.getCellValue(16, row, false),
+								// 		skillDetailZW: this.getCellValue(17, row, false),
+								// 		actionFlag: this.getCellValue(18, row, false)										
+								// 	}			
 									
-									for(let j = i + 1; j <= c ; j++){
-										const rowChild = worksheet.getRow(j);
-										let valueCheck = this.getCellValue(19, rowChild,false)
-										if(valueCheck == 'マニュアル番号' || cellValue == 'Manual Number' || cellValue == '手动编号' || cellValue == '手動編號'){
-											break;
-										}else{
-											const manual: ManualExcelData  = {
-												manualSeq: this.getCellValue(19, rowChild,false),
-												manualName: this.getCellValue(20, rowChild,false),
-												manualUrl: this.getCellValue(21, rowChild, false),
-												lang: this.getCellValue(22, rowChild, false),
-												actionFlag: this.getCellValue(23,rowChild, false)
-											}
-											const busyo: SkillTargetBusyoExcelData = {
-												id: this.getCellValue(24, rowChild,false),
-												busyoName: this.getCellValue(25,rowChild, false),
-												actionFlag: this.getCellValue(26,rowChild, false)
-											}
-											manualList.push(manual)
-											busyoLists.push(busyo)
-										}
-									}
-									const objectSkill = new SkillImportData(skill, manualList, busyoLists)
-									dataImport.push(objectSkill)
-									continue;
-								}																								
-							}
+								// 	for(let j = i + 1; j <= c ; j++){
+								// 		const rowChild = worksheet.getRow(j);
+								// 		let valueCheck = this.getCellValue(19, rowChild,false)
+								// 		if(valueCheck == 'マニュアル番号' || cellValue == 'Manual Number' || cellValue == '手动编号' || cellValue == '手動編號'){
+								// 			break;
+								// 		}else{
+								// 			const manual: ManualExcelData  = {
+								// 				manualSeq: this.getCellValue(19, rowChild,false),
+								// 				manualName: this.getCellValue(20, rowChild,false),
+								// 				manualUrl: this.getCellValue(21, rowChild, false),
+								// 				lang: this.getCellValue(22, rowChild, false),
+								// 				actionFlag: this.getCellValue(23,rowChild, false)
+								// 			}
+								// 			const busyo: SkillTargetBusyoExcelData = {
+								// 				id: this.getCellValue(24, rowChild,false),
+								// 				busyoName: this.getCellValue(25,rowChild, false),
+								// 				actionFlag: this.getCellValue(26,rowChild, false)
+								// 			}
+								// 			manualList.push(manual)
+								// 			busyoLists.push(busyo)
+								// 		}
+								// 	}
+								// 	const objectSkill = new SkillImportData(skill, manualList, busyoLists)
+								// 	dataImport.push(objectSkill)
+								// 	continue;
+								// }																								
 							// let dataImportFilter: SkillImportData[] = [];
 							// dataImportFilter = dataImport.filter(x =>{
 							// 	x.
 							// })
 							//console.log(dataImport)
+							const skill : SkillRegisterExcelData = {
+								sklCd: this.getCellValue(1, row, false),
+								lcNm: this.getCellValue(2, row, false),
+								clsNm: this.getCellValue(3, row, false),
+								mdlNm: this.getCellValue(4, row, false),
+								wrkNm: this.getCellValue(5, row, false),
+								ptNm: this.getCellValue(6, row, false),
+								odr: this.getCellValue(7, row, false),
+								dyEnable: this.getCellValue(8,row, false),
+								requiredFlg: this.getCellValue(9, row, false),
+								skillNameJA: this.getCellValue(10, row, false),
+								skillDetailJA: this.getCellValue(11, row, false),
+								skillNameEN: this.getCellValue(12, row, false),
+								skillDetailEN: this.getCellValue(13, row, false),
+								skillNameZH: this.getCellValue(14, row, false),
+								skillDetailZH: this.getCellValue(15, row, false),
+								skillNameZW: this.getCellValue(16, row, false),
+								skillDetailZW: this.getCellValue(17, row, false),
+								actionFlag: this.getCellValue(18, row, false)										
+							}			
+							const objectSkill = new SkillImportData(skill, manualList, busyoLists)
+									dataImport.push(objectSkill)
+									continue;
+						}
 							this.processImportExcel(dataImport)
 						}
 						
@@ -1641,11 +1658,11 @@ implements OnInit{
 				this.loadingService.hideLoading();
 			})
 			.subscribe(
-				(x) => {                                    
+				(x) => {
 						const importCompRef = this.dialogService.Instantiate(ResultImportDialogComponent);
 						const importDialog = importCompRef.instance as ResultImportDialogComponent
 						const exportComponent = importDialog.open(x.data);
-						this.hide();                                 
+						// this.hide();
 				},
 				(error) => {
 					console.error(error);

@@ -85,4 +85,16 @@ export class exportAndImportSetSkillService {
 				return a as ICount;
 			})
 	}
+
+	public async approveModelsForm(modelsForm: any): Promise<ICount> {
+		return await this.httpClient.post<any>(environment.contextPath + '/api/approve-user-model', modelsForm)
+			.toPromise().then(res => res as ICount)
+			.catch(e => {
+				let a = {};
+				if (e.error && e.error.errorCode) {
+					a["errorCode"] = e.error.errorCode || "E99";
+				}
+				return a as ICount;
+			})
+	}
 }

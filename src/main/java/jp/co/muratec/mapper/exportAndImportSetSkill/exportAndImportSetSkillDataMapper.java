@@ -8,10 +8,12 @@ import org.apache.ibatis.annotations.Param;
 import jp.co.muratec.domain.exportAndImportSetSkill.EmplInfoResponse;
 import jp.co.muratec.domain.exportAndImportSetSkill.ModelObj;
 import jp.co.muratec.domain.exportAndImportSetSkill.ModelReponse;
+import jp.co.muratec.domain.exportAndImportSetSkill.SkillStatusDomain;
 import jp.co.muratec.domain.exportAndImportSetSkill.dataRow;
 import jp.co.muratec.domain.exportAndImportSetSkill.employeeInfoExport;
 import jp.co.muratec.domain.exportAndImportSetSkill.getDetailDataExport;
 import jp.co.muratec.domain.exportAndImportSetSkill.listDataCheckImport;
+import jp.co.muratec.domain.skillEdit.APIParam.RequestTypeEnum;
 import jp.co.muratec.domain.exportAndImportSetSkill.MaxTermResponse;
 
 @Mapper
@@ -74,5 +76,30 @@ public interface exportAndImportSetSkillDataMapper {
 	public List<listDataCheckImport> getDataCheckImport(
 			@Param("syain") String syain,
 			@Param("lang") String lang,@Param("year") Integer year);
-			
+
+	public List<listDataCheckImport> getListCSG01(@Param("modelId") Long modelId,
+			@Param("syain") String syain,@Param("year") Long year);
+
+	public List<SkillStatusDomain> getListCSG02(@Param("lcCode") Long lcCode, @Param("clsCode") Long clsCode, 
+			@Param("mdlCode") Long mdlCode, @Param("syain") String syain,@Param("year") Long year);
+
+	public void updateEvalEditData(
+			@Param("skillDataList") List<SkillStatusDomain> skillDataList,
+			@Param("targetUserId") String targetUserId,
+			@Param("year") int year,
+			@Param("userId") String userId,
+			@Param("programId") String programId
+		);
+	
+		public void updateForApprove(
+			@Param("userId") String userId,
+			@Param("evaluator") String evaluator,
+			@Param("programId") String programId,
+			@Param("syain") String syain,
+			@Param("year") int year,
+			@Param("LCCD") int LCCD,
+			@Param("CLSCD") int CLSCD,
+			@Param("MDLCD") int MDLCD,
+			@Param("status") int status
+		);
 }

@@ -58,6 +58,20 @@
             CSGM03.ODR ASC
 
 	</select>
+
+    <select id="getEval" resultType="jp.co.muratec.domain.options.APIResult.OptionsListDomain">
+        SELECT DISTINCT
+            m03.SYAIN AS ID
+            , ui.USRNM AS NAME 
+        FROM
+            CSGM03 m03 
+            INNER JOIN CBV_USRINF ui 
+                ON 'C' || m03.SYAIN = ui.USRID 
+        WHERE
+            m03.BUSYONO = #{busyoCode, jdbcType=VARCHAR}
+        ORDER BY
+            m03.SYAIN
+    </select>
 	
 	<insert id="insertEvaluator">
         INSERT 

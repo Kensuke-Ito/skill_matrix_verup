@@ -6,6 +6,7 @@ import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
 
 import jp.co.muratec.domain.manage.Evaluator.APIResult.EvaluatorListDomain;
+import jp.co.muratec.domain.options.APIResult.OptionsListDomain;
 
 @Mapper
 public interface EvaluatorMapper {
@@ -16,7 +17,11 @@ public interface EvaluatorMapper {
 		@Param("departmentCode") String departmentCode,
 		@Param("officeId") String officeId,
 		@Param("busyoCode") Integer busyoCode
-	); 
+	);
+
+	public List<OptionsListDomain> getEval(
+		@Param("busyoCode") String busyoCode
+	);
 	
 	public int insertEvaluator(
 		@Param("evaluatorCode") String evaluatorCode,
