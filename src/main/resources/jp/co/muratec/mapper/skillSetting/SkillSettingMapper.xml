@@ -96,7 +96,7 @@
 	<sql id="vauleUpdate">
 		  WITH dataUpdate AS ( 
 		   <foreach collection="_list" item="_item" index="index" open="SELECT " separator=" FROM DUAL UNION ALL SELECT " close=" FROM DUAL">
-	   			CAST(TO_NUMBER(#{_item.busyoNo,jdbcType=VARCHAR,mode=IN})) busyoNo,
+				TO_NUMBER(#{_item.busyoNo,jdbcType=VARCHAR,mode=IN}) busyoNo,
 	   			CASE 
 		   			WHEN #{_item.manual,jdbcType=NUMERIC,mode=IN} = 1 THEN 0 
 		   			WHEN #{_item.automatic,jdbcType=NUMERIC,mode=IN} = 1 THEN 1
