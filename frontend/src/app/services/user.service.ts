@@ -57,12 +57,9 @@ export class UserService {
 		return false;
 	}
 
-	public getLang(iso639: string): Promise<any>{
-		let urlExtend = new HttpParams();
-		urlExtend = urlExtend.append("ISO639", iso639);
+	public getLang(): Promise<any>{
 		return this.httpService.get<any>(environment.contextPath + "/get-lang", {
-			withCredentials: true,
-			params : urlExtend
+			withCredentials: true
 		}).toPromise();
 	}
 }
