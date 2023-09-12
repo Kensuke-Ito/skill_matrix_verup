@@ -6,6 +6,7 @@ import { User } from "@app/data/user";
 import { Authority } from "@app/data/authority";
 import { AuthorityService } from "./authority.service";
 import { environment } from "environments/environment";
+import { HttpParams } from "@angular/common/http";
 
 @Injectable()
 export class UserService {
@@ -54,5 +55,14 @@ export class UserService {
 			return this.userAuth[auth];
 		}
 		return false;
+	}
+
+	public getLang(iso639: string): Promise<any>{
+		let urlExtend = new HttpParams();
+		urlExtend = urlExtend.append("ISO639", iso639);
+		return this.httpService.get<any>(environment.contextPath + "/get-lang", {
+			withCredentials: true,
+			params : urlExtend
+		}).toPromise();
 	}
 }

@@ -5,7 +5,7 @@ import { Router, ActivatedRoute, ParamMap, RouterLink } from "@angular/router";
 import * as moment from "moment";
 
 import { LoginInfo } from "@cfw/datas";
-import { LoginInfoService, StorageService, MessageService, LocalStorageService} from "@cfw/service";
+import { LoginInfoService, StorageService, MessageService, LocalStorageService } from "@cfw/service";
 import { UserService } from "@app/services/user.service";
 import { LoadingManageService } from "@app/services/loading-manage.service";
 import { ConfigService } from "@app/services/configService";
@@ -24,6 +24,8 @@ export class AppComponent {
 	/** システム自体を表示するか */
 	isShowSystem: boolean = false;
 
+	lang: string = '';
+
 	/** 権限ごとのタブ表示 */
 	tabAuth = {
 		TopPage: false,
@@ -31,8 +33,8 @@ export class AppComponent {
 		checkTarget: false,
 		checkSkillLevel: false,
 		mstManage: false,
-		exImSkill:false,
-		skillSetting:false
+		exImSkill: false,
+		skillSetting: false
 	};
 	/***********************************
 	 * アプリケーション起動時の各種設定
@@ -48,7 +50,7 @@ export class AppComponent {
 		private loadingService: LoadingManageService,
 		private messageService: MessageService,
 		private configService: ConfigService,
-		public 	globals: Globals,
+		public globals: Globals,
 		private storage: LocalStorageService
 	) {
 		let params = new URLSearchParams(window.location.search.slice(1));
@@ -56,13 +58,14 @@ export class AppComponent {
 		let mode = params.get("MODE");
 		let targetUserId = params.get("SYAIN");
 
-		let location = storage.getStore("lang")
+		this.getLang();
+
 
 		//日本時間を設定
-		moment.locale(location);
+		moment.locale(this.lang);
 
 		//システムの言語初期設定
-		this.setLanguage(location);
+		this.setLanguage(this.lang);
 
 		//ログイン情報の取得
 		this.userService.findUserData().subscribe(
@@ -130,12 +133,12 @@ export class AppComponent {
 			checkTarget: this.userService.isAuth("authCheckTarget"),
 			checkSkillLevel: this.userService.isAuth("authCheckSkillLevel"),
 			mstManage: this.userService.isAuth("authManage"),
-			skillSetting : this.userService.isAuth("authSkillSetting"),
-			exImSkill : this.userService.isAuth("authSkillSetting")
+			skillSetting: this.userService.isAuth("authSkillSetting"),
+			exImSkill: this.userService.isAuth("authSkillSetting")
 		};
 	}
-	Onclick(tabId){
-		if(tabId != this.globals.tabId){
+	Onclick(tabId) {
+		if (tabId != this.globals.tabId) {
 			this.globals.parentMasterId = 0;
 		}
 		this.globals.requiredExport = false;
@@ -143,8 +146,40 @@ export class AppComponent {
 		this.globals.tabId = tabId;
 		this.globals.viewResult = false;
 	}
-	
-	public onLangChange(event){
+
+	public onLangChange(event) {
 		this.storage.setStore("lang", event);
+	}
+
+	private async getLang() {
+		let allCookeis = document.cookie.split(";");
+		for (let index = 0; index < allCookeis.length; index++) {
+			let isExist = allCookeis[index].includes("ISO639");
+			if (isExist) {
+				let value = allCookeis[index].split("=");
+				const res = await this.userService.getLang(value[1]);
+				if (res.errorCode) {
+					this.messageService.open(
+						this.translateService.instant("error.error"),
+						this.translateService.instant("error.databaseError"),
+						0,
+						4
+					);
+					return;
+				};
+
+				this.lang = res.data ?? "ja";
+				document.cookie = document.cookie.replace(allCookeis[index], allCookeis[index] + '; Path=/; Expires=Thu, 01 Jan 1970 00:00:01 GMT;');
+				this.storage.setStore("lang", this.lang as any);
+				return;
+			}
+		}
+
+		let lang = this.storage.getStore("lang");
+		if (!lang || lang == '') {
+			lang = "ja";			
+		}
+
+		this.lang = lang;
 	}
 }
