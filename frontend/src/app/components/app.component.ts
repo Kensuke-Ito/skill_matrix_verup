@@ -61,11 +61,11 @@ export class AppComponent {
 		this.getLang();
 
 
-		//日本時間を設定
-		moment.locale(this.lang);
+		// //日本時間を設定
+		// moment.locale('this.lang');
 
-		//システムの言語初期設定
-		this.setLanguage(this.lang);
+		// //システムの言語初期設定
+		// this.setLanguage(this.lang);
 
 		//ログイン情報の取得
 		this.userService.findUserData().subscribe(
@@ -148,38 +148,31 @@ export class AppComponent {
 	}
 
 	public onLangChange(event) {
-		this.storage.setStore("lang", event);
+		sessionStorage.setItem("lang", event);
 	}
 
 	private async getLang() {
-		let allCookeis = document.cookie.split(";");
-		for (let index = 0; index < allCookeis.length; index++) {
-			let isExist = allCookeis[index].includes("ISO639");
-			if (isExist) {
-				let value = allCookeis[index].split("=");
-				const res = await this.userService.getLang(value[1]);
-				if (res.errorCode) {
-					this.messageService.open(
-						this.translateService.instant("error.error"),
-						this.translateService.instant("error.databaseError"),
-						0,
-						4
-					);
-					return;
-				};
-
-				this.lang = res.data ?? "ja";
-				document.cookie = document.cookie.replace(allCookeis[index], allCookeis[index] + '; Path=/; Expires=Thu, 01 Jan 1970 00:00:01 GMT;');
-				this.storage.setStore("lang", this.lang as any);
+		let lang = sessionStorage.getItem("lang");
+		if (!lang) {
+			const res = await this.userService.getLang();
+			if (res.errorCode) {
+				this.messageService.open(
+					this.translateService.instant("error.error"),
+					this.translateService.instant("error.databaseError"),
+					0,
+					4
+				);
 				return;
-			}
+			};
+			lang = res.data ?? "ja";
+			sessionStorage.setItem("lang", lang);
 		}
-
-		let lang = this.storage.getStore("lang");
-		if (!lang || lang == '') {
-			lang = "ja";			
-		}
-
 		this.lang = lang;
+
+		//日本時間を設定
+		moment.locale(this.lang);
+
+		//システムの言語初期設定
+		this.setLanguage(this.lang);
 	}
 }
