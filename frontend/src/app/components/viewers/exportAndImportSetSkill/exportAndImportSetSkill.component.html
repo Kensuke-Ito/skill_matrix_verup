@@ -15,6 +15,7 @@
 			</exportAndImportSetSkill-search>
 			<div twoPaneRight class="w-100 h-100" [class.hidden]="!globals.viewResult">
 				<exportAndImportSetSkill-grid
+					#grid
 					[notifyGrid]="gridData"
 					[busyo] = "busyo"
 					[evaluatorList]="evaluatorList"

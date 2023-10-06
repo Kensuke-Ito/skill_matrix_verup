@@ -380,9 +380,8 @@ export class exportAndImportSetSkillGridComponent extends DialogCore implements 
 		}
 		//headerEl.forEach(el => el.checked = "false");
 		this.resultGrid.gridApi.redrawRows();
-
 		//headerEl.checked = true
-		//console.log(this.notifyGrid.emplInfos);
+		this["setDisabled"]();
 	}
 
 	checkAllModel() {
@@ -400,6 +399,7 @@ export class exportAndImportSetSkillGridComponent extends DialogCore implements 
 		//headerEl.forEach(el => el.checked = "true");
 		//headerEl.checked = true
 		this.resultGrid.gridApi.redrawRows();
+		this["setDisabled"]();
 	}
 
 	@HostListener('document:change', ['$event.target'])
@@ -533,7 +533,6 @@ export class exportAndImportSetSkillGridComponent extends DialogCore implements 
 	}
 
 	readFileZip(fileZip, callBack = null) {
-		// console.log("fileZip",fileZip)
 		var reader = new FileReader();
 		reader.onload = (ev) => {
 			JSZip.loadAsync(ev.target.result).then((zip) => {
@@ -629,7 +628,6 @@ export class exportAndImportSetSkillGridComponent extends DialogCore implements 
 					// 	)
 					this.listFileNameError.push(dataItem.fileName);
 					break;
-					continue;
 				}
 				else if (!getLcHeaderName || (!getUserId || (getUserId != null && getUserId != dataItem.syain))) {
 					// this.messageService
@@ -645,7 +643,6 @@ export class exportAndImportSetSkillGridComponent extends DialogCore implements 
 					// 	)
 					this.listFileNameError.push(dataItem.fileName);
 					break;
-					continue;
 				}
 				else {
 					for (let i = 8; i <= sheet.rowCount; i++) {
@@ -675,15 +672,12 @@ export class exportAndImportSetSkillGridComponent extends DialogCore implements 
 						}
 						detailList.push(item)
 					}
-					//console.log('data by model',detailList)		
 					dataItem.detail.push(detailList);
 				}
 			}
 			this.dataImport.push(dataItem);
-
 		}
 		//await this.import();
-		//console.log('data multiple file', this.dataImport)
 		this.arrayFile = [];
 	}
 
@@ -704,7 +698,6 @@ export class exportAndImportSetSkillGridComponent extends DialogCore implements 
 		}
 		return cellValue
 	}
-
 
 	getMessageError() {
 		let message = ""
@@ -760,6 +753,10 @@ export class exportAndImportSetSkillGridComponent extends DialogCore implements 
 
 	get isDisabled() {
 		return this._isDisabled;
+	}
+
+	set isDisabled(value){
+		this._isDisabled = value
 	}
 
 	public async onApprove() {
