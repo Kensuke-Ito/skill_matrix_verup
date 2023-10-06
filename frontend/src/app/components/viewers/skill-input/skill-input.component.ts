@@ -522,7 +522,7 @@ export class SkillInputComponent implements OnInit, AfterViewInit {
 									resultActive: v.rst != 2,
 									manual: v.mnlCnt,
 									training: v.trng != 0,
-									trainingBase: v.trng == 1,
+									trainingBase: v.trng != 0,
 									trainingActive: v.trng !=2,
 									requiredFlg: v.requiredFlg,
 								} as SkillInputRow;

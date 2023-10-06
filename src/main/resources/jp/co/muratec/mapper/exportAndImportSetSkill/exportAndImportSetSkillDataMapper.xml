@@ -453,11 +453,29 @@
 		            SKL_CD
 		    ) CSGM24 
 		        ON CSGM20.sklcd = CSGM24.SKL_CD 
+			LEFT JOIN (
+				SELECT
+					BUSYONO
+					, SKL_CD
+				FROM
+					CSGM23
+			)CSGM23 ON CSGM20.sklcd = CSGM23.SKL_CD
+			LEFT JOIN (
+				SELECT 
+					BUSYONO
+				FROM CSGM04
+				WHERE SYAIN = #{syain,jdbcType=VARCHAR,mode=IN}
+			)CSGM04 ON CSGM23.BUSYONO = CSGM04.BUSYONO
 	WHERE  m10.DELFLG != '9' 
 		  AND m12.DELFLG != '9' 
 		  AND m14.DELFLG != '9'
 		  AND m16.DELFLG != '9'
 		  AND m18.DELFLG != '9'
+		  AND (
+			CSGM23.BUSYONO IS NULL OR (
+				CSGM23.BUSYONO = CSGM04.BUSYONO
+			)
+		)
 	ORDER BY 
 		m10.ODR ASC,
 		m12.ODR ASC,

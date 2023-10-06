@@ -2,6 +2,7 @@ import {
 	Component,
 	ElementRef,
 	Input,
+	ViewChild,
 } from "@angular/core";
 import { exportAndImportSetSkillSearchCondition } from "@app/data/exportAndImportSetSkill/exportAndImportSetSkillComponent-search-condition";
 import { MstChild } from "@app/data/check-target/mst-child";
@@ -15,6 +16,7 @@ import { TranslateService } from "@ngx-translate/core";
 import { Globals } from "@app/globals";
 import { MstEvalService } from "@app/services/manage/mst-eval.service";
 import * as _ from "lodash"
+import { exportAndImportSetSkillGridComponent } from "@app/components/contents/exportAndImportSetSkill/exportAndImportSetSkill-grid/exportAndImportSetSkill-grid.component";
 
 @Component({
 	selector: "exportAndImportSetSkill",
@@ -30,6 +32,7 @@ export class exportAndImportSetSkillComponent {
 	@Input() _busyoMst: MstChild[] = [];
 	@Input() busyoMst: Mst[] = [];
 	@Input() lcMst: Mst[] = [];
+	@ViewChild("grid") grid: exportAndImportSetSkillGridComponent;
 
 	public evaluatorList = [];
 	private element: HTMLElement;
@@ -145,7 +148,6 @@ export class exportAndImportSetSkillComponent {
 	}
 
 	getBusyoNm(busyo) {
-		//console.log(this._busyoMst);
 		let obj;
 		obj = this._busyoMst.filter((item) => {
 			return item.id == busyo
@@ -206,7 +208,7 @@ export class exportAndImportSetSkillComponent {
 					}
 				}
 			);
-
+		this.grid.isDisabled = true;
 		//this.globals.viewResult = true
 	}
 
