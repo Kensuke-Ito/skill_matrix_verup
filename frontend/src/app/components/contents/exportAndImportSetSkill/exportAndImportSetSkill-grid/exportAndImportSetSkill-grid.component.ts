@@ -708,7 +708,6 @@ export class exportAndImportSetSkillGridComponent extends DialogCore implements 
 							let messErr = format.replace('XXX', dataItem.fileName).replace('YYY', sheet.name).replace('AAA', i.toString());
 							fileName = dataItem.fileName;
 							sheetName = sheet.name;
-							this.listErrorInfo.push(messErr);
 							listErrorInfoTemp.push(messErr);
 							break;
 						}
