@@ -72,9 +72,9 @@
 		"approval": "批准",
 		"return": "退回",
 		"save": "保存",
-
 		"manualName":"姓名",
-		"manualUrl":"URL"
+		"manualUrl":"URL",
+		"exportLogOk": "ログ出力"
 
 
 	},

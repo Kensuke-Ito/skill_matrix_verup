@@ -8,5 +8,6 @@ import lombok.Data;
 public class ResponseImport {
 	private List<String> fileNameSucces;
 	private List<String> fileNameFail;
+	private List<String> listErrorInfo;
 	
 }

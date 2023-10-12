@@ -7,7 +7,7 @@ import { Globals } from "@app/globals";
 import { exportAndImportSetSkillService } from "@app/services/exportAndImportSetSkill.service";
 import { LoadingManageService } from "@app/services/loading-manage.service";
 import { DialogService, MessageService } from "@cfw/service";
-import { CollaboGridComponent, DialogCore } from "@cfw/ui";
+import { CollaboGridComponent, DialogCore, DialogResultType, MessageDialogType } from "@cfw/ui";
 import { TranslateService } from "@ngx-translate/core";
 import * as moment from "moment";
 import { Subject } from "rxjs";
@@ -61,6 +61,7 @@ export class exportAndImportSetSkillGridComponent extends DialogCore implements 
 
 	arrayFile = [];
 	listFileNameError = [];
+	listErrorInfo = [];
 	listFileNameSuccess = [];
 	frameworkComponents = {
 		commonCheckbox: CheckboxRender
@@ -201,7 +202,7 @@ export class exportAndImportSetSkillGridComponent extends DialogCore implements 
 					let arrListMdlCode = this.getmodelCode(arr);
 					item.model = arrListMdlCode
 					//mdlList.push(arrListMdlCode)
-					//mdlList[i].mdlcd = 
+					//mdlList[i].mdlcd =
 					// item.model = arrListMdlCode;
 					this.searchDataExport.push(item);
 				}
@@ -459,29 +460,75 @@ export class exportAndImportSetSkillGridComponent extends DialogCore implements 
 		this.loadingService.showLoading();
 		this.setDataAfterImported();
 		let res = await this.service.importData(this.dataImport, this.year);
-		this.listFileNameError.concat(res.data.fileNameFail);
+		this.listFileNameError = this.listFileNameError.concat(res.data.fileNameFail);
+		this.listErrorInfo = this.listErrorInfo.concat(res.data.listErrorInfo);
 		this.listFileNameSuccess = res.data.fileNameSucces;
 		let mess: any = this.getMessageError();
 		//let icon = (this.listFileNameSuccess.length <= 0 && this.listFileNameError.length > 0) ? 4 : 0
 		if (mess != null && mess != "") {
-			this.messageService
+			const component = this.messageService
 				.open(
 					this.translateService.instant(
 						"collaboFramework.collaboDialogTitle.notification"
 					),
 					mess,
-					0,
+					MessageDialogType.exportLogOk,
 					//icon
-				)
+				).subscribe(x => (x === DialogResultType.exportLogOk) ? this.exportTxt() : null);
 		}
 		this.dataImport = [];
 		this.loadingService.hideLoading();
+	}
+
+	 //エラーTXTの設定
+	exportTxt() {
+		let csvContent = "data:text/txt;charset=utf-8,";
+		const message = this.getMessageErrortxt();
+		if (!message) return;
+		let arr = [];
+		arr.push("==================================================");
+		arr.push(message);
+		arr.push("==================================================");
+		arr = arr.concat(this.listErrorInfo);
+		const dataRow = arr.join("\n");
+		let fileName = "エラー.txt"
+		if (navigator["msSaveOrOpenBlob"]) {
+			var blob = new Blob([dataRow], { type: "text/csv;charset=utf-8;" });
+			navigator["msSaveOrOpenBlob"](blob, fileName);
+		} else {
+			csvContent += dataRow;
+			var encodedUri = encodeURI(csvContent);
+			var link = document.createElement("a");
+			link.setAttribute("href", encodedUri);
+			link.setAttribute("download", fileName);
+			document.body.appendChild(link);
+			link.click();
+		}
+    }
+
+	getMessageErrortxt() {
+		let arr = [];
+		if (this.listFileNameSuccess.length > 0) {
+			const start = '\t◆ ' + this.translateService.instant('manage.exceluse.label.countSuccess')
+				+ ': ' + this.listFileNameSuccess.length + '/' + this.countFile;
+			arr.push(start);
+			arr = arr.concat(this.listFileNameSuccess);
+		}
+		if (this.listFileNameError.length > 0) {
+			const start = '◆ ' + this.translateService.instant('manage.exceluse.label.countError')
+				+ ': ' + this.listFileNameError.length + '/' + this.countFile;
+			arr.push(start);
+			arr = arr.concat(this.listFileNameError);
+		}
+
+		return arr.join("\n\t");
 	}
 
 	async onSelectFile(e) {
 		this.dataImport = [];
 		this.arrayFile = [];
 		this.listFileNameError = [];
+		this.listErrorInfo = [];
 		this.listFileNameSuccess = [];
 		if (e.target.files[0]) {
 			if (!this.checkExtFile(e.target.files[0])) {
@@ -584,6 +631,9 @@ export class exportAndImportSetSkillGridComponent extends DialogCore implements 
 				let sheet = workbook["_worksheets"][j];
 				let detailList: dataDetailImport[] = [];
 				if (sheet == undefined) {
+					let format = '「ファイル名：XXX」：ファイルフォーマットが最新ではありません。Excel出力から入手した最新フォーマットに入力後、再度アップロードを行ってください。';
+					let messErr = format.replace('XXX',dataItem.fileName);
+					this.listErrorInfo.push(messErr);
 					this.messageService
 						.open(
 							this.translateService.instant(
@@ -607,7 +657,7 @@ export class exportAndImportSetSkillGridComponent extends DialogCore implements 
 				const row1 = sheet.getRow(1);
 				const getUserId = this.getCellValue(2, row1, false)
 
-				// validate version 
+				// validate version
 				const getVersion = this.getCellValue(15, row1, false)
 				if (this.translateService.getDefaultLang() != null && this.translateService.getDefaultLang().toUpperCase() != getVersion) {
 					// this.messageService
@@ -621,11 +671,11 @@ export class exportAndImportSetSkillGridComponent extends DialogCore implements 
 					// 		0,
 					// 		4
 					// 	)
+					let format = '「ファイル名：XXX、シート名：YYY」：ファイルフォーマットが最新ではありません。Excel出力から入手した最新フォーマットに入力後、再度アップロードを行ってください。';
+					let messErr = format.replace('XXX', dataItem.fileName).replace('YYY', sheet.name);
+					this.listErrorInfo.push(messErr);
 					this.listFileNameError.push(dataItem.fileName);
-					this.translateService.instant(
-						"message.K007"
-					)
-					this.setErrorInfo({ fileName: dataItem.fileName, sheetName: sheet.name, error: this.translateService.instant("excel.notLastest") }, 2);
+				
 					break;
 				}
 				else if (!getLcHeaderName || (!getUserId || (getUserId != null && getUserId != dataItem.syain))) {
@@ -640,16 +690,26 @@ export class exportAndImportSetSkillGridComponent extends DialogCore implements 
 					// 		0,
 					// 		4
 					// 	)
+					let format = '「ファイル名：XXX、シート名：YYY」：ファイル名と社員が異なっています。';
+					let messErr = format.replace('XXX', dataItem.fileName).replace('YYY', sheet.name);
+					this.listErrorInfo.push(messErr);
 					this.listFileNameError.push(dataItem.fileName);
-					this.setErrorInfo({ fileName: dataItem.fileName, sheetName: sheet.name, error: this.translateService.instant("excel.fileNameAndEmployName") }, 2);
 					break;
 				}
 				else {
+					const listErrorInfoTemp = [];
+					let fileName = "";
+					let sheetName = "";
 					for (let i = 8; i <= sheet.rowCount; i++) {
 						const row = sheet.getRow(i);
 						const getLcName = this.getCellValue(1, row, false)
 						if (!getLcName) {
-							this.setErrorInfo({ fileName: dataItem.fileName, sheetName: sheet.name }, 1);
+							let format = '\t「ファイル名：XXX、シート名：YYY、AAA行目」：L/C入力がありません。';
+							let messErr = format.replace('XXX', dataItem.fileName).replace('YYY', sheet.name).replace('AAA', i.toString());
+							fileName = dataItem.fileName;
+							sheetName = sheet.name;
+							this.listErrorInfo.push(messErr);
+							listErrorInfoTemp.push(messErr);
 							break;
 						}
 						let init = row.getCell(11).value.toString();
@@ -672,6 +732,12 @@ export class exportAndImportSetSkillGridComponent extends DialogCore implements 
 							skillCode: this.getCellValue(16, row, false),
 						}
 						detailList.push(item)
+					}
+					if (listErrorInfoTemp.length != 0) {
+						const format = "「ファイル名：XXX、シート名：YYY」エラー行数：　AAA件";
+						const message = format.replace("XXX", fileName).replace("YYY", sheetName).replace("AAA", listErrorInfoTemp.length.toString());
+						this.listErrorInfo.push(message);
+						this.listErrorInfo = this.listErrorInfo.concat(listErrorInfoTemp);
 					}
 					dataItem.detail.push(detailList);
 					mdls.push(sheet.name);
@@ -880,35 +946,6 @@ export class exportAndImportSetSkillGridComponent extends DialogCore implements 
 	private async setDataAfterImported() {
 		await this.resultGrid.gridApi.redrawRows();
 		this.$chance.next();
-	}
-
-	private setErrorInfo(obj: Object, numberOfReplaces: number) {
-		let errorInfo: errorInfo = {
-			fileName: "",
-			sheetName: "",
-			row: 0,
-			error: ""
-		};
-		for (const [key, value] of Object.entries(obj)) {
-			errorInfo[key] = obj[key];
-		}
-		
-		for (let index = 1; index <= numberOfReplaces; index++) {
-			if(index == 1){
-				errorInfo.error.replace("XXX", errorInfo.fileName);
-				continue;
-			}
-			if(index == 2){
-				errorInfo.error.replace("YYY", errorInfo.sheetName);
-				continue;
-			}
-		}
-		
-		this.errorInfoList.push(errorInfo);
-	}
-
-	private rePlace(){
-
 	}
 }
 

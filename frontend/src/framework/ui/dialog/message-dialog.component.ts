@@ -12,6 +12,7 @@ export enum MessageDialogType {
 	OkCancel,
 	YesNo,
 	YesNoCancel,
+	exportLogOk
 }
 /**選択された操作 */
 export enum DialogResultType {
@@ -19,6 +20,7 @@ export enum DialogResultType {
 	Cancel,
 	Yes,
 	No,
+	exportLogOk
 }
 /**Iconの種類 */
 export enum MessageIconType {
@@ -138,5 +140,9 @@ export class MessageDialog extends DialogCore {
 		this.isSelected = true;
 		this.hide();
 		this.selected.emit(DialogResultType.Cancel);
+	}
+
+	public onExportLogOk(callback: Function) {
+		this.selected.emit(DialogResultType.exportLogOk);
 	}
 }

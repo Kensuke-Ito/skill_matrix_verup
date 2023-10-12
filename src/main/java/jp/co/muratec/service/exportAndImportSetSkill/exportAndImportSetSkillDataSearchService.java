@@ -131,67 +131,100 @@ public class exportAndImportSetSkillDataSearchService {
 		return areas;
 	}
 
-	public ResponseImport importDataSetSkill(List<dataImport> data, String lang, Integer year) throws Exception {
+	public ResponseImport importDataSetSkill(List<dataImport> listData, String lang, Integer year) throws Exception {
 		List<String> fileNameSucces = new ArrayList<String>();
 		List<String> fileNameFail = new ArrayList<String>();
+		List<String> listErrorInfo = new ArrayList<String>();
 
 		ResponseImport res = new ResponseImport();
-		for (int i = 0; i < data.size(); i++) {
-			if (data.get(i).getDetail().size() == 0) {
+		if (listData == null) {
+			res.setFileNameFail(fileNameFail);
+			res.setListErrorInfo(listErrorInfo);
+			res.setFileNameSucces(fileNameSucces);
+			return res;
+		}
+
+		for (dataImport data: listData) {
+			if (data.getDetail().size() == 0) {
 				continue;
 			}
-			String checkSyain = mapper.checkExistSyain(data.get(i).getSyain(), year);
-
+			String checkSyain = mapper.checkExistSyain(data.getSyain(), year);
+			String fileName = data.getFileName();
 			if (checkSyain == null || checkSyain.contentEquals("")) {
-				fileNameFail.add(data.get(i).getFileName());
+				fileNameFail.add(fileName);
+				String format = "「ファイル名：XXX」：該当期と社員が存在していません。";
+				String message = format.replace("XXX", fileName);
+				listErrorInfo.add(message);
 				continue;
 			} else {
-				fileNameSucces.add(data.get(i).getFileName());
+				fileNameSucces.add(fileName);
 				//
-				List<listDataCheckImport> listData = mapper.getDataCheckImport(data.get(i).getSyain(), lang, year);
+				List<listDataCheckImport> listDataCheckImport = mapper.getDataCheckImport(data.getSyain(), lang, year);
 				//
-				for (int j = 0; j < data.get(i).getDetail().size(); j++) {
-					processSheet(data.get(i).getDetail().get(j), data.get(i).getSyain(), listData, year,
-							data.get(i).getFileName(), fileNameFail);
+				List<String> listErrorInfoTemp = new ArrayList<String>();
+				for (int j = 0; j < data.getDetail().size(); j++) {
+					processSheet(data.getDetail().get(j), data.getSyain(), listDataCheckImport, year,
+							fileName, fileNameFail, listErrorInfoTemp);
+					if(listErrorInfoTemp.size()> 0){
+						listErrorInfo.addAll(listErrorInfoTemp);
+						listErrorInfoTemp = new ArrayList<String>();
+					}
 				}
 			}
 		}
 		res.setFileNameFail(fileNameFail);
+		res.setListErrorInfo(listErrorInfo);
 		res.setFileNameSucces(fileNameSucces);
 		return res;
 	}
 
 	// process for 1 sheet
-	public void processSheet(List<dataDetailImport> data, String syain, List<listDataCheckImport> dataCheck,
-			Integer year, String fileName, List<String> fileNameFail) throws Exception {
+	public void processSheet(List<dataDetailImport> listData, String syain, List<listDataCheckImport> listDataCheckImport,
+			Integer year, String fileName, List<String> fileNameFail, List<String> listErrorInfo) throws Exception {
 		String userid = userService.getUserId();
-
-		for (int i = 0; i < data.size(); i++) {
-			if (data.get(i).getSheetName().equals(data.get(i).getMdlName()) == false) {
-				fileNameFail.add(fileName + "," + data.get(i).getSheetName() + "," + i + ",model");
+		Integer i = 7;
+		List<String> listErrorInfoTemp = new ArrayList<String>();
+		String sheetName = "";
+		for (dataDetailImport data: listData) {
+			i++;
+			if (data.getSheetName().equals(data.getMdlName()) == false) {
+				String format = "\t「ファイル名：XXX、シート名：YYY、AAA行目」：シート名と機種が異なっています。";
+				String message = format.replace("XXX", fileName).replace("YYY", data.getSheetName()).replace("AAA", i.toString());
+				listErrorInfoTemp.add(message);
+				sheetName = data.getSheetName();
 				continue;
 			}
 			dataRow dataOneRow = new dataRow();
-			Integer status = getSatus(data.get(i).getLcName(), data.get(i).getClsName(), data.get(i).getMdlName(),
-					dataCheck);
+			Integer status = getSatus(data.getLcName(), data.getClsName(), data.getMdlName(),
+					listDataCheckImport);
 			if (status == null || status == 0) {
-				fileNameFail.add(fileName + "," + data.get(i).getSheetName() + "," + i + "status");
+				String format = "\t「ファイル名：XXX、シート名：YYY、AAA行目」：L/Cと分類と機種を合わせません。";
+				String message = format.replace("XXX", fileName).replace("YYY", data.getSheetName()).replace("AAA", i.toString());
+				listErrorInfoTemp.add(message);
+				sheetName = data.getSheetName();
 				continue;
 			}
-			dataOneRow.setInit(Integer.parseInt(data.get(i).getInit()));
-			dataOneRow.setTgt(Integer.parseInt(data.get(i).getTgt()));
-			dataOneRow.setRst(Integer.parseInt(data.get(i).getRst()));
-			dataOneRow.setTrng(Integer.parseInt(data.get(i).getTrng()));
-			dataOneRow.setSkl_cd(Long.parseLong(data.get(i).getSkillCode()));
+			dataOneRow.setInit(Integer.parseInt(data.getInit()));
+			dataOneRow.setTgt(Integer.parseInt(data.getTgt()));
+			dataOneRow.setRst(Integer.parseInt(data.getRst()));
+			dataOneRow.setTrng(Integer.parseInt(data.getTrng()));
+			dataOneRow.setSkl_cd(Long.parseLong(data.getSkillCode()));
 			dataOneRow.setUserid(userid);
 			dataOneRow.setSyain(syain);
-			if (checkExistCSG02(Long.parseLong(data.get(i).getSkillCode()), syain, year) == false) {
+			if (checkExistCSG02(Long.parseLong(data.getSkillCode()), syain, year) == false) {
 				// resigter here
 				RegisterByStatus(status, dataOneRow, year);
 			} else {
 				// update here
 				UpdateByStatus(status, dataOneRow, year);
 			}
+		}
+
+		if(listErrorInfoTemp.size() > 0){
+			String format = "「ファイル名：XXX、シート名：YYY」エラー行数：AAA件";
+			String message = format.replace("XXX", fileName).replace("YYY", sheetName).replace("AAA", new Integer(listErrorInfoTemp.size()).toString());
+			listErrorInfo.add(message);
+			listErrorInfo.addAll(listErrorInfoTemp);
 		}
 	}
 

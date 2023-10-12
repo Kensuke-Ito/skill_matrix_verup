@@ -74,7 +74,8 @@
 		"save": "儲存",
 
 		"manualName":"姓名",
-		"manualUrl":"URL"
+		"manualUrl":"URL",
+		"exportLogOk": "ログ出力"
 	},
 	"label": {
 		"fiscalYear": "期",

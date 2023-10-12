@@ -74,7 +74,8 @@
 		"save": "保存",
 
 		"manualName":"名称",
-		"manualUrl":"URL"
+		"manualUrl":"URL",
+		"exportLogOk": "ログ出力"
 	},
 	"label": {
 		"fiscalYear": "期",
@@ -734,12 +735,5 @@
 		"readFiles": "ファイルの読み込みに失敗しました。",
 		"uniqueConstraintError": "既に登録されています。",
 		"optimisticLockError": "他のユーザによって変更されました。処理は無効です。"
-	},
-	"excel":{
-		"userNotExist":"「ファイル名：XXX、シート名：YYY」：該当期と社員が存在していません。",
-		"sheetNameAndModel":"「ファイル名：XXX、シート名：YYY、行目：AAA行目」：シート名と機種が異なっています。",
-		"l/cAndModel":"「ファイル名：XXX、シート名：YYY、行目：AAA行目」：L/Cと分類と機種を合わせません。",
-		"notLastest":"「ファイル名：XXX、シート名：YYY」：ファイルフォーマットが最新ではありません。Excel出力から入手した最新フォーマットに入力後、再度アップロードを行ってください。",
-		"fileNameAndEmployName":"「ファイル名：XXX、シート名：YYY」：ファイル名と社員が異なっています。"
 	}
 }
