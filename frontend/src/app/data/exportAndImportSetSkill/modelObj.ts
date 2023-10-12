@@ -1,4 +1,5 @@
 export class mdlObj {
-	mdlcd: string;
+    mdlcd: string;
     mdlnm: number;
+    isImported: boolean;
 }

@@ -1,4 +1,4 @@
-<dialog #dialog [cssClass]="''" class="widgetCustom">
+<dialog #dialog class="widgetCustom">
 	<div dialogTitle>{{title}}</div>
 	<div content>
 		<div class="modal-body">
@@ -33,6 +33,10 @@
 			<button class="btn btn-default right" (click)="onYes()">Yes</button>
 			<button class="btn btn-default right" (click)="onNo()">No</button>
 			<button class="btn btn-default right" (click)="onCancel()">{{'cancel'| translate}}</button>
+		</ng-container>
+		<ng-container *ngIf="openType==messageDialogTypeList.exportLogOk">
+			<button class="btn btn-default right" (click)="onExportLogOk()">{{'word.exportLogOk'| translate}}</button>
+			<button class="btn btn-default right" (click)="onOK()">OK</button>
 		</ng-container>
 	</div>
 </dialog>
