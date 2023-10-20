@@ -711,13 +711,13 @@ export class exportAndImportSetSkillGridComponent extends DialogCore implements 
 							listErrorInfoTemp.push(messErr);
 							break;
 						}
-						let init = row.getCell(11).value.toString();
+						let init = this.getCellValue(11, row, false);
 						init = init == '1' ? '1' : '0'
-						let tgt = row.getCell(12).value.toString();
+						let tgt = this.getCellValue(12, row, false);
 						tgt = tgt == '1' ? '1' : '0'
-						let rst = row.getCell(13).value.toString();
+						let rst = this.getCellValue(13, row, false);
 						rst = rst == '1' ? '1' : '0'
-						let trng = row.getCell(14).value.toString();
+						let trng = this.getCellValue(13, row, false);
 						trng = trng == '1' ? '1' : '0'
 						let item: dataDetailImport = {
 							sheetName: sheet.name,
