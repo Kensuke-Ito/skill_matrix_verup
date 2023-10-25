@@ -17,7 +17,7 @@ export abstract class DialogCore extends UICore implements OnDestroy {
 	isSubmitToHide: boolean = true;
 
 	protected isAfterViewInit: boolean = false;
-	protected onAfterViewInit: Subject<boolean> = new Subject<boolean>();
+	public onAfterViewInit: Subject<boolean> = new Subject<boolean>();
 
 	protected componentDestroyed$: Subject<boolean> = new Subject();
 

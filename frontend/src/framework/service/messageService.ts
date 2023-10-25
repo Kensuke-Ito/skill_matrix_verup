@@ -39,4 +39,23 @@ export class MessageService {
 			icon
 		);
 	}
+
+	public openReturnComponent(): MessageDialog {
+		const componentRef = this.componentFactoryResolver.resolveComponentFactory(MessageDialog).create(this.injector);
+		this.applicationRef.attachView(componentRef.hostView);
+
+		// Get DOM element from component
+		const domElem = (componentRef.hostView as EmbeddedViewRef<any>)
+			.rootNodes[0] as HTMLElement;
+		// Append DOM element to the body
+		document.body.appendChild(domElem);
+
+		componentRef.instance.dialog.onClose.subscribe(() => {
+			componentRef.destroy();
+		});
+
+		componentRef.instance.dialog.isShowLoading = false;
+
+		return componentRef.instance;
+	}
 }

@@ -60,7 +60,7 @@ export class exportAndImportSetSkillGridComponent extends DialogCore implements 
 	fileUpload: File = null;
 
 	arrayFile = [];
-	listFileNameError = [];
+	listFileNameError = new Set<string>();
 	listErrorInfo = [];
 	listFileNameSuccess = [];
 	frameworkComponents = {
@@ -191,7 +191,6 @@ export class exportAndImportSetSkillGridComponent extends DialogCore implements 
 				}
 				else {
 					let arr = [];
-					let mdlList: mdlObj[] = [];
 					let item: exportDataContion = new exportDataContion;
 					item.syain = this.notifyGrid.emplInfos[i].syain;
 					for (let k = 0; k < this.cbKeys.length; k++) {
@@ -201,9 +200,6 @@ export class exportAndImportSetSkillGridComponent extends DialogCore implements 
 					}
 					let arrListMdlCode = this.getmodelCode(arr);
 					item.model = arrListMdlCode
-					//mdlList.push(arrListMdlCode)
-					//mdlList[i].mdlcd =
-					// item.model = arrListMdlCode;
 					this.searchDataExport.push(item);
 				}
 			}
@@ -214,15 +210,19 @@ export class exportAndImportSetSkillGridComponent extends DialogCore implements 
 	getmodelCode(arr: any[]) {
 		let mdlList: mdlObj[] = [];
 		for (let j = 0; j < arr.length; j++) {
-			let mdlOb: mdlObj = new mdlObj;
-			for (let k = 0; k < this.notifyGrid.mdls.length; k++) {
-
-				if (arr[j] == this.notifyGrid.mdls[k]['mdlnm']) {
-					mdlOb.mdlnm = arr[j];
-					mdlOb.mdlcd = this.notifyGrid.mdls[k]['mdlCd'];
-				}
+			const model = this.notifyGrid.mdls.find(mdl => mdl.mdlnm == arr[j]);
+			if (model) {
+				let mdlOb: mdlObj = new mdlObj;
+				mdlOb.mdlnm = model['mdlnm'];
+				mdlOb.mdlcd = model['mdlCd'];
+				mdlList.push(mdlOb);
 			}
-			mdlList.push(mdlOb);
+			// for (let k = 0; k < this.notifyGrid.mdls.length; k++) {
+			// 	if (arr[j] == this.notifyGrid.mdls[k]['mdlnm']) {
+			// 		mdlOb.mdlnm = arr[j];
+			// 		mdlOb.mdlcd = this.notifyGrid.mdls[k]['mdlCd'];
+			// 	}
+			// }
 		}
 		return mdlList;
 	}
@@ -248,7 +248,7 @@ export class exportAndImportSetSkillGridComponent extends DialogCore implements 
 		this.loadingService.showLoading();
 		this.modelListIsChecked = this.searchDataExport[0].model;
 		let data = await this.service.getDataExport(this.searchDataExport, this.year);
-		this.dataExport = data.dataList
+		this.dataExport = data.dataList ? data.dataList : [];
 		this.loadingService.hideLoading();
 		this.exportExcel();
 		this.searchDataExport = [];
@@ -257,21 +257,23 @@ export class exportAndImportSetSkillGridComponent extends DialogCore implements 
 	exportExcel() {
 		let arrName = [];
 		let arrWb = [];
-		for (let i = 0; i < this.searchDataExport.length; i++) {
-			let fileName = `${this.searchDataExport[i].syain}_Skills.xlsx`
-			let workbook = this.excelClientService.createWorkBook();
-			let detailSyain = this.dataExport.find(x => { return x.emplInfo.syain == this.searchDataExport[i].syain });
-			if (detailSyain) {
-				for (let j = 0; j < this.searchDataExport[i].model.length; j++) {
-					let mdl = this.searchDataExport[i].model[j];
-					let detailsModels = detailSyain.dataDetailList.filter(x => { return x.mdlcd == mdl.mdlcd });
-					let sheetName = mdl.mdlnm;
-					let worksheet = this.excelClientService.createSheetgridLines(workbook, sheetName);
-					this.processExportExcel(worksheet, detailSyain.emplInfo, detailsModels);
+		if (this.dataExport && this.dataExport.length > 0) {
+			for (let i = 0; i < this.searchDataExport.length; i++) {
+				let fileName = `${this.searchDataExport[i].syain}_Skills.xlsx`
+				let workbook = this.excelClientService.createWorkBook();
+				let detailSyain = this.dataExport.find(x => { return x.emplInfo.syain == this.searchDataExport[i].syain });
+				if (detailSyain) {
+					for (let j = 0; j < this.searchDataExport[i].model.length; j++) {
+						let mdl = this.searchDataExport[i].model[j];
+						let detailsModels = detailSyain.dataDetailList.filter(x => { return x.mdlcd == mdl.mdlcd });
+						let sheetName = mdl.mdlnm;
+						let worksheet = this.excelClientService.createSheetgridLines(workbook, sheetName);
+						this.processExportExcel(worksheet, detailSyain.emplInfo, detailsModels);
+					}
 				}
+				arrName.push(fileName);
+				arrWb.push(this.createBlobWb(workbook));
 			}
-			arrName.push(fileName);
-			arrWb.push(this.createBlobWb(workbook));
 		}
 		// for (let i = 0; i < this.dataExport.length; i++) {
 		// 	//let data = this.extractUniqueKey(this.dataExport[i].dataDetailList, 'mdlcd')
@@ -460,27 +462,36 @@ export class exportAndImportSetSkillGridComponent extends DialogCore implements 
 		this.loadingService.showLoading();
 		this.setDataAfterImported();
 		let res = await this.service.importData(this.dataImport, this.year);
-		this.listFileNameError = this.listFileNameError.concat(res.data.fileNameFail);
+		if(res.data.fileNameFail && res.data.fileNameFail.length > 0){
+			this.listFileNameError.add(res.data.fileNameFail);
+		}
+
 		this.listErrorInfo = this.listErrorInfo.concat(res.data.listErrorInfo);
 		this.listFileNameSuccess = res.data.fileNameSucces;
 		let mess: any = this.getMessageError();
-		//let icon = (this.listFileNameSuccess.length <= 0 && this.listFileNameError.length > 0) ? 4 : 0
 		if (mess != null && mess != "") {
 			const component = this.messageService
-				.open(
-					this.translateService.instant(
-						"collaboFramework.collaboDialogTitle.notification"
-					),
-					mess,
-					MessageDialogType.exportLogOk,
-					//icon
-				).subscribe(x => (x === DialogResultType.exportLogOk) ? this.exportTxt() : null);
+				.openReturnComponent();
+			component.open(
+				this.translateService.instant(
+					"collaboFramework.collaboDialogTitle.notification"
+				),
+				mess,
+				MessageDialogType.exportLogOk,
+				//icon
+			).subscribe(x => (x === DialogResultType.exportLogOk) ? this.exportTxt() : null);
+			component.onAfterViewInit.subscribe(x => {
+				if (x) {
+					const content: Element = component.dialog.myElement.querySelectorAll(".modal-content")[0];
+					content.classList.add("import-error-dialog");
+				}
+			})
 		}
 		this.dataImport = [];
 		this.loadingService.hideLoading();
 	}
 
-	 //エラーTXTの設定
+	//エラーTXTの設定
 	exportTxt() {
 		let csvContent = "data:text/txt;charset=utf-8,";
 		const message = this.getMessageErrortxt();
@@ -504,7 +515,7 @@ export class exportAndImportSetSkillGridComponent extends DialogCore implements 
 			document.body.appendChild(link);
 			link.click();
 		}
-    }
+	}
 
 	getMessageErrortxt() {
 		let arr = [];
@@ -514,11 +525,11 @@ export class exportAndImportSetSkillGridComponent extends DialogCore implements 
 			arr.push(start);
 			arr = arr.concat(this.listFileNameSuccess);
 		}
-		if (this.listFileNameError.length > 0) {
+		if (this.listFileNameError.size > 0) {
 			const start = '◆ ' + this.translateService.instant('manage.exceluse.label.countError')
-				+ ': ' + this.listFileNameError.length + '/' + this.countFile;
+				+ ': ' + this.listFileNameError.size + '/' + this.countFile;
 			arr.push(start);
-			arr = arr.concat(this.listFileNameError);
+			arr = arr.concat(Array.from(this.listFileNameError));
 		}
 
 		return arr.join("\n\t");
@@ -527,7 +538,6 @@ export class exportAndImportSetSkillGridComponent extends DialogCore implements 
 	async onSelectFile(e) {
 		this.dataImport = [];
 		this.arrayFile = [];
-		this.listFileNameError = [];
 		this.listErrorInfo = [];
 		this.listFileNameSuccess = [];
 		if (e.target.files[0]) {
@@ -611,6 +621,7 @@ export class exportAndImportSetSkillGridComponent extends DialogCore implements 
 	// async readExcel(file,fileName)
 	async readExcel() {
 		this.clearAll();
+		this.setErrorInfoToEmpty();
 		for (let k = 0; k < this.arrayFile.length; k++) {
 			let dataItem: dataImport = new dataImport;
 			let mdls: string[] = [];
@@ -627,12 +638,13 @@ export class exportAndImportSetSkillGridComponent extends DialogCore implements 
 			// arryBuffer.then( (data) =>{
 			//   workbook.xlsx.load(data)
 			// 	.then( async () => {
+			
 			for (let j = 1; j < workbook["_worksheets"].length; j++) {
 				let sheet = workbook["_worksheets"][j];
 				let detailList: dataDetailImport[] = [];
 				if (sheet == undefined) {
 					let format = '「ファイル名：XXX」：ファイルフォーマットが最新ではありません。Excel出力から入手した最新フォーマットに入力後、再度アップロードを行ってください。';
-					let messErr = format.replace('XXX',dataItem.fileName);
+					let messErr = format.replace('XXX', dataItem.fileName);
 					this.listErrorInfo.push(messErr);
 					this.messageService
 						.open(
@@ -674,8 +686,8 @@ export class exportAndImportSetSkillGridComponent extends DialogCore implements 
 					let format = '「ファイル名：XXX、シート名：YYY」：ファイルフォーマットが最新ではありません。Excel出力から入手した最新フォーマットに入力後、再度アップロードを行ってください。';
 					let messErr = format.replace('XXX', dataItem.fileName).replace('YYY', sheet.name);
 					this.listErrorInfo.push(messErr);
-					this.listFileNameError.push(dataItem.fileName);
-				
+					this.listFileNameError.add(dataItem.fileName);
+
 					break;
 				}
 				else if (!getLcHeaderName || (!getUserId || (getUserId != null && getUserId != dataItem.syain))) {
@@ -693,7 +705,7 @@ export class exportAndImportSetSkillGridComponent extends DialogCore implements 
 					let format = '「ファイル名：XXX、シート名：YYY」：ファイル名と社員が異なっています。';
 					let messErr = format.replace('XXX', dataItem.fileName).replace('YYY', sheet.name);
 					this.listErrorInfo.push(messErr);
-					this.listFileNameError.push(dataItem.fileName);
+					this.listFileNameError.add(dataItem.fileName);
 					break;
 				}
 				else {
@@ -709,6 +721,7 @@ export class exportAndImportSetSkillGridComponent extends DialogCore implements 
 							fileName = dataItem.fileName;
 							sheetName = sheet.name;
 							listErrorInfoTemp.push(messErr);
+							this.listFileNameError.add(dataItem.fileName);
 							break;
 						}
 						let init = this.getCellValue(11, row, false);
@@ -732,17 +745,21 @@ export class exportAndImportSetSkillGridComponent extends DialogCore implements 
 						}
 						detailList.push(item)
 					}
+
 					if (listErrorInfoTemp.length != 0) {
 						const format = "「ファイル名：XXX、シート名：YYY」エラー行数：　AAA件";
 						const message = format.replace("XXX", fileName).replace("YYY", sheetName).replace("AAA", listErrorInfoTemp.length.toString());
 						this.listErrorInfo.push(message);
 						this.listErrorInfo = this.listErrorInfo.concat(listErrorInfoTemp);
+					} else {
+						dataItem.detail.push(detailList);
+						mdls.push(sheet.name);
 					}
-					dataItem.detail.push(detailList);
-					mdls.push(sheet.name);
 				}
 			}
+			
 			this.getImportedDataInfo(dataItem.syain, mdls);
+
 			this.dataImport.push(dataItem);
 		}
 		//await this.import();
@@ -789,19 +806,29 @@ export class exportAndImportSetSkillGridComponent extends DialogCore implements 
 			message += '</div>';
 			message += '</div>';
 		}
-		if (this.listFileNameError.length > 0) {
+		if (this.listFileNameError.size > 0) {
 			message += '<div style="display:flex">';
 			message += '<li class="custom-error">';
 			message += '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="29" viewBox="0 0 24 24" fill="white" style="position: absolute;left: 5px;size: 11px;"><path d="M24 20.188l-8.315-8.209 8.2-8.282-3.697-3.697-8.212 8.318-8.31-8.203-3.666 3.666 8.321 8.24-8.206 8.313 3.666 3.666 8.237-8.318 8.285 8.203z"/></svg>';
 			message += '</li>'
 			message += '<div>';
 			message += '<div style="font-size: 15px;text-align:left">' + '◆ ' + this.translateService.instant('manage.exceluse.label.countError')
-				+ ': ' + this.listFileNameError.length + '/' + this.countFile + '</div>';
+				+ ': ' + this.listFileNameError.size + '/' + this.countFile + '</div>';
 
-			message += ' <div style="width: 300px;max-height: 100px;overflow: hidden;overflow-y: auto;">'
+			message += ' <div class="error-content" style="width: 300px;max-height: 100px;overflow: hidden;overflow-y: auto;">'
 			// + '</div>'
-			for (let i = 0; i < this.listFileNameError.length; i++) {
-				message += '<span style="text-align:left;display:block;width:100%">' + this.listFileNameError[i] + '</span>';
+			this.listFileNameError.forEach(value => {
+				message += '<span style="text-align:left;display:block;width:100%">' + value + '</span>';
+			})
+			// for (let i = 0; i < this.listFileNameError.size; i++) {
+			// 	message += '<span style="text-align:left;display:block;width:100%">' + this.listFileNameError[i] + '</span>';
+			// }
+			if (this.listErrorInfo.length > 0) {
+				message += '<span style="text-align:left;display:block;width:100%">==================================================</span>';
+				this.listErrorInfo.forEach(value => {
+					message += '<span style="text-align:left;display:block;width:100%">' + value + '</span>';
+				})
+				message += '<span style="text-align:left;display:block;width:100%">==================================================</span>';
 			}
 			message += '</div>';
 			message += '</div>';
@@ -880,7 +907,7 @@ export class exportAndImportSetSkillGridComponent extends DialogCore implements 
 				if (x[`cbmodel${index}`]) {
 					const model = this.notifyGrid.mdls[index];
 					let copy = new mdlObj();
-					copy.mdlcd = model.mdlcd;
+					copy.mdlcd = model.mdlCd;
 					copy.mdlnm = model.mdlnm;
 					data.model.push(copy);
 				}
@@ -945,6 +972,11 @@ export class exportAndImportSetSkillGridComponent extends DialogCore implements 
 	private async setDataAfterImported() {
 		await this.resultGrid.gridApi.redrawRows();
 		this.$chance.next();
+	}
+
+	private setErrorInfoToEmpty() {
+		this.listErrorInfo = [];
+		this.listFileNameError.clear();
 	}
 }
 
