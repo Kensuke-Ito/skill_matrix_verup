@@ -463,9 +463,10 @@ export class exportAndImportSetSkillGridComponent extends DialogCore implements 
 		this.setDataAfterImported();
 		let res = await this.service.importData(this.dataImport, this.year);
 		if(res.data.fileNameFail && res.data.fileNameFail.length > 0){
-			this.listFileNameError.add(res.data.fileNameFail);
+			res.data.fileNameFail.forEach(value => {
+				this.listFileNameError.add(value);
+			});
 		}
-
 		this.listErrorInfo = this.listErrorInfo.concat(res.data.listErrorInfo);
 		this.listFileNameSuccess = res.data.fileNameSucces;
 		let mess: any = this.getMessageError();
