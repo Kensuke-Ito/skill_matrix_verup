@@ -7,7 +7,7 @@ import { Globals } from "@app/globals";
 import { exportAndImportSetSkillService } from "@app/services/exportAndImportSetSkill.service";
 import { LoadingManageService } from "@app/services/loading-manage.service";
 import { DialogService, MessageService } from "@cfw/service";
-import { CollaboGridComponent, DialogCore, DialogResultType, MessageDialogType } from "@cfw/ui";
+import { CollaboGridComponent, DialogCore, DialogResultType, MessageDialogType, MessageIconType } from "@cfw/ui";
 import { TranslateService } from "@ngx-translate/core";
 import * as moment from "moment";
 import { Subject, Observable } from "rxjs";
@@ -255,14 +255,34 @@ export class exportAndImportSetSkillGridComponent extends DialogCore implements 
 			const condition = conditions[i];
 			const subject = subjects[i];
 			this.service.getDataExportObservable(condition, this.year).subscribe(resp => {
-				const dataLists = resp.dataList;
-				const results = this.createExcelWorkbook(condition, dataLists);
-				subject.next(results);
+				let result = null;
+				if (resp.errorCode) {
+					result = resp.errorCode;
+				} else {
+					const dataLists = resp.dataList;
+					result = this.createExcelWorkbook(condition, dataLists);
+				}
+				subject.next(result);
 				subject.complete();
 			});
 		}
 		forkJoin(subjects).take(1).subscribe(results => {
 			this.loadingService.hideLoading();
+			for (const result of results) {
+				if (typeof result == "string") {
+					this.messageService.open(
+						this.translateService.instant(
+							"collaboFramework.collaboDialogTitle.notification"
+						),
+						this.translateService.instant(
+							"error.angularError"
+						),
+						MessageDialogType.Ok,
+						MessageIconType.Error
+					)
+					return;
+				}
+			}
 			const arrWb = [].concat(...results.map(x => x.arrWb));
 			const arrName = [].concat(...results.map(x => x.arrName));
 			this.zipFileAsynchronous(arrWb, arrName);
