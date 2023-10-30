@@ -274,7 +274,8 @@ export class exportAndImportSetSkillGridComponent extends DialogCore implements 
 					),
 					MessageDialogType.Ok,
 					MessageIconType.Error
-				)
+				);
+				this.loadingService.hideLoading();
 				return;
 			}
 		}
