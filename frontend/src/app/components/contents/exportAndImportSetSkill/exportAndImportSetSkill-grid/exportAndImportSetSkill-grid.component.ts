@@ -171,6 +171,7 @@ export class exportAndImportSetSkillGridComponent extends DialogCore implements 
 	}
 
 	handleDataExport() {
+		this.searchDataExport = [];
 		let isCheckSyain = this.checkCheckedSyain();
 		if (!isCheckSyain) {
 			this.messageService
@@ -250,47 +251,40 @@ export class exportAndImportSetSkillGridComponent extends DialogCore implements 
 		this.loadingService.showLoading();
 		this.modelListIsChecked = this.searchDataExport[0].model;
 		const conditions = this.arrayToChunk(this.searchDataExport);
-		const subjects = conditions.map(x => new Subject<any>());
-		for (let i = 0; i < conditions.length; i++) {
-			const condition = conditions[i];
-			const subject = subjects[i];
-			this.service.getDataExportObservable(condition, this.year).subscribe(resp => {
-				let result = null;
-				if (resp.errorCode) {
-					result = resp.errorCode;
-				} else {
-					const dataLists = resp.dataList;
-					result = this.createExcelWorkbook(condition, dataLists);
-				}
-				subject.next(result);
-				subject.complete();
-			});
-		}
-		forkJoin(subjects).take(1).subscribe(results => {
-			this.loadingService.hideLoading();
-			for (const result of results) {
-				if (typeof result == "string") {
-					this.messageService.open(
-						this.translateService.instant(
-							"collaboFramework.collaboDialogTitle.notification"
-						),
-						this.translateService.instant(
-							"error.angularError"
-						),
-						MessageDialogType.Ok,
-						MessageIconType.Error
-					)
-					return;
-				}
+		const results = [];
+		for (const condition of conditions) {
+			const resp = await this.service.getDataExport(condition, this.year);
+			let result = null;
+			if (resp.errorCode) {
+				result = resp.errorCode;
+			} else {
+				const dataLists = resp.dataList;
+				result = this.createExcelWorkbook(condition, dataLists);
 			}
-			const arrWb = [].concat(...results.map(x => x.arrWb));
-			const arrName = [].concat(...results.map(x => x.arrName));
-			this.zipFileAsynchronous(arrWb, arrName);
-		});
+			results.push(result);
+		}
+		for (const result of results) {
+			if (typeof result == "string") {
+				this.messageService.open(
+					this.translateService.instant(
+						"collaboFramework.collaboDialogTitle.notification"
+					),
+					this.translateService.instant(
+						"error.angularError"
+					),
+					MessageDialogType.Ok,
+					MessageIconType.Error
+				)
+				return;
+			}
+		}
+		const arrWb = [].concat(...results.map(x => x.arrWb));
+		const arrName = [].concat(...results.map(x => x.arrName));
+		this.zipFileAsynchronous(arrWb, arrName);
+		this.loadingService.hideLoading();
 	}
 
-	private arrayToChunk<T = any>(array: T[]): T[][] {
-		const chunkSize = 5;
+	private arrayToChunk<T = any>(array: T[], chunkSize: number = 5): T[][] {
 		const result = [];
 		for (let i = 0; i < array.length; i += chunkSize) {
 			result.push(array.slice(i, i + chunkSize));
