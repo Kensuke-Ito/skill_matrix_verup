@@ -10,7 +10,8 @@ import { DialogService, MessageService } from "@cfw/service";
 import { CollaboGridComponent, DialogCore, DialogResultType, MessageDialogType } from "@cfw/ui";
 import { TranslateService } from "@ngx-translate/core";
 import * as moment from "moment";
-import { Subject } from "rxjs";
+import { Subject, Observable } from "rxjs";
+import {forkJoin} from "rxjs/observable/forkJoin";
 import * as JSZip from 'jszip';
 import * as FileSaver from 'file-saver';
 import { CheckboxRender } from "./CheckboxRender";
@@ -22,6 +23,7 @@ import { mdlObj } from "@app/data/exportAndImportSetSkill/modelObj";
 import { SkillInputService } from "@app/services/skill-input.service";
 import { ErrorService } from "@app/services/error.service";
 import { List } from 'lodash';
+import { ICount } from '@app/data/interface/ICount';
 
 @Component({
 	selector: "exportAndImportSetSkill-grid",
@@ -247,24 +249,45 @@ export class exportAndImportSetSkillGridComponent extends DialogCore implements 
 		}
 		this.loadingService.showLoading();
 		this.modelListIsChecked = this.searchDataExport[0].model;
-		let data = await this.service.getDataExport(this.searchDataExport, this.year);
-		this.dataExport = data.dataList ? data.dataList : [];
-		this.loadingService.hideLoading();
-		this.exportExcel();
-		this.searchDataExport = [];
+		const conditions = this.arrayToChunk(this.searchDataExport);
+		const subjects = conditions.map(x => new Subject<any>());
+		for (let i = 0; i < conditions.length; i++) {
+			const condition = conditions[i];
+			const subject = subjects[i];
+			this.service.getDataExportObservable(condition, this.year).subscribe(resp => {
+				const dataLists = resp.dataList;
+				const results = this.createExcelWorkbook(condition, dataLists);
+				subject.next(results);
+				subject.complete();
+			});
+		}
+		forkJoin(subjects).take(1).subscribe(results => {
+			this.loadingService.hideLoading();
+			const arrWb = [].concat(...results.map(x => x.arrWb));
+			const arrName = [].concat(...results.map(x => x.arrName));
+			this.zipFileAsynchronous(arrWb, arrName);
+		});
 	}
 
-	exportExcel() {
+	private arrayToChunk<T = any>(array: T[]): T[][] {
+		const chunkSize = 5;
+		const result = [];
+		for (let i = 0; i < array.length; i += chunkSize) {
+			result.push(array.slice(i, i + chunkSize));
+		}
+		return result;
+	}
+
+	private createExcelWorkbook(conditions: exportDataContion[], dataExport: any[]) {
 		let arrName = [];
 		let arrWb = [];
-		if (this.dataExport && this.dataExport.length > 0) {
-			for (let i = 0; i < this.searchDataExport.length; i++) {
-				let fileName = `${this.searchDataExport[i].syain}_Skills.xlsx`
+		if (dataExport && dataExport.length > 0) {
+			for (const condition of conditions) {
+				let fileName = `${condition.syain}_Skills.xlsx`
 				let workbook = this.excelClientService.createWorkBook();
-				let detailSyain = this.dataExport.find(x => { return x.emplInfo.syain == this.searchDataExport[i].syain });
+				let detailSyain = dataExport.find(x => { return x.emplInfo.syain == condition.syain });
 				if (detailSyain) {
-					for (let j = 0; j < this.searchDataExport[i].model.length; j++) {
-						let mdl = this.searchDataExport[i].model[j];
+					for (const mdl of condition.model) {
 						let detailsModels = detailSyain.dataDetailList.filter(x => { return x.mdlcd == mdl.mdlcd });
 						let sheetName = mdl.mdlnm;
 						let worksheet = this.excelClientService.createSheetgridLines(workbook, sheetName);
@@ -275,27 +298,10 @@ export class exportAndImportSetSkillGridComponent extends DialogCore implements 
 				arrWb.push(this.createBlobWb(workbook));
 			}
 		}
-		// for (let i = 0; i < this.dataExport.length; i++) {
-		// 	//let data = this.extractUniqueKey(this.dataExport[i].dataDetailList, 'mdlcd')
-		// 	let fileName = `${this.dataExport[i].emplInfo.syain}_スキルデータ.xlsx`
-		// 	let workbook = this.excelClientService.createWorkBook();
+		return {arrName, arrWb};
+	}
 
-
-		// 	for (let j = 0; j < this.modelListIsChecked.length; j++) {
-
-		// 		let item = this.dataExport[i].dataDetailList.filter(x => {
-		// 			return x.mdlcd == this.modelListIsChecked[j].mdlcd;
-		// 		})
-		// 		// if(item.length > 0){
-		// 			let sheetName = this.modelListIsChecked[j].mdlnm;
-		// 			let worksheet = this.excelClientService.createSheetgridLines(workbook, sheetName);
-		// 			this.processExportExcel(worksheet, this.dataExport[i].emplInfo, item);
-		// 		// }
-
-		// 	}
-		// 	arrName.push(fileName);
-		// 	arrWb.push(this.createBlobWb(workbook));
-		// }
+	private zipFileAsynchronous(arrWb: Blob[], arrName: string[]) {
 		this.zipFileAndDownload(arrWb, arrName, `${this.busyo}.zip`);
 		this.modelListIsChecked = null;
 	}

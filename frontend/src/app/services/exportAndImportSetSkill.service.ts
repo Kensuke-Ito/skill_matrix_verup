@@ -2,6 +2,7 @@ import { Injectable } from "@angular/core";
 import { HttpService } from "@cfw/service";
 import { TranslateService } from "@ngx-translate/core";
 import { Observable } from "rxjs";
+import { catchError } from "rxjs/operators";
 import { HttpParams, HttpClient } from "@angular/common/http";
 import { Mst } from "@app/data/mst";
 import 'rxjs/Rx';
@@ -70,6 +71,14 @@ export class exportAndImportSetSkillService {
 				}
 				return a as ICount;
 			})
+	}
+
+	
+	public getDataExportObservable(conds: exportDataContion[],year): Observable<ICount> {
+		let path ='?lang='+encodeURIComponent(this.translate.getDefaultLang());
+		path += '&year='+year
+		return this.httpClient.post<any>(environment.contextPath + '/api/getDataForSetExportSkill' + path, conds)
+		.pipe(catchError(e => Observable.of({ errorCode: e?.error?.errorCode || '500' } as ICount)));
 	}
 
 	public async importData(dataImport: any,year): Promise<ICount> {
