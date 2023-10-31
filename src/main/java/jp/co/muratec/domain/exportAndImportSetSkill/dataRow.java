@@ -13,4 +13,6 @@ public class dataRow {
 	private String userid;
 	private String dytgt;
 	private String dyrst;
+	private Integer status;
 }
+

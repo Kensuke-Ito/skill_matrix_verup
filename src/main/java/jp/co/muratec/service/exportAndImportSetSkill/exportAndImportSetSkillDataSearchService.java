@@ -219,7 +219,7 @@ public class exportAndImportSetSkillDataSearchService {
 				sheetName = data.getSheetName();
 				continue;
 			}
-
+			dataOneRow.setStatus(status);
 			dataOneRow.setInit(Integer.parseInt(data.getInit()));
 			dataOneRow.setTgt(Integer.parseInt(data.getTgt()));
 			dataOneRow.setRst(Integer.parseInt(data.getRst()));
@@ -238,12 +238,12 @@ public class exportAndImportSetSkillDataSearchService {
 		}
 		else{
 			for (dataRow dataRow: listDataUpdate) {
-				if (checkExistCSG02(Long.parseLong(data.getSkillCode()), syain, year) == false) {
+				if (checkExistCSG02(dataRow.getSkl_cd(), syain, year) == false) {
 					// resigter here
-					RegisterByStatus(status, dataOneRow, year);
+					RegisterByStatus(dataRow.getStatus(), dataRow, year);
 				} else {
 					// update here
-					UpdateByStatus(status, dataOneRow, year);
+					UpdateByStatus(dataRow.getStatus(), dataRow, year);
 				}
 			}
 		}
