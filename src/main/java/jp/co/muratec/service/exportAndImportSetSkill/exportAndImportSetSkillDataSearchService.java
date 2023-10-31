@@ -157,8 +157,10 @@ public class exportAndImportSetSkillDataSearchService {
 				listErrorInfo.add(message);
 				continue;
 			} else {
-				fileNameSucces.add(fileName);
+				
 				//
+				String fnSuccess = "";
+				String fnFail = "";
 				List<listDataCheckImport> listDataCheckImport = mapper.getDataCheckImport(data.getSyain(), lang, year);
 				//
 				List<String> listErrorInfoTemp = new ArrayList<String>();
@@ -168,7 +170,19 @@ public class exportAndImportSetSkillDataSearchService {
 					if(listErrorInfoTemp.size()> 0){
 						listErrorInfo.addAll(listErrorInfoTemp);
 						listErrorInfoTemp = new ArrayList<String>();
+						fnFail = fileName;
 					}
+					else{
+						fnSuccess = fileName;
+					}
+				}
+
+				if (fnSuccess != null && !fnSuccess.contentEquals("")) {
+					fileNameSucces.add(fileName);
+				}
+
+				if (fnFail != null && !fnFail.contentEquals("")) {
+					fileNameFail.add(fileName);
 				}
 			}
 		}
@@ -185,6 +199,7 @@ public class exportAndImportSetSkillDataSearchService {
 		Integer i = 7;
 		List<String> listErrorInfoTemp = new ArrayList<String>();
 		String sheetName = "";
+		List<dataRow> listDataUpdate = new ArrayList<dataRow>();
 		for (dataDetailImport data: listData) {
 			i++;
 			if (data.getSheetName().equals(data.getMdlName()) == false) {
@@ -204,6 +219,7 @@ public class exportAndImportSetSkillDataSearchService {
 				sheetName = data.getSheetName();
 				continue;
 			}
+
 			dataOneRow.setInit(Integer.parseInt(data.getInit()));
 			dataOneRow.setTgt(Integer.parseInt(data.getTgt()));
 			dataOneRow.setRst(Integer.parseInt(data.getRst()));
@@ -211,13 +227,7 @@ public class exportAndImportSetSkillDataSearchService {
 			dataOneRow.setSkl_cd(Long.parseLong(data.getSkillCode()));
 			dataOneRow.setUserid(userid);
 			dataOneRow.setSyain(syain);
-			if (checkExistCSG02(Long.parseLong(data.getSkillCode()), syain, year) == false) {
-				// resigter here
-				RegisterByStatus(status, dataOneRow, year);
-			} else {
-				// update here
-				UpdateByStatus(status, dataOneRow, year);
-			}
+			listDataUpdate.add(dataOneRow);
 		}
 
 		if(listErrorInfoTemp.size() > 0){
@@ -225,6 +235,17 @@ public class exportAndImportSetSkillDataSearchService {
 			String message = format.replace("XXX", fileName).replace("YYY", sheetName).replace("AAA", new Integer(listErrorInfoTemp.size()).toString());
 			listErrorInfo.add(message);
 			listErrorInfo.addAll(listErrorInfoTemp);
+		}
+		else{
+			for (dataRow dataRow: listDataUpdate) {
+				if (checkExistCSG02(Long.parseLong(data.getSkillCode()), syain, year) == false) {
+					// resigter here
+					RegisterByStatus(status, dataOneRow, year);
+				} else {
+					// update here
+					UpdateByStatus(status, dataOneRow, year);
+				}
+			}
 		}
 	}
 
