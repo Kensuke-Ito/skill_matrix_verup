@@ -39,8 +39,49 @@ task compileNpm(type:NpmTask, dependsOn:npm_install) {
 }
 
 
-task build(dependsOn:compileNpm) {
+/***********************************************************************
+*node,npmのdirが存在するならばSetupをskipする
+************************************************************************/
+nodeSetup.onlyIf {
+    !nodeSetup.nodeDir.exists()
+}
+
+npmSetup.onlyIf {
+    !npmSetup.npmDir.exists()
+}
+
+/***********************************************************************
+*ライブラリ変更検知でnpmInstall
+************************************************************************/
+task checkPackage(){
+	//node_moduleがあるのであればnpmInstallをskip
+    def f = new File("$projectDir/node_modules")
+	if(f.exists()){
+		npm_install.enabled = false	 
+	}
+
+
+    //package更新でnpmInstall
+	inputs.files file("$projectDir/src/framework/package.json")
+	inputs.files file("$projectDir/package.json")
+	outputs.files file("$projectDir/package.json")
+	doFirst{
+		npm_install.enabled = true
+	}
 }
 
 
+/***********************************************************************
+*buildコマンドで-PskipFrontendを指定しているのであればFrontendのビルドSKIP
+************************************************************************/
+task build(
+	dependsOn: compileNpm
+) {
 
+	if(project.hasProperty('skipFrontend')) {
+		compileNpm.enabled = false	
+		npm_install.enabled = false	 
+	}else{
+		npm_install.dependsOn(checkPackage)
+	}
+}
