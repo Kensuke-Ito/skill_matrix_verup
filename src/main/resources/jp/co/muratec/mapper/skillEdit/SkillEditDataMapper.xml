@@ -844,7 +844,7 @@
         ),
         Department AS(
             SELECT
-                D.DPM_NM
+                D.DPM_NM || '　　/' || X.DPM_NM AS DPM_NM
             FROM
                 (
                     SELECT
@@ -872,6 +872,28 @@
                         lang = #{lang}
                 )D 
                 ON CSGM06.BUMON = D.DPM_CD
+                <if test="lang!='en'">
+                    LEFT OUTER JOIN (
+                        SELECT
+                            *
+                        FROM
+                            CSGM09
+                        WHERE
+                            lang = 'en'
+                    )X 
+                    ON CSGM06.BUMON = X.DPM_CD
+                </if>
+                <if test="lang=='en'">
+                    LEFT OUTER JOIN (
+                        SELECT
+                            *
+                        FROM
+                            CSGM09
+                        WHERE
+                            lang = 'ja'
+                    )X 
+                    ON CSGM06.BUMON = X.DPM_CD
+                </if>
         ),
         MailTemplate AS(
             SELECT
@@ -894,25 +916,63 @@
         ) , 
         ClsNM AS ( 
             SELECT
-                M13.CLS_NM
+                M13.CLS_NM || '　　/' || M13En.CLS_NM AS CLS_NM
             FROM
                 CSGM12 m12 
-                INNER JOIN CSGM13 m13 
+                INNER JOIN (
+                    SELECT *
+                    FROM CSGM13
+                    WHERE lang = #{lang,jdbcType=VARCHAR,mode=IN}
+                ) m13 
                     ON m12.CLS_CD = m13.CLS_CD
+                <if test="lang!='en'">
+                    INNER JOIN (
+                    SELECT *
+                    FROM CSGM13
+                    WHERE lang = 'en'
+                ) m13En
+                ON m12.CLS_CD = m13En.CLS_CD
+                </if>
+                <if test="lang=='en'">
+                    INNER JOIN (
+                    SELECT *
+                    FROM CSGM13
+                    WHERE lang = 'ja'
+                ) m13En
+                ON m12.CLS_CD = m13En.CLS_CD
+                </if>
             WHERE
-                m12.CLS_CD = #{CLSCD,jdbcType=NUMERIC,mode=IN} 
-                AND m13.lang = #{lang,jdbcType=VARCHAR,mode=IN}
+                m12.CLS_CD = #{CLSCD,jdbcType=NUMERIC,mode=IN}
         ),
         MDLNM AS ( 
             SELECT
-                M15.MDL_NM
+                m15.MDL_NM || '　　/' || m15En.MDL_NM AS MDL_NM
             FROM
                 CSGM14 m14 
-                INNER JOIN CSGM15 m15 
+                INNER JOIN (
+                    SELECT *
+                    FROM CSGM15
+                    WHERE lang = #{lang,jdbcType=VARCHAR,mode=IN}
+                ) m15 
                     ON m14.MDL_CD = m15.MDL_CD
+            <if test="lang!='en'">
+                INNER JOIN (
+                    SELECT *
+                    FROM CSGM15
+                    WHERE lang = 'en'
+                ) m15En
+                ON m14.MDL_CD = m15En.MDL_CD
+            </if>
+            <if test="lang=='en'">
+                INNER JOIN (
+                    SELECT *
+                    FROM CSGM15
+                    WHERE lang = 'ja'
+                ) m15En
+                ON m14.MDL_CD = m15En.MDL_CD
+            </if>
             WHERE
                 m14.MDL_CD = #{MDLCD,jdbcType=NUMERIC,mode=IN} 
-                AND m15.lang = #{lang,jdbcType=VARCHAR,mode=IN}
         )
         
     </sql>
