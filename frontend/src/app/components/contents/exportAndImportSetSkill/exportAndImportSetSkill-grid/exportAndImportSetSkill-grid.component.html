@@ -16,7 +16,7 @@
 				</div>
 				<div class="flex-row w-40">
 					<button (click)="onApprove()" [disabled]="isDisabled" class="btn btn-default"
-						style="margin-right: 10px; width: 77px;outline: none;">{{ "承認" |
+						style="margin-right: 10px; width: 77px;outline: none;">{{ "word.approval" |
 						translate }}</button>
 					<cfw-select (onChangeSelect)="onChangeEval($event)" class="w-40" [addNoValue]="true"
 						[option-text]="'name'" [option-value]="'id'" [option-data]="evaluatorList"
