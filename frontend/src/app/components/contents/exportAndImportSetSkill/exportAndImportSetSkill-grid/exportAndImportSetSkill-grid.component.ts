@@ -1006,6 +1006,8 @@ export class exportAndImportSetSkillGridComponent extends DialogCore implements 
 	}
 }
 
+type CSG01Data = { lc_cd: string, cls_cd: string, mdl_cd: string }
+
 interface errorInfo {
 	fileName: string,
 	sheetName: string,
