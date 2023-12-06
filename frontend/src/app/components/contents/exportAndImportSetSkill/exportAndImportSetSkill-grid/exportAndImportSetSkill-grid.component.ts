@@ -11,7 +11,7 @@ import { CollaboGridComponent, DialogCore, DialogResultType, MessageDialogType, 
 import { TranslateService } from "@ngx-translate/core";
 import * as moment from "moment";
 import { Subject, Observable } from "rxjs";
-import {forkJoin} from "rxjs/observable/forkJoin";
+import { forkJoin } from "rxjs/observable/forkJoin";
 import * as JSZip from 'jszip';
 import * as FileSaver from 'file-saver';
 import { CheckboxRender } from "./CheckboxRender";
@@ -313,7 +313,7 @@ export class exportAndImportSetSkillGridComponent extends DialogCore implements 
 				arrWb.push(this.createBlobWb(workbook));
 			}
 		}
-		return {arrName, arrWb};
+		return { arrName, arrWb };
 	}
 
 	private zipFileAsynchronous(arrWb: Blob[], arrName: string[]) {
@@ -483,7 +483,7 @@ export class exportAndImportSetSkillGridComponent extends DialogCore implements 
 		this.loadingService.showLoading();
 		this.setDataAfterImported();
 		let res = await this.service.importData(this.dataImport, this.year);
-		if(res.data.fileNameFail && res.data.fileNameFail.length > 0){
+		if (res.data.fileNameFail && res.data.fileNameFail.length > 0) {
 			res.data.fileNameFail.forEach(value => {
 				this.listFileNameError.add(value);
 			});
@@ -660,7 +660,7 @@ export class exportAndImportSetSkillGridComponent extends DialogCore implements 
 			// arryBuffer.then( (data) =>{
 			//   workbook.xlsx.load(data)
 			// 	.then( async () => {
-			
+
 			for (let j = 1; j < workbook["_worksheets"].length; j++) {
 				let sheet = workbook["_worksheets"][j];
 				let detailList: dataDetailImport[] = [];
@@ -779,7 +779,7 @@ export class exportAndImportSetSkillGridComponent extends DialogCore implements 
 					}
 				}
 			}
-			
+
 			this.getImportedDataInfo(dataItem.syain, mdls);
 
 			this.dataImport.push(dataItem);
@@ -1000,9 +1000,12 @@ export class exportAndImportSetSkillGridComponent extends DialogCore implements 
 		this.listErrorInfo = [];
 		this.listFileNameError.clear();
 	}
+
+	public translateLangPeriod(year: string): string {
+		return this.translateService.instant("exportAndImportSetSkill.curPerfiscalYearEnded").replace("{0}", year);
+	}
 }
 
-type CSG01Data = { lc_cd: string, cls_cd: string, mdl_cd: string }
 interface errorInfo {
 	fileName: string,
 	sheetName: string,

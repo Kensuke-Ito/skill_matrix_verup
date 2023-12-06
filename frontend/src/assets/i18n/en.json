@@ -552,8 +552,8 @@
 		"clearall": "✔ Clear",
 		"export":"Export",
 		"import":"Import",
-		"model" :"Model"
-
+		"model" :"Model",
+		"curPerfiscalYearEnded":"Current period（FY{0}）"
 	},
 	"skillSetting": {
 		"department": "Department",

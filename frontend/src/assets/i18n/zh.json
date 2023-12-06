@@ -543,8 +543,8 @@
 		"clearall": "✔ 清除",
 		"export":"输出",
 		"import":"捕获",
-		"model" :"模型"
-
+		"model" :"模型",
+		"curPerfiscalYearEnded":"当前学期（三月学期 {0}）"
 	},
 	"exportExcel": {
 		"skillRegister":{

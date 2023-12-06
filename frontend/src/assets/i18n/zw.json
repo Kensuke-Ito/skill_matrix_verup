@@ -536,6 +536,14 @@
 			}
 		}
 	},
+	"exportAndImportSetSkill":{
+		"allmodel": "所有型号✔",
+		"clearall": "✔ 清除",
+		"export":"输出",
+		"import":"捕获",
+		"model" :"模型",
+		"curPerfiscalYearEnded":"當前學期（三月學期 {0}）"
+	},
 	"exportExcel": {
 		"skillRegister":{
 			"skillcode"	: "技能代碼",

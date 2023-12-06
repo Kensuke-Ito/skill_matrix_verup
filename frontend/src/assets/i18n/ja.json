@@ -551,8 +551,8 @@
 		"clearall": "✔クリア",
 		"export":"出力",
 		"import":"取込",
-		"model" :"機種"
-
+		"model" :"機種",
+		"curPerfiscalYearEnded":"現在の期（{0}年3月期）"
 	},
 	
 	"skillSetting": {
