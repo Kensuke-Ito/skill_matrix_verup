@@ -1001,7 +1001,7 @@ export class exportAndImportSetSkillGridComponent extends DialogCore implements 
 		this.listFileNameError.clear();
 	}
 
-	public translateLangPeriod(year: string): string {
+	public translateLangPeriod(year: any): string {
 		return this.translateService.instant("exportAndImportSetSkill.curPerfiscalYearEnded").replace("{0}", year);
 	}
 }
