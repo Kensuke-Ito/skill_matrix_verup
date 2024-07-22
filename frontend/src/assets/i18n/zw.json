@@ -266,7 +266,7 @@
 			"usrid": "職員編號",
 			"usrnm": "職員姓名",
 			"cls": "分類",
-			"model": "機種",
+			"model": "區分",
 			"level": "級別",
             "lcEquipment":"區分：L/C"
 		},
@@ -307,7 +307,7 @@
 			"condition": {
 				"lc": "L/C",
 				"cls": "分類",
-				"model": "機種",
+				"model": "區分",
 				"work": "作業",
 				"parts": "部位",
 				"skillRequired": "強制的"
