@@ -122,7 +122,7 @@
 				"updateDate": "Update date",
 				"statusName": "Status",
 				"modelName": "Type",
-				"lcName": "L/C",
+				"lcName": "Type:L/C",
 				"className": "Category"
 			},
 			"titleMessage":"Please enter UserID or Department, Office, Location/Department to search."
@@ -167,8 +167,8 @@
 			}
 		},
 		"lc":{
-			"title":"L/C Select",
-			"label":"L/C",
+			"title":"Type:L/C Select",
+			"label":"Type:L/C",
 			"search":"Search",
 			"clear":"Clear",
 			"select":"Set",
@@ -195,7 +195,7 @@
 		},
 		"gridHeader": {
 			"grp": {
-				"LC": "L/C, Category"
+				"LC": "Type:L/C, Category"
 			},
 			"row": {
 				"model": "Type",
@@ -496,7 +496,7 @@
 				"column": "Column",
 				"item": {
 					"department": "Department",
-					"lc": "L/C",
+					"lc": "Type:L/C",
 					"class": "Category",
 					"model": "Type",
 					"work": "Work",
@@ -670,7 +670,7 @@
 			"department" : "Department",
 			"busyo2": "Department/ Branch Office2",
 			"comment" :"0: Empty  1: Checked",
-			"lc": "L/C",
+			"lc": "Type:L/C",
 			"className": "Category",
 			"modelName": "Type",
 			"level": "Level",

@@ -188,7 +188,7 @@
 		},
 		"gridHeader": {
 			"grp": {
-				"LC": "L/C・分類"
+				"LC": "區分：L/C・分類"
 			},
 			"row": {
 				"model": "區分",
@@ -305,7 +305,7 @@
 				"detail": "項目編輯"
 			},
 			"condition": {
-				"lc": "L/C",
+				"lc": "區分：L/C",
 				"cls": "分類",
 				"model": "區分",
 				"work": "作業",
@@ -486,7 +486,7 @@
 				"column": "欄目",
 				"item": {
 					"department": "部門",
-					"lc": "L/C",
+					"lc": "區分：L/C",
 					"class": "分類",
 					"model": "區分",
 					"work": "作業",
@@ -640,7 +640,7 @@
 			"department" : "部門",
 			"busyo2": "拠点/部署2",
 			"comment" :"0：空欄　１：✔有",
-			"lc": "L/C",
+			"lc": "區分：L/C",
 			"className": "分類",
 			"modelName": "區分",
 			"level": "レベル",

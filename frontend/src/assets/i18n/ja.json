@@ -167,8 +167,8 @@
 			}
 		},
 		"lc":{
-			"title":"L/C選択",
-			"label":"L/C",
+			"title":"区分:L/C選択",
+			"label":"区分:L/C",
 			"search":"検索",
 			"clear":"クリア",
 			"select":"確定",
@@ -195,7 +195,7 @@
 		},
 		"gridHeader": {
 			"grp": {
-				"LC": "L/C・分類"
+				"LC": "区分:L/C・分類"
 			},
 			"row": {
 				"model": "区分",
@@ -495,7 +495,7 @@
 				"column": "カラム",
 				"item": {
 					"department": "部門",
-					"lc": "L/C",
+					"lc": "区分:L/C",
 					"class": "分類",
 					"model": "区分",
 					"work": "作業",
@@ -671,7 +671,7 @@
 			"department" : "部門",
 			"busyo2": "拠点/部署2",
 			"comment" :"0：空欄　１：✔有",
-			"lc": "L/C",
+			"lc": "区分:L/C",
 			"className": "分類",
 			"modelName": "区分",
 			"level": "レベル",
