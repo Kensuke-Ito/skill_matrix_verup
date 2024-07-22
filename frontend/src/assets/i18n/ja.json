@@ -275,7 +275,7 @@
 			"usrid": "社員番号",
 			"usrnm": "社員名",
 			"cls": "分類",
-			"model": "機種",
+			"model": "区分",
 			"level": "レベル",
             "lcEquipment":"区分:L/C"
 		},
