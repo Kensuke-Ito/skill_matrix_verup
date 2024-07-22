@@ -101,7 +101,7 @@
 				"department": "部門",
 				"office": "事業所",
 				"busyo": "據點／部署",
-				"model": "機種",
+				"model": "區分",
 				"status": "狀態",
 				"usrnm": "職員姓名",
 				"usrid": "使用者ID",
@@ -114,8 +114,8 @@
 				"evaluatorName": "考核人",
 				"updateDate": "更新日期",
 				"statusName": "狀態",
-				"modelName": "機種",
-				"lcName": "L/C",
+				"modelName": "區分",
+				"lcName": "區分:L/C",
 				"className": "分類"
 			},
 			"titleMessage":"請輸入“用戶名”或“部門、辦公室、地點/部門”進行搜索。"
@@ -191,7 +191,7 @@
 				"LC": "L/C・分類"
 			},
 			"row": {
-				"model": "機種",
+				"model": "區分",
 				"work": "作業",
 				"pt": "部位",
 				"skill": "項目",
@@ -220,9 +220,9 @@
 			"evalUsrnm": "考核人姓名",
 			"usrid": "職員編號",
 			"usrnm": "職員姓名",
-			"LC": "L/C",
+			"LC": "區分:L/C",
 			"cls": "分類",
-			"model": "機種",
+			"model": "區分",
 			"isCompleted": {
 				"isCompleted": "本期目標",
 				"completed": "完成",
@@ -237,7 +237,7 @@
 			"employeeName": "職員姓名",
 			"evaluatorName": "考核人",
 			"className": "分類",
-			"modelName": "機種",
+			"modelName": "區分",
 			"workName": "作業",
 			"partsName": "部位",
 			"skillName": "項目",
@@ -268,15 +268,15 @@
 			"cls": "分類",
 			"model": "機種",
 			"level": "級別",
-            "lcEquipment":"型號：L/C"
+            "lcEquipment":"區分：L/C"
 		},
 		"gridheader": {
 			"employeeNo": "職員編號",
 			"employeeName": "職員姓名",
 			"className": "分類",
-			"modelName": "機種",
+			"modelName": "區分",
 			"level": "級別",
-			"LC": "L/C",
+			"LC": "區分:L/C",
 			"departmentName": "部門",
 			"officeName": "事業所",
 			"busyoNameA": "據點／部署",
@@ -314,9 +314,9 @@
 			},
 			"createNextYear": "創建下期技能資料",
 			"resultgrid": {
-				"lcName": "L/C",
+				"lcName": "區分:L/C",
 				"clsName": "分類",
-				"modelName": "機種",
+				"modelName": "區分",
 				"workName": "作業",
 				"partsName": "部位",
 				"skillName": "項目",
@@ -328,9 +328,9 @@
 				"skillRequired": "強制的"
 			},
 			"detail": {
-				"lc": "L/C",
+				"lc": "區分:L/C",
 				"cls": "分類",
-				"model": "機種",
+				"model": "區分",
 				"work": "作業",
 				"parts": "部位",
 				"skillName": "項目",
@@ -349,12 +349,12 @@
 				"detail": "項目編輯"
 			},
 			"condition": {
-				"model": "機種",
+				"model": "區分",
 				"work": "作業"
 			},
 			"resultgrid": {
-				"modelName": "機種",
-				"modelCode": "機種代碼",
+				"modelName": "區分",
+				"modelCode": "區分代碼",
 				"workName": "作業",
 				"workCode": "作業代碼",
 				"level": "級別",
@@ -364,7 +364,7 @@
 				"usrupd": "更新者"
 			},
 			"detail": {
-				"model": "機種",
+				"model": "區分",
 				"work": "作業",
 				"lv": "級別",
 				"requireCount": "項目達成數"
@@ -488,7 +488,7 @@
 					"department": "部門",
 					"lc": "L/C",
 					"class": "分類",
-					"model": "機種",
+					"model": "區分",
 					"work": "作業",
 					"parts": "部位"
 				}
@@ -537,19 +537,19 @@
 		}
 	},
 	"exportAndImportSetSkill":{
-		"allmodel": "所有型号✔",
+		"allmodel": "所有區分✔",
 		"clearall": "✔ 清除",
 		"export":"输出",
 		"import":"捕获",
-		"model" :"模型",
+		"model" :"區分",
 		"curPerfiscalYearEnded":"當前學期（三月學期 {0}）"
 	},
 	"exportExcel": {
 		"skillRegister":{
 			"skillcode"	: "技能代碼",
-			"lcName": "L/C",
+			"lcName": "區分:L/C",
 			"className": "分類",
-			"modelName": "模型",
+			"modelName": "區分",
 			"workName": "工作",
 			"partsName": "地點",
 			"odr": "顯示順序",
@@ -578,7 +578,7 @@
 		},
 		"lvManage":{
 			"levelnumber": "層數",
-			"model":"模型",
+			"model":"區分",
 			"work":"工作",
 			"level":"等級",
 			"numberofachivementofitems":"項目成就數",
@@ -642,7 +642,7 @@
 			"comment" :"0：空欄　１：✔有",
 			"lc": "L/C",
 			"className": "分類",
-			"modelName": "機種",
+			"modelName": "區分",
 			"level": "レベル",
 			"beginOfTheTerm": "期初",
 			"current" : "現在",
