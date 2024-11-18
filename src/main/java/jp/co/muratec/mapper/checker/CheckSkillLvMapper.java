@@ -23,7 +23,6 @@ public interface CheckSkillLvMapper {
 		@Param("officeId") String officeId,
 		@Param("lcCode") Integer lcCode,
 		@Param("year") String year
-		
 	);
 	
 }

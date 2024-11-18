@@ -14,14 +14,22 @@
             Employees AS(
                 SELECT
                     CSGM04.SYAIN,
-                    CBV_USRINF.USRNM,
+                    ui.USRNM,
                     CSGM04.BUSYONO,
                     CSGM04.BUSYONO2,
                     1 AS EmployeeKind
                 FROM
                     CSGM04
-                    LEFT OUTER JOIN CBV_USRINF
-                    ON (CBV_USRINF.USRID = 'C'||CSGM04.SYAIN)
+                    LEFT OUTER JOIN (
+                        SELECT
+                            CBM_LGIN.LGINID AS USRID,
+                            DECODE(#{lang}, 'en', CBM_USR.USRNMEN, CBM_USR.USRNM) AS USRNM
+                        FROM
+                            CBM_LGIN
+                        LEFT OUTER JOIN CBM_USR
+                            ON CBM_USR.USRSEQ = CBM_LGIN.USRSEQ
+                    ) ui 
+                    ON (ui.USRID = 'C' || CSGM04.SYAIN)
                 UNION ALL
                 SELECT
                     CSGM05.SYAIN,
@@ -64,10 +72,9 @@
             FROM
                 Employees Evaluated
                 INNER JOIN UnionBusyo BusyoA
-                ON Evaluated.BUSYONO = BusyoA.BUSYONO
+                    ON Evaluated.BUSYONO = BusyoA.BUSYONO
                 LEFT OUTER JOIN UnionBusyo BusyoB
-                ON Evaluated.BUSYONO2 = BusyoB.BUSYONO
-
+                    ON Evaluated.BUSYONO2 = BusyoB.BUSYONO
                 INNER JOIN ( 
                     SELECT
                         A.SYAIN
@@ -95,35 +102,31 @@
                 ) CSG01 
                     ON Evaluated.SYAIN = CSG01.SYAIN
                 INNER JOIN CSGM20 m20
-                ON m20.LC_CD = CSG01.LC_CD
-                AND m20.CLS_CD = CSG01.CLS_CD
-                AND m20.MDL_CD = CSG01.MDL_CD
-                AND m20.DELFLG = '0'
-                AND TO_DATE(m20.DYENABLE, 'YYYYMMDD') &lt;= SYSDATE
+                    ON m20.LC_CD = CSG01.LC_CD
+                    AND m20.CLS_CD = CSG01.CLS_CD
+                    AND m20.MDL_CD = CSG01.MDL_CD
+                    AND m20.DELFLG = '0'
+                    AND TO_DATE(m20.DYENABLE, 'YYYYMMDD') &lt;= SYSDATE
                 LEFT OUTER JOIN Employees Evaluator
-                ON CSG01.EVALSYAIN = Evaluator.SYAIN
-
+                    ON CSG01.EVALSYAIN = Evaluator.SYAIN
                 LEFT OUTER JOIN CSGM10 m10
-                ON m10.LC_CD = CSG01.LC_CD
+                    ON m10.LC_CD = CSG01.LC_CD
                 LEFT OUTER JOIN CSGM11 m11
-                ON m11.LC_CD = m10.LC_CD
-                AND m11.LANG = #{lang}
-                
+                    ON m11.LC_CD = m10.LC_CD
+                    AND m11.LANG = #{lang}
                 LEFT OUTER JOIN CSGM12 m12
-                ON m12.CLS_CD = CSG01.CLS_CD
+                    ON m12.CLS_CD = CSG01.CLS_CD
                 LEFT OUTER JOIN CSGM13 m13
-                ON m13.CLS_CD = m12.CLS_CD
-                AND m13.LANG = #{lang}
-                
+                    ON m13.CLS_CD = m12.CLS_CD
+                    AND m13.LANG = #{lang}
                 LEFT OUTER JOIN CSGM14 m14
-                ON m14.MDL_CD = CSG01.MDL_CD
+                    ON m14.MDL_CD = CSG01.MDL_CD
                 LEFT OUTER JOIN CSGM15 m15
-                ON m15.MDL_CD = m14.MDL_CD
-                AND m15.LANG = #{lang}
-
+                    ON m15.MDL_CD = m14.MDL_CD
+                    AND m15.LANG = #{lang}
                 INNER JOIN CSGM02
-                ON CSG01.STATUS = CSGM02.STATUS
-                AND CSGM02.LANG = #{lang}
+                    ON CSG01.STATUS = CSGM02.STATUS
+                    AND CSGM02.LANG = #{lang}
             <where>
                 <if test="departmentCode != null">
                     AND BusyoA.DPM_CD = #{departmentCode}

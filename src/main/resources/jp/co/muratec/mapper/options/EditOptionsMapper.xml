@@ -7,13 +7,21 @@
 <mapper namespace="jp.co.muratec.mapper.options.EditOptionsMapper">
     <!-- 評価者 -->
     <select id="getEval" resultType="jp.co.muratec.domain.options.APIResult.OptionsListDomain">
-    SELECT DISTINCT
-        m03.SYAIN AS ID
-        ,ui.USRNM AS NAME
-    FROM
-        CSGM03 m03
-        INNER JOIN CBV_USRINF ui
-        ON 'C' || m03.SYAIN = ui.USRID
+        SELECT DISTINCT
+            m03.SYAIN AS ID
+            ,ui.USRNM AS NAME
+        FROM
+            CSGM03 m03
+        INNER JOIN (
+            SELECT
+                CBM_LGIN.LGINID AS USRID,
+                DECODE(#{lang}, 'en', CBM_USR.USRNMEN, CBM_USR.USRNM) AS USRNM
+            FROM
+                CBM_LGIN
+	            LEFT OUTER JOIN CBM_USR
+	                ON CBM_USR.USRSEQ = CBM_LGIN.USRSEQ
+        ) ui
+            ON 'C' || m03.SYAIN = ui.USRID
         INNER JOIN (
             SELECT 
                 SYAIN
@@ -21,9 +29,7 @@
                 ,BUSYONO2
             FROM
                 CSGM04
-            
             UNION ALL
-            
             SELECT 
                 SYAIN
                 ,BUSYONO
@@ -31,15 +37,14 @@
             FROM
                 CSGM05
         ) users
-        ON (
-            m03.BUSYONO = users.BUSYONO
-            OR
-            m03.BUSYONO = users.BUSYONO2
-        )
-    WHERE 
-        users.SYAIN = #{userId}
-    ORDER BY m03.SYAIN
-    
+            ON (
+                m03.BUSYONO = users.BUSYONO
+                OR
+                m03.BUSYONO = users.BUSYONO2
+            )
+        WHERE 
+            users.SYAIN = #{userId}
+        ORDER BY m03.SYAIN
     </select>   
 
     <!-- 期(年度) -->

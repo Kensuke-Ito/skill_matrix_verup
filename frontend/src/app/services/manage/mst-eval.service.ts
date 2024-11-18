@@ -69,6 +69,7 @@ export class MstEvalService {
 	public getEval(busyoCode : string): Observable<any> {
 		let urlExtend = new HttpParams();
 		urlExtend = urlExtend.append("busyoCode", busyoCode);
+		urlExtend = urlExtend.append("lang", this.translate.getDefaultLang());
 		return this.httpService
 			.get<any>(environment.contextPath + "/api/manage/evaluator/get", {
 				withCredentials: true,

@@ -13,7 +13,6 @@ import jp.co.muratec.domain.manage.Evaluator.APIParam.UpdateEvaluatorParamDomain
 import jp.co.muratec.domain.manage.Evaluator.APIResult.EvaluatorListDomain;
 import jp.co.muratec.domain.options.APIResult.OptionsListDomain;
 import jp.co.muratec.mapper.manage.EvaluatorMapper;
-import jp.co.muratec.mapper.options.EditOptionsMapper;
 import jp.co.muratec.exception.UserNotRegisteredException;
 
 @Service
@@ -28,7 +27,7 @@ public class EvaluatorService extends BaseManageService {
 	}
 	
 	public List<EvaluatorListDomain> getEvaluatorList(
-		String lang, 
+		String lang,
 		String evaluatorName, 
 		String departmentCode, 
 		String officeId, 
@@ -43,8 +42,8 @@ public class EvaluatorService extends BaseManageService {
 		);
 	}
 
-	public List<OptionsListDomain> getEval(String busyoCode){
-		return evaluatorMapper.getEval(busyoCode);
+	public List<OptionsListDomain> getEval(String busyoCode, String lang){
+		return evaluatorMapper.getEval(busyoCode, lang);
 	}
 	
 	public void insertEvaluator(

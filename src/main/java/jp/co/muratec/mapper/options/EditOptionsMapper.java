@@ -13,7 +13,8 @@ public interface EditOptionsMapper {
 
 	//評価者
 	public List<OptionsListDomain> getEval(
-		@Param("userId") String userId
+		@Param("userId") String userId,
+		@Param("lang") String lang
 	);
 	
 	//期(年度)

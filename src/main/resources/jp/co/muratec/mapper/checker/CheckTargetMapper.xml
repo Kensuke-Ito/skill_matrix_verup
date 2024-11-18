@@ -11,7 +11,6 @@
                 <property name="lang" value="${lang}"/>
             </include>
         )
-            
         SELECT
             Employees.SYAIN AS employeeNo,
             Employees.USRNM AS employeeName,
@@ -30,7 +29,6 @@
  			m11.LC_NM AS lcName
         FROM
             CSGM20 m20
-
             INNER JOIN ( 
                 SELECT
                     A.SYAIN
@@ -58,48 +56,45 @@
                 ON m20.LC_CD = CSG01.LC_CD 
                 AND m20.CLS_CD = CSG01.CLS_CD 
                 AND m20.MDL_CD = CSG01.MDL_CD
-                
 			LEFT OUTER JOIN CSGM10 m10   
-            ON m20.LC_CD = m10.LC_CD
+                ON m20.LC_CD = m10.LC_CD
             LEFT OUTER JOIN CSGM11 m11
-            ON m10.LC_CD = m11.LC_CD
-            
+                ON m10.LC_CD = m11.LC_CD
             LEFT OUTER JOIN CSG02
-            ON m20.SKL_CD = CSG02.SKL_CD
-            AND CSG02.SYAIN = CSG01.SYAIN 
-            AND CSG02.YEAR = CSG01.YEAR
+                ON m20.SKL_CD = CSG02.SKL_CD
+                AND CSG02.SYAIN = CSG01.SYAIN 
+                AND CSG02.YEAR = CSG01.YEAR
             LEFT OUTER JOIN CSGM21 m21
-            ON m20.SKL_CD = m21.SKL_CD
+                ON m20.SKL_CD = m21.SKL_CD
             LEFT OUTER JOIN CSGM12 m12
-            ON m20.CLS_CD = m12.CLS_CD
+                ON m20.CLS_CD = m12.CLS_CD
             LEFT OUTER JOIN CSGM13 m13
-            ON m12.CLS_CD = m13.CLS_CD
+                ON m12.CLS_CD = m13.CLS_CD
             LEFT OUTER JOIN CSGM14 m14
-            ON m20.MDL_CD = m14.MDL_CD
+                ON m20.MDL_CD = m14.MDL_CD
             LEFT OUTER JOIN CSGM15 m15
-            ON m14.MDL_CD = m15.MDL_CD
+                ON m14.MDL_CD = m15.MDL_CD
             LEFT OUTER JOIN CSGM16 m16
-            ON m20.WRK_CD = m16.WRK_CD
+                ON m20.WRK_CD = m16.WRK_CD
             LEFT OUTER JOIN CSGM17 m17
-            ON m16.WRK_CD = m17.WRK_CD
+                ON m16.WRK_CD = m17.WRK_CD
             LEFT OUTER JOIN CSGM18 m18
-            ON m20.PT_CD = m18.PT_CD
+                ON m20.PT_CD = m18.PT_CD
             LEFT OUTER JOIN CSGM19 m19
-            ON m18.PT_CD = m19.PT_CD
+                ON m18.PT_CD = m19.PT_CD
             INNER JOIN (
                 SELECT
                     CSGM04.SYAIN,
-                    CBV_USRINF.USRNM,
+                    DECODE(#{lang}, 'en', CBM_USR.USRNMEN, CBM_USR.USRNM) AS USRNM,
                     CSGM04.BUSYONO,
                     CSGM04.BUSYONO2
                 FROM
                     CSGM04
-                    LEFT OUTER JOIN
-                    CBV_USRINF
-                    ON (CBV_USRINF.USRID = 'C'||CSGM04.SYAIN)
-
+                LEFT OUTER JOIN CBM_LGIN
+                    ON (CBM_LGIN.LGINID = 'C' || CSGM04.SYAIN)
+                LEFT OUTER JOIN CBM_USR
+                    ON CBM_USR.USRSEQ = CBM_LGIN.USRSEQ
                 UNION ALL
-
                 SELECT
                     CSGM05.SYAIN,
                     CSGM05.NMSYA AS USRNM,
@@ -108,14 +103,21 @@
                 FROM
                     CSGM05
             ) Employees
-            ON CSG01.SYAIN = Employees.SYAIN
+                ON CSG01.SYAIN = Employees.SYAIN
             LEFT OUTER JOIN UnionBusyo BusyoA 
-            ON Employees.BUSYONO = BusyoA.BUSYONO
+                ON Employees.BUSYONO = BusyoA.BUSYONO
             LEFT OUTER JOIN UnionBusyo BusyoB
-            ON Employees.BUSYONO2 = BusyoB.BUSYONO
-            LEFT OUTER JOIN CBV_USRINF EvaluatorUsrInf
-            ON EvaluatorUsrInf.USRID = ('C'||CSG01.EVALSYAIN)
-
+                ON Employees.BUSYONO2 = BusyoB.BUSYONO
+            LEFT OUTER JOIN (
+                SELECT
+                    CBM_LGIN.LGINID,
+                    DECODE(#{lang}, 'en', CBM_USR.USRNMEN, CBM_USR.USRNM) AS USRNM
+                FROM
+                    CBM_LGIN
+                LEFT OUTER JOIN CBM_USR
+                    ON CBM_LGIN.USRSEQ = CBM_USR.USRSEQ
+            ) EvaluatorUsrInf
+                ON EvaluatorUsrInf.LGINID = ('C' || CSG01.EVALSYAIN)
             <!-- 
                 拠点部署によるスキル表示制限 
                 項目自体が個人スキル入力画面に出てこないので、そもそも目標設定が行えないが念のため
@@ -129,10 +131,9 @@
                     SYAIN, BUSYONO, BUSYONO2
                 FROM CSGM04
             ) affiliation
-            ON affiliation.SYAIN = CSG01.SYAIN
+                ON affiliation.SYAIN = CSG01.SYAIN
             LEFT OUTER JOIN CSGM23 m23
-            ON m23.SKL_CD = m20.SKL_CD
-
+                ON m23.SKL_CD = m20.SKL_CD
         WHERE
             (
                 m23.BUSYONO IS NULL 
@@ -142,7 +143,7 @@
             AND 
             CSG02.TGT = 1 
             AND m20.DYENABLE &lt;= TO_CHAR(sysdate,'YYYYMMDD')
-	    AND m11.LANG = #{lang}
+	        AND m11.LANG = #{lang}
             AND m13.LANG = #{lang} 
             AND m15.LANG = #{lang} 
             AND m17.LANG = #{lang}
@@ -188,7 +189,6 @@
                 </when>
             </choose>
             AND (TO_NUMBER(#{lcCode,jdbcType=VARCHAR,mode=IN}) IS NULL OR m10.LC_CD = TO_NUMBER(#{lcCode,jdbcType=VARCHAR,mode=IN}))
-            
         ORDER BY
             BUSYOA.departmentOdr ASC,
             BUSYOA.busyoOdr ASC,

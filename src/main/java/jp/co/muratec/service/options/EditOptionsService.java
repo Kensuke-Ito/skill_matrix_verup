@@ -16,8 +16,8 @@ public class EditOptionsService {
 	@Autowired
 	private EditOptionsMapper editOptionsMapper;
 	
-	public List<OptionsListDomain> getEval(String userId){
-		return editOptionsMapper.getEval(	userId);
+	public List<OptionsListDomain> getEval(String userId, String lang){
+		return editOptionsMapper.getEval(userId, lang);
 	}
 	
 	public List<Integer> getYear(String userId) {

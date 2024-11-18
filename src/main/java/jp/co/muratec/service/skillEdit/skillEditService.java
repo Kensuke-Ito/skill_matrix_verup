@@ -61,7 +61,7 @@ public class skillEditService extends ServiceBase {
 			//個人スキル入力データの対象でない場合
 			throw new SkillEditDataNotFoundException();
 		}
-		initialData.evalList = EditOptionsMapper.getEval(targetUserId);
+		initialData.evalList = EditOptionsMapper.getEval(targetUserId, lang);
 
 		//表示対象ユーザの情報を取得
 		int lastYear = Collections.max(initialData.yearList);

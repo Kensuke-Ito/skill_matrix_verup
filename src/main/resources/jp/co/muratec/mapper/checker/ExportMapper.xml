@@ -12,7 +12,6 @@
         SELECT 
             ui.USRID,
             ui.USRNM,
-            
             m11.LC_CD AS LCCD,
             m11.LC_NM AS LCNM,
             m13.CLS_CD AS CLSCD,
@@ -26,7 +25,6 @@
             m21.SKL_CD AS SKLCD,
             m21.SKL_NM AS SKLNM,
             m21.SKL_DTL AS SKLDTL,
-            
             (CASE WHEN (CSG02.RST = 2 OR CSG02.INIT = 1) THEN 1 ELSE 0 END) AS HASSKL,
             TO_CHAR(TO_DATE(CSG02.DYTGT, 'YYYYMMDDHH24MISS'), 'YYYY/MM/DD') AS DYTGT,
             TO_CHAR(TO_DATE(CSG02.DYRST, 'YYYYMMDDHH24MISS'), 'YYYY/MM/DD') AS DYRST,
@@ -40,9 +38,9 @@
                     CSG01
                WHERE CSG01.YEAR = #{year}
             )CSG01
-            ON m20.LC_CD = CSG01.LC_CD
-            AND m20.CLS_CD = CSG01.CLS_CD
-            AND m20.MDL_CD = CSG01.MDL_CD
+                ON m20.LC_CD = CSG01.LC_CD
+                AND m20.CLS_CD = CSG01.CLS_CD
+                AND m20.MDL_CD = CSG01.MDL_CD
             INNER JOIN (
                 SELECT ui_x.USRID, ui_x.USRNM
                 FROM (
@@ -54,7 +52,7 @@
                     FROM
                         CSGM04 m04
                         INNER JOIN CBV_USRINF ui
-                        ON ui.USRID = 'C' || (m04.SYAIN)
+                            ON ui.USRID = 'C' || (m04.SYAIN)
                         UNION ALL
                         SELECT
                             m05.SYAIN AS USRID,
@@ -65,10 +63,9 @@
                             CSGM05 m05
                 ) ui_x
                 LEFT OUTER JOIN CSGM06 m06a
-                ON m06a.BUSYONO = ui_x.BUSYONO
+                    ON m06a.BUSYONO = ui_x.BUSYONO
                 LEFT OUTER JOIN CSGM06 m06b
-                ON m06b.BUSYONO = ui_x.BUSYONO
-                
+                    ON m06b.BUSYONO = ui_x.BUSYONO
                 <where> 
                     <if test="departmentCode != null">
                     (
@@ -92,53 +89,46 @@
                     )
                     </if>
                     <if test="targetUsrid != null">
-                    AND ui_x.USRID LIKE '%' || #{targetUsrid} || '%'
+                        AND ui_x.USRID LIKE '%' || #{targetUsrid} || '%'
                     </if>
                     <if test="targetUsrnm != null">
-                    AND ui_x.USRNM LIKE '%' || #{targetUsrnm} || '%'
+                        AND ui_x.USRNM LIKE '%' || #{targetUsrnm} || '%'
                     </if>
                 </where>
             ) ui
-            ON ui.USRID = CSG01.SYAIN
+                ON ui.USRID = CSG01.SYAIN
             LEFT OUTER JOIN CSG02
-            ON CSG01.SYAIN = CSG02.SYAIN
-            AND CSG01.YEAR = CSG02.YEAR
-            AND m20.SKL_CD = CSG02.SKL_CD
-
+                ON CSG01.SYAIN = CSG02.SYAIN
+                AND CSG01.YEAR = CSG02.YEAR
+                AND m20.SKL_CD = CSG02.SKL_CD
             LEFT OUTER JOIN CSGM10 m10
-            ON m10.LC_CD = m20.LC_CD
+                ON m10.LC_CD = m20.LC_CD
             LEFT OUTER JOIN CSGM11 m11
-            ON m11.LC_CD = m10.LC_CD
-            AND m11.LANG = #{lang}
-
+                ON m11.LC_CD = m10.LC_CD
+                AND m11.LANG = #{lang}
             LEFT OUTER JOIN CSGM12 m12
-            ON m12.CLS_CD = m20.CLS_CD
+                ON m12.CLS_CD = m20.CLS_CD
             LEFT OUTER JOIN CSGM13 m13
-            ON m13.CLS_CD = m12.CLS_CD
-            AND m13.LANG = #{lang}
-
+                ON m13.CLS_CD = m12.CLS_CD
+                AND m13.LANG = #{lang}
             LEFT OUTER JOIN CSGM14 m14
-            ON m14.MDL_CD = m20.MDL_CD
+                ON m14.MDL_CD = m20.MDL_CD
             LEFT OUTER JOIN CSGM15 m15
-            ON m15.MDL_CD = m14.MDL_CD
-            AND m15.LANG = #{lang}
-
+                ON m15.MDL_CD = m14.MDL_CD
+                AND m15.LANG = #{lang}
             LEFT OUTER JOIN CSGM16 m16
-            ON m16.WRK_CD = m20.WRK_CD
+                ON m16.WRK_CD = m20.WRK_CD
             LEFT OUTER JOIN CSGM17 m17
-            ON m17.WRK_CD = m16.WRK_CD
-            AND m17.LANG = #{lang}
-
+                ON m17.WRK_CD = m16.WRK_CD
+                AND m17.LANG = #{lang}
             LEFT OUTER JOIN CSGM18 m18
-            ON m18.PT_CD = m20.PT_CD
+                ON m18.PT_CD = m20.PT_CD
             LEFT OUTER JOIN CSGM19 m19
-            ON m19.PT_CD = m18.PT_CD
-            AND m19.LANG = #{lang}
-
+                ON m19.PT_CD = m18.PT_CD
+                AND m19.LANG = #{lang}
             LEFT OUTER JOIN CSGM21 m21
-            ON m21.SKL_CD = m20.SKL_CD
-            AND m21.LANG = #{lang}
-
+                ON m21.SKL_CD = m20.SKL_CD
+                AND m21.LANG = #{lang}
             <!-- 拠点部署によるスキル表示制限 -->
             LEFT OUTER JOIN (
                 SELECT 
@@ -149,27 +139,25 @@
                     SYAIN, BUSYONO, BUSYONO2
                 FROM CSGM04
             ) affiliation
-            ON affiliation.SYAIN = CSG01.SYAIN
+                ON affiliation.SYAIN = CSG01.SYAIN
             LEFT OUTER JOIN CSGM23 m23
-            ON m23.SKL_CD = m20.SKL_CD
-
+                ON m23.SKL_CD = m20.SKL_CD
         WHERE 
             (
                 m23.BUSYONO IS NULL 
                 OR
                 m23.BUSYONO IN (affiliation.BUSYONO, affiliation.BUSYONO2)
             )
-            AND 
-            m20.DELFLG = '0'
+            AND m20.DELFLG = '0'
             AND TO_DATE(DYENABLE, 'YYYYMMDD') &lt; sysdate
             <if test="classCode != null">
-            AND m12.CLS_CD = TO_NUMBER(#{classCode})
+                AND m12.CLS_CD = TO_NUMBER(#{classCode})
             </if>
             <if test="modelCode != null">
-            AND m14.MDL_CD = TO_NUMBER(#{modelCode})
+                AND m14.MDL_CD = TO_NUMBER(#{modelCode})
             </if>
              <if test="lcCode != null">
-            AND m11.LC_CD = TO_NUMBER(#{lcCode})
+                AND m11.LC_CD = TO_NUMBER(#{lcCode})
             </if>
             AND m10.DELFLG != '9' 
 		    AND m12.DELFLG != '9' 
@@ -206,7 +194,6 @@
             m04.BUSYONO,
             m04.BUSYONO2,
             ui.MAIL,
-            
             TO_CHAR(TO_DATE(m04.DYSET, 'YYYYMMDDHH24MISS'), 'YYYY/MM/DD') AS DYSET,
             TO_CHAR(TO_DATE(m04.DYUPD, 'YYYYMMDDHH24MISS'), 'YYYY/MM/DD') AS DYUPD,
             m04.USRSET,
@@ -215,10 +202,8 @@
         FROM
             CSGM04 m04
             INNER JOIN CBV_USRINF ui
-            ON ui.USRID = 'C' || m04.SYAIN 
-
+                ON ui.USRID = 'C' || m04.SYAIN 
         UNION ALL
-
         SELECT 
             m05.SYAIN,
             m05.NMSYA AS USRNM,
@@ -244,7 +229,6 @@
             vj.JIGYOSYONM AS OFFFICENM,
             m06.ODR,
             m06.YUKANFLG,
-            
             TO_CHAR(TO_DATE(m06.DYSET, 'YYYYMMDDHH24MISS'), 'YYYY/MM/DD') AS DYSET,
             TO_CHAR(TO_DATE(m06.DYUPD, 'YYYYMMDDHH24MISS'), 'YYYY/MM/DD') AS DYUPD,
             m06.USRSET,
@@ -253,19 +237,16 @@
         FROM
             CSGM06 m06
             LEFT OUTER JOIN CSGM07 m07
-            ON m07.BUSYONO = m06.BUSYONO
-            AND m07.LANG = #{lang}
-
+                ON m07.BUSYONO = m06.BUSYONO
+                AND m07.LANG = #{lang}
             LEFT OUTER JOIN CSGM08 m08
-            ON m08.DPM_CD = m06.BUMON
+                ON m08.DPM_CD = m06.BUMON
             LEFT OUTER JOIN CSGM09 m09
-            ON m09.DPM_CD = m08.DPM_CD
-            AND m09.LANG = #{lang}
-
+                ON m09.DPM_CD = m08.DPM_CD
+                AND m09.LANG = #{lang}
             LEFT OUTER JOIN CSGV_JIGYOSYO vj
-            ON vj.JIGYOSYONO = m06.JIGYOSYONO
-            AND vj.LANG = #{lang}
-
+                ON vj.JIGYOSYONO = m06.JIGYOSYONO
+                AND vj.LANG = #{lang}
         WHERE m06.DELFLG = '0'
 	</select>
 
@@ -274,7 +255,6 @@
             m14.MDL_CD AS MDLCD,
             m15.MDL_NM AS MDLNM,
             m14.ODR,
-            
             TO_CHAR(TO_DATE(m14.DYSET, 'YYYYMMDDHH24MISS'), 'YYYY/MM/DD') AS DYSET,
             TO_CHAR(TO_DATE(m14.DYUPD, 'YYYYMMDDHH24MISS'), 'YYYY/MM/DD') AS DYUPD,
             m14.USRSET,
@@ -283,15 +263,14 @@
         FROM
             CSGM14 m14
             LEFT OUTER JOIN CSGM15 m15
-            ON m14.MDL_CD = m15.MDL_CD
-            AND m15.LANG = #{lang}
-
+                ON m14.MDL_CD = m15.MDL_CD
+                AND m15.LANG = #{lang}
         WHERE m14.DELFLG = '0'
 	</select>
 
 
     <select id="getSkillMst" resultType="jp.co.muratec.domain.checker.export.DBdata.SkillMstDomain">
-        SELECT 
+        SELECT
             m20.SKL_CD AS SKLCD,
             m21.SKL_NM AS SKLNM,
             m21.SKL_DTL AS SKLDTL,
@@ -304,7 +283,6 @@
             m20.ODR,
             m23.BUSYONM,
             '※' || NVL(m24.mnlCnt,0) AS MNLCNT,
-            
             TO_CHAR(TO_DATE(m20.DYSET, 'YYYYMMDDHH24MISS'), 'YYYY/MM/DD') AS DYSET,
             TO_CHAR(TO_DATE(m20.DYUPD, 'YYYYMMDDHH24MISS'), 'YYYY/MM/DD') AS DYUPD,
             m20.USRSET,
@@ -313,8 +291,8 @@
         FROM
             CSGM20 m20
             LEFT OUTER JOIN CSGM21 m21
-            ON m20.SKL_CD = m21.SKL_CD
-            AND m21.LANG = #{lang}
+                ON m20.SKL_CD = m21.SKL_CD
+                AND m21.LANG = #{lang}
             LEFT OUTER JOIN (
                 SELECT 
                     SKL_CD,
@@ -328,18 +306,16 @@
                 WHERE LANG = #{lang}
                 GROUP BY SKL_CD
             ) m23
-            ON m23.SKL_CD = m20.SKL_CD
+                ON m23.SKL_CD = m20.SKL_CD
             LEFT OUTER JOIN (
                 <include refid="jp.co.muratec.mapper.common.FragmentMapper.manualCount">
                     <property name="lang" value="${lang}"/>
                 </include>
             ) m24
-            ON m24.SKL_CD = m20.SKL_CD
-
+                ON m24.SKL_CD = m20.SKL_CD
         WHERE 
             m20.DELFLG = '0'
             AND TO_DATE(m20.DYENABLE, 'YYYYMMDD') &lt; sysdate
-
 	</select>
 
 </mapper>

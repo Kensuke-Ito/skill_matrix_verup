@@ -12,35 +12,38 @@
             TEXT.DPM_NM AS columnName,
             MASTER.ODR AS odr,
             MASTER.DYUPD AS updateDate,
-            CBV_USRINF.USRNM AS updateUser,
+            ui.USRNM AS updateUser,
             MASTER.DPM_CD AS columnCode,
-            
             TEXTJa.DPM_NM AS nameJa,
             TEXTEn.DPM_NM AS nameEn,
             TEXTZh.DPM_NM AS nameZh,
             TEXTZw.DPM_NM AS nameZw
-
         FROM
             CSGM08 MASTER
             LEFT OUTER JOIN CSGM09 TEXT      
-            ON MASTER.DPM_CD = TEXT.DPM_CD
-            
+                ON MASTER.DPM_CD = TEXT.DPM_CD
             LEFT OUTER JOIN CSGM09 TEXTJa
-            ON MASTER.DPM_CD = TEXTJa.DPM_CD
-            AND TEXTJa.LANG = 'ja'
+                ON MASTER.DPM_CD = TEXTJa.DPM_CD
+                AND TEXTJa.LANG = 'ja'
             LEFT OUTER JOIN CSGM09 TEXTEn
-            ON MASTER.DPM_CD = TEXTEn.DPM_CD
-            AND TEXTEn.LANG = 'en'
+                ON MASTER.DPM_CD = TEXTEn.DPM_CD
+                AND TEXTEn.LANG = 'en'
             LEFT OUTER JOIN CSGM09 TEXTZh
-            ON MASTER.DPM_CD = TEXTZh.DPM_CD
-            AND TEXTZh.LANG = 'zh'
+                ON MASTER.DPM_CD = TEXTZh.DPM_CD
+                AND TEXTZh.LANG = 'zh'
             LEFT OUTER JOIN CSGM09 TEXTZw
-            ON MASTER.DPM_CD = TEXTZw.DPM_CD
-            AND TEXTZw.LANG = 'zw'
-            
-            LEFT OUTER JOIN CBV_USRINF
-            ON MASTER.USRUPD = CBV_USRINF.USRID
-
+                ON MASTER.DPM_CD = TEXTZw.DPM_CD
+                AND TEXTZw.LANG = 'zw'
+            LEFT OUTER JOIN (
+                SELECT
+                    CBM_LGIN.LGINID AS USRID,
+                    DECODE(#{lang}, 'en', CBM_USR.USRNMEN, CBM_USR.USRNM) AS USRNM
+                FROM
+                    CBM_LGIN
+                LEFT OUTER JOIN CBM_USR
+                    ON CBM_USR.USRSEQ = CBM_LGIN.USRSEQ
+            ) ui
+                ON MASTER.USRUPD = ui.USRID
         WHERE
             TEXT.LANG = #{lang}
             AND MASTER.DELFLG = '0'
@@ -60,18 +63,17 @@
         FROM
             CSGM08 MASTER
             LEFT OUTER JOIN CSGM09 TEXTJa
-            ON MASTER.DPM_CD = TEXTJa.DPM_CD
-            AND TEXTJa.LANG = 'ja'
+                ON MASTER.DPM_CD = TEXTJa.DPM_CD
+                AND TEXTJa.LANG = 'ja'
             LEFT OUTER JOIN CSGM09 TEXTEn
-            ON MASTER.DPM_CD = TEXTEn.DPM_CD
-            AND TEXTEn.LANG = 'en'
+                ON MASTER.DPM_CD = TEXTEn.DPM_CD
+                AND TEXTEn.LANG = 'en'
             LEFT OUTER JOIN CSGM09 TEXTZh
-            ON MASTER.DPM_CD = TEXTZh.DPM_CD
-            AND TEXTZh.LANG = 'zh'
+                ON MASTER.DPM_CD = TEXTZh.DPM_CD
+                AND TEXTZh.LANG = 'zh'
             LEFT OUTER JOIN CSGM09 TEXTZw
-            ON MASTER.DPM_CD = TEXTZw.DPM_CD
-            AND TEXTZw.LANG = 'zw'
-
+                ON MASTER.DPM_CD = TEXTZw.DPM_CD
+                AND TEXTZw.LANG = 'zw'
         WHERE
             MASTER.DPM_CD = #{columnCode}
 	</select>
@@ -218,35 +220,38 @@
             TEXT.LC_NM AS columnName,
             MASTER.ODR AS odr,
             MASTER.DYUPD AS updateDate,
-            CBV_USRINF.USRNM AS updateUser,
+            ui.USRNM AS updateUser,
             MASTER.LC_CD AS columnCode,
-            
             TEXTJa.LC_NM AS nameJa,
             TEXTEn.LC_NM AS nameEn,
             TEXTZh.LC_NM AS nameZh,
             TEXTZw.LC_NM AS nameZw
-
         FROM
             CSGM10 MASTER
             LEFT OUTER JOIN CSGM11 TEXT
-		    ON MASTER.LC_CD = TEXT.LC_CD
-		    
+		        ON MASTER.LC_CD = TEXT.LC_CD
 		    LEFT OUTER JOIN CSGM11 TEXTJa
-            ON MASTER.LC_CD = TEXTJa.LC_CD
-            AND TEXTJa.LANG = 'ja'
+                ON MASTER.LC_CD = TEXTJa.LC_CD
+                AND TEXTJa.LANG = 'ja'
             LEFT OUTER JOIN CSGM11 TEXTEn
-            ON MASTER.LC_CD = TEXTEn.LC_CD
-            AND TEXTEn.LANG = 'en'
+                ON MASTER.LC_CD = TEXTEn.LC_CD
+                AND TEXTEn.LANG = 'en'
             LEFT OUTER JOIN CSGM11 TEXTZh
-            ON MASTER.LC_CD = TEXTZh.LC_CD
-            AND TEXTZh.LANG = 'zh'
+                ON MASTER.LC_CD = TEXTZh.LC_CD
+                AND TEXTZh.LANG = 'zh'
             LEFT OUTER JOIN CSGM11 TEXTZw
-            ON MASTER.LC_CD = TEXTZw.LC_CD
-            AND TEXTZw.LANG = 'zw'
-		    
-            LEFT OUTER JOIN CBV_USRINF
-            ON MASTER.USRUPD = CBV_USRINF.USRID
-
+                ON MASTER.LC_CD = TEXTZw.LC_CD
+                AND TEXTZw.LANG = 'zw'
+            LEFT OUTER JOIN (
+                SELECT
+                    CBM_LGIN.LGINID AS USRID,
+                    DECODE(#{lang}, 'en', CBM_USR.USRNMEN, CBM_USR.USRNM) AS USRNM
+                FROM
+                    CBM_LGIN
+                LEFT OUTER JOIN CBM_USR
+                    ON CBM_USR.USRSEQ = CBM_LGIN.USRSEQ
+            ) ui 
+                ON MASTER.USRUPD = ui.USRID
         WHERE
             TEXT.LANG = #{lang}
             AND MASTER.DELFLG = '0'
@@ -263,22 +268,20 @@
             TEXTZw.LC_NM AS nameZw,
             MASTER.ODR AS odr,
             MASTER.LC_CD AS columnCode
-
         FROM
             CSGM10 MASTER
             LEFT OUTER JOIN CSGM11 TEXTJa
-            ON MASTER.LC_CD = TEXTJa.LC_CD
-            AND TEXTJa.LANG = 'ja'
+                ON MASTER.LC_CD = TEXTJa.LC_CD
+                AND TEXTJa.LANG = 'ja'
             LEFT OUTER JOIN CSGM11 TEXTEn
-            ON MASTER.LC_CD = TEXTEn.LC_CD
-            AND TEXTEn.LANG = 'en'
+                ON MASTER.LC_CD = TEXTEn.LC_CD
+                AND TEXTEn.LANG = 'en'
             LEFT OUTER JOIN CSGM11 TEXTZh
-            ON MASTER.LC_CD = TEXTZh.LC_CD
-            AND TEXTZh.LANG = 'zh'
+                ON MASTER.LC_CD = TEXTZh.LC_CD
+                AND TEXTZh.LANG = 'zh'
             LEFT OUTER JOIN CSGM11 TEXTZw
-            ON MASTER.LC_CD = TEXTZw.LC_CD
-            AND TEXTZw.LANG = 'zw'
-
+                ON MASTER.LC_CD = TEXTZw.LC_CD
+                AND TEXTZw.LANG = 'zw'
         WHERE
             MASTER.LC_CD = TO_NUMBER(#{columnCode})
 	</select>
@@ -424,7 +427,7 @@
             TEXT.CLS_NM AS columnName,
             MASTER.ODR AS odr,
             MASTER.DYUPD AS updateDate,
-            CBV_USRINF.USRNM AS updateUser,
+            ui.USRNM AS updateUser,
             MASTER.CLS_CD AS columnCode,
             TEXTJa.CLS_NM AS nameJa,
             TEXTEn.CLS_NM AS nameEn,
@@ -433,23 +436,29 @@
         FROM
             CSGM12 MASTER
             LEFT OUTER JOIN CSGM13 TEXT   
-            ON MASTER.CLS_CD = TEXT.CLS_CD
-            
+                ON MASTER.CLS_CD = TEXT.CLS_CD
             LEFT OUTER JOIN CSGM13 TEXTJa
-            ON MASTER.CLS_CD = TEXTJa.CLS_CD
-            AND TEXTJa.LANG = 'ja'
+                ON MASTER.CLS_CD = TEXTJa.CLS_CD
+                AND TEXTJa.LANG = 'ja'
             LEFT OUTER JOIN CSGM13 TEXTEn
-            ON MASTER.CLS_CD = TEXTEn.CLS_CD
-            AND TEXTEn.LANG = 'en'
+                ON MASTER.CLS_CD = TEXTEn.CLS_CD
+                AND TEXTEn.LANG = 'en'
             LEFT OUTER JOIN CSGM13 TEXTZh
-            ON MASTER.CLS_CD = TEXTZh.CLS_CD
-            AND TEXTZh.LANG = 'zh'
+                ON MASTER.CLS_CD = TEXTZh.CLS_CD
+                AND TEXTZh.LANG = 'zh'
             LEFT OUTER JOIN CSGM13 TEXTZw
-            ON MASTER.CLS_CD = TEXTZw.CLS_CD
-            AND TEXTZw.LANG = 'zw'
-            
-            LEFT OUTER JOIN CBV_USRINF
-            ON MASTER.USRUPD = CBV_USRINF.USRID
+                ON MASTER.CLS_CD = TEXTZw.CLS_CD
+                AND TEXTZw.LANG = 'zw'
+            LEFT OUTER JOIN (
+                SELECT
+                    CBM_LGIN.LGINID AS USRID,
+                    DECODE(#{lang}, 'en', CBM_USR.USRNMEN, CBM_USR.USRNM) AS USRNM
+                FROM
+                    CBM_LGIN
+                LEFT OUTER JOIN CBM_USR
+                    ON CBM_USR.USRSEQ = CBM_LGIN.USRSEQ
+            ) ui 
+                ON MASTER.USRUPD = ui.USRID
         WHERE
             TEXT.LANG = #{lang}
             AND MASTER.DELFLG = '0'
@@ -468,17 +477,17 @@
         FROM
             CSGM12 MASTER
             LEFT OUTER JOIN CSGM13 TEXTJa
-            ON MASTER.CLS_CD = TEXTJa.CLS_CD
-            AND TEXTJa.LANG = 'ja'
+                ON MASTER.CLS_CD = TEXTJa.CLS_CD
+                AND TEXTJa.LANG = 'ja'
             LEFT OUTER JOIN CSGM13 TEXTEn
-            ON MASTER.CLS_CD = TEXTEn.CLS_CD
-            AND TEXTEn.LANG = 'en'
+                ON MASTER.CLS_CD = TEXTEn.CLS_CD
+                AND TEXTEn.LANG = 'en'
             LEFT OUTER JOIN CSGM13 TEXTZh
-            ON MASTER.CLS_CD = TEXTZh.CLS_CD
-            AND TEXTZh.LANG = 'zh'
+                ON MASTER.CLS_CD = TEXTZh.CLS_CD
+                AND TEXTZh.LANG = 'zh'
             LEFT OUTER JOIN CSGM13 TEXTZw
-            ON MASTER.CLS_CD = TEXTZw.CLS_CD
-            AND TEXTZw.LANG = 'zw'
+                ON MASTER.CLS_CD = TEXTZw.CLS_CD
+                AND TEXTZw.LANG = 'zw'
         WHERE
             MASTER.CLS_CD = TO_NUMBER(#{columnCode})
 	</select>
@@ -615,14 +624,13 @@
             CLS_CD = TO_NUMBER(#{columnCode})
 	</update>
 
-
 <!--********************************************* model ********************************************-->
 	<select id="getModelList" resultType="jp.co.muratec.domain.manage.Column.APIResult.ColumnListDomain">
         SELECT
             TEXT.MDL_NM AS columnName,
             MASTER.ODR AS odr,
             MASTER.DYUPD AS updateDate,
-            CBV_USRINF.USRNM AS updateUser,
+            ui.USRNM AS updateUser,
             MASTER.MDL_CD AS columnCode,
             TEXTJa.MDL_NM AS nameJa,
             TEXTEn.MDL_NM AS nameEn,
@@ -644,10 +652,16 @@
             LEFT OUTER JOIN CSGM15 TEXTZw
 	            ON MASTER.MDL_CD = TEXTZw.MDL_CD
 	            AND TEXTZw.LANG = 'zw'
-            LEFT OUTER JOIN CBV_USRINF
-            	ON MASTER.USRUPD = CBV_USRINF.USRID
-            
-            
+            LEFT OUTER JOIN (
+                SELECT
+                    CBM_LGIN.LGINID AS USRID,
+                    DECODE(#{lang}, 'en', CBM_USR.USRNMEN, CBM_USR.USRNM) AS USRNM
+                FROM
+                    CBM_LGIN
+                LEFT OUTER JOIN CBM_USR
+                    ON CBM_USR.USRSEQ = CBM_LGIN.USRSEQ
+            ) ui
+            	ON MASTER.USRUPD = ui.USRID
         WHERE
             TEXT.LANG = #{lang}
             AND MASTER.DELFLG = '0'
@@ -729,17 +743,17 @@
         FROM
             CSGM14 MASTER
             LEFT OUTER JOIN CSGM15 TEXTJa
-            ON MASTER.MDL_CD = TEXTJa.MDL_CD
-            AND TEXTJa.LANG = 'ja'
+                ON MASTER.MDL_CD = TEXTJa.MDL_CD
+                AND TEXTJa.LANG = 'ja'
             LEFT OUTER JOIN CSGM15 TEXTEn
-            ON MASTER.MDL_CD = TEXTEn.MDL_CD
-            AND TEXTEn.LANG = 'en'
+                ON MASTER.MDL_CD = TEXTEn.MDL_CD
+                AND TEXTEn.LANG = 'en'
             LEFT OUTER JOIN CSGM15 TEXTZh
-            ON MASTER.MDL_CD = TEXTZh.MDL_CD
-            AND TEXTZh.LANG = 'zh'
+                ON MASTER.MDL_CD = TEXTZh.MDL_CD
+                AND TEXTZh.LANG = 'zh'
             LEFT OUTER JOIN CSGM15 TEXTZw
-            ON MASTER.MDL_CD = TEXTZw.MDL_CD
-            AND TEXTZw.LANG = 'zw'
+                ON MASTER.MDL_CD = TEXTZw.MDL_CD
+                AND TEXTZw.LANG = 'zw'
         WHERE
             MASTER.MDL_CD = TO_NUMBER(#{columnCode})
 	</select>
@@ -883,7 +897,7 @@
             TEXT.WRK_NM AS columnName,
             MASTER.ODR AS odr,
             MASTER.DYUPD AS updateDate,
-            CBV_USRINF.USRNM AS updateUser,
+            ui.USRNM AS updateUser,
             MASTER.WRK_CD AS columnCode,
             TEXTJa.WRK_NM AS nameJa,
             TEXTEn.WRK_NM AS nameEn,
@@ -892,23 +906,29 @@
         FROM
             CSGM16 MASTER
             LEFT OUTER JOIN CSGM17 TEXT  
-            ON MASTER.WRK_CD = TEXT.WRK_CD
-            
+                ON MASTER.WRK_CD = TEXT.WRK_CD
             LEFT OUTER JOIN CSGM17 TEXTJa
-            ON MASTER.WRK_CD = TEXTJa.WRK_CD
-            AND TEXTJa.LANG = 'ja'
+                ON MASTER.WRK_CD = TEXTJa.WRK_CD
+                AND TEXTJa.LANG = 'ja'
             LEFT OUTER JOIN CSGM17 TEXTEn
-            ON MASTER.WRK_CD = TEXTEn.WRK_CD
-            AND TEXTEn.LANG = 'en'
+                ON MASTER.WRK_CD = TEXTEn.WRK_CD
+                AND TEXTEn.LANG = 'en'
             LEFT OUTER JOIN CSGM17 TEXTZh
-            ON MASTER.WRK_CD = TEXTZh.WRK_CD
-            AND TEXTZh.LANG = 'zh'
+                ON MASTER.WRK_CD = TEXTZh.WRK_CD
+                AND TEXTZh.LANG = 'zh'
             LEFT OUTER JOIN CSGM17 TEXTZw
-            ON MASTER.WRK_CD = TEXTZw.WRK_CD
-            AND TEXTZw.LANG = 'zw'
-            
-            LEFT OUTER JOIN CBV_USRINF
-            ON MASTER.USRUPD = CBV_USRINF.USRID
+                ON MASTER.WRK_CD = TEXTZw.WRK_CD
+                AND TEXTZw.LANG = 'zw'
+            LEFT OUTER JOIN (
+                SELECT
+                    CBM_LGIN.LGINID AS USRID,
+                    DECODE(#{lang}, 'en', CBM_USR.USRNMEN, CBM_USR.USRNM) AS USRNM
+                FROM
+                    CBM_LGIN
+                LEFT OUTER JOIN CBM_USR
+                    ON CBM_USR.USRSEQ = CBM_LGIN.USRSEQ
+            ) ui 
+                ON MASTER.USRUPD = ui.USRID
         WHERE
             TEXT.LANG = #{lang}
             AND MASTER.DELFLG = '0'
@@ -927,17 +947,17 @@
         FROM
             CSGM16 MASTER
             LEFT OUTER JOIN CSGM17 TEXTJa
-            ON MASTER.WRK_CD = TEXTJa.WRK_CD
-            AND TEXTJa.LANG = 'ja'
+                ON MASTER.WRK_CD = TEXTJa.WRK_CD
+                AND TEXTJa.LANG = 'ja'
             LEFT OUTER JOIN CSGM17 TEXTEn
-            ON MASTER.WRK_CD = TEXTEn.WRK_CD
-            AND TEXTEn.LANG = 'en'
+                ON MASTER.WRK_CD = TEXTEn.WRK_CD
+                AND TEXTEn.LANG = 'en'
             LEFT OUTER JOIN CSGM17 TEXTZh
-            ON MASTER.WRK_CD = TEXTZh.WRK_CD
-            AND TEXTZh.LANG = 'zh'
+                ON MASTER.WRK_CD = TEXTZh.WRK_CD
+                AND TEXTZh.LANG = 'zh'
             LEFT OUTER JOIN CSGM17 TEXTZw
-            ON MASTER.WRK_CD = TEXTZw.WRK_CD
-            AND TEXTZw.LANG = 'zw'
+                ON MASTER.WRK_CD = TEXTZw.WRK_CD
+                AND TEXTZw.LANG = 'zw'
         WHERE
             MASTER.WRK_CD = #{columnCode}
 	</select>
@@ -1082,7 +1102,7 @@
             TEXT.PT_NM AS columnName,
             MASTER.ODR AS odr,
             MASTER.DYUPD AS updateDate,
-            CBV_USRINF.USRNM AS updateUser,
+            ui.USRNM AS updateUser,
             MASTER.PT_CD AS columnCode,
             TEXTJa.PT_NM AS nameJa,
             TEXTEn.PT_NM AS nameEn,
@@ -1091,23 +1111,29 @@
         FROM
             CSGM18 MASTER
             LEFT OUTER JOIN CSGM19 TEXT       
-            ON MASTER.PT_CD = TEXT.PT_CD
-            
+                ON MASTER.PT_CD = TEXT.PT_CD
             LEFT OUTER JOIN CSGM19 TEXTJa
-            ON MASTER.PT_CD = TEXTJa.PT_CD
-            AND TEXTJa.LANG = 'ja'
+                ON MASTER.PT_CD = TEXTJa.PT_CD
+                AND TEXTJa.LANG = 'ja'
             LEFT OUTER JOIN CSGM19 TEXTEn
-            ON MASTER.PT_CD = TEXTEn.PT_CD
-            AND TEXTEn.LANG = 'en'
+                ON MASTER.PT_CD = TEXTEn.PT_CD
+                AND TEXTEn.LANG = 'en'
             LEFT OUTER JOIN CSGM19 TEXTZh
-            ON MASTER.PT_CD = TEXTZh.PT_CD
-            AND TEXTZh.LANG = 'zh'
+                ON MASTER.PT_CD = TEXTZh.PT_CD
+                AND TEXTZh.LANG = 'zh'
             LEFT OUTER JOIN CSGM19 TEXTZw
-            ON MASTER.PT_CD = TEXTZw.PT_CD
-            AND TEXTZw.LANG = 'zw'
-            
-            LEFT OUTER JOIN CBV_USRINF
-            ON MASTER.USRUPD = CBV_USRINF.USRID
+                ON MASTER.PT_CD = TEXTZw.PT_CD
+                AND TEXTZw.LANG = 'zw'
+            LEFT OUTER JOIN (
+                SELECT
+                    CBM_LGIN.LGINID AS USRID,
+                    DECODE(#{lang}, 'en', CBM_USR.USRNMEN, CBM_USR.USRNM) AS USRNM
+                FROM
+                    CBM_LGIN
+                LEFT OUTER JOIN CBM_USR
+                    ON CBM_USR.USRSEQ = CBM_LGIN.USRSEQ
+            ) ui
+                ON MASTER.USRUPD = ui.USRID
         WHERE
             TEXT.LANG = #{lang}
             AND MASTER.DELFLG = '0'
@@ -1126,17 +1152,17 @@
         FROM
             CSGM18 MASTER
             LEFT OUTER JOIN CSGM19 TEXTJa
-            ON MASTER.PT_CD = TEXTJa.PT_CD
-            AND TEXTJa.LANG = 'ja'
+                ON MASTER.PT_CD = TEXTJa.PT_CD
+                AND TEXTJa.LANG = 'ja'
             LEFT OUTER JOIN CSGM19 TEXTEn
-            ON MASTER.PT_CD = TEXTEn.PT_CD
-            AND TEXTEn.LANG = 'en'
+                ON MASTER.PT_CD = TEXTEn.PT_CD
+                AND TEXTEn.LANG = 'en'
             LEFT OUTER JOIN CSGM19 TEXTZh
-            ON MASTER.PT_CD = TEXTZh.PT_CD
-            AND TEXTZh.LANG = 'zh'
+                ON MASTER.PT_CD = TEXTZh.PT_CD
+                AND TEXTZh.LANG = 'zh'
             LEFT OUTER JOIN CSGM19 TEXTZw
-            ON MASTER.PT_CD = TEXTZw.PT_CD
-            AND TEXTZw.LANG = 'zw'
+                ON MASTER.PT_CD = TEXTZw.PT_CD
+                AND TEXTZw.LANG = 'zw'
         WHERE
             MASTER.PT_CD = TO_NUMBER(#{columnCode})
 	</select>
@@ -1272,6 +1298,5 @@
         WHERE
             PT_CD = TO_NUMBER(#{columnCode})
 	</update>
-
 	
 </mapper>

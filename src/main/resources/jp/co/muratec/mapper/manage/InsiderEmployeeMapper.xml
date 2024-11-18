@@ -26,14 +26,23 @@
             UpdaterInf.USRNM AS userUpdate
         FROM
             CSGM04
-            LEFT OUTER JOIN CBV_USRINF UserInf
-            ON 'C'||CSGM04.SYAIN = UserInf.USRID
+            LEFT OUTER JOIN (
+                SELECT
+                    CBM_LGIN.LGINID AS USRID,
+                    DECODE(#{lang}, 'en', CBM_USR.USRNMEN, CBM_USR.USRNM) AS USRNM,
+                    CBM_USR.MAIL
+                FROM
+                    CBM_LGIN
+	                LEFT OUTER JOIN CBM_USR
+	                    ON CBM_USR.USRSEQ = CBM_LGIN.USRSEQ
+	            ) UserInf
+                ON 'C' || CSGM04.SYAIN = UserInf.USRID
             LEFT OUTER JOIN UnionBusyo BusyoA
-            ON CSGM04.BUSYONO = BusyoA.BUSYONO
+                ON CSGM04.BUSYONO = BusyoA.BUSYONO
             LEFT OUTER JOIN UnionBusyo BusyoB
-            ON CSGM04.BUSYONO2 = BusyoB.BUSYONO
+                ON CSGM04.BUSYONO2 = BusyoB.BUSYONO
             LEFT OUTER JOIN CBV_USRINF UpdaterInf
-            ON CSGM04.USRUPD = UpdaterInf.USRID
+                ON CSGM04.USRUPD = UpdaterInf.USRID
         <where>
             <if test="employeeCode != null">
                 AND CSGM04.SYAIN LIKE #{employeeCode}

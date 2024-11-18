@@ -19,17 +19,25 @@
         FROM
             CSGM05
             LEFT OUTER JOIN CSGM06 BusyoA1
-            ON CSGM05.BUSYONO = BusyoA1.BUSYONO
+                ON CSGM05.BUSYONO = BusyoA1.BUSYONO
             LEFT OUTER JOIN CSGM07 BusyoA2
-            ON BusyoA1.BUSYONO = BusyoA2.BUSYONO
-            AND BusyoA2.LANG = #{lang}
+                ON BusyoA1.BUSYONO = BusyoA2.BUSYONO
+                AND BusyoA2.LANG = #{lang}
             LEFT OUTER JOIN CSGM06 BusyoB1
-            ON CSGM05.BUSYONO2 = BusyoB1.BUSYONO
+                ON CSGM05.BUSYONO2 = BusyoB1.BUSYONO
             LEFT OUTER JOIN CSGM07 BusyoB2
-            ON BusyoB1.BUSYONO = BusyoB2.BUSYONO
-            AND BusyoB2.LANG = #{lang}
-            LEFT OUTER JOIN CBV_USRINF UpdaterInf
-            ON CSGM05.USRUPD = UpdaterInf.USRID
+                ON BusyoB1.BUSYONO = BusyoB2.BUSYONO
+                AND BusyoB2.LANG = #{lang}
+            LEFT OUTER JOIN (
+                SELECT
+                    CBM_LGIN.LGINID AS USRID,
+                    DECODE(#{lang}, 'en', CBM_USR.USRNMEN, CBM_USR.USRNM) AS USRNM
+                FROM
+                    CBM_LGIN
+	                LEFT OUTER JOIN CBM_USR
+	                    ON CBM_USR.USRSEQ = CBM_LGIN.USRSEQ
+            ) UpdaterInf
+                ON CSGM05.USRUPD = UpdaterInf.USRID
         <where>
             <if test="employeeCode != null">
                 AND CSGM05.SYAIN LIKE #{employeeCode}
@@ -128,9 +136,7 @@
                     LC_CD,
                     CLS_CD,
                     MDL_CD,
-
                     STATUS,
-
                     USRSET,
                     USRUPD,
                     PRGUPD
@@ -141,9 +147,7 @@
                     valTbl.LC_CD,
                     valTbl.CLS_CD,
                     valTbl.MDL_CD,
-
                     valTbl.STATUS,
-
                     valTbl.param_userId,
                     valTbl.param_userId,
                     valTbl.param_programId

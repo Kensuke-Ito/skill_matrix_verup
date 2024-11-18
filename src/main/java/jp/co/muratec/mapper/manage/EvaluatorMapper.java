@@ -20,7 +20,8 @@ public interface EvaluatorMapper {
 	);
 
 	public List<OptionsListDomain> getEval(
-		@Param("busyoCode") String busyoCode
+		@Param("busyoCode") String busyoCode,
+		@Param("lang") String lang
 	);
 	
 	public int insertEvaluator(

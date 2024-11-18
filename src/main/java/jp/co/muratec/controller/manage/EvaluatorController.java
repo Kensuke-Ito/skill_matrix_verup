@@ -17,7 +17,6 @@ import jp.co.muratec.domain.manage.Evaluator.APIParam.InsertEvaluatorParamDomain
 import jp.co.muratec.domain.manage.Evaluator.APIParam.UpdateEvaluatorParamDomain;
 import jp.co.muratec.domain.manage.Evaluator.APIResult.EvaluatorListDomain;
 import jp.co.muratec.domain.options.APIResult.*;
-import jp.co.muratec.mapper.options.EditOptionsMapper;
 import jp.co.muratec.service.manage.EvaluatorService;
 import jp.co.muratec.service.options.BelongOptionsService;
 import lombok.AllArgsConstructor;
@@ -101,10 +100,11 @@ public class EvaluatorController {
 	}
 	@GetMapping("/api/manage/evaluator/get")
 	public ResponseEntity<EvaluatorList> getEval(
-		@RequestParam(name="busyoCode", required=false) String busyoCode
+		@RequestParam(name="busyoCode", required=false) String busyoCode,
+		@RequestParam(name = "lang",required = true) String lang
 	) throws Exception{
 		return ResponseEntity.ok(
-			new EvaluatorList(evaluatorService.getEval(busyoCode))
+			new EvaluatorList(evaluatorService.getEval(busyoCode, lang))
 		);
 	}
 

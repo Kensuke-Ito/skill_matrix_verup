@@ -17,25 +17,41 @@
             CSGM06.BUSYONO AS busyoCode
         FROM
             CSGM03
-            LEFT OUTER JOIN CBV_USRINF EvalUsrInf
-            ON (EvalUsrInf.USRID = 'C'||CSGM03.SYAIN)
+            LEFT OUTER JOIN (
+                SELECT
+                    CBM_LGIN.LGINID AS USRID,
+                    DECODE(#{lang}, 'en', CBM_USR.USRNMEN, CBM_USR.USRNM) AS USRNM
+                FROM
+                    CBM_LGIN
+	                LEFT OUTER JOIN CBM_USR
+	                    ON CBM_USR.USRSEQ = CBM_LGIN.USRSEQ
+            ) EvalUsrInf
+                ON (EvalUsrInf.USRID = 'C'||CSGM03.SYAIN)
             LEFT OUTER JOIN CSGM06
-            ON CSGM03.BUSYONO = CSGM06.BUSYONO
+                ON CSGM03.BUSYONO = CSGM06.BUSYONO
             LEFT OUTER JOIN (
             <!-- MST02 -->
             <include refid="jp.co.muratec.mapper.common.FragmentMapper.officeData">
                 <property name="lang" value="${lang}"/>
             </include>
             ) MST02
-            ON CSGM06.JIGYOSYONO = MST02.PSSEQ
+                ON CSGM06.JIGYOSYONO = MST02.PSSEQ
             LEFT OUTER JOIN CSGM07
-            ON CSGM06.BUSYONO = CSGM07.BUSYONO
+                ON CSGM06.BUSYONO = CSGM07.BUSYONO
             LEFT OUTER JOIN CSGM08
-            ON CSGM06.BUMON = CSGM08.DPM_CD
+                ON CSGM06.BUMON = CSGM08.DPM_CD
             LEFT OUTER JOIN CSGM09
-            ON CSGM08.DPM_CD = CSGM09.DPM_CD
-            LEFT OUTER JOIN CBV_USRINF UpdateUsrInf
-            ON CSGM03.USRUPD = UpdateUsrInf.USRID
+                ON CSGM08.DPM_CD = CSGM09.DPM_CD
+            LEFT OUTER JOIN (
+                SELECT
+                    CBM_LGIN.LGINID AS USRID,
+                    DECODE(#{lang}, 'en', CBM_USR.USRNMEN, CBM_USR.USRNM) AS USRNM
+                FROM
+                    CBM_LGIN
+	                LEFT OUTER JOIN CBM_USR
+	                    ON CBM_USR.USRSEQ = CBM_LGIN.USRSEQ
+            ) UpdateUsrInf
+                ON CSGM03.USRUPD = UpdateUsrInf.USRID
         WHERE
             CSGM06.DELFLG = '0'
             AND CSGM07.LANG = #{lang}
@@ -65,7 +81,15 @@
             , ui.USRNM AS NAME 
         FROM
             CSGM03 m03 
-            INNER JOIN CBV_USRINF ui 
+            INNER JOIN (
+                SELECT
+                    CBM_LGIN.LGINID AS USRID,
+                    DECODE(#{lang}, 'en', CBM_USR.USRNMEN, CBM_USR.USRNM) AS USRNM
+                FROM
+                    CBM_LGIN
+	                LEFT OUTER JOIN CBM_USR
+	                    ON CBM_USR.USRSEQ = CBM_LGIN.USRSEQ
+            ) ui 
                 ON 'C' || m03.SYAIN = ui.USRID 
         WHERE
             m03.BUSYONO = #{busyoCode, jdbcType=VARCHAR}

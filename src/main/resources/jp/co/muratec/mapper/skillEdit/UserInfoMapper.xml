@@ -18,24 +18,33 @@
             1 AS employeeKind
         FROM
             CSG01
-            INNER JOIN CBV_USRINF ui 
-            ON ui.USRID = 'C' || CSG01.SYAIN
+            INNER JOIN (
+                SELECT
+                    CBM_LGIN.LGINID AS USRID,
+                    DECODE(#{lang}, 'en', CBM_USR.USRNMEN, CBM_USR.USRNM) AS USRNM,
+                    CBM_USR.SYKIID
+                FROM
+                    CBM_LGIN
+	                LEFT OUTER JOIN CBM_USR
+	                    ON CBM_USR.USRSEQ = CBM_LGIN.USRSEQ
+            ) ui 
+                ON ui.USRID = 'C' || CSG01.SYAIN
             INNER JOIN CSGM04 m04 
-            ON m04.SYAIN = CSG01.SYAIN
+                ON m04.SYAIN = CSG01.SYAIN
             INNER JOIN CSGM06 m06 
-            ON m06.BUSYONO = m04.BUSYONO
+                ON m06.BUSYONO = m04.BUSYONO
             INNER JOIN CSGM07 m07 
-            ON m07.BUSYONO = m06.BUSYONO
+                ON m07.BUSYONO = m06.BUSYONO
             INNER JOIN CSGV_JIGYOSYO jg1 
-            ON jg1.JIGYOSYONO = m06.JIGYOSYONO
+                ON jg1.JIGYOSYONO = m06.JIGYOSYONO
             LEFT OUTER JOIN CSGM06 m06a 
-            ON m06.BUSYONO = m04.BUSYONO2
+                ON m06.BUSYONO = m04.BUSYONO2
             LEFT OUTER JOIN CSGV_JIGYOSYO jg2 
-            ON jg2.JIGYOSYONO = m06a.JIGYOSYONO
+                ON jg2.JIGYOSYONO = m06a.JIGYOSYONO
             INNER JOIN CSGM08 m08 
-            ON m08.DPM_CD = m06.BUMON
+                ON m08.DPM_CD = m06.BUMON
             INNER JOIN CSGM09 m09 
-            ON m09.DPM_CD = m08.DPM_CD
+                ON m09.DPM_CD = m08.DPM_CD
         WHERE
             jg1.LANG = #{lang}
             AND (
