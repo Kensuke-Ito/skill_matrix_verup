@@ -102,7 +102,7 @@
 				"department": "部门",
 				"office": "事业所",
 				"busyo": "据点/岗位",
-				"model": "机型",
+				"model": "区分",
 				"status": "状态",
 				"usrnm": "员工姓名",
 				"usrid": "用户ID",
@@ -115,8 +115,8 @@
 				"evaluatorName": "评估人",
 				"updateDate": "更新日期",
 				"statusName": "状态",
-				"modelName": "机型",
-				"lcName": "L/C",
+				"modelName": "区分",
+				"lcName": "区分:L/C",
 				"className": "分类"
 			},
 			"titleMessage":"请输入“用户名”或“部门、办公室、地点/部门”进行搜索。"
@@ -189,10 +189,10 @@
 		},
 		"gridHeader": {
 			"grp": {
-				"LC": "L/C、分类"
+				"LC": "区分:L/C、分类"
 			},
 			"row": {
-				"model": "机型",
+				"model": "区分",
 				"work": "作业",
 				"pt": "部位",
 				"skill": "项目",
@@ -221,9 +221,9 @@
 			"evalUsrnm": "评估人姓名",
 			"usrid": "员工编号",
 			"usrnm": "员工姓名",
-			"LC": "L/C",
+			"LC": "区分:L/C",
 			"cls": "分类",
-			"model": "机型",
+			"model": "区分",
 			"isCompleted": {
 				"isCompleted": "本期的目标",
 				"completed": "完成",
@@ -238,7 +238,7 @@
 			"employeeName": "员工姓名",
 			"evaluatorName": "评估人",
 			"className": "分类",
-			"modelName": "机型",
+			"modelName": "区分",
 			"workName": "作业",
 			"partsName": "部位",
 			"skillName": "项目",
@@ -267,17 +267,17 @@
 			"usrid": "员工编号",
 			"usrnm": "员工姓名",
 			"cls": "分类",
-			"model": "机型",
+			"model": "区分",
 			"level": "等级",
-            "lcEquipment":"型号：L/C"
+            "lcEquipment":"区分：L/C"
 		},
 		"gridheader": {
 			"employeeNo": "员工编号",
 			"employeeName": "员工姓名",
 			"className": "分类",
-			"modelName": "机型",
+			"modelName": "区分",
 			"level": "等级",
-			"LC": "L/C",
+			"LC": "区分:L/C",
 			"departmentName": "部门",
 			"officeName": "事业所",
 			"busyoNameA": "据点/岗位",
@@ -306,18 +306,18 @@
 				"detail": "编辑项目"
 			},
 			"condition": {
-				"lc": "L/C",
+				"lc": "区分:L/C",
 				"cls": "分类",
-				"model": "机型",
+				"model": "区分",
 				"work": "作业",
 				"parts": "部位",
 				"skillRequired": "强制的"
 			},
 			"createNextYear": "作成下期技能",
 			"resultgrid": {
-				"lcName": "L/C",
+				"lcName": "区分:L/C",
 				"clsName": "分类",
-				"modelName": "机型",
+				"modelName": "区分",
 				"workName": "作业",
 				"partsName": "部位",
 				"skillName": "项目",
@@ -329,9 +329,9 @@
 				"skillRequired": "强制的"
 			},
 			"detail": {
-				"lc": "L/C",
+				"lc": "区分:L/C",
 				"cls": "分类",
-				"model": "机型",
+				"model": "区分",
 				"work": "作业",
 				"parts": "部位",
 				"skillName": "项目",
@@ -350,12 +350,12 @@
 				"detail": "编辑项目"
 			},
 			"condition": {
-				"model": "机型",
+				"model": "区分",
 				"work": "作业"
 			},
 			"resultgrid": {
-				"modelName": "机型",
-				"modelCode": "机型代码",
+				"modelName": "区分",
+				"modelCode": "区分代码",
 				"workName": "作业",
 				"workCode": "作业代码",
 				"level": "等级",
@@ -365,7 +365,7 @@
 				"usrupd": "更新人"
 			},
 			"detail": {
-				"model": "机型",
+				"model": "区分",
 				"work": "作业",
 				"lv": "等级",
 				"requireCount": "项目的完成数量"
@@ -487,9 +487,9 @@
 				"column": "列",
 				"item": {
 					"department": "部门",
-					"lc": "L/C",
+					"lc": "区分:L/C",
 					"class": "分类",
-					"model": "机型",
+					"model": "区分",
 					"work": "作业",
 					"parts": "部位"
 				}
@@ -539,19 +539,19 @@
 
 	},
 	"exportAndImportSetSkill":{
-		"allmodel": "所有型号✔",
+		"allmodel": "所有区分✔",
 		"clearall": "✔ 清除",
 		"export":"输出",
 		"import":"捕获",
-		"model" :"模型",
+		"model" :"区分",
 		"curPerfiscalYearEnded":"当前学期（三月学期 {0}）"
 	},
 	"exportExcel": {
 		"skillRegister":{
 			"skillcode"	: "技能代码",
-			"lcName": "L/C",
+			"lcName": "区分:L/C",
 			"className": "分类",
-			"modelName": "模型",
+			"modelName": "区分",
 			"workName": "工作",
 			"partsName": "地点",
 			"odr": "显示顺序",
@@ -580,7 +580,7 @@
 		},
 		"lvManage":{
 			"levelnumber": "层数",
-			"model":"模型",
+			"model":"区分",
 			"work":"工作",
 			"level":"等级",
 			"numberofachivementofitems":"项目成就数",
@@ -642,9 +642,9 @@
 			"department" : "部門",
 			"busyo2": "拠点/部署2",
 			"comment" :"0：空欄　１：✔有",
-			"lc": "L/C",
+			"lc": "区分:L/C",
 			"className": "分类",
-			"modelName": "机型",
+			"modelName": "区分",
 			"level": "等级",
 			"beginOfTheTerm": "期初",
 			"current" : "当前的",
@@ -671,6 +671,7 @@
 		"I005": "已登录草稿。",
 		"I006": "已完成登记。",
 		"I007": "没有相应的数据。",
+		"I008": "已确认",
 		"Q001": "{{currentYear}}年度期的个人技能输入完成后，作成{{nentYear}}年度期的个人技能输入数据吗？",
 		"Q002": "个人技能输入数据的编辑内容将被废弃，可以吗？",
 		"Q003": "是否删除此文件？",

@@ -108,7 +108,7 @@
 				"department": "Department",
 				"office": "Office",
 				"busyo": "Department/ Branch office",
-				"model": "Equipment model",
+				"model": "Type",
 				"status": "Status",
 				"usrnm": "Employee name",
 				"usrid": "User ID",
@@ -121,8 +121,8 @@
 				"evaluatorName": "evaluator",
 				"updateDate": "Update date",
 				"statusName": "Status",
-				"modelName": "Equipment model",
-				"lcName": "L/C",
+				"modelName": "Type",
+				"lcName": "Type:L/C",
 				"className": "Category"
 			},
 			"titleMessage":"Please enter UserID or Department, Office, Location/Department to search."
@@ -167,8 +167,8 @@
 			}
 		},
 		"lc":{
-			"title":"L/C Select",
-			"label":"L/C",
+			"title":"Type:L/C Select",
+			"label":"Type:L/C",
 			"search":"Search",
 			"clear":"Clear",
 			"select":"Set",
@@ -195,10 +195,10 @@
 		},
 		"gridHeader": {
 			"grp": {
-				"LC": "L/C, Category"
+				"LC": "Type:L/C, Category"
 			},
 			"row": {
-				"model": "Equipment model",
+				"model": "Type",
 				"work": "Work",
 				"pt": "Component",
 				"skill": "Item",
@@ -229,9 +229,9 @@
 			"evalUsrnm": "Name of evaluator",
 			"usrid": "Employee ID",
 			"usrnm": "Employee name",
-			"LC": "model:L/C",
+			"LC": "Type:L/C",
 			"cls": "Category",
-			"model": "Equipment model",
+			"model": "Type",
 			"isCompleted": {
 				"isCompleted": "Goals in this FY",
 				"completed": "Completed",
@@ -246,7 +246,7 @@
 			"employeeName": "Employee name",
 			"evaluatorName": "evaluator",
 			"className": "Category",
-			"modelName": "Equipment model",
+			"modelName": "Type",
 			"workName": "Work",
 			"partsName": "Component",
 			"skillName": "Item",
@@ -275,16 +275,16 @@
 			"usrid": "Employee ID",
 			"usrnm": "Employee name",
 			"cls": "Category",
-			"model": "Equipment model",
+			"model": "Type",
 			"level": "Level",
-            "lcEquipment":"Equipment model：L/C"
+            "lcEquipment":"Type:L/C"
 		},
 		"gridheader": {
 			"employeeNo": "Employee ID",
 			"employeeName": "Employee name",
-			"LC" : "Equipment model：L/C",
+			"LC" : "Type:L/C",
 			"className": "Category",
-			"modelName": "Equipment model",
+			"modelName": "Type",
 			"level": "Level",
 			"departmentName": "Department",
 			"officeName": "Office",
@@ -314,18 +314,18 @@
 				"detail": "Edit items."
 			},
 			"condition": {
-				"lc": "Model:L/C",
+				"lc": "Type:L/C",
 				"cls": "Category",
-				"model": "Equipment model",
+				"model": "Type",
 				"work": "Work",
 				"parts": "Component",
 				"skillRequired": "Required"
 			},
 			"createNextYear": "Prepare skills for the next FY.",
 			"resultgrid": {
-				"lcName": "Model:L/C",
+				"lcName": "Type:L/C",
 				"clsName": "Category",
-				"modelName": "Equipment model",
+				"modelName": "Type",
 				"workName": "Work",
 				"partsName": "Component",
 				"skillName": "Item",
@@ -338,9 +338,9 @@
 
 			},
 			"detail": {
-				"lc": "Model:L/C",
+				"lc": "Type:L/C",
 				"cls": "Category",
-				"model": "Equipment model",
+				"model": "Type",
 				"work": "Work",
 				"parts": "Component",
 				"skillName": "Item",
@@ -359,12 +359,12 @@
 				"detail": "Edit items."
 			},
 			"condition": {
-				"model": "Equipment model",
+				"model": "Type",
 				"work": "Work"
 			},
 			"resultgrid": {
-				"modelName": "Equipment model",
-				"modelCode": "Equipment model code",
+				"modelName": "Type",
+				"modelCode": "Type code",
 				"workName": "Work",
 				"workCode": "Work code",
 				"level": "Level",
@@ -374,7 +374,7 @@
 				"usrupd": "Updated by"
 			},
 			"detail": {
-				"model": "Equipment model",
+				"model": "Type",
 				"work": "Work",
 				"lv": "Level",
 				"requireCount": "Number of achieved items"
@@ -496,9 +496,9 @@
 				"column": "Column",
 				"item": {
 					"department": "Department",
-					"lc": "L/C",
+					"lc": "Type:L/C",
 					"class": "Category",
-					"model": "Equipment model",
+					"model": "Type",
 					"work": "Work",
 					"parts": "Component"
 				}
@@ -548,11 +548,11 @@
 		}
 	},
 	"exportAndImportSetSkill":{
-		"allmodel": "All models ✔",
+		"allmodel": "All Types ✔",
 		"clearall": "✔ Clear",
 		"export":"Export",
 		"import":"Import",
-		"model" :"Model",
+		"model" :"Type",
 		"curPerfiscalYearEnded":"Current period（FY{0}）"
 	},
 	"skillSetting": {
@@ -577,9 +577,9 @@
 	"exportExcel": {
 		"skillRegister":{
 			"skillcode"	: "Skill Code",
-			"lcName": "L/C",
+			"lcName": "Type:L/C",
 			"className": "Class Name",
-			"modelName": "Model Name",
+			"modelName": "Type",
 			"workName": "Work Name",
 			"partsName": "Parts Name",
 			"odr": "Display Order",
@@ -608,7 +608,7 @@
 		},
 		"lvManage":{
 			"levelnumber": "Level Number",
-			"model":"Model Name",
+			"model":"Type",
 			"work":"Work Name",
 			"level":"Level",
 			"numberofachivementofitems":"Number of achievements of items",
@@ -670,9 +670,9 @@
 			"department" : "Department",
 			"busyo2": "Department/ Branch Office2",
 			"comment" :"0: Empty  1: Checked",
-			"lc": "L/C",
+			"lc": "Type:L/C",
 			"className": "Category",
-			"modelName": "Equipment Model",
+			"modelName": "Type",
 			"level": "Level",
 			"beginOfTheTerm": "Initial FY",
 			"current" : "Current",

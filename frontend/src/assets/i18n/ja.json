@@ -108,7 +108,7 @@
 				"department": "部門",
 				"office": "事業所",
 				"busyo": "拠点/部署",
-				"model": "機種",
+				"model": "区分",
 				"status": "ステータス",
 				"usrnm": "社員名",
 				"usrid": "ユーザID",
@@ -121,8 +121,8 @@
 				"evaluatorName": "評価者",
 				"updateDate": "更新日",
 				"statusName": "ステータス",
-				"modelName": "機種",
-				"lcName": "L/C",
+				"modelName": "区分",
+				"lcName": "区分:L/C",
 				"className": "分類"
 			},
 			"titleMessage":"「ユーザーID」もしくは「部門、事業所、拠点/部署」を入力して検索してください。"
@@ -167,8 +167,8 @@
 			}
 		},
 		"lc":{
-			"title":"L/C選択",
-			"label":"L/C",
+			"title":"区分:L/C選択",
+			"label":"区分:L/C",
 			"search":"検索",
 			"clear":"クリア",
 			"select":"確定",
@@ -195,10 +195,10 @@
 		},
 		"gridHeader": {
 			"grp": {
-				"LC": "L/C・分類"
+				"LC": "区分:L/C・分類"
 			},
 			"row": {
-				"model": "機種",
+				"model": "区分",
 				"work": "作業",
 				"pt": "部位",
 				"skill": "項目",
@@ -229,9 +229,9 @@
 			"evalUsrnm": "評価者名",
 			"usrid": "社員番号",
 			"usrnm": "社員名",
-			"LC": "機種:L/C",
+			"LC": "区分:L/C",
 			"cls": "分類",
-			"model": "機種",
+			"model": "区分",
 			"isCompleted": {
 				"isCompleted": "今期の目標",
 				"completed": "完了",
@@ -246,7 +246,7 @@
 			"employeeName": "社員名",
 			"evaluatorName": "評価者",
 			"className": "分類",
-			"modelName": "機種",
+			"modelName": "区分",
 			"workName": "作業",
 			"partsName": "部位",
 			"skillName": "項目",
@@ -275,16 +275,16 @@
 			"usrid": "社員番号",
 			"usrnm": "社員名",
 			"cls": "分類",
-			"model": "機種",
+			"model": "区分",
 			"level": "レベル",
-            "lcEquipment":"機種：L/C"
+            "lcEquipment":"区分:L/C"
 		},
 		"gridheader": {
 			"employeeNo": "社員番号",
 			"employeeName": "社員名",
-			"LC": "機種：L/C",
+			"LC": "区分:L/C",
 			"className": "分類",
-			"modelName": "機種",
+			"modelName": "区分",
 			"level": "レベル",
 			"departmentName": "部門",
 			"officeName": "事業所",
@@ -314,18 +314,18 @@
 				"detail": "項目編集"
 			},
 			"condition": {
-				"lc": "機種:L/C",
+				"lc": "区分:L/C",
 				"cls": "分類",
-				"model": "機種",
+				"model": "区分",
 				"work": "作業",
 				"parts": "部位",
 				"skillRequired": "必須"
 			},
 			"createNextYear": "来期スキル作成",
 			"resultgrid": {
-				"lcName": "機種:L/C",
+				"lcName": "区分:L/C",
 				"clsName": "分類",
-				"modelName": "機種",
+				"modelName": "区分",
 				"workName": "作業",
 				"partsName": "部位",
 				"skillName": "項目",
@@ -337,9 +337,9 @@
 				"skillRequired": "必須"
 			},
 			"detail": {
-				"lc": "機種:L/C",
+				"lc": "区分:L/C",
 				"cls": "分類",
-				"model": "機種",
+				"model": "区分",
 				"work": "作業",
 				"parts": "部位",
 				"skillName": "項目",
@@ -358,12 +358,12 @@
 				"detail": "項目編集"				
 			},
 			"condition": {
-				"model": "機種",
+				"model": "区分",
 				"work": "作業"
 			},
 			"resultgrid": {
-				"modelName": "機種",
-				"modelCode": "機種コード",
+				"modelName": "区分",
+				"modelCode": "区分コード",
 				"workName": "作業",
 				"workCode": "作業コード",
 				"level": "レベル",
@@ -373,7 +373,7 @@
 				"usrupd": "更新者"
 			},
 			"detail": {
-				"model": "機種",
+				"model": "区分",
 				"work": "作業",
 				"lv": "レベル",
 				"requireCount": "項目の達成数"
@@ -495,9 +495,9 @@
 				"column": "カラム",
 				"item": {
 					"department": "部門",
-					"lc": "L/C",
+					"lc": "区分:L/C",
 					"class": "分類",
-					"model": "機種",
+					"model": "区分",
 					"work": "作業",
 					"parts": "部位"
 				}
@@ -547,11 +547,11 @@
 		}
 	},
 	"exportAndImportSetSkill":{
-		"allmodel": "全機種✔",
+		"allmodel": "全区分✔",
 		"clearall": "✔クリア",
 		"export":"出力",
 		"import":"取込",
-		"model" :"機種",
+		"model" :"区分",
 		"curPerfiscalYearEnded":"現在の期（{0}年3月期）"
 	},
 	
@@ -578,9 +578,9 @@
 	"exportExcel": {
 		"skillRegister":{
 			"skillcode"	: "スキルコード",
-			"lcName": "機種:L/C",
+			"lcName": "区分:L/C",
 			"className": "分類",
-			"modelName": "機種",
+			"modelName": "区分",
 			"workName": "作業",
 			"partsName": "部位",
 			"odr": "表示順",
@@ -609,7 +609,7 @@
 		},
 		"lvManage":{
 			"levelnumber": "レベル番号",
-			"model":"機種",
+			"model":"区分",
 			"work":"作業",
 			"level":"レベル",
 			"numberofachivementofitems":"項目の達成数",
@@ -671,9 +671,9 @@
 			"department" : "部門",
 			"busyo2": "拠点/部署2",
 			"comment" :"0：空欄　１：✔有",
-			"lc": "L/C",
+			"lc": "区分:L/C",
 			"className": "分類",
-			"modelName": "機種",
+			"modelName": "区分",
 			"level": "レベル",
 			"beginOfTheTerm": "期初",
 			"current" : "現在",
