@@ -50,9 +50,12 @@
                     LEFT OUTER JOIN CSGM27
                         ON CSGM26.BD_CD = CSGM27.BD_CD
                         AND CSGM27.LANG = #{lang}
+                <where>
+                    CSGM26.DELFLG &lt;&gt; '9'
+                </where>
             ) vj
             LEFT OUTER JOIN CSGM06 m06
-            ON m06.JIGYOSYONO = vj.BDNO
+                ON m06.JIGYOSYONO = vj.BDNO
         GROUP BY 
             m06.BUMON,
             vj.BDNO, 
