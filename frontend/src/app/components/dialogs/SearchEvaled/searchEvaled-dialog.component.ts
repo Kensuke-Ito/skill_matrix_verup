@@ -163,10 +163,6 @@ export class SearchEvaledDialog extends DialogCore{
 			);
 	}
 
-
-
-
-
 	/** 
 	 * 部門または事業所条件の変更イベント
 	 * どちらかが変更された際にその下位要素の絞り込みを行う
@@ -174,7 +170,6 @@ export class SearchEvaledDialog extends DialogCore{
 	 */
 	changeLinkedCond(){
 		this.loadingService.showLoading();
-
 		let tmp_busyoMst = this._busyoMst;
 		if(!!this.searchCondition.department) {
 			this.officeMst = this._officeMst.filter(r  =>
@@ -189,7 +184,6 @@ export class SearchEvaledDialog extends DialogCore{
 									_item.id === item.id
 								) === index
 							);
-
 			const officeIDs: string[] = this.officeMst.map(r => r.id);
 			//対象事業所がなければ無選択状態にリセット
 			if(officeIDs.indexOf(this.searchCondition.office) == -1){
@@ -219,7 +213,6 @@ export class SearchEvaledDialog extends DialogCore{
 									r.parent == this.searchCondition.office
 							);
 		}
-		
 		//対象拠点部署がなければ無選択状態にリセット
 		if(tmp_busyoMst.map(r => r.id).indexOf(this.searchCondition.busyo) == -1){
 			this.searchCondition.busyo = "";
@@ -234,19 +227,8 @@ export class SearchEvaledDialog extends DialogCore{
 								_item.id === item.id
 							) === index
 						);
-
 		this.loadingService.hideLoading();
 	}
-
-
-
-
-
-
-
-
-
-
 
 	/** グリッド内のデータ選択 */
 	onSelectedRow(event:any){
@@ -285,7 +267,6 @@ export class SearchEvaledDialog extends DialogCore{
 		};
 		
 		this.loadingService.showLoading();
-
 		this.searchEvaledService
 		.getEvaledUser(this.searchCondition)
 		.subscribe(x => {
@@ -308,7 +289,6 @@ export class SearchEvaledDialog extends DialogCore{
 			this.isNotFound= !(x.length > 0);
 			this.loadingService.hideLoading();
 		});
-
 	}
 
 	/** 閉じるボタン*/

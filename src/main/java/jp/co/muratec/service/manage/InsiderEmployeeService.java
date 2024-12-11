@@ -35,7 +35,8 @@ public class InsiderEmployeeService extends BaseManageService {
 		String employeeName, 
 		String departmentCode,
 		String officeId, 
-		Integer busyoNo
+		Integer categoryNo2, 
+		Integer categoryNo3
 	) throws Exception{
 		return insiderEmployeeMapper.getInsiderEmployeeList(
 			lang, 
@@ -43,7 +44,8 @@ public class InsiderEmployeeService extends BaseManageService {
 			searchStringCushion(employeeName, matchType.partial), 
 			departmentCode,
 			officeId, 
-			busyoNo
+			categoryNo2,
+			categoryNo3
 		);
 	}
 	

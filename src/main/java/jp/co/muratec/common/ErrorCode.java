@@ -13,7 +13,9 @@ public enum ErrorCode {
 	ExpirationInvalid("E10"),
 	FailedCountInvalid("E11"),
 	Exception("E99"), 
-	DBException("E98")
+	DBException("E98"),
+	Registerd("E06"),
+	CanNotChange("E07"),
 	;
 
 	private String errorCd;

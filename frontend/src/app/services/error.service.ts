@@ -130,4 +130,26 @@ export class ErrorService {
 				console.error(error);
 			});
 	}
+
+	showWarningDialog(message: string = "") {
+		if (!this.messageService) {
+			this.messageService = this.injector.get(MessageService);
+		}
+		if (!this.loadingService) {
+			this.loadingService = this.injector.get(LoadingManageService);
+		}
+		this.loadingService.hideLoading();
+		var messageTitle = this.translate.instant('collaboFramework.collaboDialogTitle.warning');
+		this.messageService.open(
+			messageTitle,
+			message,
+			MessageDialog.DialogType.Ok,
+			MessageDialog.IconType.Warning // INFO
+		);
+	}
+}
+
+export const ErrorCodeMess = {
+    "E06" : "error.registerd",
+    "E07" : "error.cannot_changed",
 }

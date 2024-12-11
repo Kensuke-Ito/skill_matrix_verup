@@ -9,6 +9,7 @@ public class ColumnMasterDataDomain {
 	private String itemName;
 	private String lcName;
 	private String odr;
+	private String businessNo;
 	private String nameJa;
 	private String nameEn;
 	private String nameZh;

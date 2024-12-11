@@ -17,28 +17,17 @@ public interface ExportMapper {
 		@Param("busyoNo") String busyoNo,
 		@Param("targetUsrid") String targetUsrid,
 		@Param("targetUsrnm") String targetUsrnm,
-		
 		@Param("classCode") String classCode,
 		@Param("lcCode") String lcCode,
 		@Param("modelCode") String modelCode,
-
 		@Param("lang") String lang,
 		@Param("year") String year
 		
 	);
-
 	List<LvMstDomain> getLvMst();
-
-
-
 /****************************************** 繝槭せ繧ｿ繝�繝ｼ繧ｿ ******************************************/	
-
-
 	List<SyainMstDomain> getSyainMst();
 	List<BusyoMstDomain> getBusyoMst(@Param("lang") String lang);
 	List<ModelMstDomain> getModelMst(@Param("lang") String lang);
 	List<SkillMstDomain> getSkillMst(@Param("lang") String lang);
-	
-
-
 }

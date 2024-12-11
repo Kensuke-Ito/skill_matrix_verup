@@ -1,6 +1,5 @@
 package jp.co.muratec.service.importExcel;
 
-import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.LinkedHashSet;
@@ -8,9 +7,6 @@ import java.util.List;
 import java.util.Set;
 import java.util.regex.Pattern;
 
-import org.apache.poi.xssf.usermodel.XSSFRow;
-import org.apache.poi.xssf.usermodel.XSSFSheet;
-import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.PlatformTransactionManager;
@@ -21,7 +17,6 @@ import org.springframework.transaction.support.DefaultTransactionDefinition;
 import jp.co.muratec.Util.domain.DateGetEnum;
 import jp.co.muratec.Util.domain.programIdEnum;
 import jp.co.muratec.common.domain.ApiResponseDomain;
-import jp.co.muratec.domain.dialogs.lc.LcDomain;
 import jp.co.muratec.domain.importExcel.BusyoMasterDataDomain;
 import jp.co.muratec.domain.importExcel.ColumnMasterDataDomain;
 import jp.co.muratec.domain.importExcel.EmpMasterDataDomain;
@@ -47,11 +42,9 @@ import jp.co.muratec.domain.importExcel.SkillDetailForUpdate;
 import jp.co.muratec.domain.importExcel.SkillImportData;
 import jp.co.muratec.domain.importExcel.UploadReq;
 import jp.co.muratec.domain.manage.Column.LcKikaiDomain;
-import jp.co.muratec.domain.manage.Skill.APIResult.SkillDetailDomain;
 import jp.co.muratec.mapper.importExcel.ImportSkillMapper;
 import jp.co.muratec.mapper.importExcel.InsertPartnerEmployeeMapper;
 import jp.co.muratec.mapper.manage.ColumnMapper;
-import jp.co.muratec.mapper.manage.SkillMapper;
 import jp.co.muratec.mapper.dialogs.LcDialogMapper;
 import jp.co.muratec.mapper.importExcel.ImportBusyoMapper;
 import jp.co.muratec.mapper.importExcel.ImportColumnMapper;
@@ -59,7 +52,6 @@ import jp.co.muratec.mapper.importExcel.ImportEvaluatorMapper;
 import jp.co.muratec.mapper.importExcel.ImportInsiderEmployeeMapper;
 import jp.co.muratec.mapper.importExcel.ImportLevelMapper;
 import jp.co.muratec.service.common.UserService;
-import jp.co.muratec.service.dialogs.LcDialogService;
 
 @Service
 @Transactional(readOnly = true)
@@ -92,12 +84,8 @@ public class ImportDataService {
 	@Autowired
 	private ImportColumnMapper importColumnMapper;
 	
-	
 	// @Autowired
 	// UtilService util;
-	//
-	// @Autowired
-	// ImportDataMapper importDataMapper;
 
 	/**************************
 	 * TransactionManager
@@ -202,8 +190,6 @@ public class ImportDataService {
 		return result;
 	}
 	
-	
-	
 	//get  LC_CD,  CLS_CD,  MDL_CD for update Skill
 	public SkillDetailForUpdate getSequenceForUpdateSkill(Long skillCode) {
 		SkillDetailForUpdate skillDetail = new SkillDetailForUpdate();
@@ -255,7 +241,6 @@ public class ImportDataService {
 				if (!cellValue.equals("")) {
 					rowData.setSklCd(Long.parseLong(cellValue));
 				}
-				
 	
 				// check value for Action_Flag
 				cellValue = skillMasterDataImport.get(i).getSkill().getActionFlag();
@@ -512,7 +497,6 @@ public class ImportDataService {
 							rowData.setModel(skillDetail.getMdlCd());
 						}
 						importDataMapper.updateSkillExcel(
-								
 								rowData.getSklCd(),
 								rowData.getLc(), 
 								rowData.getCls(),
@@ -565,7 +549,6 @@ public class ImportDataService {
 		return response;
 
 	}
-	
 
 	private ResponseDomain ProcessManualAndTargetBusyo(Long skillCode, SkillImportData skillMasterDataImport, int row) throws Exception {
 		List<ErrorDataDomain> errorList = new ArrayList<ErrorDataDomain>();
@@ -775,8 +758,6 @@ public class ImportDataService {
 
 		return importResult;
 	}
-
-	
 	
 	private boolean checkDataEmpty(SkillImportData skillMasterDataImport) throws IllegalAccessException{
 		if(skillMasterDataImport.getSkill().checkNull())
@@ -808,17 +789,13 @@ public class ImportDataService {
 		try {
 			int errorCount = 0, successCount = 0, rowDataIndex = 2;
 			for (int i = 0; i < lvMasterDataImport.size(); i++) {
-				
 				InsertLevelDomain rowData = new InsertLevelDomain();
-				
 				String levelSeqNo = lvMasterDataImport.get(i).getLevelSeqNo();
 				String modelName = lvMasterDataImport.get(i).getModelName();
 				String workName = lvMasterDataImport.get(i).getWorkName();
 				String level = lvMasterDataImport.get(i).getLevel();
 				String requestNumber = lvMasterDataImport.get(i).getRequestNumber();
 				String actionFlag = lvMasterDataImport.get(i).getActionFlag();
-				
-				
 				if(levelSeqNo.equals("") && modelName.equals("") && workName.equals("")
 						&& level.equals("") && requestNumber.equals("") && actionFlag.equals("")) {
 						rowDataIndex++;
@@ -855,7 +832,6 @@ public class ImportDataService {
 						}
 					}
 					
-					
 					if(rowData.getActionFlag() != 3) {
 						//model
 						//cellValue = lvMasterDataImport.get(i).getModelName();
@@ -874,7 +850,6 @@ public class ImportDataService {
 							}else {
 								rowData.setModelCode(checkExist);
 							}
-							
 						}
 						
 						//work
@@ -1006,9 +981,7 @@ public class ImportDataService {
 			 	throw e;
 			 }
 			return response;
-			
 	}
-	
 	
 	public ApiResponseDomain<ResponseDomain> processEvalDataExcel(List<EvalMasterDataImport> evalMasterDataImport) throws Exception {
 		ApiResponseDomain<ResponseDomain> response = new ApiResponseDomain<ResponseDomain>();
@@ -1021,14 +994,12 @@ public class ImportDataService {
 			int errorCount = 0, successCount = 0, rowDataIndex = 2;
 			for (int i = 0; i < evalMasterDataImport.size(); i++) {
 				InsertEvaluatorDomain rowData = new InsertEvaluatorDomain();
-				
 				String evaluatorSeqno = evalMasterDataImport.get(i).getEvaluatorSeqno();
 				String evaluatorCode = evalMasterDataImport.get(i).getEvaluatorCode();
 				String evaluatorName =  evalMasterDataImport.get(i).getEvaluatorName();
 				String bushoName = evalMasterDataImport.get(i).getBushoName();
 				String evaluatorOrder = evalMasterDataImport.get(i).getEvaluatorOrder();
 				String actionFlag = evalMasterDataImport.get(i).getActionFlag();
-				
 				if(evaluatorSeqno.equals("") && evaluatorCode.equals("") && evaluatorName.equals("") && bushoName.equals("")
 						&& evaluatorOrder.equals("") && actionFlag.equals("")) {
 					rowDataIndex++;
@@ -1063,7 +1034,6 @@ public class ImportDataService {
 								continue;
 							}
 						}
-						
 					}
 					
 					if(rowData.getActionFlag() != 3) {
@@ -1153,8 +1123,6 @@ public class ImportDataService {
 					rowDataIndex++;
 					listEvaluator.add(rowData);
 				}
-				
-				
 			}
 			
 			for(InsertEvaluatorDomain obj: listEvaluator) {
@@ -1589,9 +1557,7 @@ public class ImportDataService {
 			
 			int errorCount = 0, successCount = 0, rowDataIndex = 2;
 			for (int i = 0 ;i < busyoMasterDataImport.size(); i++) {
-			
 				InsertBusyoDomain rowData = new InsertBusyoDomain();
-				
 				String busyoNo = busyoMasterDataImport.get(i).getBusyoNo();
 				String actionFlag = busyoMasterDataImport.get(i).getActionFlag();
 				String odr = busyoMasterDataImport.get(i).getOdr();
@@ -1601,7 +1567,6 @@ public class ImportDataService {
 				String nameEn = busyoMasterDataImport.get(i).getNameEn();
 				String nameZh = busyoMasterDataImport.get(i).getNameZh();
 				String nameZw = busyoMasterDataImport.get(i).getNameZw();
-				
 				if(busyoNo.equals("") && actionFlag.equals("") && odr.equals("") && departmentName.equals("") && officeName.equals("")
 						&& nameJa.equals("") && nameEn.equals("") && nameZh.equals("") && nameZw.equals("")) {
 					rowDataIndex++;
@@ -1656,7 +1621,6 @@ public class ImportDataService {
 								rowData.setOdr(Integer.parseInt(odr));
 							}
 						}
-					
 						
 						// department code		
 						//cellValue = busyoMasterDataImport.get(i).getDepartmentName();
@@ -1810,9 +1774,7 @@ public class ImportDataService {
 		try {
 			int errorCount = 0, successCount = 0, rowDataIndex = 2;
 			for (int i = 0; i < columnMasterDataImport.size() ; i++) {
-				
 				InsertColumnParamDomain rowData = new InsertColumnParamDomain();
-				
 				String columnMaster =  columnMasterDataImport.get(i).getColumnMaster();
 				String actionFlag = columnMasterDataImport.get(i).getActionFlag();
 				String masterCode = columnMasterDataImport.get(i).getMasterCode();
@@ -1822,14 +1784,14 @@ public class ImportDataService {
 				String nameZh = columnMasterDataImport.get(i).getNameZh();
 				String nameZw = columnMasterDataImport.get(i).getNameZw();
 				String lcName = columnMasterDataImport.get(i).getLcName();
+				String businessNo = columnMasterDataImport.get(i).getBusinessNo();
 				if(columnMaster.equals("") && actionFlag.equals("") && masterCode.equals("") && odr.equals("") 
 						&& nameJa.equals("") && nameEn.equals("") && nameZh.equals("") && nameZw.equals("")
-						&& (lcName == null || lcName.equals(""))
+						&& (lcName == null || lcName.equals("")) && (businessNo == null || businessNo.equals(""))
 				) {
 					rowDataIndex++;
 					continue;
-				}
-				else {
+				} else {
 					//action flag
 					if (!actionFlag.equals("")) {				
 						rowData.setActionFlag(Integer.parseInt(actionFlag));
@@ -1841,18 +1803,16 @@ public class ImportDataService {
 						errorCount += 1;
 						rowDataIndex++;
 						continue;
-					}
-					else if(CheckColumn(columnMaster) == false) {
+					} else if(CheckColumn(columnMaster) == false) {
 						errorList.add(this.createItemError("カラムマスタ", rowDataIndex, ExcelConst.NOT_EXIST));
 						errorCount += 1;
 						rowDataIndex++;
 						continue;
-					}	
-					else {
+					} else {
 						rowData.setColumnName(columnMaster);
 					}
 					
-					// master Code 
+					// master Code
 					if(!masterCode.equals("")) {
 						rowData.setColumnCode(masterCode);
 					}
@@ -1863,8 +1823,7 @@ public class ImportDataService {
 							rowDataIndex++;
 							errorCount += 1;
 							continue;
-						}
-						else{
+						} else{
 							Integer delFlag = getDelFlag(rowData.getColumnName(), rowData.getColumnCode());
 							if(delFlag != null && delFlag == 9) {
 								errorList.add(this.createItemError("マスタコード", rowDataIndex, ExcelConst.HAS_DELETED));
@@ -1902,8 +1861,13 @@ public class ImportDataService {
 							errorList.add(this.createItemError("NameJA", rowDataIndex, ExcelConst.REQUIRED));
 							rowData.setFlagError(true);
 							errorCount += 1;
-						}
-						else {
+						} else if(nameJa.length() > 300) {
+							errorList.add(this.createItemError("NameJA", rowDataIndex, ExcelConst.EXCEDD_LENGTH));
+							ErrorDataDomain error = errorList.get(errorList.size() - 1);
+							error.setExtraText("300");
+							rowData.setFlagError(true);
+							errorCount += 1;
+						} else {
 							rowData.setNameJa(nameJa);
 						}
 						
@@ -1911,6 +1875,12 @@ public class ImportDataService {
 						//cellValue = columnMasterDataImport.get(i).getNameEn();
 						if(nameEn.equals("")) {
 							errorList.add(this.createItemError("NameEN", rowDataIndex, ExcelConst.REQUIRED));
+							rowData.setFlagError(true);
+							errorCount += 1;
+						}else if(!nameEn.equals("") && nameEn.length() > 300) {
+							errorList.add(this.createItemError("NameEN", rowDataIndex, ExcelConst.EXCEDD_LENGTH));
+							ErrorDataDomain error = errorList.get(errorList.size() - 1);
+							error.setExtraText("300");
 							rowData.setFlagError(true);
 							errorCount += 1;
 						}
@@ -1923,7 +1893,13 @@ public class ImportDataService {
 							errorList.add(this.createItemError("NameZH", rowDataIndex, ExcelConst.REQUIRED));
 							rowData.setFlagError(true);
 							errorCount += 1;
-						}
+						}else if(!nameZh.equals("") && nameZh.length() > 300) {
+							errorList.add(this.createItemError("NameZH", rowDataIndex, ExcelConst.EXCEDD_LENGTH));
+							ErrorDataDomain error = errorList.get(errorList.size() - 1);
+							error.setExtraText("300");
+							rowData.setFlagError(true);
+							errorCount += 1;
+						} 
 						else {
 							rowData.setNameZh(nameZh);
 						}
@@ -1931,6 +1907,12 @@ public class ImportDataService {
 						//cellValue = columnMasterDataImport.get(i).getNameZw();
 						if(nameZw.equals("")) {
 							errorList.add(this.createItemError("NameZW", rowDataIndex, ExcelConst.REQUIRED));
+							rowData.setFlagError(true);
+							errorCount += 1;
+						}else if(!nameZw.equals("") && nameZw.length() > 300) {
+							errorList.add(this.createItemError("NameZW", rowDataIndex, ExcelConst.EXCEDD_LENGTH));
+							ErrorDataDomain error = errorList.get(errorList.size() - 1);
+							error.setExtraText("300");
 							rowData.setFlagError(true);
 							errorCount += 1;
 						}
@@ -1973,14 +1955,37 @@ public class ImportDataService {
 									rowData.setLcList(a);
 								}
 							}	
+						} else if(columnMaster.equals("CS事業所")) {
+							if(businessNo == null || businessNo.equals("")){
+								errorList.add(this.createItemError("CS事業所No", rowDataIndex, ExcelConst.REQUIRED_FOR_UPDATE));
+								rowData.setFlagError(true);
+								errorCount += 1;
+							} else if (!Pattern.compile("[0-9]{1,}", Pattern.CASE_INSENSITIVE).matcher(businessNo).matches()) {
+								errorList.add(this.createItemError("CS事業所No", rowDataIndex, ExcelConst.NOT_INTEGER));
+								rowData.setFlagError(true);
+								errorCount += 1;
+							} else if(businessNo.length() > 3){
+								errorList.add(this.createItemError("CS事業所No", rowDataIndex, ExcelConst.EXCEDD_LENGTH));
+								ErrorDataDomain error = errorList.get(errorList.size() - 1);
+								error.setExtraText("3");
+								rowData.setFlagError(true);
+								errorCount += 1;
+							} else if(rowData.getActionFlag() != 2 && columnMapper.getDataByBusinessNo(Integer.parseInt(businessNo)) > 0) {
+								errorList.add(this.createItemError("CS事業所No", rowDataIndex, ExcelConst.HAS_REGISTER_STRING));
+								rowData.setFlagError(true);
+								errorCount += 1;
+							} else if(rowData.getActionFlag() == 2 && columnMapper.checkBusinessNoChanged(masterCode, Integer.parseInt(businessNo)) == 0) {
+								errorList.add(this.createItemError("CS事業所No", rowDataIndex, ExcelConst.HAS_CHANGED));
+								rowData.setFlagError(true);
+								errorCount += 1;
+							}else{
+								rowData.setBusinessNo(businessNo);
+							}
 						}
-						
-						
 					}
 					rowDataIndex++;
 					listColumn.add(rowData);	
 				}
-				
 			}
 			for(InsertColumnParamDomain obj: listColumn) {
 				//Department
@@ -2087,8 +2092,7 @@ public class ImportDataService {
 						continue;
 					}
 				}
-				
-				// Model				
+				// Model
 				else if(obj.getColumnName().equals("機種")) {
 					if((obj.getActionFlag() == 0 || obj.getActionFlag() == 1) && obj.getFlagError() == false){
 						Long seq = columnMapper.getCSGM14_SEQNO();
@@ -2143,7 +2147,6 @@ public class ImportDataService {
 						continue;
 					}
 				}
-				
 				//work
 				else if(obj.getColumnName().equals("作業")) {
 					if((obj.getActionFlag() == 0 || obj.getActionFlag() == 1) && obj.getFlagError() == false){			
@@ -2179,7 +2182,6 @@ public class ImportDataService {
 						continue;
 					}
 				}
-				
 				//part
 				else if(obj.getColumnName().equals("部位")) {
 					if((obj.getActionFlag() == 0 || obj.getActionFlag() == 1) && obj.getFlagError() == false){
@@ -2214,6 +2216,44 @@ public class ImportDataService {
 						successCount += 1;
 						continue;
 					}
+				}
+				//CSBusinessOffice
+				else if(obj.getColumnName().equals("CS事業所")) {
+					if((obj.getActionFlag() == 0 || obj.getActionFlag() == 1) && obj.getFlagError() == false){
+						columnMapper.insertBusinessOfiice(
+								Integer.parseInt(obj.getBusinessNo()),
+								obj.getOdr(), 
+								obj.getNameJa(), 
+								obj.getNameEn(), 
+								obj.getNameZh(), 
+								obj.getNameZw(), 
+								US.getUserId(), 
+								getProgramId()
+							);
+						successCount += 1;
+						continue;
+					} else if(obj.getActionFlag() == 2) {
+						columnMapper.updateBusinessOfiice(
+								obj.getOdr(), 
+								obj.getNameJa(), 
+								obj.getNameEn(), 
+								obj.getNameZh(), 
+								obj.getNameZw(), 
+								US.getUserId(), 
+								getProgramId(), 
+								obj.getColumnCode()
+							);
+						successCount += 1;
+						continue;
+					} else if(obj.getActionFlag() == 3) {
+						columnMapper.deleteBusinessOfiice(
+								US.getUserId(), 
+								getProgramId(), 
+								obj.getColumnCode()
+							);
+						successCount += 1;
+						continue;
+					}
 				}			
 			}
 			importResult.setSuccess(successCount); // number row insert success
@@ -2229,9 +2269,8 @@ public class ImportDataService {
 		return response;	
 	}
 	
-	
 	private boolean CheckColumn(String value) {
-		String[] arrColumn = {"部門","L/C","分類","機種","作業","部位"};
+		String[] arrColumn = {"部門", "L/C", "分類", "機種", "作業", "部位", "CS事業所"};
         boolean contains = Arrays.stream(arrColumn).anyMatch(value::equals);	
         return contains;
 	}
@@ -2241,7 +2280,6 @@ public class ImportDataService {
 		errorItem.setColumnName(columnName);
 		errorItem.setRowError(rowError);
 		errorItem.setMessageError(message);
-
 		return errorItem;
 	}
 	
@@ -2265,6 +2303,9 @@ public class ImportDataService {
 				break;
 			case "部位":
 				res = importColumnMapper.getDELFLGParts(columnCode);
+				break;
+			case "CS事業所":
+				res = importColumnMapper.getDELFLGCSBusinessOffice(columnCode);
 				break;
 			default:
 				break;

@@ -9,6 +9,11 @@
         CSG01：最新年度のみが対象となるように絞り込み
     -->
     <select id="getExportData_CheckSkillLv" resultType="jp.co.muratec.domain.checker.export.DBdata.ExportCheckSkillLvDomain">
+        WITH UnionBusyo AS(
+            <include refid="jp.co.muratec.mapper.common.FragmentMapper.affiliationData">
+                <property name="lang" value="${lang}"/>
+            </include>
+        )
         SELECT 
             ui.USRID,
             ui.USRNM,
@@ -29,20 +34,36 @@
             TO_CHAR(TO_DATE(CSG02.DYTGT, 'YYYYMMDDHH24MISS'), 'YYYY/MM/DD') AS DYTGT,
             TO_CHAR(TO_DATE(CSG02.DYRST, 'YYYYMMDDHH24MISS'), 'YYYY/MM/DD') AS DYRST,
             TO_CHAR(TO_DATE(CSG02.DYTRNG, 'YYYYMMDDHH24MISS'), 'YYYY/MM/DD') AS DYTRNG,
-			CSG01.YEAR
+			CSG01.YEAR,
+            ui.departmentName,
+            ui.officeName,
+            ui.busyoNameA,
+            ui.busyoNameB
         FROM
             CSGM20 m20
             LEFT OUTER JOIN (
-                SELECT CSG01.SYAIN, CSG01.YEAR, CSG01.LC_CD, CSG01.CLS_CD, CSG01.MDL_CD
+                SELECT 
+                    CSG01.SYAIN, 
+                    CSG01.YEAR, 
+                    CSG01.LC_CD, 
+                    CSG01.CLS_CD, 
+                    CSG01.MDL_CD
                 FROM
                     CSG01
-               WHERE CSG01.YEAR = #{year}
+               WHERE 
+                CSG01.YEAR = #{year}
             )CSG01
                 ON m20.LC_CD = CSG01.LC_CD
                 AND m20.CLS_CD = CSG01.CLS_CD
                 AND m20.MDL_CD = CSG01.MDL_CD
             INNER JOIN (
-                SELECT ui_x.USRID, ui_x.USRNM
+                SELECT 
+                    ui_x.USRID,
+                    ui_x.USRNM,
+                    BusyoA.DPM_NM AS departmentName,
+                    BusyoA.officeName AS officeName,
+                    BusyoA.BUSYOMEI AS busyoNameA,
+                    BusyoB.BUSYOMEI AS busyoNameB
                 FROM (
                     SELECT 
                         m04.SYAIN AS USRID,
@@ -51,7 +72,15 @@
                         m04.BUSYONO2
                     FROM
                         CSGM04 m04
-                        INNER JOIN CBV_USRINF ui
+                        INNER JOIN (
+                            SELECT
+                                CBM_LGIN.LGINID AS USRID,
+                                DECODE(#{lang}, 'en', CBM_USR.USRNMEN, CBM_USR.USRNM) AS USRNM
+                            FROM
+                                CBM_LGIN
+                                LEFT OUTER JOIN CBM_USR
+                                    ON CBM_USR.USRSEQ = CBM_LGIN.USRSEQ
+                        ) ui
                             ON ui.USRID = 'C' || (m04.SYAIN)
                         UNION ALL
                         SELECT
@@ -62,31 +91,31 @@
                         FROM
                             CSGM05 m05
                 ) ui_x
-                LEFT OUTER JOIN CSGM06 m06a
-                    ON m06a.BUSYONO = ui_x.BUSYONO
-                LEFT OUTER JOIN CSGM06 m06b
-                    ON m06b.BUSYONO = ui_x.BUSYONO
+                LEFT OUTER JOIN UnionBusyo BusyoA 
+                    ON ui_x.BUSYONO = BusyoA.BUSYONO
+                LEFT OUTER JOIN UnionBusyo BusyoB
+                    ON ui_x.BUSYONO2 = BusyoB.BUSYONO
                 <where> 
                     <if test="departmentCode != null">
-                    (
-                        m06a.BUMON = #{departmentCode}
-                        OR
-                        m06b.BUMON = #{departmentCode}
-                    )
+                        (
+                            BusyoA.DPM_CD = #{departmentCode}
+                            OR
+                        	BusyoB.DPM_CD = #{departmentCode}
+                        )
                     </if>
                     <if test="officeId != null">
-                    AND (
-                        m06a.JIGYOSYONO = #{officeId}
-                        OR
-                        m06b.JIGYOSYONO = #{officeId}
-                    )
+                        AND (
+                        	BusyoA.officeId = #{officeId}
+							OR
+							BusyoB.officeId = #{officeId}
+						)
                     </if>
                     <if test="busyoNo != null">
-                    AND (
-                        m06a.BUSYONO = #{busyoNo}
-                        OR 
-                        m06b.BUSYONO = #{busyoNo}
-                    )
+                        AND (
+                            BusyoA.BUSYONO = #{busyoNo}
+                            OR 
+                            BusyoB.BUSYONO = #{busyoNo}
+                        )
                     </if>
                     <if test="targetUsrid != null">
                         AND ui_x.USRID LIKE '%' || #{targetUsrid} || '%'
@@ -182,9 +211,6 @@
         FROM
             CSGV_LV
 	</select>
-	
-
-
 
     <!--  以下、マスタデータ系  -->
     <select id="getSyainMst" resultType="jp.co.muratec.domain.checker.export.DBdata.SyainMstDomain">
@@ -219,6 +245,7 @@
             CSGM05 m05
 	</select>
 
+    <!-- No use -->
     <select id="getBusyoMst" resultType="jp.co.muratec.domain.checker.export.DBdata.BusyoMstDomain">
         SELECT 
             m06.BUSYONO,

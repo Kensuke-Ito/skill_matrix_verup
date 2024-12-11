@@ -12,6 +12,8 @@ export const MstColumnSearchTargetCondition = {
   Work: "5",
   /** 部位 */
   Parts: "6",
+  // CS事業所
+  CsBusinessOffice: "7",
 
 } ;//as const;
 export  type MstColumnSearchTargetCondition = typeof MstColumnSearchTargetCondition[keyof typeof MstColumnSearchTargetCondition]; // 同名union型をクラスとして解釈させる

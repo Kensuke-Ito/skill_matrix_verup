@@ -10,11 +10,8 @@ public class AchievedCountDomain {
 	public String USRID;
 	public String MDLCD;
 	public String WRKCD;
-
 	/** 達成数 */
 	public long count;
-
-	
 	/** レベル(計算結果) */
 	public int level;
 

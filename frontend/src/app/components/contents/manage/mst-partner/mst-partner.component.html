@@ -25,7 +25,7 @@
                         </div>
 					</div>
 					<div class="col-lg-10 col-lg-offset-1 mt-3 clearfix">
-						<div class="col-sm-4">{{ "manage.mstPartner.condition.busyo" | translate }}:</div>
+						<div class="col-sm-4">{{ "manage.mstPartner.condition.category" | translate }}:</div>
 						<div class="col-sm-8">
 							<cfw-select
 								[addNoValue]="true"
@@ -74,13 +74,12 @@
 			</widget>
 		</div >
 		</div>
-
 		<div threePaneRight class="w-100 h-100">
 			<widget class="widgetouterline" [isShowTitle]="true" [isShowContentButton]="false" [class.hidden]="!canViewResult">
 				<div title>{{ "manage.mstPartner.header.detail" | translate }}</div>
 				<div contents class="wh-100">
 					<div class="col-lg-10 col-lg-offset-1 mt-3 clearfix">
-						<div class="col-sm-4">{{ "manage.mstPartner.detail.busyo1" | translate }}:</div>
+						<div class="col-sm-4">{{ "manage.mstPartner.detail.category2" | translate }}:</div>
 						<div class="col-sm-8">
 							<cfw-select
 								[must]="true"
@@ -89,13 +88,13 @@
 								[option-value]="'id'"
 								[option-text]="'name'"
 								[name]="'busyo1PullDown'"
-								[(ngModel)]="EditedData.busyo1"
+								[(ngModel)]="EditedData.category2"
 							>
 							</cfw-select>
 						</div>
 					</div>
 					<div class="col-lg-10 col-lg-offset-1 mt-3 clearfix">
-						<div class="col-sm-4">{{ "manage.mstPartner.detail.busyo2" | translate }}:</div>
+						<div class="col-sm-4">{{ "manage.mstPartner.detail.category3" | translate }}:</div>
 						<div class="col-sm-8">
 							<cfw-select
 								[must]="false"
@@ -104,7 +103,7 @@
 								[option-value]="'id'"
 								[option-text]="'name'"
 								[name]="'busyo2PullDown'"
-								[(ngModel)]="EditedData.busyo2"
+								[(ngModel)]="EditedData.category3"
 							>
 							</cfw-select>
 						</div>
@@ -127,7 +126,7 @@
 							class="btn btn-default pl-4 pr-4 ml-3"
 							(click)="onAdd()"
 							[attr.disabled]="
-								EditedData.busyo1 == ''  ||  
+								EditedData.category2 == ''  ||  
 								EditedData.usrnm == ''  
 									? true 
 									: null
@@ -141,7 +140,7 @@
 							(click)="onUpdate()"
 							[attr.disabled]="
 								EditedData.usrid == ''  ||  
-								EditedData.busyo1 == ''  ||  
+								EditedData.category2 == ''  ||  
 								EditedData.usrnm == ''  
 									? true 
 									: null

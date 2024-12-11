@@ -42,15 +42,11 @@ export class ImportExcelDialogComponent extends DialogCore {
         private loadingService: LoadingManageService,
         private dialogService : DialogService,
         private excelClientService : ExcelClientService
-
-
     ) {
         super();
     }
     ngOnInit() {
     }
-
-
 
     open(): ImportExcelDialogComponent {
         return super.open() as ImportExcelDialogComponent;
@@ -113,8 +109,7 @@ export class ImportExcelDialogComponent extends DialogCore {
         $("#dropArea").css("border", "1px dashed gray");
     }
 
-     onUploadFile() {       
-
+    onUploadFile() {       
         if (['xlsx', 'xlsm', 'xls'].indexOf(this.fileExt) == -1 || this.fileName == null) {
             this.messageService.open(
                 this.translate.instant("error.error"),

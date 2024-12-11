@@ -4,7 +4,6 @@ export const borderThinBlack = {
     bottom: {style:'thin', color: {argb:'000000'}},
     right: {style:'thin', color: {argb:'000000'}}
 }
-
 export const borderMediumTop = {
     top: {style:'medium', color: {argb:'000000'}},
     left: {style:'thin', color: {argb:'000000'}},
@@ -32,6 +31,7 @@ export const borderEndHeader2 = {
 export const borderEnd = {
     top: {style:'thin', color: {argb:'000000'}}
 }
+
 export const alignMiddleCenter = {vertical: 'middle', horizontal: 'center'}
 export const alignMiddleLeft = {vertical: 'middle', horizontal: 'left'}
 export const alignMiddleLeftWrap = {vertical: 'middle', horizontal: 'left', wrapText: true }
@@ -39,7 +39,6 @@ export const alignMiddleRight = {vertical: 'middle', horizontal: 'right'}
 export const fontMerioBold = { name: 'Meiryo UI', size: 11, bold: false }
 export const fontMerio = { name: 'Meiryo UI', size: 11 }
 export const fontCalibri = { name: 'Calibri', size: 11, bold: false }
-
 
 export const fillYellow = {
     type: 'pattern',
@@ -59,7 +58,6 @@ export const greenbackground = {
     fgColor:{argb:'92d050'},
     bgColor:{argb:'000000'}
 }
-
 export const sequencebackground = {
     type: 'pattern',
     pattern: 'solid',
@@ -72,8 +70,6 @@ export const backgroundForSkillInput = {
     fgColor:{argb:'b4c6e7'},
     bgColor:{argb:'000000'}
 }
-
-
 
 export function formatDateForExcel(date){
     if(date){

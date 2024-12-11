@@ -89,8 +89,8 @@ export class MstPartnerService {
 	public addPartner(EditedData : MstPartnerDetailData): Observable<any> {
 		const headers = new HttpHeaders({ "Content-Type": "application/json" });
 		const jsonVal = { 
-			busyoNoA: EditedData.busyo1,
-			busyoNoB: EditedData.busyo2,
+			busyoNoA: EditedData.category2,
+			busyoNoB: EditedData.category3,
 			employeeName: EditedData.usrnm,
 		};
 
@@ -112,8 +112,8 @@ export class MstPartnerService {
 		const headers = new HttpHeaders({ "Content-Type": "application/json" });
 		const jsonVal = { 
 			employeeCode: EditedData.usrid,
-			busyoNoA: EditedData.busyo1,
-			busyoNoB: EditedData.busyo2,
+			busyoNoA: EditedData.category2,
+			busyoNoB: EditedData.category3,
 			employeeName: EditedData.usrnm,
 		};
 

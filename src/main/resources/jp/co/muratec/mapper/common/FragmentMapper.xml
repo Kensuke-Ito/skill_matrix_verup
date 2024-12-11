@@ -13,15 +13,16 @@
     //////////////////////////////////////////////////////////////////-->
     <sql id="officeData">
         SELECT
-            PSSEQ,
-            PSNM,
-            PSDNO
+            CSGM26.BD_CD,
+            CSGM26.BDNO,
+            CSGM26.ODR,
+            CSGM27.BD_NM,
+            CSGM27.LANG
         FROM
-            MST02
-        WHERE
-            SYSTEM_ID = 'LSG'
-            AND PDSEQ = '3001'
-            AND LANG = #{lang}
+            CSGM26
+            LEFT OUTER JOIN CSGM27
+                ON CSGM26.BD_CD = CSGM27.BD_CD
+                AND CSGM27.LANG = #{lang}
     </sql>
 
     <!--///////////////////////////////////////////////////////////////
@@ -53,27 +54,26 @@
             CSGM08.DPM_CD,
             CSGM09.DPM_NM,
             CSGM08.ODR AS departmentOdr,
-            MST02.PSSEQ AS officeId,
-            MST02.PSNM AS officeName,
-            MST02.PSDNO AS officeOdr
-
+            CSGM26.BDNO AS officeId,
+            CSGM26.BD_NM AS officeName,
+            CSGM26.ODR AS officeOdr
         FROM
             CSGM06
             LEFT OUTER JOIN CSGM07
-            ON CSGM06.BUSYONO = CSGM07.BUSYONO
-            AND CSGM07.LANG = #{lang}
+                ON CSGM06.BUSYONO = CSGM07.BUSYONO
+                AND CSGM07.LANG = #{lang}
             LEFT OUTER JOIN CSGM08
-            ON CSGM06.BUMON = CSGM08.DPM_CD
+                ON CSGM06.BUMON = CSGM08.DPM_CD
             LEFT OUTER JOIN CSGM09
-            ON CSGM08.DPM_CD = CSGM09.DPM_CD
-            AND CSGM09.LANG = #{lang}
+                ON CSGM08.DPM_CD = CSGM09.DPM_CD
+                AND CSGM09.LANG = #{lang}
             LEFT OUTER JOIN (
-            <!-- MST02 -->
+            <!-- CSGM26 -->
             <include refid="jp.co.muratec.mapper.common.FragmentMapper.officeData">
                 <property name="lang" value="${lang}"/>
             </include>
-            )MST02
-            ON CSGM06.JIGYOSYONO = MST02.PSSEQ
+            )CSGM26
+                ON CSGM06.JIGYOSYONO = CSGM26.BDNO
     </sql>
 
 </mapper>

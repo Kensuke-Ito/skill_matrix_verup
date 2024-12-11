@@ -53,7 +53,6 @@ public class skillEditService extends ServiceBase {
 	 * @throws Exception
 	 */
 	public SkillEditInitialDomain getInitialData(String targetUserId,int targetUserKind, String lang) throws Exception{
-
 		//プルダウンメニューデータ取得
 		SkillEditInitialDomain initialData = new SkillEditInitialDomain();
 		initialData.yearList = EditOptionsMapper.getYear(targetUserId);
@@ -62,7 +61,6 @@ public class skillEditService extends ServiceBase {
 			throw new SkillEditDataNotFoundException();
 		}
 		initialData.evalList = EditOptionsMapper.getEval(targetUserId, lang);
-
 		//表示対象ユーザの情報を取得
 		int lastYear = Collections.max(initialData.yearList);
 		List<UserInfoDomain> _userInfo;
@@ -76,14 +74,11 @@ public class skillEditService extends ServiceBase {
 			default :
 				throw new IllegalArgumentException();
 		}
-		
 		initialData.userInfo = (_userInfo == null || _userInfo.size() == 0)
 										? null
 										: _userInfo.get(0)
 										; 
-
 		initialData.modelList = SkillEditDataMapper.getModels(targetUserId, lastYear, lang);
-
 		return initialData;
 	}
 

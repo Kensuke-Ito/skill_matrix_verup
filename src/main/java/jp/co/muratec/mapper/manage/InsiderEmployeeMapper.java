@@ -16,7 +16,8 @@ public interface InsiderEmployeeMapper {
 		@Param("employeeName") String employeeName,
 		@Param("departmentCode") String departmentCode,
 		@Param("officeId") String officeId,
-		@Param("busyoNo") Integer busyoNo
+		@Param("categoryNo2") Integer categoryNo2,
+		@Param("categoryNo3") Integer categoryNo3
 	);
 
 	public void insertInsiderEmployee(

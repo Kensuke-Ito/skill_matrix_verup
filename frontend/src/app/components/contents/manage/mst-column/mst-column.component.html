@@ -1,6 +1,5 @@
 <div class="wh-100">
 	<three-pane-frame [ratio]="ratio" [(frameId)]="frameId" [(frameWidth)]="frameWidth">
-		
 		<div threePaneLeft class="wh-100">
 			<widget class="widgetouterline" [isShowTitle]="true" [isShowContentButton]="false">
 				<div title>{{ "manage.mstColumn.header.searchquery" | translate }}</div>
@@ -18,7 +17,6 @@
 								(onChangeSelect) ="changeLinkedCond()"
 							>
 							</cfw-select>
-
 							<!--
 							<cfw-select
 								[addNoValue]="true"
@@ -69,9 +67,7 @@
 			</widget>
 		</div >
 		</div>
-
 		<div threePaneRight class="w-100 h-100">
-			
 			<widget class="widgetouterline" [isShowTitle]="true" [isShowContentButton]="false" [class.hidden]="!canViewResult">
 				<div title>{{ "manage.mstColumn.header.detail" | translate }}</div>
 				<div contents class="wh-100">
@@ -157,55 +153,47 @@
 						</div>
 					</div>
 					<!-- 下部入力欄 -->
-					<div class="col-lg-10 col-lg-offset-1 mt-4 clearfix">
-						<div class="col-sm-4">{{ "manage.mstColumn.detail.odr" | translate }}:</div>
-						<div class="col-sm-8">
-							<cfw-input
-								[must]="true"
-								[isTooltip]="false"
-								[(ngModel)]="EditedData.odr"
-								[pic]="'s9'"
-                                [maxlength]="'4'"
-							></cfw-input>
+					<ng-container *ngIf="subSearch != '7'; else CsBusinessOffice">
+						<div class="col-lg-10 col-lg-offset-1 mt-4 clearfix">
+							<div class="col-sm-4">{{ "manage.mstColumn.detail.odr" | translate }}:</div>
+							<div class="col-sm-8">
+								<cfw-input
+									[must]="true"
+									[isTooltip]="false"
+									[(ngModel)]="EditedData.odr"
+									[pic]="'s9'"
+									[maxlength]="'4'"
+								></cfw-input>
+							</div>
 						</div>
-					</div>
-					<div *ngIf="subSearch == '4'" class="col-lg-10 col-lg-offset-1 mt-4 clearfix">
-						<div class="col-sm-4">{{ "checkTarget.condition.LC" | translate }}:</div>
-						<div class="col-sm-8">
-							<cfw-input 
-								[isGroup]="true" 
-								[readonly]="true" 
-								class="required"
-								[(ngModel)]="rowSelect.lcName">
-								<span
-									right
-									class="btn input-group-addon"
-									(click)="openLcDialog()"
-								>
-									<div 
-										class="glyphicon glyphicon-search"
-									></div>
-								</span>
-							</cfw-input>
+						<div *ngIf="subSearch == '4'" class="col-lg-10 col-lg-offset-1 mt-4 clearfix">
+							<div class="col-sm-4">{{ "checkTarget.condition.LC" | translate }}:</div>
+							<div class="col-sm-8">
+								<cfw-input 
+									[isGroup]="true" 
+									[readonly]="true" 
+									class="required"
+									[(ngModel)]="rowSelect.lcName">
+									<span
+										right
+										class="btn input-group-addon"
+										(click)="openLcDialog()"
+									>
+										<div 
+											class="glyphicon glyphicon-search"
+										></div>
+									</span>
+								</cfw-input>
+							</div>
 						</div>
-					</div>
+					</ng-container>
 					<!-- ボタン類 -->
 					<div class="col-lg-11" style="margin-top: 1rem; flex-wrap: wrap; display: flex;">
 						<button
 							style="margin-bottom: 5px"
 							class="btn btn-default pl-4 pr-4 ml-3"
 							(click)="onAdd()"
-							[attr.disabled]="
-								EditedData.columnNameJA == ''  ||  
-								EditedData.columnNameEN == ''  ||  
-								EditedData.columnNameZH == ''  ||  
-								EditedData.columnNameZW == ''  ||  
-								!isInteger(EditedData.odr) ||
-								(EditedData.odr.length == 0 )||
-								(subSearch == '4' && rowSelect.lcName == '')
-									? true 
-									: null
-								"
+							[attr.disabled]="cannotAdd()"
 						>
 							{{ "word.add" | translate }}
 						</button>
@@ -213,18 +201,7 @@
 							style="margin-bottom: 5px"
 							class="btn btn-default pl-4 pr-4 ml-3"
 							(click)="onUpdate()"
-							[attr.disabled]="
-								EditedData.columnId == '' ||
-								EditedData.columnNameJA == ''  ||  
-								EditedData.columnNameEN == ''  ||  
-								EditedData.columnNameZH == ''  ||  
-								EditedData.columnNameZW == ''  ||  
-								!isInteger(EditedData.odr) ||
-								(EditedData.odr.length == 0 )||
-								(subSearch == '4' && rowSelect.lcName == '')
-									? true 
-									: null
-								"
+							[attr.disabled]="cannotUppdate()"
 						>
 							{{ "word.update" | translate }}
 						</button>
@@ -246,3 +223,33 @@
 		</div>
 	</three-pane-frame>
 </div>
+
+<ng-template #CsBusinessOffice>
+	<div class="col-lg-10 col-lg-offset-1 mt-4 clearfix">
+		<div class="col-sm-4">{{ "manage.mstColumn.detail.businessNo" | translate }}:</div>
+		<div class="col-sm-8">
+			<cfw-input 
+				[must]="true"
+				[isTooltip]="false"
+				[pic]="'s9'"
+				[maxlength]="'3'"
+				[(ngModel)]="EditedData.businessNo"
+				[exTraShowToolTip]="exTraShowToolTip"
+				[exTraMessError]="exTraMessError"
+			>
+			</cfw-input>
+		</div>
+	</div>
+	<div class="col-lg-10 col-lg-offset-1 mt-4 clearfix">
+		<div class="col-sm-4">{{ "manage.mstColumn.detail.odr" | translate }}:</div>
+		<div class="col-sm-8">
+			<cfw-input
+				[must]="true"
+				[isTooltip]="false"
+				[pic]="'s9'"
+				[maxlength]="'4'"
+				[(ngModel)]="EditedData.odr"
+			></cfw-input>
+		</div>
+	</div>
+</ng-template>

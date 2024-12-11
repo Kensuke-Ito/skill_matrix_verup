@@ -13,14 +13,14 @@
             CSGM22.LV AS levelValue,
             CSGM22.REQNUM AS requestNumber,
             CSGM22.DYUPD AS updateDay,
-            CBV_USRINF.USRNM AS updateUserName,
+            UpdateUsrInf.USRNM AS updateUserName,
             CSGM22.MDL_CD AS modelCode,
             CSGM22.WRK_CD AS workCode,
             CSGM22.LV_SEQNO AS levelSeqNo
         FROM
             CSGM22
             LEFT OUTER JOIN CSGM14
-            ON CSGM22.MDL_CD = CSGM14.MDL_CD
+                ON CSGM22.MDL_CD = CSGM14.MDL_CD
             LEFT OUTER JOIN (
                 SELECT
                     *
@@ -29,9 +29,9 @@
                 WHERE
                     LANG = #{lang}
             )CSGM15Q
-            ON CSGM22.MDL_CD = CSGM15Q.MDL_CD
+                ON CSGM22.MDL_CD = CSGM15Q.MDL_CD
             LEFT OUTER JOIN CSGM16
-            ON CSGM22.WRK_CD = CSGM16.WRK_CD
+                ON CSGM22.WRK_CD = CSGM16.WRK_CD
             LEFT OUTER JOIN (
                 SELECT
                     *
@@ -40,9 +40,17 @@
                 WHERE
                     LANG = #{lang}
             )CSGM17Q
-            ON CSGM22.WRK_CD = CSGM17Q.WRK_CD
-            LEFT OUTER JOIN CBV_USRINF
-            ON CSGM22.USRUPD = CBV_USRINF.USRID
+                ON CSGM22.WRK_CD = CSGM17Q.WRK_CD
+            LEFT OUTER JOIN (
+                SELECT
+                    CBM_LGIN.LGINID AS USRID,
+                    DECODE(#{lang}, 'en', CBM_USR.USRNMEN, CBM_USR.USRNM) AS USRNM
+                FROM
+                    CBM_LGIN
+	                LEFT OUTER JOIN CBM_USR
+	                    ON CBM_USR.USRSEQ = CBM_LGIN.USRSEQ
+            ) UpdateUsrInf
+                ON CSGM22.USRUPD = UpdateUsrInf.USRID
         WHERE
             CSGM22.DELFLG = '0'
             <if test="modelCode != null">

@@ -282,8 +282,7 @@ public class ImportDataController {
 			}
 			log.debug("Started Api Import Excel");
 			try {				
-					response = importDataService.processColumnDataExcel(columnMasterDataImport);
-
+				response = importDataService.processColumnDataExcel(columnMasterDataImport);
 			} catch (Exception e) {
 				//importData縺ｮ繝｡繝｢繝ｪ繧貞炎髯､縺吶ｋ縲�
 			//	SaveImportData.clear(userId.toString());

@@ -51,7 +51,6 @@ export class exportAndImportSetSkillComponent {
 		private MstEvalService: MstEvalService,
 		public globals: Globals
 	) {
-
 	}
 
 	ngOnInit() {

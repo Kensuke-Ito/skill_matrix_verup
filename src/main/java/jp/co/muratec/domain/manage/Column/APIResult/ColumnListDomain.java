@@ -11,12 +11,11 @@ public class ColumnListDomain {
 	int odr;
 	String updateDate;
 	String updateUser;
-	
 	String columnCode;
-	
 	String nameJa;
 	String nameEn;
 	String nameZh;
 	String nameZw;
 	List<LcKikaiDomain> lcList;
+	int businessNo;
 }

@@ -18,7 +18,6 @@ import * as moment from 'moment';
 import { MessageService, DialogService } from "@cfw/service";
 import { UserService } from "@app/services/user.service";
 import { Router } from "@angular/router";
-
 import { MstEvalSearchCondition } from "@app/data/manage/mst-eval/mst-eval-search-condition";
 import { MstEvalService } from "@app/services/manage/mst-eval.service";
 import { MstEvalGridData } from "@app/data/manage/mst-eval/mst-eval-grid-data.model";
@@ -38,7 +37,6 @@ import { ResultImportDialogComponent } from "@app/components/dialogs/resultImpor
 })
 export class MstEvalComponent extends DialogCore implements OnInit, OnDestroy {
 	@Input() TabMode: number;
-
 	/** 部門コンボボックスデータ */
 	@Input() departmentMst: Mst[] = [];
 	/** 事業所コンボボックスデータ */
@@ -48,10 +46,8 @@ export class MstEvalComponent extends DialogCore implements OnInit, OnDestroy {
 	@Input() _busyoMst: MstChild[] = [];
 	@Input() busyoMst: Mst[] = [];
 	@Input() busyoEditMst: Mst[] = [];
-	
 	/* 検索結果データ */
 	gridData: MstEvalGridData[] = [];
-
 	/* 検索結果・編集欄表示可否 */
 	canViewResult: Boolean = false;
 	reloadAfterImport;
@@ -59,12 +55,9 @@ export class MstEvalComponent extends DialogCore implements OnInit, OnDestroy {
 	importSubcribe;
 	rowChangeLog = [];
 	
-	
 	@Output() search: EventEmitter<MstEvalSearchCondition> = new EventEmitter<MstEvalSearchCondition>();
-
 	@Output() onShowList: EventEmitter<string> = new EventEmitter<string>();
 	@Output() onShowNewAdd: EventEmitter<void> = new EventEmitter<void>();
-
 	@Output() onSetSelectTab: EventEmitter<number> = new EventEmitter<number>();
 	@Output() onTabtabChangeNext: EventEmitter<number> = new EventEmitter<number>();
 	@Output() onTabtabChangePrevious: EventEmitter<number> = new EventEmitter<number>();
@@ -110,8 +103,6 @@ export class MstEvalComponent extends DialogCore implements OnInit, OnDestroy {
 	ratio = [[20, 60, 20]];
 	frameId: number;
 	frameWidth: number[];
-
-
 	/** 検索条件Data */
 	searchCondition: MstEvalSearchCondition = {
 		evalUsrnm: "",
@@ -119,8 +110,6 @@ export class MstEvalComponent extends DialogCore implements OnInit, OnDestroy {
 		office: "",
 		busyo: "",
 	};
-
-
 
 	/** 初期化処理 */
 	ngOnInit() {
@@ -142,7 +131,6 @@ export class MstEvalComponent extends DialogCore implements OnInit, OnDestroy {
 		this.frameWidth = this.ratio[this.frameId];
 		
 	}
-
 
 	ngAfterViewInit() {
 		this.loadingService.showLoading();
@@ -178,7 +166,6 @@ export class MstEvalComponent extends DialogCore implements OnInit, OnDestroy {
 
 
 	}
-
 
 	/** 
 	 * 部門または事業所条件の変更イベント
@@ -252,8 +239,6 @@ export class MstEvalComponent extends DialogCore implements OnInit, OnDestroy {
 		this.loadingService.hideLoading();
 	}
 
-
-
 	/** クリアボタン押下 */
 	onClear() {
 		this.globals.requiredExport =  false;
@@ -278,7 +263,6 @@ export class MstEvalComponent extends DialogCore implements OnInit, OnDestroy {
 			odr: "",
 		};
 	}
-
 
 	/** 検索 */
 	onSearchEval() {
@@ -468,7 +452,6 @@ export class MstEvalComponent extends DialogCore implements OnInit, OnDestroy {
 
 	];
 
-
 	/** Gridにデータを挿入 */
 	setGrid() {
 		this.resultGrid.setData(this.gridData);
@@ -495,7 +478,6 @@ export class MstEvalComponent extends DialogCore implements OnInit, OnDestroy {
 		}
 	}
 	
-	
 /****************************************** 右ペイン表示  *********************************/
 
 	/** 編集後データ */
@@ -509,8 +491,6 @@ export class MstEvalComponent extends DialogCore implements OnInit, OnDestroy {
 
 	/** 表で選択したアイテムのコード */
 	@Input() langTabMode: number = 0;
-	
-
 
 	/** Grid項目選択時 */
 	onSelectedRow(selectRecord) {
@@ -526,16 +506,12 @@ export class MstEvalComponent extends DialogCore implements OnInit, OnDestroy {
 		this.loadingService.hideLoading();
 	}
 
-
-
 	//言語別タブ操作
 	onSelectLangTab(tabmd: number) {
 		this.langTabMode = tabmd;
 		this.onSetSelectTab.emit(tabmd);
 		//this.updateClmDef();
 	}
-
-
 
 	onAdd(){
 		this.loadingService.showLoading();
@@ -651,71 +627,70 @@ export class MstEvalComponent extends DialogCore implements OnInit, OnDestroy {
 		//console.log(dayParam.format());
 		return (dayParam.format() != "Invalid date");
 	}
+	
 	async exportExcel(){
 		let fileName = this.translateService.instant("manage.tabs.evaluator") + '.xlsx';
 		const workbook = this.excelClientService.createWorkBook();
-		const worksheet = this.excelClientService.createSheet(workbook,fileName);
-		this.excelClientService.createTemplate(worksheet,this.evalManageTemplate.evalTemplate);
-		await this.excelClientService.writeAgGridToSheet(this.resultGrid,worksheet,true)
-		this.excelClientService.saveWorkbook(workbook,fileName);
+		const worksheet = this.excelClientService.createSheet(workbook, fileName);
+		this.excelClientService.createTemplate(worksheet, this.evalManageTemplate.evalTemplate);
+		await this.excelClientService.writeAgGridToSheet(this.resultGrid, worksheet, true)
+		this.excelClientService.saveWorkbook(workbook, fileName);
 	}
 
 	async importExcel(file){
 		const workbook = new Excel.Workbook();
-				let dataImport = [];
-				const arryBuffer = new Response(file).arrayBuffer();
-				arryBuffer.then((data)=> {
-					workbook.xlsx.load(data)
-					.then(()=> {
-						const worksheet = workbook.getWorksheet(1);
-						if(worksheet == undefined){
-							this.messageService
-								.open(
-									this.translateService.instant(
-										"error.error"
-									),
-									this.translateService.instant(
-										"message.K007"
-									),
-									0,
-									4
-								)
-							return
-						}
-						const version = worksheet.getCell('G1').value
-						let c = worksheet.rowCount || 1
-
-						if(version == null || version != this.globals.versionMaster03){
-							this.messageService
-								.open(
-									this.translateService.instant(
-										"error.error"
-									),
-									this.translateService.instant(
-										"message.K007"
-									),
-									0,
-									4
-								)
-						}
-						else{
-							for(let i = 2; i <= c; i++){
-								const row = worksheet.getRow(i);
-								dataImport.push({
-									evaluatorSeqno: this.getCellValue(1, row, false),
-									evaluatorCode: this.getCellValue(2, row, false),
-									evaluatorName: this.getCellValue(3, row, false),
-									bushoName: this.getCellValue(4, row, false),
-									evaluatorOrder: this.getCellValue(5, row, false),
-									actionFlag : this.getCellValue(6, row, false),
-								})
-							}
-							//console.log(dataImport)
-							// call api for Level master
-							this.processImportExcel(dataImport)
-						}
-					});
-				});
+		let dataImport = [];
+		const arryBuffer = new Response(file).arrayBuffer();
+		arryBuffer.then((data)=> {
+			workbook.xlsx.load(data)
+			.then(()=> {
+				const worksheet = workbook.getWorksheet(1);
+				if(worksheet == undefined){
+					this.messageService
+						.open(
+							this.translateService.instant(
+								"error.error"
+							),
+							this.translateService.instant(
+								"message.K007"
+							),
+							0,
+							4
+						)
+					return
+				}
+				const version = worksheet.getCell('G1').value
+				let c = worksheet.rowCount || 1
+				if(version == null || version != this.globals.versionMaster03){
+					this.messageService
+						.open(
+							this.translateService.instant(
+								"error.error"
+							),
+							this.translateService.instant(
+								"message.K007"
+							),
+							0,
+							4
+						)
+				}
+				else{
+					for(let i = 2; i <= c; i++){
+						const row = worksheet.getRow(i);
+						dataImport.push({
+							evaluatorSeqno: this.getCellValue(1, row, false),
+							evaluatorCode: this.getCellValue(2, row, false),
+							evaluatorName: this.getCellValue(3, row, false),
+							bushoName: this.getCellValue(4, row, false),
+							evaluatorOrder: this.getCellValue(5, row, false),
+							actionFlag : this.getCellValue(6, row, false),
+						})
+					}
+					// call api for Level master
+					this.processImportExcel(dataImport)
+				}
+			});
+		});
 	}
 
 	processImportExcel(dataImport){

@@ -25,4 +25,4 @@
 	<ng-content select="[right]"></ng-content>
 </div>
 
-<div *ngIf="!!(pop.tooltip != '') && isTooltip == false" class="error">{{pop.tooltip}}</div>
+<div *ngIf="(!!(pop.tooltip != '') && isTooltip == false) || exTraShowToolTip" class="error">{{pop.tooltip ? pop.tooltip : exTraMessError}}</div>

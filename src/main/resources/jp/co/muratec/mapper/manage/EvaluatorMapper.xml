@@ -30,12 +30,12 @@
             LEFT OUTER JOIN CSGM06
                 ON CSGM03.BUSYONO = CSGM06.BUSYONO
             LEFT OUTER JOIN (
-            <!-- MST02 -->
+            <!-- CSGM26 -->
             <include refid="jp.co.muratec.mapper.common.FragmentMapper.officeData">
                 <property name="lang" value="${lang}"/>
             </include>
-            ) MST02
-                ON CSGM06.JIGYOSYONO = MST02.PSSEQ
+            ) CSGM26
+                ON CSGM06.JIGYOSYONO = CSGM26.BDNO
             LEFT OUTER JOIN CSGM07
                 ON CSGM06.BUSYONO = CSGM07.BUSYONO
             LEFT OUTER JOIN CSGM08
@@ -64,7 +64,7 @@
                 AND CSGM08.DPM_CD = #{departmentCode}
             </if>
             <if test="officeId != null">
-                AND MST02.PSSEQ = #{officeId}
+                AND CSGM26.BDNO = #{officeId}
             </if>
             <if test="busyoCode != null">
                 AND CSGM06.BUSYONO = #{busyoCode}

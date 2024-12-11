@@ -40,7 +40,6 @@ import * as Excel from "exceljs";
 })
 export class MstEmpComponent  extends DialogCore implements OnInit, OnDestroy {
 	@Input() TabMode: number;
-
 	/** 部門コンボボックスデータ */
 	@Input() departmentMst: Mst[] = [];
 	/** 事業所コンボボックスデータ */
@@ -51,7 +50,6 @@ export class MstEmpComponent  extends DialogCore implements OnInit, OnDestroy {
 	@Input() busyoMst: Mst[] = [];
 	@Input() busyoEditMst: Mst[] = [];
 
-	
 	/* 検索結果データ */
 	gridData: MstEmpGridData[] = [];
 	/* 検索結果・編集欄表示可否 */
@@ -62,10 +60,8 @@ export class MstEmpComponent  extends DialogCore implements OnInit, OnDestroy {
 	importSubcribe;
 	
 	@Output() search: EventEmitter<MstEmpSearchCondition> = new EventEmitter<MstEmpSearchCondition>();
-
 	@Output() onShowList: EventEmitter<string> = new EventEmitter<string>();
 	@Output() onShowNewAdd: EventEmitter<void> = new EventEmitter<void>();
-
 	@Output() onSetSelectTab: EventEmitter<number> = new EventEmitter<number>();
 	@Output() onTabtabChangeNext: EventEmitter<number> = new EventEmitter<number>();
 	@Output() onTabtabChangePrevious: EventEmitter<number> = new EventEmitter<number>();
@@ -80,7 +76,6 @@ export class MstEmpComponent  extends DialogCore implements OnInit, OnDestroy {
 		private translateService: TranslateService,
 		private userService: UserService,
 		private router: Router,
-		
 		private loadingService: LoadingManageService,
 		private errorService: ErrorService,
 		private MstEmpService: MstEmpService,
@@ -110,18 +105,15 @@ export class MstEmpComponent  extends DialogCore implements OnInit, OnDestroy {
 	ratio = [[20, 60, 20]];
 	frameId: number;
 	frameWidth: number[];
-
-
 	/** 検索条件Data */
 	searchCondition: MstEmpSearchCondition = {
 		usrnm: "",
 		usrid: "",
 		department: "",
 		office: "",
-		busyo: "",
+		category2: "",
+		category3: "",
 	};
-
-
 
 	/** 初期化処理 */
 	ngOnInit() {
@@ -138,16 +130,12 @@ export class MstEmpComponent  extends DialogCore implements OnInit, OnDestroy {
 					this.router.navigate(["/index"]);
 				});
 		}
-
 		this.frameId = 0;
 		this.frameWidth = this.ratio[this.frameId];
-		
 	}
-
 
 	ngAfterViewInit() {
 		this.loadingService.showLoading();
-
 		this.MstEmpService
 			.getCondition()
 			.take(1)
@@ -176,10 +164,7 @@ export class MstEmpComponent  extends DialogCore implements OnInit, OnDestroy {
 					this.errorService.showBackEndError(error);
 				}
 			);
-
-
 	}
-
 
 	/** 
 	 * 部門または事業所条件の変更イベント
@@ -188,7 +173,6 @@ export class MstEmpComponent  extends DialogCore implements OnInit, OnDestroy {
 	 */
 	changeLinkedCond(){
 		this.loadingService.showLoading();
-
 		let tmp_busyoMst = this._busyoMst;
 		if(!!this.searchCondition.department) {
 			this.officeMst = this._officeMst.filter(r  =>
@@ -233,10 +217,12 @@ export class MstEmpComponent  extends DialogCore implements OnInit, OnDestroy {
 								r.parent == this.searchCondition.office
 							);
 		}
-		
 		//対象拠点部署がなければ無選択状態にリセット
-		if(tmp_busyoMst.map(r => r.id).indexOf(this.searchCondition.busyo) == -1){
-			this.searchCondition.busyo = "";
+		if(tmp_busyoMst.map(r => r.id).indexOf(this.searchCondition.category2) == -1){
+			this.searchCondition.category2 = "";
+		}
+		if(tmp_busyoMst.map(r => r.id).indexOf(this.searchCondition.category3) == -1){
+			this.searchCondition.category3 = "";
 		}
 		this.busyoMst = tmp_busyoMst.map(r =>{
 							let x = new Mst();
@@ -248,13 +234,8 @@ export class MstEmpComponent  extends DialogCore implements OnInit, OnDestroy {
 								_item.id === item.id
 							) === index
 						);
-
 		this.loadingService.hideLoading();
 	}
-
-
-
-	
 
 	/** クリアボタン押下 */
 	onClear() {
@@ -263,15 +244,14 @@ export class MstEmpComponent  extends DialogCore implements OnInit, OnDestroy {
 		this.resultGrid.setData([]);
 		this.gridData = [];
 		this.canViewResult = false;
-		
 		this.searchCondition = {
 			usrnm: "",
 			usrid: "",
 			department: "",
 			office: "",
-			busyo: "",
+			category2: "",
+			category3: "",
 		};
-
 		this.EditedData = {
 			empSeq:  "",
 			busyo1:  "",
@@ -279,7 +259,6 @@ export class MstEmpComponent  extends DialogCore implements OnInit, OnDestroy {
 			usrid:  "",
 		};
 	}
-
 
 	/** 検索 */
 	onSearchEmp() {
@@ -297,24 +276,24 @@ export class MstEmpComponent  extends DialogCore implements OnInit, OnDestroy {
 			.subscribe(
 				(x) => {
 					this.gridData = x.map((record) => {
-						let x :MstEmpGridData = {
+						let x: MstEmpGridData = {
 							/** 社員管理番号 */
 							empSeq: record.employeeSeqno,
-
 							/** 部門 */
 							dpmName: record.departmentName,
 							/** 拠点部署  */
 							busyoNo1: record.busyoNoA,
-							busyoName1: record.busyoNameA,
+							categoryNm2: record.busyoNameA,
 							busyoNo2: record.busyoNoB,
-							busyoName2: record.busyoNameB,
+							categoryNm3: record.busyoNameB,
 							/** 社員情報 */
 							usrid: record.employeeCode,
 							usrnm: record.employeeName,
 							mail: record.mailAddress,
-						
 							dyupd: moment(record.dayUpdate,"YYYYMMDDHHmmss").format("YYYY/MM/DD"),
 							usrupd: record.userUpdate,
+							officeId: record.officeId,
+							officeName: record.officeName,
 						}
 						return x;
 						});
@@ -332,7 +311,6 @@ export class MstEmpComponent  extends DialogCore implements OnInit, OnDestroy {
 
 	/** 検索結果一覧 */
 	resultData = [];
-
 	/** Gridのcolumn設定 */
 	resultColumnDefs = [
 		{
@@ -367,7 +345,29 @@ export class MstEmpComponent  extends DialogCore implements OnInit, OnDestroy {
 					font : ExcelConst.fontMerio,
 				}
 			}
-			
+		},
+		{
+			headerName: this.translate.instant("manage.mstEmp.resultgrid.officeId"),
+			field: "officeId",
+			tooltipField: "officeId",
+			hide:true,
+			width: 120
+		},
+		{
+			headerName: this.translate.instant("manage.mstEmp.resultgrid.categoryNm1"),
+			field: "officeName",
+			tooltipField: "officeName",
+			width: 120,
+			excelParams:{
+				startRow:2,
+				alwaysIsHide:true,
+				colIndex: 3,
+				cellParams : {
+					border : ExcelConst.borderThinBlack,
+					alignment : ExcelConst.alignMiddleLeft,
+					font : ExcelConst.fontMerio,
+				}
+			}
 		},
 		{
 			headerName: this.translate.instant("manage.mstEmp.resultgrid.busyoNo1"),
@@ -377,9 +377,9 @@ export class MstEmpComponent  extends DialogCore implements OnInit, OnDestroy {
 			width: 120
 		},
 		{
-			headerName: this.translate.instant("manage.mstEmp.resultgrid.busyoName1"),
-			field: "busyoName1",
-			tooltipField: "busyoName1",
+			headerName: this.translate.instant("manage.mstEmp.resultgrid.categoryNm2"),
+			field: "categoryNm2",
+			tooltipField: "categoryNm2",
 			width: 120,
 			excelParams:{
 				startRow:2,
@@ -400,9 +400,9 @@ export class MstEmpComponent  extends DialogCore implements OnInit, OnDestroy {
 			width: 120
 		},
 		{
-			headerName: this.translate.instant("manage.mstEmp.resultgrid.busyoName2"),
-			field: "busyoName2",
-			tooltipField: "busyoName2",
+			headerName: this.translate.instant("manage.mstEmp.resultgrid.categoryNm3"),
+			field: "categoryNm3",
+			tooltipField: "categoryNm3",
 			width: 120,
 			excelParams:{
 				startRow:2,
@@ -511,7 +511,6 @@ export class MstEmpComponent  extends DialogCore implements OnInit, OnDestroy {
 		},
 	];
 
-
 	/** Gridにデータを挿入 */
 	setGrid() {
 		this.resultGrid.setData(this.gridData);
@@ -536,8 +535,7 @@ export class MstEmpComponent  extends DialogCore implements OnInit, OnDestroy {
 			}
 		}
 	}
-	
-	
+
 /****************************************** 右ペイン表示  *********************************/
 
 	/** 編集後データ */
@@ -550,22 +548,15 @@ export class MstEmpComponent  extends DialogCore implements OnInit, OnDestroy {
 
 	/** 表で選択したアイテムのコード */
 	@Input() langTabMode: number = 0;
-	
-
-
 	/** Grid項目選択時 */
 	onSelectedRow(selectRecord) {
 		this.loadingService.showLoading();
-
 		this.EditedData.empSeq = selectRecord.empSeq;
 		this.EditedData.busyo1 = selectRecord.busyoNo1;
 		this.EditedData.busyo2 = selectRecord.busyoNo2;
 		this.EditedData.usrid = selectRecord.usrid;
-
 		this.loadingService.hideLoading();
 	}
-
-
 
 	//言語別タブ操作
 	onSelectLangTab(tabmd: number) {
@@ -574,11 +565,8 @@ export class MstEmpComponent  extends DialogCore implements OnInit, OnDestroy {
 		//this.updateClmDef();
 	}
 
-
-
 	onAdd(){
 		this.loadingService.showLoading();
-
 		this.MstEmpService
 			.addEmp((this.EditedData))
 			.take(1)
@@ -613,7 +601,6 @@ export class MstEmpComponent  extends DialogCore implements OnInit, OnDestroy {
 
 	onUpdate(){
 		this.loadingService.showLoading();
-
 		this.MstEmpService
 			.updateEmp((this.EditedData))
 			.take(1)
@@ -627,7 +614,6 @@ export class MstEmpComponent  extends DialogCore implements OnInit, OnDestroy {
 				(error) => {
 					console.error(error);
 					this.loadingService.hideLoading();
-					
 					if(typeof error.error == "string"){
 						error.error = JSON.parse(error.error);
 					}
@@ -669,7 +655,6 @@ export class MstEmpComponent  extends DialogCore implements OnInit, OnDestroy {
 			);
 	};
 
-
 	/* 整数のみの制約	*/
 	isInteger(param : string){	
 		let num : number = Number(param);
@@ -696,6 +681,7 @@ export class MstEmpComponent  extends DialogCore implements OnInit, OnDestroy {
 		//console.log(dayParam.format());
 		return (dayParam.format() != "Invalid date");
 	}
+
 	async exportExcel(){
 		let fileName = this.translateService.instant("manage.tabs.employee") + '.xlsx';
 		const workbook = this.excelClientService.createWorkBook();
@@ -704,7 +690,6 @@ export class MstEmpComponent  extends DialogCore implements OnInit, OnDestroy {
 		await this.excelClientService.writeAgGridToSheet(this.resultGrid,worksheet,true)
 		this.excelClientService.saveWorkbook(workbook,fileName);
 	}
-
 
 	async importExcel(file){
 		const workbook = new Excel.Workbook();
@@ -800,6 +785,7 @@ export class MstEmpComponent  extends DialogCore implements OnInit, OnDestroy {
 		return cellValue
 
 	}
+
 	ngOnDestroy(){
 		if(this.exportSubcribe) this.exportSubcribe.unsubscribe();
 		if(this.importSubcribe) this.importSubcribe.unsubscribe();

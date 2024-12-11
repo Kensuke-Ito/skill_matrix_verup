@@ -10,12 +10,12 @@
         SELECT
             m06.ODR AS busyoOdr,
             m09.DPM_NM AS departmentName,
-            MST02.PSNM AS officeName,
+            CSGM26.BD_NM AS officeName,
             m07.BUSYOMEI AS busyoName,
             m06.DYUPD AS updateDate,
             ui.USRNM AS updateUser,
             m08.DPM_CD AS departmentCode,
-            MST02.PSSEQ AS officeId,
+            CSGM26.BDNO AS officeId,
             m06.BUSYONO AS busyoNo,
             TextJa.BUSYOMEI AS nameJa,
 		    TextEn.BUSYOMEI AS nameEn,
@@ -42,12 +42,12 @@
             LEFT OUTER JOIN CSGM09 m09
                 ON m08.DPM_CD = m09.DPM_CD
             LEFT OUTER JOIN (
-            <!-- MST02 -->
+            <!-- CSGM26 -->
             <include refid="jp.co.muratec.mapper.common.FragmentMapper.officeData">
                 <property name="lang" value="${lang}"/>
             </include>
-            ) MST02
-                ON m06.JIGYOSYONO = MST02.PSSEQ
+            ) CSGM26
+                ON m06.JIGYOSYONO = CSGM26.BDNO
             LEFT OUTER JOIN (
                 SELECT
                     CBM_LGIN.LGINID AS USRID,
@@ -69,7 +69,7 @@
             </if>
             AND (m09.LANG = #{lang} OR m09.LANG IS NULL)
             <if test="officeId != null">
-                AND MST02.PSSEQ = #{officeId}
+                AND CSGM26.BDNO = #{officeId}
             </if>
         ORDER BY m06.ODR
 	</select>
@@ -78,13 +78,12 @@
         SELECT
             m06.BUSYONO AS busyoNo,
             m06.BUMON AS departmentCode,
-            m06.JIGYOSYONO AS officeId,
+            CSGM26.BDNO AS officeId,
             TextJa.BUSYOMEI AS nameJa,
             TextEn.BUSYOMEI AS nameEn,
             TextZh.BUSYOMEI AS nameZh,
             TextZw.BUSYOMEI AS nameZw,
             m06.ODR AS odr
-
         FROM
             CSGM06 m06
             LEFT OUTER JOIN CSGM07 TextJa
@@ -99,6 +98,14 @@
             LEFT OUTER JOIN CSGM07 TextZw
                 ON m06.BUSYONO = TextZw.BUSYONO
                 AND TextZw.LANG = 'zw'
+            LEFT OUTER JOIN (
+                SELECT
+                    CSGM26.BD_CD,
+                    CSGM26.BDNO
+                FROM
+                    CSGM26
+            ) CSGM26
+                ON m06.JIGYOSYONO = CSGM26.BDNO
         WHERE
         	m06.DELFLG = '0'
             AND m06.BUSYONO = #{busyoNo} 

@@ -5,7 +5,6 @@ import lombok.Data;
 @Data
 public class InsiderEmployeeListDomain {
 	int employeeSeqno;
-
 	String departmentName;
 	int busyoNoA;
 	String busyoNameA;
@@ -16,4 +15,6 @@ public class InsiderEmployeeListDomain {
 	String mailAddress;
 	String dayUpdate;
 	String userUpdate;
+	int officeId;
+	String officeName;
 }

@@ -21,10 +21,7 @@ export class checkSkillLvGridComponent implements OnInit {
 			this.resultGrid.gridApi.sizeColumnsToFit();
 		}
 	}
-
 	gridData: checkSkillLvGridData[] = [];
-
-	
 	columnDefs = [];
 
 	constructor(private translateService: TranslateService) {}
@@ -32,8 +29,6 @@ export class checkSkillLvGridComponent implements OnInit {
 	ngOnInit() {
 		this.setColDef();
 	}
-
-
 	
 	setColDef() {
 		this.columnDefs = [

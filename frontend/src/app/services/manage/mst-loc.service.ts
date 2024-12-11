@@ -84,19 +84,16 @@ export class MstLocationService {
 
 	}
 
-
 	/** 拠点部署追加 */
 	public addMstLocation(EditedData : MstLocationDetailData): Observable<any> {
 		const headers = new HttpHeaders({ "Content-Type": "application/json" });
 		const jsonVal = { 
 			departmentCode: EditedData.department,
 			officeId: EditedData.office,
-
 			nameJa: EditedData.busyoNameJA,
 			nameEn: EditedData.busyoNameEN,
 			nameZh: EditedData.busyoNameZH,
 			nameZw: EditedData.busyoNameZW,
-
 			odr: EditedData.odr,
 		};
 
@@ -112,21 +109,17 @@ export class MstLocationService {
 			});
 	}
 
-
 	/** 拠点部署更新 */
 	public updateMstLocation(EditedData : MstLocationDetailData): Observable<any> {
 		const headers = new HttpHeaders({ "Content-Type": "application/json" });
 		const jsonVal = { 
 			busyoNo: EditedData.busyoCode,
-
 			departmentCode: EditedData.department,
 			officeId: EditedData.office,
-
 			nameJa: EditedData.busyoNameJA,
 			nameEn: EditedData.busyoNameEN,
 			nameZh: EditedData.busyoNameZH,
 			nameZw: EditedData.busyoNameZW,
-
 			odr: EditedData.odr,
 		};
 
@@ -141,7 +134,6 @@ export class MstLocationService {
 				return x;
 			});
 	}
-
 
 	/** 拠点部署削除 */
 	public deleteMstLocation(EditedData : MstLocationDetailData): Observable<any> {

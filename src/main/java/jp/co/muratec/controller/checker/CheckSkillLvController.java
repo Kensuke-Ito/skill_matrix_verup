@@ -114,9 +114,6 @@ public class CheckSkillLvController {
 		);
 	}
 
-
-
-
     @Data
     @AllArgsConstructor
     class ExportResponse{

@@ -42,16 +42,13 @@ export class checkSkillLvComponent {
 	/** 機種コンボボックスデータ */
 	@Input() _modelMst: MstChild[] = [];
 	@Input() modelMst: Mst[] = [];
-
 	@Input() lcMst: Mst[] = [];
-
 	@Input() years: Mst[] = [];
 
 	/**デフォルト画面幅 */
 	ratio = [[20, 60, 20], [0, 100, 0], [0, 80, 20], [20, 80, 0]];
 	frameId: number;
 	frameWidth: number[];
-
 	canShowSearchGrid: boolean = false;
 	
 	private element: HTMLElement;
@@ -71,8 +68,6 @@ export class checkSkillLvComponent {
 		private excelClientService : ExcelClientService,
 		private checkSkillLvService: checkSkillLvService
 	) {}
-
-
 	
 	ngOnInit(): void {
 		if (!this.userService.isAuth("authCheckSkillLevel")) {
@@ -88,17 +83,13 @@ export class checkSkillLvComponent {
 					this.router.navigate(["/index"]);
 				});
 		}
-
 		this.frameId = 3;
 		this.frameWidth = this.ratio[this.frameId];
-
 		this.element = this.elementRef.nativeElement;
 	}
 
-
 	ngAfterViewInit() {
 		this.loadingService.showLoading();
-
 		this.checkSkillLvService
 			.getCondition()
 			.take(1)
@@ -169,7 +160,6 @@ export class checkSkillLvComponent {
 								) === index
 							);
 		}
-
 		//todo
 		if(!!cond.lcCode) {
 			this.modelMst = this._modelMst.filter(r  =>
@@ -189,7 +179,6 @@ export class checkSkillLvComponent {
 							);
 		}
 		// todo
-
 		if(!!cond.office) {
 			tmp_busyoMst = tmp_busyoMst.filter(r  =>
 								r.parent == cond.office
@@ -210,7 +199,6 @@ export class checkSkillLvComponent {
 								_item.id === item.id
 							) === index
 						);
-
 		this.loadingService.hideLoading();
 	}
 
@@ -257,15 +245,12 @@ export class checkSkillLvComponent {
 						this.errorService.showBackEndError(error);
 					}
 				}
-				
 			);
 	}
-
 
     /** ファイルダウンロード */
     onExportAll() {
 		// this.excelClientService.exportSubject.next();
-		// return;
 		this.loadingService.showLoading();
 		if(!this.searchCondition || !this.searchCondition.year  || this.searchCondition.year == ""){
 			this.messageService
@@ -282,7 +267,6 @@ export class checkSkillLvComponent {
 			this.loadingService.hideLoading();
 			return;
 		}
-
 		
 		this.checkSkillLvService
 			.downloadFile(this.searchCondPane.searchCondition)
@@ -294,7 +278,6 @@ export class checkSkillLvComponent {
 				(x) => {
                     const filename = this.getFileName(x.headers);
                     const filedata : Blob = x.body;
-
 					if (window.navigator.msSaveBlob) {
 						window.navigator.msSaveBlob(filedata, filename);
 					} else {
@@ -328,7 +311,6 @@ export class checkSkillLvComponent {
                     ? filename.substring(0, end)
                     : filename
                 ;
-
         return decodeURIComponent(filename);
     }
 

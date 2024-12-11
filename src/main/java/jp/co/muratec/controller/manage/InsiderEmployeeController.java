@@ -74,7 +74,8 @@ public class InsiderEmployeeController {
 		@RequestParam(name="employeeName", required=false) String employeeName,
 		@RequestParam(name="departmentCode", required=false) String departmentCode, 
 		@RequestParam(name="officeId", required=false) String officeId, 
-		@RequestParam(name="busyoNo", required=false) Integer busyoNo
+		@RequestParam(name="categoryNo2", required=false) Integer categoryNo2,
+		@RequestParam(name="categoryNo3", required=false) Integer categoryNo3
 	) throws Exception{
 		return ResponseEntity.ok(
 			new InsiderEmployeeListResponse(
@@ -84,7 +85,8 @@ public class InsiderEmployeeController {
 					employeeName, 
 					departmentCode,
 					officeId, 
-					busyoNo
+					categoryNo2,
+					categoryNo3
 				)
 			)
 		);

@@ -117,7 +117,6 @@ export class ManageComponent implements OnInit {
 		}
 		this.globals.parentMasterId = tabmd;
 		this.onSetSelectTab.emit(tabmd);
-	
 		//this.updateClmDef();
 	}
 	
@@ -130,7 +129,6 @@ export class ManageComponent implements OnInit {
 	async exportExcel(){
 		this.excelClientService.exportSubject.next(this.globals.parentMasterId);
 		return;
-
 		// this.loadingService.showLoading();
 		// let objFunc = this.getExportFuncName();
 		// let x = await 
@@ -138,7 +136,6 @@ export class ManageComponent implements OnInit {
 		// this.loadingService.hideLoading();
 		// if(x.errorCode == null){
 		// 	saveDownloadFile(this.aTag, x.fileElement, objFunc.fileName +'.xlsx');
-			
 		// }else{
 		// 	this.errorService.showBackEndError(x.errorCode);
 		// }

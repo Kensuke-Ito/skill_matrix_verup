@@ -53,9 +53,11 @@ export class CollaboInputComponent extends UICore implements ControlValueAccesso
 	@Input('isDatepicker') isDatepicker: boolean = true;
 	@Input('class') public class: string;
 	@Input('ownerGroup') public formGroup: FormGroup;
-
+	@Input('exTraShowToolTip') public exTraShowToolTip: boolean = false;
+	@Input('exTraMessError') public exTraMessError: string = "";
+	
 	@Output('errMsg') protected errMsg = new EventEmitter<string>();
-
+	
 	protected _input: FormControl = new FormControl();
 	protected _defaultClass = 'form-control ';
 	protected _style = {
@@ -90,6 +92,7 @@ export class CollaboInputComponent extends UICore implements ControlValueAccesso
 			'kx': /^([ -~｡-ﾟ]|[^ -~｡-ﾟ])*$/,
 			'xu9': /^[A-Z0-9]*$/,
 		};
+		
 	protected errorMessages =
 		{
 			'invalid': null,
@@ -102,6 +105,7 @@ export class CollaboInputComponent extends UICore implements ControlValueAccesso
 	set inputValue(val) {
 		this._input.setValue(val);
 	}
+
 	get inputValue() {
 		return this._input.value;
 	}
@@ -111,10 +115,12 @@ export class CollaboInputComponent extends UICore implements ControlValueAccesso
 			this.isNoDirty = true;
 		}
 	}
+
 	registerOnChange(fn) {
 		this.ngOnChanges();
 		this.propagateChange = fn;
 	}
+
 	registerOnTouched() { }
 
 	get onValueChangeObservable(): Observable<any> {
@@ -133,7 +139,6 @@ export class CollaboInputComponent extends UICore implements ControlValueAccesso
 		private cd: ChangeDetectorRef
 	) {
 		super();
-
 		this.zone.runOutsideAngular(
 			() => {
 				translateService.get([
@@ -153,7 +158,6 @@ export class CollaboInputComponent extends UICore implements ControlValueAccesso
 					});
 			}
 		);
-		//check
 		//zone.onMicrotaskEmpty.subscribe(() => { console.log('CollaboInputComponent: detect change'); });
 	}
 
@@ -216,10 +220,8 @@ export class CollaboInputComponent extends UICore implements ControlValueAccesso
 	}
 
 	validate(c: FormControl) {
-
 		this.invalid = true;
 		var result: any;
-
 		for (var i = 0; i < this.exeValidators.length; i++) {
 			result = this.exeValidators[i](c);
 			if (result !== null) {
@@ -227,16 +229,13 @@ export class CollaboInputComponent extends UICore implements ControlValueAccesso
 				return result;
 			}
 		}
-
 		this._input.setErrors(null);
 		this.invalid = false;
 		return null;
 	}
 
 	protected setValidators() {
-
 		this.exeValidators = new Array();
-
 		if (this.must) {
 			this.exeValidators.push(Validators.required);
 		}
@@ -263,34 +262,28 @@ export class CollaboInputComponent extends UICore implements ControlValueAccesso
 	}
 
 	protected setStyle() {
-
 		this._style['backgroundColor'] = undefined;
 		this._style['border-style'] = undefined;
 		this._style['border-color'] = undefined;
-
 		if (this.must) {
 			this._style['backgroundColor'] = UIColor.backgroundColor_must;
 		}
-
 		if (this.fuzzy) {
 			this._style['border-style'] = UIColor.borderStyle_fuzzy;
 			this._style['border-color'] = UIColor.borderColor_fuzzy;
 		}
-
 		if (this.readonly) {
 			this._style['backgroundColor'] = UIColor.backgroundColor_readonly;
 		}
 		else {
 			this.readonly = undefined;
 		}
-
 		if (this._type === "number") {
 			this._attrType = "text"
 		}
 		if (this._type === "date") {
 			this._attrType = "text"
 		}
-
 		{
 			if (this.dateFormat == '' || this.dateFormat == null || this.dateFormat == undefined) {
 				this.dateFormat = CollaboInputComponent.defaultDateFormat;
@@ -317,7 +310,6 @@ export class CollaboInputComponent extends UICore implements ControlValueAccesso
 	protected setErrorTooltip() {
 		var errMsg: string;
 		errMsg = "";
-
 		if (this.formGroup) {
 			if (typeof this.formGroup.controls[this.formControlName] !== 'undefined') {
 				var fc = this.formGroup.controls[this.formControlName];
@@ -331,7 +323,6 @@ export class CollaboInputComponent extends UICore implements ControlValueAccesso
 		else if (this._input.errors && !this.isNoDirty) {
 			errMsg = this.getErrorMsg(this._input.errors);
 		}
-
 		if (errMsg !== "") {
 			if (this.pop.tooltip !== errMsg) {
 				this.pop.hide();
@@ -343,7 +334,6 @@ export class CollaboInputComponent extends UICore implements ControlValueAccesso
 			this.pop.tooltip = "";
 			this.pop.hide();
 		}
-
 		this.errMsg.emit(errMsg);
 	}
 

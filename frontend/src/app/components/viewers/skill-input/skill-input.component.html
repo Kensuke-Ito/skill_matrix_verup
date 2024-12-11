@@ -1,13 +1,11 @@
 <ng-container *ngIf="!!funcAuth.isShow" [ngSwitch]="displayStatus">
 	<div *ngSwitchCase="enumDisplayStatus.Ready"></div>
-
 	<div
 		*ngSwitchCase="enumDisplayStatus.YearNotFound"
 		class="container-fluid text-danger pt-3"
 	>
 		{{ "message.K005" | translate }}
 	</div>
-
 	<div *ngSwitchCase="enumDisplayStatus.SkillSheetNotFound">
 		<ng-container *ngIf="canClickCallSearchEvaled()">
 			<div class="p-1 border-bottom-gray">
@@ -23,7 +21,6 @@
 			{{ "message.K005" | translate }}
 		</div>
 	</div>
-
 	<div *ngSwitchCase="enumDisplayStatus.Ok" class="w-100 h-100">
 		<div class="w-100 h-header border-bottom-gray-nopad">
 			<ng-container *ngIf="canClickCallSearchEvaled()">
@@ -138,11 +135,9 @@
 						{{ "word.save" | translate }}
 					</button>
 				</div>
-				
 				<div class="text-nowrap mt-1 ml-4 font-weight-bold">
 					{{ strLevelIgr }}
 				</div>
-
 				<!--
 				<div class="text-nowrap mt-1">
 					{{ "skillInput.word.selectEval" | translate }}：

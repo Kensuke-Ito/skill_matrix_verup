@@ -19,6 +19,5 @@ public class InsertColumnParamDomain {
 	private Boolean flagLCError = false;
 	List<LcKikaiDomain> lcList;
 	String lcName;
-	
-	
+	String businessNo;
 }

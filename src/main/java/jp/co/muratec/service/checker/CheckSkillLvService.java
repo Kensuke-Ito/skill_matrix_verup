@@ -38,10 +38,8 @@ public class CheckSkillLvService extends ServiceBase {
 		Integer lcCode,
 		String year
 	) throws Exception {
-
 		//データ取得
 		Integer nowyear = checkSkillLvMapper.GetNowYear();
-		
 		List<CheckSkillLvRawDomain> RawResult = checkSkillLvMapper.Search(
 			lang, 
 			classCode, 
@@ -54,17 +52,14 @@ public class CheckSkillLvService extends ServiceBase {
 			lcCode,
 			year
 		);
-		
 		List<SkillEvalResultDomain> SkillEvalResultList = skillEvalService.getSkillEvalTable(
 			RawResult.stream().map(el -> el.getEmployeeNo()).filter(el->el != null).distinct().collect(Collectors.toList()), 
 			Integer.parseInt(year),
 			lang
 		);
-
 		//戻り値の組み立て
 		List<CheckSkillLvResultDomain> res = new ArrayList<>();
 		for(CheckSkillLvRawDomain record : RawResult) {
-			
 			List<SkillEvalResultDomain> filtered =
 				SkillEvalResultList.stream()
 					.filter(
@@ -73,7 +68,6 @@ public class CheckSkillLvService extends ServiceBase {
 							el.getModelCode() == record.getModelCode()
 					)
 					.collect(Collectors.toList());
-
 			if (filtered.size() > 0) {
 				int nowLv = filtered.get(0).getNowLv();
 				if(

@@ -10,4 +10,5 @@ public class ColumnDetailDomain {
 	String nameZw;
 	int odr;
 	String columnCode;
+	int businessNo;
 }

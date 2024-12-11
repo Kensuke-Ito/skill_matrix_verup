@@ -18,13 +18,11 @@ import * as moment from 'moment';
 import { MessageService, DialogService } from "@cfw/service";
 import { UserService } from "@app/services/user.service";
 import { Router } from "@angular/router";
-
 import { MstPartnerSearchCondition } from "@app/data/manage/mst-partner/mst-partner-search-condition";
 import { MstPartnerService } from "@app/services/manage/mst-partner.service";
 import { MstPartnerGridData } from "@app/data/manage/mst-partner/mst-partner-grid-data.model";
 import { MstPartnerDetailData } from "@app/data/manage/mst-partner/mst-partner-detail-data.model";
 import { Globals } from "@app/globals";
-
 import { ExcelClientService } from "@app/components/exportExcelJS/excelClient/excelClient";
 import * as ExcelConst from '@app/components/exportExcelJS/excelClient/excelConst';
 import { PartnerManageTemplate } from "@app/components/exportExcelJS/excelTemplate/mst-partner-template";
@@ -39,10 +37,8 @@ import { ResultImportDialogComponent } from "@app/components/dialogs/resultImpor
 })
 export class MstPartnerComponent extends DialogCore implements OnInit, OnDestroy {
 	@Input() TabMode: number;
-
 	/** 拠点部署コンボボックスデータ */
 	@Input() busyoMst: Mst[] = [];
-	
 	/* 検索結果データ */
 	gridData: MstPartnerGridData[] = [];
 	/* 検索結果・編集欄表示可否 */
@@ -51,19 +47,15 @@ export class MstPartnerComponent extends DialogCore implements OnInit, OnDestroy
 	rowChangeLog = [];
 	exportSubcribe;
 	importSubcribe;
-
-	
 	
 	@Output() search: EventEmitter<MstPartnerSearchCondition> = new EventEmitter<MstPartnerSearchCondition>();
-
 	@Output() onShowList: EventEmitter<string> = new EventEmitter<string>();
 	@Output() onShowNewAdd: EventEmitter<void> = new EventEmitter<void>();
-
 	@Output() onSetSelectTab: EventEmitter<number> = new EventEmitter<number>();
 	@Output() onTabtabChangeNext: EventEmitter<number> = new EventEmitter<number>();
 	@Output() onTabtabChangePrevious: EventEmitter<number> = new EventEmitter<number>();
-
 	@Output('listPartner') listPartner = new EventEmitter<any[]>();
+
 	@ViewChild("ResultGrid") resultGrid: CollaboGridComponent;
 
 	translateSubscription: Subscription;
@@ -74,7 +66,6 @@ export class MstPartnerComponent extends DialogCore implements OnInit, OnDestroy
 		private translateService: TranslateService,
 		private userService: UserService,
 		private router: Router,
-		
 		private loadingService: LoadingManageService,
 		private errorService: ErrorService,
 		private MstPartnerService: MstPartnerService,
@@ -104,16 +95,12 @@ export class MstPartnerComponent extends DialogCore implements OnInit, OnDestroy
 	ratio = [[20, 60, 20]];
 	frameId: number;
 	frameWidth: number[];
-
-
 	/** 検索条件Data */
 	searchCondition: MstPartnerSearchCondition = {
 		usrnm: "",
 		usrid: "",
 		busyo: "",
 	};
-
-
 
 	/** 初期化処理 */
 	ngOnInit() {
@@ -133,9 +120,7 @@ export class MstPartnerComponent extends DialogCore implements OnInit, OnDestroy
 
 		this.frameId = 0;
 		this.frameWidth = this.ratio[this.frameId];
-		
 	}
-
 
 	ngAfterViewInit() {
 		this.loadingService.showLoading();
@@ -156,10 +141,7 @@ export class MstPartnerComponent extends DialogCore implements OnInit, OnDestroy
 					this.errorService.showBackEndError(error);
 				}
 			);
-
-
 	}
-
 
 	/** クリアボタン押下 */
 	onClear() {
@@ -168,22 +150,18 @@ export class MstPartnerComponent extends DialogCore implements OnInit, OnDestroy
 		this.resultGrid.setData([]);
 		this.gridData = [];
 		this.canViewResult = false;
-		
 		this.searchCondition = {
 			usrnm: "",
 			usrid: "",
 			busyo: "",
 		};
-
 		this.EditedData = {
 			usrid:  "",
-	
-			busyo1:  "",
-			busyo2:  "",
+			category2:  "",
+			category3:  "",
 			usrnm:  "",
 		};
 	}
-
 
 	/** 検索 */
 	onSearchPartner() {
@@ -201,22 +179,20 @@ export class MstPartnerComponent extends DialogCore implements OnInit, OnDestroy
 			.subscribe(
 				(x) => {
 					this.gridData = x.map((record) => {
-						let x :MstPartnerGridData = {
+						let x: MstPartnerGridData = {
 							/** 拠点部署  */
 							busyoNo1: record.busyoNoA,
-							busyoName1: record.busyoNameA,
+							categoryNm2: record.busyoNameA,
 							busyoNo2: record.busyoNoB,
-							busyoName2: record.busyoNameB,
+							categoryNm3: record.busyoNameB,
 							/** 社員情報 */
 							usrid: record.employeeCode,
 							usrnm: record.employeeName,
-							
 							dyupd: moment(record.dayUpdate,"YYYYMMDDHHmmss").format("YYYY/MM/DD"),
 							usrupd: record.userUpdate,
 						}
 						return x;
 						});
-					
 					this.setGrid();
 					this.listPartner.emit(this.gridData);
 				},
@@ -225,13 +201,11 @@ export class MstPartnerComponent extends DialogCore implements OnInit, OnDestroy
 					this.loadingService.hideLoading();
 					this.errorService.showBackEndError(error);
 				}
-				
 			);
 	}
 
 	/** 検索結果一覧 */
 	resultData = [];
-
 	/** Gridのcolumn設定 */
 	resultColumnDefs = [
 		{
@@ -242,9 +216,9 @@ export class MstPartnerComponent extends DialogCore implements OnInit, OnDestroy
 			width: 80,			
 		},
 		{
-			headerName: this.translate.instant("manage.mstPartner.resultgrid.busyoName1"),
-			field: "busyoName1",
-			tooltipField: "busyoName1",
+			headerName: this.translate.instant("manage.mstPartner.resultgrid.categoryNm2"),
+			field: "categoryNm2",
+			tooltipField: "categoryNm2",
 			width: 120,
 			excelParams:{
 				startRow:2,
@@ -265,9 +239,9 @@ export class MstPartnerComponent extends DialogCore implements OnInit, OnDestroy
 			width: 120
 		},
 		{
-			headerName: this.translate.instant("manage.mstPartner.resultgrid.busyoName2"),
-			field: "busyoName2",
-			tooltipField: "busyoName2",
+			headerName: this.translate.instant("manage.mstPartner.resultgrid.categoryNm3"),
+			field: "categoryNm3",
+			tooltipField: "categoryNm3",
 			width: 120,
 			excelParams:{
 				startRow:2,
@@ -360,17 +334,14 @@ export class MstPartnerComponent extends DialogCore implements OnInit, OnDestroy
 		},
 	];
 
-
 	/** Gridにデータを挿入 */
 	setGrid() {
 		this.resultGrid.setData(this.gridData);
 		this.canViewResult = true;
-
 		//先頭行を選択済にする
 		if (this.resultGrid.gridApi) {
 			//グリッド内見切れ回避
 			//this.resultGrid.gridApi.sizeColumnsToFit();
-			
 			if (this.gridData.length >= 1) {
 				if (this.resultGrid.gridApi.getRowNode(0)) {
 					this.resultGrid.gridApi.getRowNode(0).setSelected(true);
@@ -378,45 +349,35 @@ export class MstPartnerComponent extends DialogCore implements OnInit, OnDestroy
 			}else {
 				this.EditedData = {
 					usrid:  "",
-			
-					busyo1:  "",
-					busyo2:  "",
+					category2:  "",
+					category3:  "",
 					usrnm:  "",
 				};
 			}
 		}
 	}
 	
-	
 /****************************************** 右ペイン表示  *********************************/
 
 	/** 編集後データ */
 	EditedData : MstPartnerDetailData = {
 		usrid:  "",
-
-		busyo1:  "",
-		busyo2:  "",
+		category2:  "",
+		category3:  "",
 		usrnm:  "",
 	};
 
 	/** 表で選択したアイテムのコード */
 	@Input() langTabMode: number = 0;
-	
-
-
 	/** Grid項目選択時 */
 	onSelectedRow(selectRecord) {
 		this.loadingService.showLoading();
-
 		this.EditedData.usrid = selectRecord.usrid;
-		this.EditedData.busyo1 = selectRecord.busyoNo1;
-		this.EditedData.busyo2 = selectRecord.busyoNo2;
+		this.EditedData.category2 = selectRecord.busyoNo1;
+		this.EditedData.category3 = selectRecord.busyoNo2;
 		this.EditedData.usrnm = selectRecord.usrnm;
-
 		this.loadingService.hideLoading();
 	}
-
-
 
 	//言語別タブ操作
 	onSelectLangTab(tabmd: number) {
@@ -424,8 +385,6 @@ export class MstPartnerComponent extends DialogCore implements OnInit, OnDestroy
 		this.onSetSelectTab.emit(tabmd);
 		//this.updateClmDef();
 	}
-
-
 
 	onAdd(){
 		this.loadingService.showLoading();
@@ -490,8 +449,6 @@ export class MstPartnerComponent extends DialogCore implements OnInit, OnDestroy
 			);
 	};
 
-
-
 	/* 整数のみの制約	*/
 	isInteger(param : string){	
 		let num : number = Number(param);
@@ -518,6 +475,7 @@ export class MstPartnerComponent extends DialogCore implements OnInit, OnDestroy
 		//console.log(dayParam.format());
 		return (dayParam.format() != "Invalid date");
 	}
+	
 	async exportExcel(){
 		let fileName = this.translateService.instant("manage.tabs.partner") + '.xlsx';
 		const workbook = this.excelClientService.createWorkBook();
@@ -526,7 +484,6 @@ export class MstPartnerComponent extends DialogCore implements OnInit, OnDestroy
 		await this.excelClientService.writeAgGridToSheet(this.resultGrid,worksheet,true)
 		this.excelClientService.saveWorkbook(workbook,fileName);
 	}
-
 
 	async importExcel(file){
 		const workbook = new Excel.Workbook();

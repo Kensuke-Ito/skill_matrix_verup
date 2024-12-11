@@ -19,7 +19,6 @@ import { MessageService, DialogService } from "@cfw/service";
 import { saveDownloadFile } from "@cfw/datas";
 import { SkillInputGridComponent } from "@app/components/contents/skill-input/skill-input-grid/skill-input-grid.component";
 import { ActivatedRoute } from "@angular/router";
-
 import { SearchEvaledDialog } from "@app/components/dialogs/SearchEvaled/searchEvaled-dialog.component";
 import { SkillInputSelectorRawResponse } from "@app/data/skill-input/skill-input-selector-raw-response";
 import { SkillInputSelectorComponent } from "@app/components/contents/skill-input/skill-input-selector/skill-input-selector.component";
@@ -48,12 +47,10 @@ export class SkillInputComponent implements OnInit, AfterViewInit {
 	funcAuth = {
 		/** 画面表示制御 */
 		isShow: false,
-
 		/** 他者の表示可否 */
 		others: false,
 		/** 協力会社であるか */
 		isPartner: false,
-
 		/** Excel I/O権限 */
 		canExport: false,
 		canImport: false,
@@ -66,11 +63,9 @@ export class SkillInputComponent implements OnInit, AfterViewInit {
 
 	/** 画面モード(t:評価者 f:批評家者) */
 	dspEvalMode: boolean = true;
-
 	/** 画面表示状態 */
 	displayStatus = SkillInputComponent.Status.Ready;
 	enumDisplayStatus = SkillInputComponent.Status;
-
 	userId: string = "";
 	targetUserId: string = "";
 	/** 表示中の年 */
@@ -89,19 +84,17 @@ export class SkillInputComponent implements OnInit, AfterViewInit {
 	summary: SkillInputSummary = undefined;
 	/** 社員種別(1:社員 2:協力会社社員) */
 	empType: number = 1;
-
 	/** 左ペインのGridData */
 	selectorData: SkillInputSelectorRawResponse[] = [];
 	/** 現在選択中の左ペイン項目データ */
 	nowShowSelectData: SkillInputSelectorRawResponse = undefined;
-
 	/** GridData */
 	gridData: SkillInputRow[] = [];
 	/** Levelの詳細情報 */
 	strLevelIgr: string = "";
 	/** 過去参照か */
 	isPast: boolean = false;
-	skillRequired
+	skillRequired: any;
 	constructor(
 		private userService: UserService,
 		private loadingService: LoadingManageService,
@@ -135,9 +128,7 @@ export class SkillInputComponent implements OnInit, AfterViewInit {
 			!!tgtUsrId && tgtUsrId != "" && !!this.dspEvalMode
 				? tgtUsrId
 				: this.userId;
-
 		this.setFuncAuth();
-
 		//ユーザー権限が他者データの権限を持たない場合、強制的に画面モードを被評価者モードに変更
 		if (!this.funcAuth.others) {
 			this.dspEvalMode = false;
@@ -147,21 +138,18 @@ export class SkillInputComponent implements OnInit, AfterViewInit {
 		//権限による自分の社員種別を設定。権限が協力会社社員であれば協力会社を設定。
 		this.empType = this.funcAuth.isPartner ? 2 : 1;
 	}
-
 	/**
 	 * 権限によって使用可能な機能を設定
 	 */
 	private setFuncAuth() {
 		this.funcAuth = {
 			isShow: this.userService.isAuth("authTopPage"),
-
 			others: this.userService.isAuth("authEditSkillOthers"),
 			isPartner:
 				this.userService.isAuth("authEditSkillMyself") &&
 				!this.userService.isAuth("authEditSkillOthers") &&
 				!this.userService.isAuth("authEditSkillExport") &&
 				!this.userService.isAuth("authEditSkillImport"),
-
 			canExport: this.userService.isAuth("authEditSkillExport"),
 			canImport: this.userService.isAuth("authEditSkillImport"),
 		};
@@ -263,7 +251,6 @@ export class SkillInputComponent implements OnInit, AfterViewInit {
 				}
 			);
 	}
-
 	/** 画面基礎データ取得(項目更新後) */
 	private getSkillDataAfterUpsert(dt: SkillInputSelectorRawResponse) {
 		this.loadingService.showLoading();
@@ -406,7 +393,6 @@ export class SkillInputComponent implements OnInit, AfterViewInit {
 		const dialogRef = this.dialogService.Instantiate(SearchEvaledDialog);
 		const WLSubRegDialog = dialogRef.instance as SearchEvaledDialog;
 		const dialog = WLSubRegDialog.open();
-
 		//設定項目ここまで
 		WLSubRegDialog.returnData.take(1).subscribe((res) => {
 			//表示するユーザーを選んだ人に指定
@@ -680,13 +666,13 @@ export class SkillInputComponent implements OnInit, AfterViewInit {
 				);
 		}
 	}
+
 	processExportExcel(dataExport){
-		//console.log(dataExport);
 		let fileName = this.targetUserId + "_個人スキル入力データ.xlsx"
 		const workbook = this.excelClientService.createWorkBook();
 		const worksheet = this.excelClientService.createSheetgridLines(workbook,fileName);
 
-		this.excelClientService.createTemplate(worksheet,SkillInputTemplate);
+		this.excelClientService.createTemplate(worksheet, SkillInputTemplate);
 		this.setColWidth(worksheet)
 		
 		const cellB1 = worksheet.getCell('B1')
@@ -811,10 +797,10 @@ export class SkillInputComponent implements OnInit, AfterViewInit {
 		this.excelClientService.saveWorkbook(workbook,fileName);
 	}
 
-
 	writeDataToSheet(worksheet){
 		worksheet.getCell('B1').value = this.targetUserId
 	}
+
 	setStyleCell(cell){
 			cell.border = {
 				top: {style:'thin', color: {argb:'000000'}},
@@ -935,23 +921,22 @@ export class SkillInputComponent implements OnInit, AfterViewInit {
 				arryBuffer.then((data)=> {
 				  workbook.xlsx.load(data)
 					.then(()=> {
-					  const worksheet = workbook.getWorksheet(1);
-					//   console.log('rowCount: ', worksheet.rowCount);
-					if(worksheet == undefined){
-						this.messageService
-							.open(
-								this.translateService.instant(
-									"error.error"
-								),
-								this.translateService.instant(
-									"message.K007"
-								),
-								0,
-								4
-							)
-						return
-					}
-					//validate template
+						const worksheet = workbook.getWorksheet(1);
+						if(worksheet == undefined){
+							this.messageService
+								.open(
+									this.translateService.instant(
+										"error.error"
+									),
+									this.translateService.instant(
+										"message.K007"
+									),
+									0,
+									4
+								)
+							return
+						}
+						//validate template
 						// validate LC Header Name
 						const row6 = worksheet.getRow(6);
 						const getLcHeaderName = this.getCellValue(1, row6, false)
@@ -1003,11 +988,8 @@ export class SkillInputComponent implements OnInit, AfterViewInit {
 							}								
 							this.updateCheck(dataImport);
 						}
-						
 					});
 				});
-				//console.log(dataImport);
-
 				// this.loadingService.showLoading();
 				// let inputFileFormData = new FormData();
 				// inputFileFormData.append("targetUserId", this.targetUserId);
@@ -1033,7 +1015,6 @@ export class SkillInputComponent implements OnInit, AfterViewInit {
 				// 			let isVerErr = false;
 				// 			console.error(error);
 				// 			this.loadingService.hideLoading();
-
 				// 			if (!!error.error) {
 				// 				if (error.error.message == "invalid version.") {
 				// 					isVerErr = true;
@@ -1054,7 +1035,6 @@ export class SkillInputComponent implements OnInit, AfterViewInit {
 				// 						});
 				// 				}
 				// 			}
-
 				// 			if (!isVerErr) {
 							//this.errorService.showBackEndError(error);
 				// 			}
@@ -1328,6 +1308,7 @@ export class SkillInputComponent implements OnInit, AfterViewInit {
 			return false;
 		}
 	}
+
 	/** 評価者変更ボタン押下 */
 	onChangeEval(dt: [SkillInputSelectorRawResponse, boolean]) {
 		if (this.canPushChangeEval() && this.isSelectedEvalUser(dt[0])) {
@@ -1396,7 +1377,6 @@ export namespace SkillInputComponent {
 		/** 過去参照 */
 		Past,
 	}
-    
 
 	export enum Status {
 		Ready,

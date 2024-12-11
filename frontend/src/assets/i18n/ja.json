@@ -72,7 +72,6 @@
 		"approval": "承認",
 		"return": "返却",
 		"save": "保存",
-
 		"manualName":"名称",
 		"manualUrl":"URL",
 		"exportLogOk": "ログ出力"
@@ -82,12 +81,11 @@
 		"userId": "ユーザーID",
 		"userName": "氏名",
 		"departmentName": "部門",
-		"office": "事業所",
-		"location": "拠点/部署",
+		"office": "カテゴリ1",
+		"location": "カテゴリ2",
 		"userType": "区分",
 		"jobClass": "職階",
 		"skillSheetStatus": "ステータス",
-
 		"excelImport":"Excel取込",
 		"canImport":"この枠内にドラッグ＆ドロップで追加できます。",
 		"fileSelection":"ファイル選択",
@@ -106,8 +104,8 @@
 			"title": "被評価者検索",
 			"condition": {
 				"department": "部門",
-				"office": "事業所",
-				"busyo": "拠点/部署",
+				"office": "カテゴリ1",
+				"busyo": "カテゴリ2",
 				"model": "区分",
 				"status": "ステータス",
 				"usrnm": "社員名",
@@ -125,7 +123,7 @@
 				"lcName": "区分:L/C",
 				"className": "分類"
 			},
-			"titleMessage":"「ユーザーID」もしくは「部門、事業所、拠点/部署」を入力して検索してください。"
+			"titleMessage":"「ユーザーID」もしくは「部門、カテゴリ1、カテゴリ2」を入力して検索してください。"
 		},
 		"manualManage": {
 			"title": "マニュアル",
@@ -218,13 +216,12 @@
 			"skillRequired": "必須項目はあと{{skillRequired}}つ"
 		}
 	},
-
 	"checkTarget": {
 		"searchcond": "検索条件",
 		"condition": {
 			"department": "部門",
-			"office": "事業所",
-			"busyo": "拠点/部署",
+			"office": "カテゴリ1",
+			"busyo": "カテゴリ2",
 			"evalUsrid": "評価者社員番号",
 			"evalUsrnm": "評価者名",
 			"usrid": "社員番号",
@@ -253,9 +250,9 @@
 			"skillDetail": "詳細",
 			"targetAchieved": "今期の目標",
 			"departmentName": "部門",
-			"officeName": "事業所",
-			"busyoNameA": "拠点/部署",
-			"busyoNameB": "拠点/部署2"
+			"officeName": "カテゴリ1",
+			"busyoNameA": "カテゴリ2",
+			"busyoNameB": "カテゴリ3"
 		},
 		"griddata": {
 			"completed": "完了",
@@ -270,8 +267,8 @@
 		"searchcond": "検索条件",
 		"condition": {
 			"department": "部門",
-			"office": "事業所",
-			"busyo": "拠点/部署",
+			"office": "カテゴリ1",
+			"busyo": "カテゴリ2",
 			"usrid": "社員番号",
 			"usrnm": "社員名",
 			"cls": "分類",
@@ -287,9 +284,9 @@
 			"modelName": "区分",
 			"level": "レベル",
 			"departmentName": "部門",
-			"officeName": "事業所",
-			"busyoNameA": "拠点/部署",
-			"busyoNameB": "拠点/部署2"
+			"officeName": "カテゴリ1",
+			"busyoNameA": "カテゴリ2",
+			"busyoNameB": "カテゴリ3"
 		}
 	},
 	"manage": {
@@ -388,11 +385,11 @@
 			"condition": {
 				"evalUsrid": "評価者名",
 				"department": "部門",
-				"office": "事業所",
-				"busyo": "拠点/部署"
+				"office": "カテゴリ1",
+				"busyo": "カテゴリ2"
 			},
 			"resultgrid": {
-				"busyoNm": "拠点/部署",
+				"busyoNm": "カテゴリ2",
 				"odr": "表示順",
 				"evalCd": "社員番号",
 				"evalNm": "社員名",
@@ -400,7 +397,7 @@
 				"usrupd": "更新者"
 			},
 			"detail": {
-				"busyo": "拠点/部署",
+				"busyo": "カテゴリ2",
 				"odr": "表示順",
 				"evalCd": "社員番号"
 			}
@@ -415,13 +412,15 @@
 				"usrnm": "社員名",
 				"usrid": "社員番号",
 				"department": "部門",
-				"office": "事業所",
-				"busyo": "拠点/部署"
+				"category1": "カテゴリ1",
+				"category2": "カテゴリ2",
+				"category3": "カテゴリ3"
 			},
 			"resultgrid": {
 				"dpmName": "部門",
-				"busyoName1": "拠点/部署",
-				"busyoName2": "拠点/部署2",
+				"categoryNm1": "カテゴリ1",
+				"categoryNm2": "カテゴリ2",
+				"categoryNm3": "カテゴリ3",
 				"usrid": "社員番号",
 				"usrnm": "社員名",
 				"mail": "メールアドレス",
@@ -429,8 +428,8 @@
 				"usrupd": "更新者"
 			},
 			"detail": {
-				"busyo1": "拠点/部署",
-				"busyo2": "拠点/部署2",
+				"category2": "カテゴリ2",
+				"category3": "カテゴリ3",
 				"usrid": "社員番号"
 			}
 		},
@@ -443,19 +442,19 @@
 			"condition": {
 				"usrnm": "社員名",
 				"usrid": "社員番号",
-				"busyo": "拠点/部署"
+				"category": "カテゴリ"
 			},
 			"resultgrid": {
-				"busyoName1": "拠点/部署",
-				"busyoName2": "拠点/部署2",
+				"categoryNm2": "カテゴリ2",
+				"categoryNm3": "カテゴリ3",
 				"usrid": "社員番号",
 				"usrnm": "社員名",
 				"dyupd": "更新日",
 				"usrupd": "更新者"
 			},
 			"detail": {
-				"busyo1": "拠点/部署",
-				"busyo2": "拠点/部署2",
+				"category2": "カテゴリ2",
+				"category3": "カテゴリ3",
 				"usrnm": "社員名"
 			}
 		},
@@ -467,12 +466,12 @@
 			},
 			"condition": {
 				"department": "部門",
-				"office": "事業所",
+				"CSOffice": "CS事業所",
 				"busyo": "拠点/部署"
 			},
 			"resultgrid": {
 				"departmentName": "部門",
-				"officeName": "事業所",
+				"CSOfficeName": "CS事業所",
 				"busyoName": "拠点/部署",
 				"dyupd": "更新日",
 				"usrupd": "更新者",
@@ -480,7 +479,7 @@
 			},
 			"detail": {
 				"department": "部門",
-				"office": "事業所",
+				"CSOffice": "CS事業所",
 				"odr": "表示順",
 				"busyoName": "拠点/部署"
 			}
@@ -499,18 +498,21 @@
 					"class": "分類",
 					"model": "区分",
 					"work": "作業",
-					"parts": "部位"
+					"parts": "部位",
+					"CsBusinessOffice": "CS事業所"
 				}
 			},
 			"resultgrid": {
 				"colName": "項目名",
+				"businessNo": "事業所No",
 				"dyupd": "更新日",
 				"usrupd": "更新者",
 				"odr": "表示順"
 			},
 			"detail": {
 				"odr": "表示順",
-				"columnName": "項目"
+				"columnName": "項目",
+				"businessNo": "事業所No"
 			}
 		},
 
@@ -542,7 +544,10 @@
 				"E07": "{0}は1～9999まで入力して下さい。",
 				"E08": "項目の達成数が必須スキル数より少ないです。"	,
 				"E09": "入力された社員番号は既に登録されています",
-				"E10": "入力された{0}は既に削除されています。"
+				"E10": "入力された{0}は既に削除されています。",
+				"E11": "{0}は{1}バイト以上入力できません。",
+				"E12": "{0}が既に登録されています。",
+				"E13": "{0}は変更できません。"
 			}
 		}
 	},
@@ -557,8 +562,8 @@
 	
 	"skillSetting": {
 		"department": "部門",
-		"office": "事業所",
-		"busyo": "拠点/部署",
+		"office": "カテゴリ1",
+		"busyo": "カテゴリ2",
 		"search": "検索",
 		"clear": "クリア",
 		"grid": "項目管理",
@@ -595,17 +600,14 @@
 			"nameZW" : "Name_ZW",
 			"detail_ZW" : "Detail_ZW",
 			"actionFlg": "ActionFlag",
-
 			"manual" : "マニュアル",
 			"manualNumber" : "マニュアル番号",
 			"manualName" : "名称",
 			"url" : "URL",
 			"lang" : "Lang",
-
 			"flag" : "フラグ",
 			"id" : "Id",
 			"busyo": "拠点/部署"
-			
 		},
 		"lvManage":{
 			"levelnumber": "レベル番号",
@@ -619,23 +621,23 @@
 			"evaluatormanagementnumber": "評価者管理番号",
 			"evaluatoremployeenumber" : "評価者社員番号",
 			"employeename": "社員名",
-			"busyo": "拠点/部署",
+			"busyo": "カテゴリ2",
 			"odr": "表示順",
 			"actionFlg": "ActionFlag"
 		},
 		"mstEmp":{
 			"employeemanagementnumber": "社員管理番号",
 			"department": "部門",
-			"busyo": "拠点/部署",
-			"busyo2": "拠点/部署2",
+			"busyo": "カテゴリ2",
+			"busyo2": "カテゴリ3",
 			"employeenumber": "社員番号",
 			"employeename": "社員名",
 			"emailadress": "メールアドレス",
 			"actionFlg": "ActionFlag"
 		},
 		"mstPartner":{
-			"busyo": "拠点/部署",
-			"busyo2": "拠点/部署2",
+			"busyo": "カテゴリ2",
+			"busyo2": "カテゴリ3",
 			"employeenumber": "社員番号",
 			"employeename": "社員名",
 			"actionFlg": "ActionFlag"
@@ -644,7 +646,7 @@
 			"busyoNo": "拠点/部署NO",
 			"odr": "表示順",
 			"department": "部門",
-			"office" : "事業所",
+			"office" : "CS事業所",
 			"nameJA" : "NameJA",
 			"nameEN" : "NameEN",
 			"nameZH" : "NameZH",
@@ -660,16 +662,17 @@
 			"nameEN" : "NameEN",
 			"nameZH" : "NameZH",
 			"nameZW" : "NameZW",
-			"actionFlg": "ActionFlag"
+			"actionFlg": "ActionFlag",
+			"CSBusinessNo": "CS事業所No"
 		},
 		"skillInput": {
 			"employeeNumber": "社員番号",
-			"division": "事業部",
+			"division": "カテゴリ1",
 			"outputdate" :"出力日",
 			"employeeName": "社員名",
-			"busyo" : "拠点/部署",
+			"busyo" : "カテゴリ2",
 			"department" : "部門",
-			"busyo2": "拠点/部署2",
+			"busyo2": "カテゴリ3",
 			"comment" :"0：空欄　１：✔有",
 			"lc": "区分:L/C",
 			"className": "分類",
@@ -689,9 +692,7 @@
 			"manual" :"マニュアル",
 			"skillCode" : "スキルコード"
 		}
-
 	},
-
 	"message": {
 		"I001": "登録しました。",
 		"I002": "更新しました。",
@@ -734,6 +735,8 @@
 		"notExistFile": "ファイルが存在しません。",
 		"readFiles": "ファイルの読み込みに失敗しました。",
 		"uniqueConstraintError": "既に登録されています。",
-		"optimisticLockError": "他のユーザによって変更されました。処理は無効です。"
+		"optimisticLockError": "他のユーザによって変更されました。処理は無効です。",
+		"registerd" : "{0}が既に登録されています。",
+		"cannot_changed" : "{0}は変更できません。"
 	}
 }

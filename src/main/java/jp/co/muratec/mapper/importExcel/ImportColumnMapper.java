@@ -139,7 +139,7 @@ public interface ImportColumnMapper {
 				);
 		public Integer getDELFLGWork(@Param("columnCode") String columnCode);		
 				
-				//parts
+		//parts
 		public void insertParts(
 			@Param("odr") int odr,
 			@Param("nameJa") String nameJa,
@@ -165,4 +165,7 @@ public interface ImportColumnMapper {
 			@Param("columnCode") String columnCode
 			);
 		public Integer getDELFLGParts(@Param("columnCode") String columnCode);
+
+		// CSBusinessOffice
+		public Integer getDELFLGCSBusinessOffice(@Param("columnCode") String columnCode);
 }

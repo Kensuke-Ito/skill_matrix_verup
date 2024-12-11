@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
+import jp.co.muratec.common.domain.ApiResponse;
 import jp.co.muratec.domain.manage.Column.APIParam.DeleteColumnParamDomain;
 import jp.co.muratec.domain.manage.Column.APIParam.InsertColumnParamDomain;
 import jp.co.muratec.domain.manage.Column.APIParam.UpdateColumnParamDomain;
@@ -485,4 +486,89 @@ public class ColumnController {
 	) throws Exception{
 		columnService.deleteParts(param);
 	}
+
+	//------------------CS事業所------------------------
+
+	@ApiOperation(
+		value = "CSビジネスオフィスの検索結果データを取得する", 
+		notes = "検索条件に一致するCSビジネスオフィスデータのリストを取得します",
+        tags = {"STEP7_カラムマスタに事業所を追加", "#カラムマスタ(部位)"}
+	)
+	@GetMapping("/api/manage/column/CsBusinessOffice/getList")
+	ResponseEntity<ColumnListResponse> getCsBusinessOfiiceList(
+		@RequestParam("lang") String lang
+	) throws Exception{
+		return ResponseEntity.ok(
+			new ColumnListResponse(
+				columnService.getCsBusinessOfiiceList(
+					lang
+				)
+			)
+		);
+	}
+
+	@ApiOperation(
+		value = "Csビジネスオフィスの詳細を取得する", 
+		notes = "中央グリッドで選択した CS の詳細情報を取得します (右ペインの情報)",
+        tags = {"STEP7_カラムマスタに事業所を追加", "#カラムマスタ(部位)"}
+	)
+	@GetMapping("/api/manage/column/CsBusinessOffice/getDetail")
+	ResponseEntity<ColumnDetailResponse> getCsBusinessOfiiceDetail(
+		@RequestParam("columnCode") String columnCode
+	) throws Exception{
+		return ResponseEntity.ok(
+			new ColumnDetailResponse(
+				columnService.getCsBusinessOfiiceDetail(
+					columnCode
+				)
+			)
+		);
+	}
+
+	@ApiOperation(
+		value = "CS事業所を追加", 
+		notes = "右側のペインで編集した内容に基づいて CS ビジネス オフィスを追加します。",
+        tags = {"STEP7_カラムマスタに事業所を追加", "#カラムマスタ(部位)", "データベース更新"}
+	)
+	@PostMapping("/api/manage/column/CsBusinessOffice/insert")
+	ResponseEntity<ApiResponse> insertBusinessOfiice(
+		@RequestBody InsertColumnParamDomain param
+	) throws Exception{
+		ApiResponse res = new ApiResponse();
+		String errorCd = columnService.insertBusinessOfiice(param);
+		if(errorCd != null){
+			res.setErrorCode(errorCd);
+		}
+		return ResponseEntity.ok(res);
+	}
+
+	@ApiOperation(
+		value = "CS ビジネス設定を更新します",
+		notes = "右ペインで編集した CS ビジネス設定を上書きして更新します。",
+		tags = {"STEP7_列マスターにビジネス拠点を追加", "#列マスター (一部)", "データベースを更新"}
+	)
+	@PostMapping("/api/manage/column/CsBusinessOffice/update")
+	ResponseEntity<ApiResponse> updateBusinessOfiice(
+		@RequestBody UpdateColumnParamDomain param
+	) throws Exception{
+		ApiResponse res = new ApiResponse();
+		String errorCd = columnService.updateBusinessOfiice(param);
+		if(errorCd != null){
+			res.setErrorCode(errorCd);
+		}
+		return ResponseEntity.ok(res);
+	}
+
+	@ApiOperation(
+	value = "CS ビジネス オフィス設定を削除します",
+	notes = "右側のペインで編集した CS ビジネス オフィス設定を論理的に削除します。",
+	tags = {"STEP7_列マスターにビジネス拠点を追加", "#ColumnMaster(part)", "データベースを更新します"}
+	)
+	@PostMapping("/api/manage/column/CsBusinessOffice/delete")
+	void deleteBusinessOfiice(
+		@RequestBody DeleteColumnParamDomain param
+	) throws Exception{
+		columnService.deleteBusinessOfiice(param);
+	}
+
 }

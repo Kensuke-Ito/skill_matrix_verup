@@ -11,8 +11,8 @@
             CSG01.SYAIN,
             ui.USRNM,
             m09.DPM_NM AS DPMNM,
-            jg1.JIGYOSYONM,
-            jg2.JIGYOSYONM AS JIGYOSYONM2,
+            jg1.BD_NM AS JIGYOSYONM,
+            jg2.BD_NM AS JIGYOSYONM2,
             m07.BUSYOMEI AS BUSYONM,
             TRIM(TO_CHAR(ui.SYKIID, 'RN')) AS SYKI,
             1 AS employeeKind
@@ -35,12 +35,20 @@
                 ON m06.BUSYONO = m04.BUSYONO
             INNER JOIN CSGM07 m07 
                 ON m07.BUSYONO = m06.BUSYONO
-            INNER JOIN CSGV_JIGYOSYO jg1 
-                ON jg1.JIGYOSYONO = m06.JIGYOSYONO
+            INNER JOIN (
+                <include refid="jp.co.muratec.mapper.common.FragmentMapper.officeData">
+                    <property name="lang" value="${lang}"/>
+                </include>
+            ) jg1 
+                ON jg1.BDNO = m06.JIGYOSYONO
             LEFT OUTER JOIN CSGM06 m06a 
                 ON m06.BUSYONO = m04.BUSYONO2
-            LEFT OUTER JOIN CSGV_JIGYOSYO jg2 
-                ON jg2.JIGYOSYONO = m06a.JIGYOSYONO
+            LEFT OUTER JOIN (
+                <include refid="jp.co.muratec.mapper.common.FragmentMapper.officeData">
+                    <property name="lang" value="${lang}"/>
+                </include>
+            ) jg2 
+                ON jg2.BDNO = m06a.JIGYOSYONO
             INNER JOIN CSGM08 m08 
                 ON m08.DPM_CD = m06.BUMON
             INNER JOIN CSGM09 m09 
@@ -66,29 +74,37 @@
             CSG01.SYAIN,
             m05.NMSYA AS USRNM,
             m09.DPM_NM AS DPMNM,
-            jg1.JIGYOSYONM,
-            jg2.JIGYOSYONM AS JIGYOSYONM2,
+            jg1.BD_NM AS JIGYOSYONM,
+            jg2.BD_NM AS JIGYOSYONM2,
             m07.BUSYOMEI AS BUSYONM,
             '-' AS SYKI,
             2 AS employeeKind
         FROM
             CSG01
             INNER JOIN CSGM05 m05 
-            ON m05.SYAIN = CSG01.SYAIN
+                ON m05.SYAIN = CSG01.SYAIN
             INNER JOIN CSGM06 m06 
-            ON m06.BUSYONO = m05.BUSYONO
+                ON m06.BUSYONO = m05.BUSYONO
             INNER JOIN CSGM07 m07 
-            ON m07.BUSYONO = m06.BUSYONO
-            INNER JOIN CSGV_JIGYOSYO jg1 
-            ON jg1.JIGYOSYONO = m06.JIGYOSYONO
+                ON m07.BUSYONO = m06.BUSYONO
+            INNER JOIN (
+                <include refid="jp.co.muratec.mapper.common.FragmentMapper.officeData">
+                    <property name="lang" value="${lang}"/>
+                </include>
+            ) jg1 
+                ON jg1.BDNO = m06.JIGYOSYONO
             LEFT OUTER JOIN CSGM06 m06a 
-            ON m06a.BUSYONO = m05.BUSYONO2
-            LEFT OUTER JOIN CSGV_JIGYOSYO jg2 
-            ON jg2.JIGYOSYONO = m06a.JIGYOSYONO
+                ON m06a.BUSYONO = m05.BUSYONO2
+            LEFT OUTER JOIN (
+                <include refid="jp.co.muratec.mapper.common.FragmentMapper.officeData">
+                    <property name="lang" value="${lang}"/>
+                </include>
+            ) jg2 
+                ON jg2.BDNO = m06a.JIGYOSYONO
             INNER JOIN CSGM08 m08 
-            ON m08.DPM_CD = m06.BUMON
+                ON m08.DPM_CD = m06.BUMON
             INNER JOIN CSGM09 m09 
-            ON m09.DPM_CD = m08.DPM_CD
+                ON m09.DPM_CD = m08.DPM_CD
         WHERE
             jg1.LANG = #{lang}
             AND (

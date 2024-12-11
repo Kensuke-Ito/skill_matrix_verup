@@ -27,7 +27,6 @@ export class checkTargetSearchComponent implements OnInit {
 	@Input() modelMst: Mst[] = [];
 	/** 完了・未完了選択コンボボックスデータ */
 	@Input() isCompleted: Mst[] = [];
-
 	@Input() lcList: Mst[] = [];
 
 	@Output() changeLinkedCond: EventEmitter<checkTargetSearchCondition> = new EventEmitter<checkTargetSearchCondition>();
@@ -48,7 +47,6 @@ export class checkTargetSearchComponent implements OnInit {
 		lcCode : ""
 	};
 
-
 	constructor(
 		private translateService: TranslateService,
 		private dialogService: DialogService,
@@ -56,7 +54,6 @@ export class checkTargetSearchComponent implements OnInit {
 		private errorService: ErrorService,
 
 	) {}
-
 
 	ngOnInit() {
 	}
@@ -70,7 +67,6 @@ export class checkTargetSearchComponent implements OnInit {
 	onSearch() {
 		this.search.emit(this.searchCondition);
 	}
-
 
 	/** クリアボタン押下 */
 	onClear(){

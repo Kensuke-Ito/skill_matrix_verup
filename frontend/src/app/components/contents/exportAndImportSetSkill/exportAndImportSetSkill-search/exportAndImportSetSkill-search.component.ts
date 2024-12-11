@@ -21,17 +21,12 @@ export class exportAndImportSetSkillSearchComponent implements OnInit {
 	@Input() officeMst: Mst[] = [];
 	/** 拠点部署コンボボックスデータ */
 	@Input() busyoMst: Mst[] = [];
-
 	@Input() lcMst: Mst[] = [];
-	
-
 
 	@Output() changeLinkedCond: EventEmitter<exportAndImportSetSkillSearchCondition> = new EventEmitter<exportAndImportSetSkillSearchCondition>();
 	@Output() search: EventEmitter<exportAndImportSetSkillSearchCondition> = new EventEmitter<exportAndImportSetSkillSearchCondition>();
 
 	@ViewChild("ResultGrid") resultGrid: CollaboGridComponent;
-
-
 	/** 検索条件Data */
 	searchCondition: exportAndImportSetSkillSearchCondition = {
 		department: "",
@@ -39,7 +34,6 @@ export class exportAndImportSetSkillSearchComponent implements OnInit {
 		busyo: "",
 		lcCode: ""
 	};
-
 
 	constructor(
 		private translateService: TranslateService,
@@ -50,7 +44,6 @@ export class exportAndImportSetSkillSearchComponent implements OnInit {
 
 	) {}
 
-
 	ngOnInit() {
 	}
 
@@ -60,10 +53,10 @@ export class exportAndImportSetSkillSearchComponent implements OnInit {
 		 && (this.searchCondition.office != null && this.searchCondition.office !='')
 		 && (this.searchCondition.busyo != null && this.searchCondition.busyo !='')){
 			this.globals.isDisabledSearch = false;
-		 }
+		}
 		 else{
 			this.globals.isDisabledSearch = true;
-		 }
+		}
 		this.changeLinkedCond.emit(this.searchCondition);
 	}
 

@@ -228,6 +228,7 @@
 		    CSGM14.ODR
 	</select>
 	
+	<!-- No use -->
 	<select id="getEmplInfoExport1" resultType="jp.co.muratec.domain.exportAndImportSetSkill.employeeInfoExport">
 	SELECT DISTINCT
             users.SYAIN AS syain,
@@ -279,18 +280,26 @@
 		   SYAIN_MST.SYAIN AS syain
 		    , SYAIN_MST.NMSYA AS usrnm
 		    , CSGM09.DPM_NM AS department
-		    , MST02.PSNM AS psnm
+		    , CSGM26.BD_NM AS psnm
 		    , CSGM07.BUSYOMEI AS busyomei
 		FROM
 		    ( 
 		        SELECT
 		            SYAIN
-		            , CBV_USRINF.USRNM NMSYA
+		            , ui.USRNM NMSYA
 		            , BUSYONO
 		        FROM
 		            CSGM04 
-		            LEFT JOIN CBV_USRINF 
-		                ON CBV_USRINF.USRID = 'C' || CSGM04.SYAIN
+		            LEFT JOIN (
+						SELECT
+							CBM_LGIN.LGINID AS USRID,
+							DECODE(#{lang}, 'en', CBM_USR.USRNMEN, CBM_USR.USRNM) AS USRNM
+						FROM
+							CBM_LGIN
+						LEFT OUTER JOIN CBM_USR
+							ON CBM_LGIN.USRSEQ = CBM_USR.USRSEQ
+					) ui 
+		                ON ui.USRID = 'C' || CSGM04.SYAIN
 		        WHERE
 		            CSGM04.SYAIN = #{syain,jdbcType=VARCHAR,mode=IN} 
 		        UNION ALL 
@@ -308,16 +317,18 @@
 		    LEFT JOIN CSGM09 
 		        ON CSGM06.BUMON = CSGM09.DPM_CD
 		        AND CSGM09.LANG = #{lang,jdbcType=VARCHAR,mode=IN}
-		    LEFT JOIN MST02 
-				ON  MST02.PSSEQ = CSGM06.JIGYOSYONO																		
-		        AND MST02.LANG = #{lang,jdbcType=VARCHAR,mode=IN}
-		        AND MST02.PDSEQ = '3001' 
-		        AND MST02.SYSTEM_ID = 'LSG'
+		    LEFT JOIN (
+				<include refid="jp.co.muratec.mapper.common.FragmentMapper.officeData">
+					<property name="lang" value="${lang}"/>
+				</include>
+			) CSGM26
+				ON  CSGM26.BDNO = CSGM06.JIGYOSYONO																		
 		    LEFT JOIN CSGM07 CSGM07 
 		        ON SYAIN_MST.BUSYONO = CSGM07.BUSYONO 
 		        AND CSGM07.LANG = #{lang,jdbcType=VARCHAR,mode=IN}
-		WHERE ROWNUM = 1
-			  AND CSGM06.DELFLG != '9'
+		WHERE 
+			ROWNUM = 1
+			AND CSGM06.DELFLG != '9'
 	</select>
 	
 	<select id="getDataDetail" resultType="jp.co.muratec.domain.exportAndImportSetSkill.getDetailDataExport">

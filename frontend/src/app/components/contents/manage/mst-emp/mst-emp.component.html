@@ -40,7 +40,7 @@
 						</div>
 					</div>
 					<div class="col-lg-10 col-lg-offset-1 mt-3 clearfix">
-						<div class="col-sm-4">{{ "manage.mstEmp.condition.office" | translate }}:</div>
+						<div class="col-sm-4">{{ "manage.mstEmp.condition.category1" | translate }}:</div>
 						<div class="col-sm-8">
 							<cfw-select
 								[addNoValue]="true"
@@ -55,7 +55,7 @@
 						</div>
 					</div>
 					<div class="col-lg-10 col-lg-offset-1 mt-3 clearfix">
-						<div class="col-sm-4">{{ "manage.mstEmp.condition.busyo" | translate }}:</div>
+						<div class="col-sm-4">{{ "manage.mstEmp.condition.category2" | translate }}:</div>
 						<div class="col-sm-8">
 							<cfw-select
 								[addNoValue]="true"
@@ -63,7 +63,21 @@
 								[option-value]="'id'"
 								[option-text]="'name'"
 								[name]="'busyoPullDown'"
-								[(ngModel)]="searchCondition.busyo"
+								[(ngModel)]="searchCondition.category2"
+							>
+							</cfw-select>
+						</div>
+					</div>
+					<div class="col-lg-10 col-lg-offset-1 mt-3 clearfix">
+						<div class="col-sm-4">{{ "manage.mstEmp.condition.category3" | translate }}:</div>
+						<div class="col-sm-8">
+							<cfw-select
+								[addNoValue]="true"
+								[option-data]="busyoMst"
+								[option-value]="'id'"
+								[option-text]="'name'"
+								[name]="'busyoPullDown'"
+								[(ngModel)]="searchCondition.category3"
 							>
 							</cfw-select>
 						</div>
@@ -103,13 +117,12 @@
 			</widget>
 		</div >
 		</div>
-
 		<div threePaneRight class="w-100 h-100">
 			<widget class="widgetouterline" [isShowTitle]="true" [isShowContentButton]="false" [class.hidden]="!canViewResult">
 				<div title>{{ "manage.mstEmp.header.detail" | translate }}</div>
 				<div contents class="wh-100">
 					<div class="col-lg-10 col-lg-offset-1 mt-3 clearfix">
-						<div class="col-sm-4">{{ "manage.mstEmp.detail.busyo1" | translate }}:</div>
+						<div class="col-sm-4">{{ "manage.mstEmp.detail.category2" | translate }}:</div>
 						<div class="col-sm-8">
 							<cfw-select
 								[must]="true"
@@ -124,7 +137,7 @@
 						</div>
 					</div>
 					<div class="col-lg-10 col-lg-offset-1 mt-3 clearfix">
-						<div class="col-sm-4">{{ "manage.mstEmp.detail.busyo2" | translate }}:</div>
+						<div class="col-sm-4">{{ "manage.mstEmp.detail.category3" | translate }}:</div>
 						<div class="col-sm-8">
 							<cfw-select
 								[must]="false"

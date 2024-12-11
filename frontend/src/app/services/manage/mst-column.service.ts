@@ -27,7 +27,6 @@ export class MstColumnService {
 		target : MstColumnSearchTargetCondition
 	): String {
 		let basePath = environment.contextPath + "/api/manage/column" ;
-
 		switch (target){
 			case MstColumnSearchTargetCondition.Department :
 				basePath = basePath + "/department";
@@ -47,15 +46,14 @@ export class MstColumnService {
 			case MstColumnSearchTargetCondition.Parts :
 				basePath = basePath + "/parts";
 				break;
+			case MstColumnSearchTargetCondition.CsBusinessOffice :
+				basePath = basePath + "/CsBusinessOffice";
+				break;
 			default :
 				throw new Error("Column not Selected.");
 		}
-
 		return basePath;
 	}
-
-
-	
 
 	/** 検索結果取得 */
 	public getMstColumnData(
@@ -63,7 +61,6 @@ export class MstColumnService {
 	): Observable<any> {
 		let urlExtend = new HttpParams();
 		urlExtend = urlExtend.append("lang", this.translate.getDefaultLang());
-
 		return this.httpService
 					.get<any>( (this.defineBasePath(target) + "/getList"), {
 							withCredentials: true,
@@ -76,8 +73,6 @@ export class MstColumnService {
 				;
 	}
 
-
-
 	/** 項目詳細取得 */
 	public getColumnDetailData(
 		target : MstColumnSearchTargetCondition,
@@ -85,7 +80,6 @@ export class MstColumnService {
 	): Observable<any> {
 		let urlExtend = new HttpParams();
 		urlExtend = urlExtend.append("columnCode", columnId);
-
 		return this.httpService
 					.get<any>( (this.defineBasePath(target) + "/getDetail"), {
 						withCredentials: true,
@@ -96,7 +90,6 @@ export class MstColumnService {
 						return x.columnDetail;
 					});
 	}
-
 
 	/** スキル追加 */
 	public addColumn(
@@ -109,9 +102,9 @@ export class MstColumnService {
 			nameZh: EditedData.columnNameZH,
 			nameZw: EditedData.columnNameZW,
 			odr: EditedData.odr,
-			lcList : EditedData.lcList
+			lcList : EditedData.lcList,
+			businessNo: EditedData.businessNo
 		};
-
 		return this.httpService
 			.post<any>( (this.defineBasePath(EditedData.target) + "/insert"), JSON.stringify(jsonVal), {
 				headers: headers,
@@ -124,7 +117,6 @@ export class MstColumnService {
 			});
 	}
 
-
 	/** スキル更新 */
 	public updateColumn(
 		EditedData : MstColumnDetailData
@@ -132,16 +124,14 @@ export class MstColumnService {
 		const headers = new HttpHeaders({ "Content-Type": "application/json" });
 		const jsonVal = { 
 			columnCode: EditedData.columnId,
-
 			nameJa: EditedData.columnNameJA,
 			nameEn: EditedData.columnNameEN,
 			nameZh: EditedData.columnNameZH,
 			nameZw: EditedData.columnNameZW,
-
 			odr: EditedData.odr,
-			lcList : EditedData.lcList
+			lcList : EditedData.lcList,
+			businessNo: EditedData.businessNo
 		};
-
 		return this.httpService
 			.post<any>( (this.defineBasePath(EditedData.target) + "/update"), JSON.stringify(jsonVal), {
 				headers: headers,
@@ -150,11 +140,9 @@ export class MstColumnService {
 			})
 			.timeout(20000)
 			.map(x => {
-				console.log(x)
 				return x;
 			});
 	}
-
 
 	/** スキル削除 */
 	public deleteColumn(
@@ -164,7 +152,6 @@ export class MstColumnService {
 		const jsonVal = { 
 			columnCode: EditedData.columnId,
 		};
-
 		return this.httpService
 			.post<any>( (this.defineBasePath(EditedData.target) + "/delete"), JSON.stringify(jsonVal), {
 				headers: headers,

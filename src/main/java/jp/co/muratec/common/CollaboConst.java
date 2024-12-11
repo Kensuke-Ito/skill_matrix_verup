@@ -1,9 +1,6 @@
 package jp.co.muratec.common;
 
 public class CollaboConst  {
-	
-
-
 	public static final String CATEGORY_ID_CTB = "CSG_WORKGUIDEKNR";
 	public static final String SSYSTEM_ID_CTB = "CSG";
 	/**************************
@@ -16,7 +13,6 @@ public class CollaboConst  {
 	 */
 	
 	public static final String ERR_MSG_EN_AUTHENTICATION_ERROR = "Authentication error";   // 認証失敗(英語)
-	
 	
 	public static final String TEMPLATE_XLSX_FILE_PATH_MASTER_1 = "static/excelTemplate/スキルマスタ_テンプレート.xlsx";
 	public static final String TEMPLATE_XLSX_FILE_PATH_MASTER_2 = "static/excelTemplate/レベルマスタ_テンプレート.xlsx";

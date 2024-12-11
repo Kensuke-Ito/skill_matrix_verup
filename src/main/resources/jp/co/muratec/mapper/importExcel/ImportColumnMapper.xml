@@ -854,4 +854,13 @@
 		WHERE PT_CD = TO_NUMBER(#{columnCode,jdbcType=VARCHAR,mode=IN})
 	</select>
 
+	<select id="getDELFLGCSBusinessOffice" resultType="Integer">
+		SELECT 
+            DELFLG 
+		FROM 
+            CSGM26
+		WHERE 
+            BD_CD = TO_NUMBER(#{columnCode,jdbcType=VARCHAR,mode=IN})
+	</select>
+
 </mapper>

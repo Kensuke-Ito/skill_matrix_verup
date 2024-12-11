@@ -22,9 +22,7 @@ export class checkSkillLvSearchComponent implements OnInit {
 	@Input() clsMst: Mst[] = [];
 	/** 機種コンボボックスデータ */
 	@Input() modelMst: Mst[] = [];
-
 	@Input() lcMst: Mst[] = [];
-
 	@Input() years: Mst[] = [];
 
 	@Output() changeLinkedCond: EventEmitter<checkSkillLvSearchCondition> = new EventEmitter<checkSkillLvSearchCondition>();
@@ -46,7 +44,6 @@ export class checkSkillLvSearchComponent implements OnInit {
 		lcCode: "",
 		year: ""
 	};
-
 
 	constructor(
 		private translateService: TranslateService,
@@ -80,7 +77,6 @@ export class checkSkillLvSearchComponent implements OnInit {
 			)
 			.take(1)
 			.subscribe((x) => {
-				
 			});
 			return;
 		};

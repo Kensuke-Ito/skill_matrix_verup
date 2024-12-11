@@ -10,7 +10,7 @@ import {
 import { TranslateService } from "@ngx-translate/core";
 import { CollaboGridComponent, DialogCore } from "@cfw/ui";
 import { LoadingManageService } from "@app/services/loading-manage.service";
-import { ErrorService } from "@app/services/error.service";
+import { ErrorCodeMess, ErrorService } from "@app/services/error.service";
 import { ColDef } from "ag-grid";
 import { Subscription } from "rxjs";
 import { Mst } from "@app/data/mst";
@@ -18,14 +18,11 @@ import * as moment from 'moment';
 import { MessageService, DialogService } from "@cfw/service";
 import { UserService } from "@app/services/user.service";
 import { Router } from "@angular/router";
-
-
 import { MstColumnSearchTargetCondition } from "@app/data/manage/mst-column/mst-column-search-condition";
 import { MstColumnService } from "@app/services/manage/mst-column.service";
 import { MstColumnGridData } from "@app/data/manage/mst-column/mst-column-grid-data.model";
 import { MstColumnDetailData } from "@app/data/manage/mst-column/mst-column-detail-data.model";
 import { Globals } from "@app/globals";
-
 import { ExcelClientService } from "@app/components/exportExcelJS/excelClient/excelClient";
 import * as ExcelConst from '@app/components/exportExcelJS/excelClient/excelConst';
 import { ColumnManageTemplate } from "@app/components/exportExcelJS/excelTemplate/mst-column-template";
@@ -42,33 +39,28 @@ import { LcDialogService } from "@app/services/lcDialog.service";
 })
 export class MstColumnComponent extends DialogCore implements OnInit, OnDestroy {
 	@Input() TabMode: number;
-
 	/** 対象マスタ選択コンボボックスデータ */
 	@Input() columnMst: Mst[] = [];
-	
 	/* 検索結果データ */
 	gridData: MstColumnGridData[] = [];
 	/* 検索結果・編集欄表示可否 */
 	canViewResult: Boolean = false;
 	canSearchAndClear: Boolean = false;
-	
 	@Output() search: EventEmitter<MstColumnSearchTargetCondition> = new EventEmitter<MstColumnSearchTargetCondition>();
-
 	@Output() onShowList: EventEmitter<string> = new EventEmitter<string>();
 	@Output() onShowNewAdd: EventEmitter<void> = new EventEmitter<void>();
-
 	@Output() onSetSelectTab: EventEmitter<number> = new EventEmitter<number>();
 	@Output() onTabtabChangeNext: EventEmitter<number> = new EventEmitter<number>();
 	@Output() onTabtabChangePrevious: EventEmitter<number> = new EventEmitter<number>();
 	@Output('listColumn') listColumn = new EventEmitter<any[]>();
-
 	@ViewChild("ResultGrid") resultGrid: CollaboGridComponent;
-
 	translateSubscription: Subscription;
 	reloadAfterImport;
 	rowChangeLog = [];
 	exportSubcribe;
 	importSubcribe;
+	exTraShowToolTip: boolean = false;
+	private _exTraMessError: Map<any, string> = new Map();
 
 	constructor(
 		private translate: TranslateService,
@@ -76,7 +68,6 @@ export class MstColumnComponent extends DialogCore implements OnInit, OnDestroy 
 		private translateService: TranslateService,
 		private userService: UserService,
 		private router: Router,
-		
 		private loadingService: LoadingManageService,
 		private errorService: ErrorService,
 		private MstColumnService: MstColumnService,
@@ -103,15 +94,11 @@ export class MstColumnComponent extends DialogCore implements OnInit, OnDestroy 
 			}
 		})
 	}
-
 	ratio = [[20, 60, 20]];
 	frameId: number;
 	frameWidth: number[];
-
-
 	/** 検索条件Data */
 	searchCondition: MstColumnSearchTargetCondition = MstColumnSearchTargetCondition.Default;
-
 
 	/** 初期化処理 */
 	ngOnInit() {
@@ -128,12 +115,9 @@ export class MstColumnComponent extends DialogCore implements OnInit, OnDestroy 
 					this.router.navigate(["/index"]);
 				});
 		}
-
 		this.frameId = 0;
 		this.frameWidth = this.ratio[this.frameId];
-		
 	}
-
 
 	ngAfterViewInit() {
 		this.loadingService.showLoading();
@@ -143,7 +127,7 @@ export class MstColumnComponent extends DialogCore implements OnInit, OnDestroy 
 		this.columnMst.push({ id: MstColumnSearchTargetCondition.Model, name: this.translate.instant("manage.mstColumn.condition.item.model") });
 		this.columnMst.push({ id: MstColumnSearchTargetCondition.Work, name: this.translate.instant("manage.mstColumn.condition.item.work") });
 		this.columnMst.push({ id: MstColumnSearchTargetCondition.Parts, name: this.translate.instant("manage.mstColumn.condition.item.parts") });
-		
+		this.columnMst.push({ id: MstColumnSearchTargetCondition.CsBusinessOffice, name: this.translate.instant("manage.mstColumn.condition.item.CsBusinessOffice") });
 		this.loadingService.hideLoading();
 	}
 
@@ -157,13 +141,12 @@ export class MstColumnComponent extends DialogCore implements OnInit, OnDestroy 
 			this.EditedData = {
 				target: "",
 				columnId:"",
-			
 				columnNameJA : "",
 				columnNameEN : "",
 				columnNameZH : "",
 				columnNameZW : "",
-			
 				odr : "",
+				businessNo: null,
 				lcList : []
 			};
 		}
@@ -176,19 +159,16 @@ export class MstColumnComponent extends DialogCore implements OnInit, OnDestroy 
 		this.resultGrid.setData([]);
 		this.gridData = [];
 		this.canViewResult = false;
-		
 		this.searchCondition = MstColumnSearchTargetCondition.Default;
-
 		this.EditedData = {
 			target: "",
 			columnId:"",
-		
 			columnNameJA : "",
 			columnNameEN : "",
 			columnNameZH : "",
 			columnNameZW : "",
-		
 			odr : "",
+			businessNo: null,
 			lcList : []
 		};
 	}
@@ -196,6 +176,7 @@ export class MstColumnComponent extends DialogCore implements OnInit, OnDestroy 
 	subSearch = MstColumnSearchTargetCondition.Default;
 	/** 検索 */
 	onSearchColumn() {
+		this.resetToolTip();
 		this.globals.requiredExport = true;
 		this.globals.requiredImport = true;
 		//this.canShowSearchGrid = true;
@@ -214,23 +195,21 @@ export class MstColumnComponent extends DialogCore implements OnInit, OnDestroy 
 						let x :MstColumnGridData = {
 							target: this.searchCondition,
 							targetNm: this.getColumnMaster(this.searchCondition),
-													
 							columnId: record.columnCode,
-
 							colName: record.columnName,
 							odr: record.odr,
-							dyupd: moment(record.updateDate,"YYYYMMDDHHmmss").format("YYYY/MM/DD"),
+							dyupd: moment(record.updateDate, "YYYYMMDDHHmmss").format("YYYY/MM/DD"),
 							usrupd: record.updateUser,
-
-							lcName:this.renderLc(record),
+							lcName: this.renderLc(record),
 							columnNameJA: record.nameJa,
 							columnNameEN: record.nameEn,
 							columnNameZH: record.nameZh,
 							columnNameZW: record.nameZw,
-							lcList:record.lcList
+							lcList: record.lcList,
+							businessNo: record.businessNo
 						}
 						return x;
-						});
+					});
 					this.setColDef();
 					this.setGrid();
 					this.listColumn.emit(this.gridData);
@@ -240,11 +219,10 @@ export class MstColumnComponent extends DialogCore implements OnInit, OnDestroy 
 					this.loadingService.hideLoading();
 					this.errorService.showBackEndError(error);
 				}
-				
 			);
 	}
 
-	renderLc(record,lang = this.translate.getDefaultLang()){
+	renderLc(record, lang = this.translate.getDefaultLang()){
 		let res = "";
 		if(record.lcList && record.lcList != null){
 			res = (record.lcList.map(x=>x["lcNm"+lang]) || []).join("、");
@@ -252,12 +230,11 @@ export class MstColumnComponent extends DialogCore implements OnInit, OnDestroy 
 		return res;
 	}
 
-
 	/** 検索結果一覧 */
 	resultData = [];
-	resultColumnDefs = [];
+	resultColumnDefs: ColDef[] = [];
 	setColDef(){
-		this.resultColumnDefs = [];
+		this.resultColumnDefs = [] as ColDef[];
 		let def : any = [
 			{
 				headerName: this.translate.instant("manage.mstColumn.resultgrid.target"),
@@ -307,6 +284,22 @@ export class MstColumnComponent extends DialogCore implements OnInit, OnDestroy 
 				width: 250,
 				excelParams:{
 					startRow:2,
+					colIndex: this.subSearch == MstColumnSearchTargetCondition.CsBusinessOffice ? 4 : 3,
+					cellParams : {
+						border : ExcelConst.borderThinBlack,
+						alignment : ExcelConst.alignMiddleLeft,
+						font : ExcelConst.fontMerio,
+					}
+				}
+			},
+			{
+				headerName: this.translate.instant("manage.mstColumn.resultgrid.businessNo"),
+				field: "businessNo",
+				tooltipField: "businessNo",
+				width: 100,
+				hide:!(this.searchCondition == MstColumnSearchTargetCondition.CsBusinessOffice),
+				excelParams:{
+					startRow:2,
 					colIndex:3,
 					cellParams : {
 						border : ExcelConst.borderThinBlack,
@@ -322,7 +315,7 @@ export class MstColumnComponent extends DialogCore implements OnInit, OnDestroy 
 				width: 80,
 				excelParams:{
 					startRow:2,
-					colIndex:  4,
+					colIndex:  this.subSearch == MstColumnSearchTargetCondition.CsBusinessOffice ? 5 : 4,
 					cellParams : {
 						border : ExcelConst.borderThinBlack,
 						alignment : ExcelConst.alignMiddleLeft,
@@ -366,7 +359,7 @@ export class MstColumnComponent extends DialogCore implements OnInit, OnDestroy 
 				excelParams:{
 					startRow:2,
 					alwaysIsHide:true,
-					colIndex: this.subSearch == '4' ? 6 : 5,
+					colIndex: this.subSearch == '4' || this.subSearch == MstColumnSearchTargetCondition.CsBusinessOffice ? 6 : 5,
 					cellParams : {
 						border : ExcelConst.borderThinBlack,
 						alignment : ExcelConst.alignMiddleLeft,
@@ -382,7 +375,7 @@ export class MstColumnComponent extends DialogCore implements OnInit, OnDestroy 
 				excelParams:{
 					startRow:2,
 					alwaysIsHide:true,
-					colIndex: this.subSearch == '4' ? 7 : 6,
+					colIndex: this.subSearch == '4' || this.subSearch == MstColumnSearchTargetCondition.CsBusinessOffice ? 7 : 6,
 					cellParams : {
 						border : ExcelConst.borderThinBlack,
 						alignment : ExcelConst.alignMiddleLeft,
@@ -398,7 +391,7 @@ export class MstColumnComponent extends DialogCore implements OnInit, OnDestroy 
 				excelParams:{
 					startRow:2,
 					alwaysIsHide:true,
-					colIndex: this.subSearch == '4' ? 8 : 7,
+					colIndex: this.subSearch == '4' || this.subSearch == MstColumnSearchTargetCondition.CsBusinessOffice ? 8 : 7,
 					cellParams : {
 						border : ExcelConst.borderThinBlack,
 						alignment : ExcelConst.alignMiddleLeft,
@@ -414,7 +407,7 @@ export class MstColumnComponent extends DialogCore implements OnInit, OnDestroy 
 				excelParams:{
 					startRow:2,
 					alwaysIsHide:true,
-					colIndex: this.subSearch == '4' ? 9 : 8,
+					colIndex: this.subSearch == '4' || this.subSearch == MstColumnSearchTargetCondition.CsBusinessOffice ? 9 : 8,
 					cellParams : {
 						border : ExcelConst.borderThinBlack,
 						alignment : ExcelConst.alignMiddleLeft,
@@ -430,7 +423,7 @@ export class MstColumnComponent extends DialogCore implements OnInit, OnDestroy 
 				hide: true,
 				excelParams:{
 					startRow:2,
-					colIndex: this.subSearch == '4' ?  10 : 9,
+					colIndex: this.subSearch == '4' || this.subSearch == MstColumnSearchTargetCondition.CsBusinessOffice ?  10 : 9,
 					colWidth : 13,
 					alwaysIsHide:true,
 					cellParams : {
@@ -449,7 +442,7 @@ export class MstColumnComponent extends DialogCore implements OnInit, OnDestroy 
 				excelParams:{
 						alwaysIsHide:true,
 						startRow:2,
-						colIndex:this.subSearch == '4' ? 11 : 10,
+						colIndex:this.subSearch == '4' || this.subSearch == MstColumnSearchTargetCondition.CsBusinessOffice ? 11 : 10,
 						hidden : true,
 						colWidth : 13,
 						cellParams : {
@@ -460,8 +453,6 @@ export class MstColumnComponent extends DialogCore implements OnInit, OnDestroy 
 		this.resultColumnDefs =  def;
 	}
 	/** Gridのcolumn設定 */
-	
-
 
 	/** Gridにデータを挿入 */
 	setGrid() {
@@ -481,18 +472,17 @@ export class MstColumnComponent extends DialogCore implements OnInit, OnDestroy 
 				this.EditedData = {
 					target: "",
 					columnId:"",
-				
 					columnNameJA : "",
 					columnNameEN : "",
 					columnNameZH : "",
 					columnNameZW : "",
 					odr : "",
+					businessNo: null,
 					lcList : []
 				};
 			}
 		}
 	}
-	
 	
 /****************************************** 右ペイン表示  *********************************/
 
@@ -500,13 +490,12 @@ export class MstColumnComponent extends DialogCore implements OnInit, OnDestroy 
 	EditedData : MstColumnDetailData = {
 		target: "",
 		columnId:"",
-
 		columnNameJA : "",
 		columnNameEN : "",
 		columnNameZH : "",
 		columnNameZW : "",
-		
 		odr : "",
+		businessNo : null,
 		lcList : []
 	};
 
@@ -516,6 +505,7 @@ export class MstColumnComponent extends DialogCore implements OnInit, OnDestroy 
 
 	/** Grid項目選択時 */
 	onSelectedRow(selectRecord) {
+		this.resetToolTip();
 		this.loadingService.showLoading();
 		this.rowSelect = selectRecord;
 		this.MstColumnService
@@ -528,14 +518,12 @@ export class MstColumnComponent extends DialogCore implements OnInit, OnDestroy 
 				(x) => {
 					this.EditedData.target = selectRecord.target;
 					this.EditedData.columnId = x.columnCode;
-
 					this.EditedData.columnNameJA = x.nameJa;
 					this.EditedData.columnNameEN = x.nameEn;
 					this.EditedData.columnNameZH = x.nameZh;
 					this.EditedData.columnNameZW = x.nameZw;
-
 					this.EditedData.odr = x.odr.toString();
-					
+					this.EditedData.businessNo = x.businessNo;
 					//グリッド側が持つデータも入れる
 					/*
 					this.EditedData.lc = selectRecord.lcCd;
@@ -551,10 +539,7 @@ export class MstColumnComponent extends DialogCore implements OnInit, OnDestroy 
 					this.errorService.showBackEndError(error);
 				}
 			);
-
 	}
-
-
 
 	//言語別タブ操作
 	onSelectLangTab(tabmd: number) {
@@ -575,6 +560,7 @@ export class MstColumnComponent extends DialogCore implements OnInit, OnDestroy 
 
 	onAdd(){
 		this.loadingService.showLoading();
+		this.EditedData.target = (this.EditedData.target != "") ? this.EditedData.target : this.searchCondition;
 		this.EditedData.lcList = this.rowSelect.lcList;
 		this.MstColumnService
 			.addColumn((this.EditedData))
@@ -584,7 +570,19 @@ export class MstColumnComponent extends DialogCore implements OnInit, OnDestroy 
 			})
 			.subscribe(
 				(x) => {
-					this.onSearchColumn();
+					if(this.subSearch == MstColumnSearchTargetCondition.CsBusinessOffice){
+						if(x != ""){
+							let res = JSON.parse(x);
+							if(res.errorCode){
+								this.exTraShowToolTip = true;
+								this._exTraMessError.set(this.EditedData.businessNo, this.translate.instant(ErrorCodeMess[res.errorCode]).replace("{0}", this.translate.instant("manage.mstColumn.resultgrid.businessNo")));
+							}else{
+								this.onSearchColumn();
+							}
+						}
+					}else{
+						this.onSearchColumn();
+					}
 				},
 				(error) => {
 					console.error(error);
@@ -605,7 +603,19 @@ export class MstColumnComponent extends DialogCore implements OnInit, OnDestroy 
 			})
 			.subscribe(
 				(x) => {
-					this.onSearchColumn();
+					if(this.subSearch == MstColumnSearchTargetCondition.CsBusinessOffice){
+						if(x != ""){
+							let res = JSON.parse(x);
+							if(res.errorCode){
+								this.exTraShowToolTip = true;
+								this._exTraMessError.set(this.EditedData.businessNo, this.translate.instant(ErrorCodeMess[res.errorCode]).replace("{0}", this.translate.instant("manage.mstColumn.resultgrid.businessNo")));
+							}else{
+								this.onSearchColumn();
+							}
+						}
+					}else{
+						this.onSearchColumn();
+					}
 				},
 				(error) => {
 					console.error(error);
@@ -636,18 +646,37 @@ export class MstColumnComponent extends DialogCore implements OnInit, OnDestroy 
 			);
 	};
 
+	cannotAdd(): boolean{
+		return this.EditedData.columnNameJA == '' ||  
+		this.EditedData.columnNameEN == '' ||
+		this.EditedData.columnNameZH == '' ||
+		this.EditedData.columnNameZW == '' ||
+		!this.isInteger(this.EditedData.odr) ||
+		(this.EditedData.odr.length == 0 ) ||
+		(this.subSearch == '4' && this.rowSelect.lcName == '') ||
+		(this.subSearch == MstColumnSearchTargetCondition.CsBusinessOffice && !this.isValidBusinessNo()) ? true : null;
+	}
+
+	cannotUppdate(): boolean{
+		return this.EditedData.columnId == '' ||
+		this.EditedData.columnNameJA == '' ||  
+		this.EditedData.columnNameEN == '' ||  
+		this.EditedData.columnNameZH == '' ||  
+		this.EditedData.columnNameZW == '' ||  
+		!this.isInteger(this.EditedData.odr) ||
+		(this.EditedData.odr.length == 0 )||
+		(this.subSearch == '4' && this.rowSelect.lcName == '') ||
+		(this.subSearch == MstColumnSearchTargetCondition.CsBusinessOffice && !this.isValidBusinessNo()) ? true : null;
+	}
 
 	/* 整数のみの制約	*/
-	isInteger(param : string){	
+	isInteger(param: string){
 		let num : number = Number(param);
-		return (
-			Number.isInteger(num)
-		);
-		//*/
+		return Number.isInteger(num);
 	}
 
 	/* 自然数のみの制約	*/
-	isNaturalNumber(param : string){	
+	isNaturalNumber(param: string){	
 		let num : number = Number(param);
 		return (
 			Number.isInteger(num) &&
@@ -655,9 +684,13 @@ export class MstColumnComponent extends DialogCore implements OnInit, OnDestroy 
 		);
 	}
 
+	isValidBusinessNo(){
+		let businessNo = Number(this.EditedData.businessNo);
+		return this.EditedData.businessNo && Number.isInteger(businessNo) && !/^\d+[.,]+$/.test(this.EditedData.businessNo.toString());
+	}
+
 	/* YYYY/MM/DD形式の制約	*/
 	isDateFormat(param : string | Date){	
-		
 		if(param == "") { return true;}
 		let dayParam : moment.Moment = moment(param,"YYYY/MM/DD")//.format("YYYY/MM/DD"),
 		return (dayParam.format() != "Invalid date");
@@ -667,12 +700,14 @@ export class MstColumnComponent extends DialogCore implements OnInit, OnDestroy 
 		let fileName = this.translateService.instant("manage.tabs.column") + '.xlsx';
 		const workbook = this.excelClientService.createWorkBook();
 		const worksheet = this.excelClientService.createSheet(workbook,fileName);
-		this.excelClientService.createTemplate(worksheet,this.columnManageTemplate['columnTemplate'+(this.subSearch == '4' ? '2' : '')]);
-		await this.excelClientService.writeAgGridToSheet(this.resultGrid,worksheet,true)
-		this.excelClientService.saveWorkbook(workbook,fileName);
+		let modelTemmp = {
+			[MstColumnSearchTargetCondition.Model]: "2",
+			[MstColumnSearchTargetCondition.CsBusinessOffice]: "3",
+		}
+		this.excelClientService.createTemplate(worksheet, this.columnManageTemplate['columnTemplate'+(modelTemmp[this.subSearch] ? modelTemmp[this.subSearch] : '')]);
+		await this.excelClientService.writeAgGridToSheet(this.resultGrid, worksheet, true)
+		this.excelClientService.saveWorkbook(workbook, fileName);
 	}
-
-	
 
 	async importExcel(file){
 		const workbook = new Excel.Workbook();
@@ -697,7 +732,7 @@ export class MstColumnComponent extends DialogCore implements OnInit, OnDestroy 
 							return
 						}
 						let c = worksheet.rowCount || 1
-						const version = worksheet.getCell((this.subSearch == '4' ? 'K1' : 'J1')).value;
+						const version = worksheet.getCell((this.subSearch == '4' || this.subSearch == MstColumnSearchTargetCondition.CsBusinessOffice ? 'K1' : 'J1')).value;
 						if(version == null || version != this.globals.versionMaster07){
 							this.messageService
 								.open(
@@ -712,7 +747,11 @@ export class MstColumnComponent extends DialogCore implements OnInit, OnDestroy 
 								)
 						}
 						else{
-							let colm = [...["columnMaster","masterCode","itemName","odr"],...((this.subSearch == '4')?["lcName"]:[]),...["nameJa","nameEn","nameZh","nameZw","actionFlag"]]
+							let colm = [
+								...["columnMaster", "masterCode", ...((this.subSearch == MstColumnSearchTargetCondition.CsBusinessOffice) ? ["businessNo"] : []), "itemName", "odr"]
+								,...((this.subSearch == '4') ? ["lcName"] : [])
+								,...["nameJa", "nameEn", "nameZh", "nameZw", "actionFlag"]
+							];
 							for(let i = 2; i <= c; i++){
 								const row = worksheet.getRow(i);
 								let a = {};
@@ -770,6 +809,9 @@ export class MstColumnComponent extends DialogCore implements OnInit, OnDestroy 
 			case "6":
 				columnMaster = "部位"
 				break;
+			case "7":
+				columnMaster = "CS事業所"
+				break;
 			default :
 				throw new Error("Column not Selected.");
 		}
@@ -795,5 +837,14 @@ export class MstColumnComponent extends DialogCore implements OnInit, OnDestroy 
 		if (!!this.translateSubscription) {
 			this.translateSubscription.unsubscribe();
 		}
+	}
+
+	private resetToolTip() {
+		this.exTraShowToolTip = false;
+		this._exTraMessError = new Map();
+	}
+
+	get exTraMessError(){
+		return this._exTraMessError.get(this.EditedData.businessNo);
 	}
 }

@@ -133,8 +133,8 @@ export class ExcelClientService {
         return data;
     }
 
-    async writeAgGridToSheet(mainGrid,worksheet,dataHiden = false){
-        let colDefs = this.getColdef(mainGrid,dataHiden);
+    async writeAgGridToSheet(mainGrid, worksheet, dataHiden = false){
+        let colDefs = this.getColdef(mainGrid, dataHiden);
         let colIndex = 1;
         for(let i = 0; i < colDefs.length ; i++ ,colIndex++){
             if(colDefs[i].excelParams != null){
@@ -178,10 +178,10 @@ export class ExcelClientService {
             }
         }
         
-        await this.writeDataTocell(this.getDataGrid(mainGrid),this.mapColDefToExcelCol(colDefs),worksheet);
+        await this.writeDataTocell(this.getDataGrid(mainGrid), this.mapColDefToExcelCol(colDefs), worksheet);
     }
 
-    getColdef(mainGrid,dataHiden = false){
+    getColdef(mainGrid, dataHiden = false){
         let allColumn = mainGrid.gridColumnApi[dataHiden ? 'getAllColumns' : 'getAllDisplayedColumns']();
         let colDefs = [];
         for(let i = 0 ; i <  allColumn.length ; i++){
@@ -224,7 +224,7 @@ export class ExcelClientService {
         }
     }
 
-    async writeDataTocell(data,mapColDefToCell,worksheet){
+    async writeDataTocell(data, mapColDefToCell, worksheet){
         let colIndex = 1;
         let setWidth = false;
         for(let i = 0 ; i < data.length ; i++){
@@ -278,7 +278,6 @@ export class ExcelClientService {
                 }
                 if(excelParams.cellParams && excelParams.cellParams.numFmt) {
                     cell.value = (value != "") ? +value : value;
-                    
                 }else{
                     cell.value = value;
                 }
@@ -286,7 +285,7 @@ export class ExcelClientService {
                     cell.value =  excelParams.cellParams.valueDefault
                 }
                 worksheet.getRow(curIndex).height = excelParams.cellParams.rowHeight || 16;
-                this.setStyleCell(cell,excelParams.cellParams || {});
+                this.setStyleCell(cell, excelParams.cellParams || {});
 
             }
         }

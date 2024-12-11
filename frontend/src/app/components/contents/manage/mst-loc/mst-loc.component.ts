@@ -40,7 +40,6 @@ import { ResultImportDialogComponent } from "@app/components/dialogs/resultImpor
 })
 export class MstLocationComponent extends DialogCore implements OnInit, OnDestroy {
 	@Input() TabMode: number;
-
 	/** 部門コンボボックスデータ */
 	@Input() departmentMst: Mst[] = [];
 	/** 事業所コンボボックスデータ */
@@ -61,10 +60,8 @@ export class MstLocationComponent extends DialogCore implements OnInit, OnDestro
 	importSubcribe;
 	
 	@Output() search: EventEmitter<MstLocationSearchCondition> = new EventEmitter<MstLocationSearchCondition>();
-
 	@Output() onShowList: EventEmitter<string> = new EventEmitter<string>();
 	@Output() onShowNewAdd: EventEmitter<void> = new EventEmitter<void>();
-
 	@Output() onSetSelectTab: EventEmitter<number> = new EventEmitter<number>();
 	@Output() onTabtabChangeNext: EventEmitter<number> = new EventEmitter<number>();
 	@Output() onTabtabChangePrevious: EventEmitter<number> = new EventEmitter<number>();
@@ -79,7 +76,6 @@ export class MstLocationComponent extends DialogCore implements OnInit, OnDestro
 		private translateService: TranslateService,
 		private userService: UserService,
 		private router: Router,
-		
 		private loadingService: LoadingManageService,
 		private errorService: ErrorService,
 		private MstLocationService: MstLocationService,
@@ -109,16 +105,12 @@ export class MstLocationComponent extends DialogCore implements OnInit, OnDestro
 	ratio = [[20, 60, 20]];
 	frameId: number;
 	frameWidth: number[];
-
-
 	/** 検索条件Data */
 	searchCondition: MstLocationSearchCondition = {
 		department: "",
 		office: "",
 		busyo: "",
 	};
-
-
 
 	/** 初期化処理 */
 	ngOnInit() {
@@ -135,16 +127,12 @@ export class MstLocationComponent extends DialogCore implements OnInit, OnDestro
 					this.router.navigate(["/index"]);
 				});
 		}
-
 		this.frameId = 0;
 		this.frameWidth = this.ratio[this.frameId];
-		
 	}
-
 
 	ngAfterViewInit() {
 		this.loadingService.showLoading();
-
 		this.MstLocationService
 			.getCondition()
 			.take(1)
@@ -174,8 +162,6 @@ export class MstLocationComponent extends DialogCore implements OnInit, OnDestro
 				}
 			);
 	}
-
-
 	
 	/** 
 	 * 部門または事業所条件の変更イベント
@@ -184,7 +170,6 @@ export class MstLocationComponent extends DialogCore implements OnInit, OnDestro
 	 */
 	changeLinkedCond(){
 		this.loadingService.showLoading();
-
 		let tmp_busyoMst = this._busyoMst;
 		if(!!this.searchCondition.department) {
 			this.officeMst = this._officeMst.filter(r  =>
@@ -211,7 +196,7 @@ export class MstLocationComponent extends DialogCore implements OnInit, OnDestro
 					return (officeIDs.indexOf(r.parent) >= 0);
 				}
 			);
-		}else {
+		} else {
 			this.officeMst = this._officeMst.map(r =>{
 								let x = new Mst();
 								x.id = r.id;
@@ -248,8 +233,6 @@ export class MstLocationComponent extends DialogCore implements OnInit, OnDestro
 		this.loadingService.hideLoading();
 	}
 
-
-
 	/** クリアボタン押下 */
 	onClear() {
 		this.globals.requiredExport =  false;
@@ -266,19 +249,15 @@ export class MstLocationComponent extends DialogCore implements OnInit, OnDestro
 
 		this.EditedData = {
 			busyoCode: "",
-	
 			department: "",
 			office: "",
-	
 			busyoNameJA: "",
 			busyoNameEN: "",
 			busyoNameZH: "",
 			busyoNameZW: "",
-	
 			odr: "",
 		};
 	}
-
 
 	/** 検索 */
 	onSearchMstLocation() {
@@ -296,11 +275,8 @@ export class MstLocationComponent extends DialogCore implements OnInit, OnDestro
 				(x) => {
 					this.gridData = x.map((record) => {
 						let x :MstLocationGridData = {
-
-
 							/** 表示順 */
 							odr: record.busyoOdr,
-
 							/** 部門 */
 							departmentCode: record.departmentCode,
 							departmentName: record.departmentName,
@@ -310,19 +286,14 @@ export class MstLocationComponent extends DialogCore implements OnInit, OnDestro
 							/** 事業所名 */
 							officeCode: record.officeId,
 							officeName: record.officeName,
-
 							/** 更新 */
 							dyupd: moment(record.updateDate,"YYYYMMDDHHmmss").format("YYYY/MM/DD"),
 							usrupd: record.updateUser,
-
 							busyoNameJA: record.nameJa,
 							busyoNameEN: record.nameEn,
 							busyoNameZH: record.nameZh,
 							busyoNameZW: record.nameZw,
-
-
 							//dyEnable: moment(record.dyEnable).format("YYYY/MM/DD"),
-						
 						}	
 						return x;
 						});
@@ -335,13 +306,11 @@ export class MstLocationComponent extends DialogCore implements OnInit, OnDestro
 					this.loadingService.hideLoading();
 					this.errorService.showBackEndError(error);
 				}
-				
 			);
 	}
 
 	/** 検索結果一覧 */
 	resultData = [];
-
 	/** Gridのcolumn設定 */
 	resultColumnDefs = [
 		{
@@ -392,7 +361,7 @@ export class MstLocationComponent extends DialogCore implements OnInit, OnDestro
 			width: 120
 		},
 		{
-			headerName: this.translate.instant("manage.mstLocation.resultgrid.officeName"),
+			headerName: this.translate.instant("manage.mstLocation.resultgrid.CSOfficeName"),
 			field: "officeName",
 			tooltipField: "officeName",
 			width: 120,
@@ -548,7 +517,6 @@ export class MstLocationComponent extends DialogCore implements OnInit, OnDestro
 		},
 	];
 
-
 	/** Gridにデータを挿入 */
 	setGrid() {
 		this.resultGrid.setData(this.gridData);
@@ -575,48 +543,38 @@ export class MstLocationComponent extends DialogCore implements OnInit, OnDestro
 			}else {
 				this.EditedData = {
 					busyoCode: "",
-			
 					department: "",
 					office: "",
-			
 					busyoNameJA: "",
 					busyoNameEN: "",
 					busyoNameZH: "",
 					busyoNameZW: "",
-			
 					odr: "",
 				};
 			}
 		}
 	}
 	
-	
 /****************************************** 右ペイン表示  *********************************/
 
 	/** 編集後データ */
 	EditedData : MstLocationDetailData = {
 		busyoCode: "",
-
 		department: "",
 		office: "",
-
 		busyoNameJA: "",
 		busyoNameEN: "",
 		busyoNameZH: "",
 		busyoNameZW: "",
-
 		odr: "",
 	};
 
 	/** 表で選択したアイテムのコード */
 	@Input() langTabMode: number = 0;
-	
-
 
 	/** Grid項目選択時 */
 	onSelectedRow(selectRecord) {
 		this.loadingService.showLoading();
-
 		this.MstLocationService
 			.getMstLocationDetailData(selectRecord.busyoCode)
 			.take(1)
@@ -626,15 +584,12 @@ export class MstLocationComponent extends DialogCore implements OnInit, OnDestro
 			.subscribe(
 				(x) => {
 					this.EditedData.busyoCode = x.busyoNo;
-
 					this.EditedData.department = x.departmentCode;
 					this.EditedData.office = x.officeId;
-
 					this.EditedData.busyoNameJA = x.nameJa;
 					this.EditedData.busyoNameEN = x.nameEn;
 					this.EditedData.busyoNameZH = x.nameZh;
 					this.EditedData.busyoNameZW = x.nameZw;
-				
 					this.EditedData.odr = x.odr;
 				},
 				(error) => {
@@ -643,10 +598,7 @@ export class MstLocationComponent extends DialogCore implements OnInit, OnDestro
 					this.errorService.showBackEndError(error);
 				}
 			);
-
 	}
-
-
 
 	//言語別タブ操作
 	onSelectLangTab(tabmd: number) {
@@ -654,8 +606,6 @@ export class MstLocationComponent extends DialogCore implements OnInit, OnDestro
 		this.onSetSelectTab.emit(tabmd);
 		//this.updateClmDef();
 	}
-
-
 
 	onAdd(){
 		this.loadingService.showLoading();
@@ -746,12 +696,13 @@ export class MstLocationComponent extends DialogCore implements OnInit, OnDestro
 		//console.log(dayParam.format());
 		return (dayParam.format() != "Invalid date");
 	}
+
 	async exportExcel(){
 		let fileName = this.translateService.instant("manage.tabs.location").replace("/","_") + '.xlsx';
 		const workbook = this.excelClientService.createWorkBook();
 		const worksheet = this.excelClientService.createSheet(workbook,fileName);
-		this.excelClientService.createTemplate(worksheet,this.locManageTemplate.locTemplate);
-		await this.excelClientService.writeAgGridToSheet(this.resultGrid,worksheet,true)
+		this.excelClientService.createTemplate(worksheet, this.locManageTemplate.locTemplate);
+		await this.excelClientService.writeAgGridToSheet(this.resultGrid, worksheet, true)
 		this.excelClientService.saveWorkbook(workbook,fileName);
 	}
 
@@ -834,7 +785,6 @@ export class MstLocationComponent extends DialogCore implements OnInit, OnDestro
 				}
 			);
 	}
-
 
     getCellValue(columnIndex, row,isDate){
 		let cellValue;

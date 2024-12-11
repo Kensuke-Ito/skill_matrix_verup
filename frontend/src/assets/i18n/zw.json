@@ -72,7 +72,6 @@
 		"approval": "通過",
 		"return": "退回",
 		"save": "儲存",
-
 		"manualName":"姓名",
 		"manualUrl":"URL",
 		"exportLogOk": "ログ出力"
@@ -82,8 +81,8 @@
 		"userId": "使用者ID",
 		"userName": "姓名",
 		"departmentName": "部門",
-		"office": "事業所",
-		"location": "據點／部署",
+		"office": "類別1",
+		"location": "類別2",
 		"userType": "區分",
 		"jobClass": "職級",
 		"skillSheetStatus": "狀態"
@@ -99,8 +98,8 @@
 			"title": "搜尋被考核人",
 			"condition": {
 				"department": "部門",
-				"office": "事業所",
-				"busyo": "據點／部署",
+				"office": "類別1",
+				"busyo": "類別2",
 				"model": "區分",
 				"status": "狀態",
 				"usrnm": "職員姓名",
@@ -118,7 +117,7 @@
 				"lcName": "區分:L/C",
 				"className": "分類"
 			},
-			"titleMessage":"請輸入“用戶名”或“部門、辦公室、地點/部門”進行搜索。"
+			"titleMessage":"請輸入“用戶名”或“部門、類別1、類別2”進行搜索。"
 		},
 		"manualManage": {
 			"title": "手冊",
@@ -209,13 +208,12 @@
 			"nextLevel": "到下一級別，還需要{{workName}}項目{{nextCount}}個"
 		}
 	},
-
 	"checkTarget": {
 		"searchcond": "搜尋條件",
 		"condition": {
 			"department": "部門",
-			"office": "事業所",
-			"busyo": "據點／部署",
+			"office": "類別1",
+			"busyo": "類別2",
 			"evalUsrid": "考核人職員編號",
 			"evalUsrnm": "考核人姓名",
 			"usrid": "職員編號",
@@ -244,9 +242,9 @@
 			"skillDetail": "詳情",
 			"targetAchieved": "本期目標",
 			"departmentName": "部門",
-			"officeName": "事業所",
-			"busyoNameA": "據點／部署",
-			"busyoNameB": "據點／部署2"
+			"officeName": "類別1",
+			"busyoNameA": "類別2",
+			"busyoNameB": "類別3"
 		},
 		"griddata": {
 			"completed": "完成",
@@ -261,8 +259,8 @@
 		"searchcond": "搜尋條件",
 		"condition": {
 			"department": "部門",
-			"office": "事業所",
-			"busyo": "據點／部署",
+			"office": "類別1",
+			"busyo": "類別2",
 			"usrid": "職員編號",
 			"usrnm": "職員姓名",
 			"cls": "分類",
@@ -278,9 +276,9 @@
 			"level": "級別",
 			"LC": "區分:L/C",
 			"departmentName": "部門",
-			"officeName": "事業所",
-			"busyoNameA": "據點／部署",
-			"busyoNameB": "據點／部署2"
+			"officeName": "類別1",
+			"busyoNameA": "類別2",
+			"busyoNameB": "類別3"
 		}
 	},
 	"manage": {
@@ -379,11 +377,11 @@
 			"condition": {
 				"evalUsrid": "考核人姓名",
 				"department": "部門",
-				"office": "事業所",
-				"busyo": "據點／部署"
+				"office": "類別1",
+				"busyo": "類別2"
 			},
 			"resultgrid": {
-				"busyoNm": "據點／部署",
+				"busyoNm": "類別2",
 				"odr": "顯示順序",
 				"evalCd": "職員編號",
 				"evalNm": "職員姓名",
@@ -391,7 +389,7 @@
 				"usrupd": "更新者"
 			},
 			"detail": {
-				"busyo": "據點／部署",
+				"busyo": "類別2",
 				"odr": "顯示順序",
 				"evalCd": "職員編號"
 			}
@@ -406,13 +404,15 @@
 				"usrnm": "職員姓名",
 				"usrid": "職員編號",
 				"department": "部門",
-				"office": "事業所",
-				"busyo": "據點／部署"
+				"category1": "類別1",
+				"category2": "類別2",
+				"category3": "類別3"
 			},
 			"resultgrid": {
 				"dpmName": "部門",
-				"busyoName1": "據點／部署",
-				"busyoName2": "據點／部署2",
+				"categoryNm1": "類別1",
+				"categoryNm2": "類別2",
+				"categoryNm3": "類別3",
 				"usrid": "職員編號",
 				"usrnm": "職員姓名",
 				"mail": "郵件地址",
@@ -420,8 +420,8 @@
 				"usrupd": "更新者"
 			},
 			"detail": {
-				"busyo1": "據點／部署",
-				"busyo2": "據點／部署2",
+				"category2": "類別2",
+				"category3": "類別3",
 				"usrid": "職員編號"
 			}
 		},
@@ -434,19 +434,19 @@
 			"condition": {
 				"usrnm": "職員姓名",
 				"usrid": "職員編號",
-				"busyo": "據點／部署"
+				"category": "類別"
 			},
 			"resultgrid": {
-				"busyoName1": "據點／部署",
-				"busyoName2": "據點／部署2",
+				"categoryNm2": "類別2",
+				"categoryNm3": "類別3",
 				"usrid": "職員編號",
 				"usrnm": "職員姓名",
 				"dyupd": "更新日期",
 				"usrupd": "更新者"
 			},
 			"detail": {
-				"busyo1": "據點／部署",
-				"busyo2": "據點／部署2",
+				"category2": "類別2",
+				"category3": "類別3",
 				"usrnm": "職員姓名"
 			}
 		},
@@ -458,12 +458,12 @@
 			},
 			"condition": {
 				"department": "部門",
-				"office": "事業所",
+				"CSOffice": "客戶服務辦公室",
 				"busyo": "據點／部署"
 			},
 			"resultgrid": {
 				"departmentName": "部門",
-				"officeName": "事業所",
+				"CSOfficeName": "客戶服務辦公室",
 				"busyoName": "據點／部署",
 				"dyupd": "更新日期",
 				"usrupd": "更新者",
@@ -471,7 +471,7 @@
 			},
 			"detail": {
 				"department": "部門",
-				"office": "事業所",
+				"CSOffice": "客戶服務辦公室",
 				"odr": "顯示順序",
 				"busyoName": "據點／部署"
 			}
@@ -490,18 +490,21 @@
 					"class": "分類",
 					"model": "區分",
 					"work": "作業",
-					"parts": "部位"
+					"parts": "部位",
+					"CsBusinessOffice": "客戶服務辦公室"
 				}
 			},
 			"resultgrid": {
 				"colName": "項目名稱",
+				"businessNo": "辦公室號碼",
 				"dyupd": "更新日期",
 				"usrupd": "更新者",
 				"odr": "顯示順序"
 			},
 			"detail": {
 				"odr": "顯示順序",
-				"columnName": "項目"
+				"columnName": "項目",
+				"businessNo": "辦公室號碼"
 			}
 		},
 		"exceluse":{
@@ -532,7 +535,10 @@
 				"E07": "輸入從 1 到 9999 的 {0}。",
 				"E08": "該物品的成就數量少於所需技能的數量。",
 				"E09": "輸入的員工編號已經註冊",
-				"E10": "輸入的 {0} 已被刪除。"	
+				"E10": "輸入的 {0} 已被刪除。",
+				"E11": "{0} 不能輸入超過 {1} 個位元組。",
+				"E12": "{0}已經註冊。",
+				"E13": "{0} 無法修改。"
 			}
 		}
 	},
@@ -588,23 +594,23 @@
 			"evaluatormanagementnumber": "評價員管理編號",
 			"evaluatoremployeenumber" : "評估員員工編號",
 			"employeename": "員工姓名",
-			"busyo": "基地/部門",
+			"busyo": "類別2",
 			"odr": "顯示順序",
 			"actionFlg": "ActionFlag"
 		},
 		"mstEmp":{
 			"employeemanagementnumber": "員工管理編號",
 			"department": "部門",
-			"busyo": "基地/部門",
-			"busyo2": "基地/部門2",
+			"busyo": "類別2",
+			"busyo2": "類別3",
 			"employeenumber": "員工編號",
 			"employeename": "員工姓名",
 			"emailadress": "電子郵件地址",
 			"actionFlg": "ActionFlag"
 		},
 		"mstPartner":{
-			"busyo": "基地/部門",
-			"busyo2": "基地/部門2",
+			"busyo": "類別2",
+			"busyo2": "類別3",
 			"employeenumber": "員工編號",
 			"employeename": "員工姓名",
 			"actionFlg": "ActionFlag"
@@ -613,7 +619,7 @@
 			"busyoNo": "基地/部門編號",
 			"odr": "顯示順序",
 			"department": "部門",
-			"office" : "辦公室",
+			"office" : "客戶服務辦公室",
 			"nameJA" : "NameJA",
 			"nameEN" : "NameEN",
 			"nameZH" : "NameZH",
@@ -629,16 +635,17 @@
 			"nameEN" : "NameEN",
 			"nameZH" : "NameZH",
 			"nameZW" : "NameZW",
-			"actionFlg": "ActionFlag"
+			"actionFlg": "ActionFlag",
+			"CSBusinessNo": "CS辦公室編號"
 		},
 		"skillInput": {
 			"employeeNumber": "社員番号",
-			"division": "事業部",
+			"division": "類別1",
 			"outputdate" :"出力日",
 			"employeeName": "社員名",
-			"busyo" : "拠点/部署",
+			"busyo" : "類別2",
 			"department" : "部門",
-			"busyo2": "拠点/部署2",
+			"busyo2": "類別3",
 			"comment" :"0：空欄　１：✔有",
 			"lc": "區分：L/C",
 			"className": "分類",
@@ -659,8 +666,6 @@
 			"skillCode" : "スキルコード"
 		}
 	},
-
-
 	"message": {
 		"I001": "已登錄。",
 		"I002": "已更新。",
@@ -702,6 +707,8 @@
 		"notExistFile": "檔案不存在。",
 		"readFiles": "檔案讀取失敗。",
 		"uniqueConstraintError": "已登錄。",
-		"optimisticLockError": "已被其他使用者變更。處理無效。"
+		"optimisticLockError": "已被其他使用者變更。處理無效。",
+		"registerd" : "{0}已註冊。",
+		"cannot_changed" : "{0}無法更改"
 	}
 }

@@ -13,4 +13,5 @@ public class InsertColumnParamDomain {
 	String nameZh;
 	String nameZw;
 	List<LcKikaiDomain> lcList;
+	Integer businessNo;
 }

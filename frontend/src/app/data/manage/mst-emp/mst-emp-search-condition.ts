@@ -7,6 +7,8 @@ export class MstEmpSearchCondition {
 	department: string;
 	/** 事業所 */
 	office: string;
-	/** 拠点部署 */
-	busyo: string;
+	// カテゴリ2
+	category2: string;
+	// カテゴリ3
+	category3: string;
 }

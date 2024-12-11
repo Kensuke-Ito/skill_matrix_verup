@@ -23,7 +23,9 @@
             UserInf.USRNM AS employeeName,
             UserInf.MAIL AS mailAddress,
             CSGM04.DYUPD AS dayUpdate,
-            UpdaterInf.USRNM AS userUpdate
+            UpdaterInf.USRNM AS userUpdate,
+            BusyoA.officeId,
+            BusyoA.officeName
         FROM
             CSGM04
             LEFT OUTER JOIN (
@@ -41,7 +43,15 @@
                 ON CSGM04.BUSYONO = BusyoA.BUSYONO
             LEFT OUTER JOIN UnionBusyo BusyoB
                 ON CSGM04.BUSYONO2 = BusyoB.BUSYONO
-            LEFT OUTER JOIN CBV_USRINF UpdaterInf
+            LEFT OUTER JOIN (
+                SELECT
+                    CBM_LGIN.LGINID AS USRID,
+                    DECODE(#{lang}, 'en', CBM_USR.USRNMEN, CBM_USR.USRNM) AS USRNM
+                FROM
+                    CBM_LGIN
+	                LEFT OUTER JOIN CBM_USR
+	                    ON CBM_USR.USRSEQ = CBM_LGIN.USRSEQ
+            ) UpdaterInf
                 ON CSGM04.USRUPD = UpdaterInf.USRID
         <where>
             <if test="employeeCode != null">
@@ -56,12 +66,11 @@
             <if test="officeId != null">
                 AND BusyoA.officeId = #{officeId}
             </if>
-            <if test="busyoNo != null">
-                AND (
-                    BusyoA.BUSYONO = #{busyoNo}
-                    OR
-                    BusyoB.BUSYONO = #{busyoNo}
-                )
+            <if test="categoryNo2 != null">
+                AND BusyoA.BUSYONO = #{categoryNo2}
+            </if>
+            <if test="categoryNo3 != null">
+                AND BusyoB.BUSYONO = #{categoryNo3}
             </if>
         </where>
         ORDER BY
@@ -79,16 +88,13 @@
 	<insert id="insertInsiderEmployee">
         DECLARE 
             param_employeeCode VARCHAR2(10 BYTE) := #{employeeCode} ;
-            
             param_busyoNoA NUMBER(5,0) := #{busyoNoA} ;
             param_busyoNoB NUMBER(5,0) := #{busyoNoB, jdbcType=INTEGER} ;
             param_userId VARCHAR2(10 BYTE) := #{userId} ;
             param_programId VARCHAR2(10 BYTE) := #{programId} ;
-            
             exists_user NUMBER;
             max_year NUMBER(4,0);
         BEGIN
-        
             SELECT
                 COUNT(USRID) INTO exists_user
             FROM
@@ -158,9 +164,7 @@
                     LC_CD,
                     CLS_CD,
                     MDL_CD,
-
                     STATUS,
-
                     USRSET,
                     USRUPD,
                     PRGUPD
@@ -171,14 +175,11 @@
                     valTbl.LC_CD,
                     valTbl.CLS_CD,
                     valTbl.MDL_CD,
-
                     valTbl.STATUS,
-                    
                     valTbl.param_userId,
                     valTbl.param_userId,
                     valTbl.param_programId
                 );
-                
         END;
 	</insert>
 	
@@ -186,7 +187,7 @@
         MERGE INTO CSGM04 m04
         USING (    
             SELECT 
-                 data.*
+                data.*
             FROM (
                 SELECT 
                     #{employeeSeqno} AS SYAINSEQ, 

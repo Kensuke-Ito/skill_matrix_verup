@@ -6,7 +6,6 @@ export class MstColumnGridData {
 	targetNm?;
 	/** 項目管理番号 */
 	columnId: string;
-
 	/** 項目名 */
 	colName: string;
 	/** 表示順 */
@@ -15,11 +14,12 @@ export class MstColumnGridData {
 	dyupd: string;
 	/** 更新者 */
 	usrupd: string;
-
 	lcName : string;
 	lcList;
 	columnNameJA: string;
 	columnNameEN: string;
 	columnNameZH: string;
 	columnNameZW: string;
+	// 事業所No
+	businessNo: any;
 }

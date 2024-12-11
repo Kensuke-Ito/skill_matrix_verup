@@ -75,16 +75,14 @@
 		"manualName":"姓名",
 		"manualUrl":"URL",
 		"exportLogOk": "ログ出力"
-
-
 	},
 	"label": {
 		"fiscalYear": "期",
 		"userId": "用户ID",
 		"userName": "姓名",
 		"departmentName": "部门",
-		"office": "事业所",
-		"location": "据点/岗位",
+		"office": "类别1",
+		"location": "类别2",
 		"userType": "区分",
 		"jobClass": "职务等级",
 		"skillSheetStatus": "状态"
@@ -100,8 +98,8 @@
 			"title": "检索被评估人",
 			"condition": {
 				"department": "部门",
-				"office": "事业所",
-				"busyo": "据点/岗位",
+				"office": "类别1",
+				"busyo": "类别2",
 				"model": "区分",
 				"status": "状态",
 				"usrnm": "员工姓名",
@@ -119,7 +117,7 @@
 				"lcName": "区分:L/C",
 				"className": "分类"
 			},
-			"titleMessage":"请输入“用户名”或“部门、办公室、地点/部门”进行搜索。"
+			"titleMessage":"请输入“用户名”或“部门、类别1、类别2门”进行搜索。"
 		},
 		"manualManage": {
 			"title": "手册",
@@ -210,13 +208,12 @@
 			"nextLevel": "达到下一个等级之前，还有{{nextCount}}个{{workName}}项目"
 		}
 	},
-
 	"checkTarget": {
 		"searchcond": "检索条件",
 		"condition": {
 			"department": "部门",
-			"office": "事业所",
-			"busyo": "据点/岗位",
+			"office": "类别1",
+			"busyo": "类别2",
 			"evalUsrid": "评估人员工编号",
 			"evalUsrnm": "评估人姓名",
 			"usrid": "员工编号",
@@ -245,9 +242,9 @@
 			"skillDetail": "详情",
 			"targetAchieved": "本期的目标",
 			"departmentName": "部门",
-			"officeName": "事业所",
-			"busyoNameA": "据点/岗位",
-			"busyoNameB": "据点/岗位2"
+			"officeName": "类别1",
+			"busyoNameA": "类别2",
+			"busyoNameB": "类别3"
 		},
 		"griddata": {
 			"completed": "完成",
@@ -262,8 +259,8 @@
 		"searchcond": "检索条件",
 		"condition": {
 			"department": "部门",
-			"office": "事业所",
-			"busyo": "据点/岗位",
+			"office": "类别1",
+			"busyo": "类别2",
 			"usrid": "员工编号",
 			"usrnm": "员工姓名",
 			"cls": "分类",
@@ -279,9 +276,9 @@
 			"level": "等级",
 			"LC": "区分:L/C",
 			"departmentName": "部门",
-			"officeName": "事业所",
-			"busyoNameA": "据点/岗位",
-			"busyoNameB": "据点/岗位2"
+			"officeName": "类别1",
+			"busyoNameA": "类别2",
+			"busyoNameB": "类别3"
 		}
 	},
 	"manage": {
@@ -380,11 +377,11 @@
 			"condition": {
 				"evalUsrid": "评估人姓名",
 				"department": "部门",
-				"office": "事业所",
-				"busyo": "据点/岗位"
+				"office": "类别1",
+				"busyo": "类别2"
 			},
 			"resultgrid": {
-				"busyoNm": "据点/岗位",
+				"busyoNm": "类别2",
 				"odr": "显示顺序",
 				"evalCd": "员工编号",
 				"evalNm": "员工姓名",
@@ -392,7 +389,7 @@
 				"usrupd": "更新人"
 			},
 			"detail": {
-				"busyo": "据点/岗位",
+				"busyo": "类别2",
 				"odr": "显示顺序",
 				"evalCd": "员工编号"
 			}
@@ -407,13 +404,15 @@
 				"usrnm": "员工姓名",
 				"usrid": "员工编号",
 				"department": "部门",
-				"office": "事业所",
-				"busyo": "据点/岗位"
+				"category1": "类别1",
+				"category2": "类别2",
+				"category3": "类别3"
 			},
 			"resultgrid": {
 				"dpmName": "部门",
-				"busyoName1": "据点/岗位",
-				"busyoName2": "据点/岗位2",
+				"categoryNm1": "类别1",
+				"categoryNm2": "类别2",
+				"categoryNm3": "类别3",
 				"usrid": "员工编号",
 				"usrnm": "员工姓名",
 				"mail": "邮件地址",
@@ -421,8 +420,8 @@
 				"usrupd": "更新人"
 			},
 			"detail": {
-				"busyo1": "据点/岗位",
-				"busyo2": "据点/岗位2",
+				"category2": "类别2",
+				"category3": "类别3",
 				"usrid": "员工编号"
 			}
 		},
@@ -435,19 +434,19 @@
 			"condition": {
 				"usrnm": "员工姓名",
 				"usrid": "员工编号",
-				"busyo": "据点/岗位"
+				"category": "类别"
 			},
 			"resultgrid": {
-				"busyoName1": "据点/岗位",
-				"busyoName2": "据点/岗位2",
+				"categoryNm2": "类别2",
+				"categoryNm3": "类别3",
 				"usrid": "员工编号",
 				"usrnm": "员工姓名",
 				"dyupd": "更新日期",
 				"usrupd": "更新人"
 			},
 			"detail": {
-				"busyo1": "据点/岗位",
-				"busyo2": "据点/岗位2",
+				"category2": "类别2",
+				"category3": "类别3",
 				"usrnm": "员工姓名"
 			}
 		},
@@ -459,12 +458,12 @@
 			},
 			"condition": {
 				"department": "部门",
-				"office": "事业所",
+				"CSOffice": "客户服务办公室",
 				"busyo": "据点/岗位"
 			},
 			"resultgrid": {
 				"departmentName": "部门",
-				"officeName": "事业所",
+				"CSOfficeName": "客户服务办公室",
 				"busyoName": "据点/岗位",
 				"dyupd": "更新日期",
 				"usrupd": "更新人",
@@ -472,7 +471,7 @@
 			},
 			"detail": {
 				"department": "部门",
-				"office": "事业所",
+				"CSOffice": "客户服务办公室",
 				"odr": "显示顺序",
 				"busyoName": "据点/岗位"
 			}
@@ -491,18 +490,21 @@
 					"class": "分类",
 					"model": "区分",
 					"work": "作业",
-					"parts": "部位"
+					"parts": "部位",
+					"CsBusinessOffice": "客户服务办公室"
 				}
 			},
 			"resultgrid": {
 				"colName": "项目名称",
+				"businessNo": "办公室号码",
 				"dyupd": "更新日期",
 				"usrupd": "更新人",
 				"odr": "显示顺序"
 			},
 			"detail": {
 				"odr": "显示顺序",
-				"columnName": "项目"
+				"columnName": "项目",
+				"businessNo": "办公室号码"
 			}
 		},
 		"exceluse":{
@@ -533,7 +535,10 @@
 				"E07": "输入从 1 到 9999 的 {0}。",
 				"E08": "该物品的成就数量少于所需技能的数量。",
 				"E09": "输入的员工编号已经注册",
-				"E10": "输入的 {0} 已被删除。"
+				"E10": "输入的 {0} 已被删除。",
+				"E11": "{0} 不能输入超过 {1} 个字节。",
+				"E12": "{0}已经注册。",
+				"E13": "{0} 无法修改。"
 			}
 		}
 
@@ -590,23 +595,23 @@
 			"evaluatormanagementnumber": "评价员管理编号",
 			"evaluatoremployeenumber" : "评估员员工编号",
 			"employeename": "员工姓名",
-			"busyo": "基地/部门",
+			"busyo": "类别2",
 			"odr": "显示顺序",
 			"actionFlg": "ActionFlag"
 		},
 		"mstEmp":{
 			"employeemanagementnumber": "员工管理编号",
 			"department": "部门",
-			"busyo": "基地/部门",
-			"busyo2": "基地/部门2",
+			"busyo": "类别2",
+			"busyo2": "类别3",
 			"employeenumber": "员工编号",
 			"employeename": "员工姓名",
 			"emailadress": "电子邮件地址",
 			"actionFlg": "ActionFlag"
 		},
 		"mstPartner":{
-			"busyo": "基地/部门",
-			"busyo2": "基地/部门2",
+			"busyo": "类别2",
+			"busyo2": "类别3",
 			"employeenumber": "员工编号",
 			"employeename": "员工姓名",
 			"actionFlg": "ActionFlag"
@@ -615,7 +620,7 @@
 			"busyoNo": "基地/部门编号",
 			"odr": "显示顺序",
 			"department": "部门",
-			"office" : "办公室",
+			"office" : "客户服务办公室",
 			"nameJA" : "NameJA",
 			"nameEN" : "NameEN",
 			"nameZH" : "NameZH",
@@ -631,16 +636,17 @@
 			"nameEN" : "NameEN",
 			"nameZH" : "NameZH",
 			"nameZW" : "NameZW",
-			"actionFlg": "ActionFlag"
+			"actionFlg": "ActionFlag",
+			"CSBusinessNo": "CS办公室编号"
 		},
 		"skillInput": {
 			"employeeNumber": "社員番号",
-			"division": "事業部",
+			"division": "类别1",
 			"outputdate" :"出力日",
 			"employeeName": "社員名",
-			"busyo" : "拠点/部署",
+			"busyo" : "类别2",
 			"department" : "部門",
-			"busyo2": "拠点/部署2",
+			"busyo2": "类别3",
 			"comment" :"0：空欄　１：✔有",
 			"lc": "区分:L/C",
 			"className": "分类",
@@ -662,7 +668,6 @@
 		}
 
 	},
-
 	"message": {
 		"I001": "已登录。",
 		"I002": "已更新。",
@@ -704,6 +709,8 @@
 		"notExistFile": "文件不存在。",
 		"readFiles": "读入文件失败。",
 		"uniqueConstraintError": "已登录。",
-		"optimisticLockError": "已被其他用户变更。处理无效。"
+		"optimisticLockError": "已被其他用户变更。处理无效。",
+		"registerd" : "{0}已注册。",
+		"cannot_changed" : "{0} 无法更改"
 	}
 }

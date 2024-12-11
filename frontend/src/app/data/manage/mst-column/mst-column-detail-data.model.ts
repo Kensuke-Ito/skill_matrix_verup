@@ -5,7 +5,6 @@ export class MstColumnDetailData {
 	target: MstColumnSearchTargetCondition;
 	/** マスタデータID */
 	columnId: string;
-
 	//日本語
 	columnNameJA: string;
 	//英語
@@ -14,8 +13,7 @@ export class MstColumnDetailData {
 	columnNameZH: string;
 	///繁体
 	columnNameZW: string;
-
 	odr: string;
-
 	lcList;
+	businessNo: number;
 }

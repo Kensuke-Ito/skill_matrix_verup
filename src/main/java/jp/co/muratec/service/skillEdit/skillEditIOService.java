@@ -131,14 +131,10 @@ public class skillEditIOService {
 		SkillEditModifyDomain data = skillEditService.getData(param.getTargetUserId(), param.getYear(), param.getLCCD(), param.getCLSCD(), param.getMDLCD(), param.getLang());
 		ModelInfoDomain modelInfo = SkillEditIOMapper.getModelInfo(param.getLCCD(), param.getCLSCD(), param.getMDLCD(), param.getLang()).get(0);
 		UserInfoDomain userInfo = SkillEditIOMapper.getUserInfo(param.getTargetUserId(), param.getLang()).get(0);
-
-		
 		dataExport.setData(data);
 		dataExport.setModelInfo(modelInfo);
 		dataExport.setUserInfo(userInfo);
 		return dataExport;
-		
-		
 //		ZipSecureFile.setMinInflateRatio(0.001); //隱ｭ縺ｿ霎ｼ縺ｿ蟇ｾ雎｡縺ｫ縺ｧ縺阪ｋExcel繝輔ぃ繧､繝ｫ縺ｮ蝨ｧ邵ｮ邇�荳矩剞繧貞､画峩
 //		String ExportTemplatePath = getExportTemplatePath(param.getLang());
 //		try (

@@ -55,10 +55,10 @@ export class ResultImportDialogComponent extends DialogCore {
     }
 
     getMessageError(rowError){
-        return  this.translate.instant('manage.exceluse.label.errorLine') 
-            +  parseInt(rowError.rowError) + " ~ "
+        return this.translate.instant('manage.exceluse.label.errorLine') 
+            + parseInt(rowError.rowError) + " ~ "
             + this.translate.instant('manage.exceluse.label.errorContents')
-            + this.translate.instant('manage.exceluse.message.'+(rowError.messageError)) .replace("{0}",rowError.columnName)
+            + this.translate.instant('manage.exceluse.message.'+ (rowError.messageError)).replace("{0}", rowError.columnName).replace("{1}", rowError["extraText"])
         ;
     }
 }

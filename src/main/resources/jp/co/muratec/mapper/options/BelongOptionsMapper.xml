@@ -35,18 +35,28 @@
     <select id="getJigyosyo2" resultType="jp.co.muratec.domain.options.APIResult.OptionsList2Domain">
         SELECT 
             m06.BUMON AS PARENT,
-            vj.JIGYOSYONO AS ID, 
-            vj.JIGYOSYONM AS NAME
+            vj.BDNO AS ID, 
+            vj.BD_NM AS NAME
         FROM
-            CSGV_JIGYOSYO vj
+            (
+                SELECT
+                    CSGM26.BD_CD,
+                    CSGM26.BDNO,
+                    CSGM26.ODR,
+                    CSGM27.BD_NM,
+                    CSGM27.LANG
+                FROM
+                    CSGM26
+                    LEFT OUTER JOIN CSGM27
+                        ON CSGM26.BD_CD = CSGM27.BD_CD
+                        AND CSGM27.LANG = #{lang}
+            ) vj
             LEFT OUTER JOIN CSGM06 m06
-            ON m06.JIGYOSYONO = vj.JIGYOSYONO
-        WHERE 
-            vj.LANG = #{lang}
+            ON m06.JIGYOSYONO = vj.BDNO
         GROUP BY 
             m06.BUMON,
-            vj.JIGYOSYONO, 
-            vj.JIGYOSYONM,
+            vj.BDNO, 
+            vj.BD_NM,
             vj.ODR
         ORDER BY vj.ODR
     </select>   

@@ -52,8 +52,11 @@ export class MstEmpService {
 		if (!!cond.office && cond.office != "") {
 			urlExtend = urlExtend.append("officeId", cond.office);
 		}
-		if (!!cond.busyo && cond.busyo != "") {
-			urlExtend = urlExtend.append("busyoNo", cond.busyo);
+		if (!!cond.category2 && cond.category2 != "") {
+			urlExtend = urlExtend.append("categoryNo2", cond.category2);
+		}
+		if (!!cond.category3 && cond.category3 != "") {
+			urlExtend = urlExtend.append("categoryNo3", cond.category3);
 		}
 
 		return this.httpService

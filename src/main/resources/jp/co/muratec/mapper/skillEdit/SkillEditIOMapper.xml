@@ -45,14 +45,25 @@
             USRNM,
             m07a.BUSYOMEI AS BUSYONM,
             m07b.BUSYOMEI AS BUSYONM2,
-            vj.JIGYOSYONM AS OFFICENM,
+            vj.BD_NM AS OFFICENM,
             m09.DPM_NM AS DPMNM
         FROM (
             SELECT 
-                m04.SYAIN, ui.USRNM, m04.BUSYONO, m04.BUSYONO2
+                m04.SYAIN, 
+                ui.USRNM, 
+                m04.BUSYONO, 
+                m04.BUSYONO2
             FROM
                 CSGM04 m04
-                INNER JOIN CBV_USRINF ui
+                INNER JOIN (
+                    SELECT
+                        CBM_LGIN.LGINID AS USRID,
+                        DECODE(#{lang}, 'en', CBM_USR.USRNMEN, CBM_USR.USRNM) AS USRNM
+                    FROM
+                        CBM_LGIN
+                    LEFT OUTER JOIN CBM_USR
+                        ON CBM_LGIN.USRSEQ = CBM_USR.USRSEQ
+                ) ui
                 ON ui.USRID = 'C' || m04.SYAIN
             UNION ALL
             SELECT 
@@ -61,27 +72,28 @@
                 CSGM05
         ) users
         LEFT OUTER JOIN CSGM06 m06a
-        ON m06a.BUSYONO = users.BUSYONO
+            ON m06a.BUSYONO = users.BUSYONO
         LEFT OUTER JOIN CSGM07 m07a
-        ON m07a.BUSYONO = m06a.BUSYONO
+            ON m07a.BUSYONO = m06a.BUSYONO
         AND m07a.LANG = #{lang}
         LEFT OUTER JOIN CSGM06 m06b
-        ON m06b.BUSYONO = users.BUSYONO2
+            ON m06b.BUSYONO = users.BUSYONO2
         LEFT OUTER JOIN CSGM07 m07b
-        ON m07b.BUSYONO = m06b.BUSYONO
-        AND m07b.LANG = #{lang}
-
-        LEFT OUTER JOIN CSGV_JIGYOSYO vj
-        ON vj.JIGYOSYONO = m06a.JIGYOSYONO
-        AND vj.LANG = #{lang}
-
+            ON m07b.BUSYONO = m06b.BUSYONO
+            AND m07b.LANG = #{lang}
+        LEFT OUTER JOIN (
+            <include refid="jp.co.muratec.mapper.common.FragmentMapper.officeData">
+                <property name="lang" value="${lang}"/>
+            </include>
+        ) vj
+            ON vj.BDNO = m06a.JIGYOSYONO
         LEFT OUTER JOIN CSGM08 m08
-        ON m08.DPM_CD = m06a.BUMON
+            ON m08.DPM_CD = m06a.BUMON
         LEFT OUTER JOIN CSGM09 m09
-        ON m09.DPM_CD = m08.DPM_CD
-        AND m09.LANG = #{lang}
-
-        WHERE SYAIN = #{targetUserId}
+            ON m09.DPM_CD = m08.DPM_CD
+            AND m09.LANG = #{lang}
+        WHERE 
+            SYAIN = #{targetUserId}
     </select>
 
 </mapper>

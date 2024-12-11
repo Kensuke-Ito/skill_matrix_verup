@@ -1501,7 +1501,6 @@ implements OnInit{
 		// worksheet.getColumn(24).width = 10;
 		// worksheet.getColumn(25).width = 25;
 		// worksheet.getColumn(26).width = 15;
-		
 	}
 
 	async importExcel(file){
@@ -1600,7 +1599,6 @@ implements OnInit{
 							// dataImportFilter = dataImport.filter(x =>{
 							// 	x.
 							// })
-							//console.log(dataImport)
 							const skill : SkillRegisterExcelData = {
 								sklCd: this.getCellValue(1, row, false),
 								lcNm: this.getCellValue(2, row, false),

@@ -15,6 +15,6 @@ export const environment = {
 			, { text: "繁體", value: "zw" }
 		]
 	},
-	contextPath : "http://localhost:8080/CSG",
+	contextPath : "./",
 	//contextPath : "",
 };

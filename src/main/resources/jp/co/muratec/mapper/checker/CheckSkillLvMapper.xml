@@ -106,12 +106,9 @@
             <if test="modelCode != null">
                 AND m14.MDL_CD = #{modelCode}
             </if>
-            
              <if test="lcCode != null">
                 AND m10.LC_CD = #{lcCode}
             </if>
-            
-            
             <if test="employeeCode != null">
                 AND CSG01.SYAIN LIKE '%' || #{employeeCode} || '%'
             </if> 

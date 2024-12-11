@@ -1298,5 +1298,238 @@
         WHERE
             PT_CD = TO_NUMBER(#{columnCode})
 	</update>
-	
+
+    <!--********************************************* CsBusinessOffice ********************************************-->
+    <select id="getCsBusinessOfiiceList" resultType="jp.co.muratec.domain.manage.Column.APIResult.ColumnListDomain">
+        SELECT
+            TEXT.BD_NM AS columnName,
+            MASTER.ODR AS odr,
+            MASTER.DYUPD AS updateDate,
+            ui.USRNM AS updateUser,
+            MASTER.BD_CD AS columnCode,
+            MASTER.BDNO AS businessNo,
+            TEXTJa.BD_NM AS nameJa,
+            TEXTEn.BD_NM AS nameEn,
+            TEXTZh.BD_NM AS nameZh,
+            TEXTZw.BD_NM AS nameZw
+        FROM
+            CSGM26 MASTER
+            LEFT OUTER JOIN CSGM27 TEXT       
+                ON MASTER.BD_CD = TEXT.BD_CD
+            LEFT OUTER JOIN CSGM27 TEXTJa
+                ON MASTER.BD_CD = TEXTJa.BD_CD
+                AND TEXTJa.LANG = 'ja'
+            LEFT OUTER JOIN CSGM27 TEXTEn
+                ON MASTER.BD_CD = TEXTEn.BD_CD
+                AND TEXTEn.LANG = 'en'
+            LEFT OUTER JOIN CSGM27 TEXTZh
+                ON MASTER.BD_CD = TEXTZh.BD_CD
+                AND TEXTZh.LANG = 'zh'
+            LEFT OUTER JOIN CSGM27 TEXTZw
+                ON MASTER.BD_CD = TEXTZw.BD_CD
+                AND TEXTZw.LANG = 'zw'
+            LEFT OUTER JOIN (
+                SELECT
+                    CBM_LGIN.LGINID AS USRID,
+                    DECODE(#{lang}, 'en', CBM_USR.USRNMEN, CBM_USR.USRNM) AS USRNM
+                FROM
+                    CBM_LGIN
+                LEFT OUTER JOIN CBM_USR
+                    ON CBM_USR.USRSEQ = CBM_LGIN.USRSEQ
+            ) ui
+                ON MASTER.USRUPD = ui.USRID
+        WHERE
+            TEXT.LANG = #{lang}
+            AND MASTER.DELFLG = '0'
+        ORDER BY
+            MASTER.ODR ASC
+	</select>
+
+    <select id="getCsBusinessOfiiceDetail" resultType="jp.co.muratec.domain.manage.Column.APIResult.ColumnDetailDomain">
+        SELECT
+            TEXTJa.BD_NM AS nameJa,
+            TEXTEn.BD_NM AS nameEn,
+            TEXTZh.BD_NM AS nameZh,
+            TEXTZw.BD_NM AS nameZw,
+            MASTER.ODR AS odr,
+            MASTER.BDNO AS businessNo,
+            MASTER.BD_CD AS columnCode
+        FROM
+            CSGM26 MASTER
+            LEFT OUTER JOIN CSGM27 TEXTJa
+                ON MASTER.BD_CD = TEXTJa.BD_CD
+                AND TEXTJa.LANG = 'ja'
+            LEFT OUTER JOIN CSGM27 TEXTEn
+                ON MASTER.BD_CD = TEXTEn.BD_CD
+                AND TEXTEn.LANG = 'en'
+            LEFT OUTER JOIN CSGM27 TEXTZh
+                ON MASTER.BD_CD = TEXTZh.BD_CD
+                AND TEXTZh.LANG = 'zh'
+            LEFT OUTER JOIN CSGM27 TEXTZw
+                ON MASTER.BD_CD = TEXTZw.BD_CD
+                AND TEXTZw.LANG = 'zw'
+        WHERE
+            MASTER.BD_CD = TO_NUMBER(#{columnCode})
+	</select>
+
+    <select id="getDataByBusinessNo" resultType="Integer">
+        SELECT
+            COUNT(*)
+        FROM
+            CSGM26
+        WHERE
+            BDNO = #{businessNo}
+            AND DELFLG != 9
+    </select>
+
+    <insert id="insertBusinessOfiice">
+        INSERT ALL
+            INTO CSGM26(
+                BD_CD,
+                BDNO,
+                ODR,
+                DELFLG,
+                DYSET,
+                DYUPD,
+                USRSET,
+                USRUPD,
+                PRGUPD
+            )VALUES(
+                CSGM26_SEQNO.nextval,
+                businessNo,
+                odr,
+                '0',
+                TO_CHAR(SYSDATE, 'YYYYMMDDHH24MISS'),
+                TO_CHAR(SYSDATE, 'YYYYMMDDHH24MISS'),
+                userId,
+                userId,
+                programId
+            )
+
+            INTO CSGM27(
+                BD_CD,
+                BD_NM,
+                LANG,
+                USRSET,
+                USRUPD,
+                PRGUPD
+            )VALUES(
+                CSGM26_SEQNO.currval,
+                nameJa,
+                'ja',
+                userId,
+                userId,
+                programId
+            )
+
+            INTO CSGM27(
+                BD_CD,
+                BD_NM,
+                LANG,
+                USRSET,
+                USRUPD,
+                PRGUPD
+            )VALUES(
+                CSGM26_SEQNO.currval,
+                nameEn,
+                'en',
+                userId,
+                userId,
+                programId
+            )
+
+            INTO CSGM27(
+                BD_CD,
+                BD_NM,
+                LANG,
+                USRSET,
+                USRUPD,
+                PRGUPD
+            )VALUES(
+                CSGM26_SEQNO.currval,
+                nameZh,
+                'zh',
+                userId,
+                userId,
+                programId
+            )
+
+            INTO CSGM27(
+                BD_CD,
+                BD_NM,
+                LANG,
+                USRSET,
+                USRUPD,
+                PRGUPD
+            )VALUES(
+                CSGM26_SEQNO.currval,
+                nameZw,
+                'zw',
+                userId,
+                userId,
+                programId
+            )
+        SELECT
+            #{businessNo} as businessNo,
+            #{odr} AS odr,
+            #{nameJa} AS nameJa,
+            #{nameEn} AS nameEn,
+            #{nameZh} AS nameZh,
+            #{nameZw} AS nameZw,
+            #{userId} AS userId,
+            #{programId} AS programId
+        FROM DUAL
+	</insert>
+
+    <select id="checkBusinessNoChanged" resultType="Integer">
+        SELECT
+            COUNT(*)
+        FROM
+            CSGM26
+        WHERE
+            BD_CD = TO_NUMBER(#{columnCode})
+            AND BDNO = #{businessNo}
+            AND DELFLG != 9
+    </select>
+
+    <update id="updateBusinessOfiice">
+        BEGIN
+            UPDATE
+                CSGM26
+            SET
+                odr = #{odr},
+                USRUPD = #{userId},
+                PRGUPD = #{programId}
+            WHERE
+                BD_CD = TO_NUMBER(#{columnCode})
+            ;
+
+            UPDATE
+                CSGM27
+            SET
+                BD_NM = ( CASE
+                    WHEN LANG = 'ja' THEN #{nameJa, jdbcType=VARCHAR}
+                    WHEN LANG = 'en' THEN #{nameEn, jdbcType=VARCHAR}
+                    WHEN LANG = 'zh' THEN #{nameZh, jdbcType=VARCHAR}
+                    WHEN LANG = 'zw' THEN #{nameZw, jdbcType=VARCHAR}
+                END),
+                USRUPD = #{userId},
+                PRGUPD = #{programId}
+            WHERE
+                BD_CD = TO_NUMBER(#{columnCode})
+            ;
+        END;
+	</update>
+
+    <update id="deleteBusinessOfiice">
+        UPDATE 
+            CSGM26
+        SET
+            DELFLG = '9',
+            USRUPD = #{userId},
+            PRGUPD = #{programId}
+        WHERE
+            BD_CD = TO_NUMBER(#{columnCode})
+	</update>
+
 </mapper>
