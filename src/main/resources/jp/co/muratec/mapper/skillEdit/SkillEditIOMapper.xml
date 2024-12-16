@@ -75,7 +75,7 @@
             ON m06a.BUSYONO = users.BUSYONO
         LEFT OUTER JOIN CSGM07 m07a
             ON m07a.BUSYONO = m06a.BUSYONO
-        AND m07a.LANG = #{lang}
+            AND m07a.LANG = #{lang}
         LEFT OUTER JOIN CSGM06 m06b
             ON m06b.BUSYONO = users.BUSYONO2
         LEFT OUTER JOIN CSGM07 m07b

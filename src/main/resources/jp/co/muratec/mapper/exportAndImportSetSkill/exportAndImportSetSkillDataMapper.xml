@@ -281,13 +281,15 @@
 		    , SYAIN_MST.NMSYA AS usrnm
 		    , CSGM09.DPM_NM AS department
 		    , CSGM26.BD_NM AS psnm
-		    , CSGM07.BUSYOMEI AS busyomei
+		    , m07a.BUSYOMEI AS busyomei
+			, m07b.BUSYOMEI AS busyomei2
 		FROM
 		    ( 
 		        SELECT
 		            SYAIN
 		            , ui.USRNM NMSYA
 		            , BUSYONO
+		            , BUSYONO2
 		        FROM
 		            CSGM04 
 		            LEFT JOIN (
@@ -307,28 +309,35 @@
 		            SYAIN
 		            , NMSYA
 		            , BUSYONO
+		            , BUSYONO2
 		        FROM
 		            CSGM05 
 		        WHERE
 		            CSGM05.SYAIN = #{syain,jdbcType=VARCHAR,mode=IN}
 		    ) SYAIN_MST 
-		    LEFT JOIN CSGM06 
-		        ON SYAIN_MST.BUSYONO = CSGM06.BUSYONO 
+		    LEFT JOIN CSGM06 m06a
+		        ON SYAIN_MST.BUSYONO = m06a.BUSYONO
+			LEFT JOIN CSGM07 m07a 
+		        ON m06a.BUSYONO = m07a.BUSYONO 
+		        AND m07a.LANG = #{lang,jdbcType=VARCHAR,mode=IN}
+			LEFT JOIN CSGM06 m06b
+		        ON SYAIN_MST.BUSYONO2 = m06b.BUSYONO
+			LEFT JOIN CSGM07 m07b 
+		        ON m06b.BUSYONO = m07b.BUSYONO 
+		        AND m07b.LANG = #{lang,jdbcType=VARCHAR,mode=IN}
 		    LEFT JOIN CSGM09 
-		        ON CSGM06.BUMON = CSGM09.DPM_CD
+		        ON m06a.BUMON = CSGM09.DPM_CD
 		        AND CSGM09.LANG = #{lang,jdbcType=VARCHAR,mode=IN}
 		    LEFT JOIN (
 				<include refid="jp.co.muratec.mapper.common.FragmentMapper.officeData">
 					<property name="lang" value="${lang}"/>
 				</include>
 			) CSGM26
-				ON  CSGM26.BDNO = CSGM06.JIGYOSYONO																		
-		    LEFT JOIN CSGM07 CSGM07 
-		        ON SYAIN_MST.BUSYONO = CSGM07.BUSYONO 
-		        AND CSGM07.LANG = #{lang,jdbcType=VARCHAR,mode=IN}
+				ON  CSGM26.BDNO = m06a.JIGYOSYONO																		
+		    
 		WHERE 
 			ROWNUM = 1
-			AND CSGM06.DELFLG != '9'
+			AND m06a.DELFLG != '9'
 	</select>
 	
 	<select id="getDataDetail" resultType="jp.co.muratec.domain.exportAndImportSetSkill.getDetailDataExport">
