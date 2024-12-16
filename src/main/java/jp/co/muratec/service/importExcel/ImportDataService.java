@@ -669,7 +669,7 @@ public class ImportDataService {
 				else {
 					if (flagData.getActionFlag() != 3) {
 						if (cellValue.equals("")) {
-							errorList.add(this.createItemError("拠点/部署", rowDataIndex, ExcelConst.REQUIRED));
+							errorList.add(this.createItemError("カテゴリ2", rowDataIndex, ExcelConst.REQUIRED));
 							flagData.setRegisFlag(false);
 							errorCount += 1;
 						}
@@ -678,7 +678,7 @@ public class ImportDataService {
 					if (!cellValue.equals("")) {
 						Long checkExist = CheckExitsData(cellValue, 6);
 						if (checkExist == 0L) {
-							errorList.add(this.createItemError("拠点/部署", rowDataIndex, ExcelConst.NOT_EXIST));
+							errorList.add(this.createItemError("カテゴリ2", rowDataIndex, ExcelConst.NOT_EXIST));
 							flagData.setRegisFlag(false);
 							errorCount += 1;
 
@@ -1072,14 +1072,14 @@ public class ImportDataService {
 						// busyo name
 						//cellValue = evalMasterDataImport.get(i).getBushoName();
 						if (bushoName.equals("")) {
-							errorList.add(this.createItemError("拠点/部署", rowDataIndex, ExcelConst.REQUIRED));
+							errorList.add(this.createItemError("カテゴリ2", rowDataIndex, ExcelConst.REQUIRED));
 							rowData.setFlagError(true);
 							errorCount += 1;
 						}else {
 							Long checkExist = CheckExitsData(bushoName, 6);
 							
 							if (checkExist == 0L) {
-								errorList.add(this.createItemError("拠点/部署", rowDataIndex, ExcelConst.NOT_EXIST));
+								errorList.add(this.createItemError("カテゴリ2", rowDataIndex, ExcelConst.NOT_EXIST));
 								errorCount += 1;
 								rowData.setFlagError(true);
 								// continue;
@@ -1229,13 +1229,13 @@ public class ImportDataService {
 						// base/employee
 						//cellValue = empMasterDataImport.get(i).getBusyoNoA();
 						if (busyoNoA.equals("")) {
-							errorList.add(this.createItemError("拠点/部署", rowDataIndex, ExcelConst.REQUIRED));
+							errorList.add(this.createItemError("カテゴリ2", rowDataIndex, ExcelConst.REQUIRED));
 							rowData.setFlagError(true);
 							errorCount += 1;
 						}else {
 							Long checkExist = CheckExitsData(busyoNoA, 6);
 							if (checkExist == 0L) {
-								errorList.add(this.createItemError("拠点/部署", rowDataIndex, ExcelConst.NOT_EXIST));
+								errorList.add(this.createItemError("カテゴリ2", rowDataIndex, ExcelConst.NOT_EXIST));
 								errorCount += 1;
 								rowData.setFlagError(true);
 								// continue;
@@ -1250,7 +1250,7 @@ public class ImportDataService {
 						if (!busyoNoB.equals("")) {
 							Long checkExist = CheckExitsData(busyoNoB, 6);
 							if (checkExist == 0L) {
-								errorList.add(this.createItemError("拠点/部署2", rowDataIndex, ExcelConst.NOT_EXIST));
+								errorList.add(this.createItemError("カテゴリ3", rowDataIndex, ExcelConst.NOT_EXIST));
 								errorCount += 1;
 								//rowData.setFlagError(true);
 								// continue;
@@ -1263,7 +1263,7 @@ public class ImportDataService {
 						// employee number					
 						//cellValue = empMasterDataImport.get(i).getEmployeeCode();
 						if(employeeCode.equals("")) {
-							errorList.add(this.createItemError("拠点/部署2", rowDataIndex, ExcelConst.NOT_EXIST));
+							errorList.add(this.createItemError("カテゴリ3", rowDataIndex, ExcelConst.NOT_EXIST));
 							errorCount += 1;
 							rowData.setFlagError(true);
 						}
@@ -1454,13 +1454,13 @@ public class ImportDataService {
 						// base/employee
 						//cellValue = partnerMasterDataImport.get(i).getBusyoNoA();
 						if (busyoNoA.equals("")) {
-							errorList.add(this.createItemError("拠点/部署", rowDataIndex, ExcelConst.REQUIRED));
+							errorList.add(this.createItemError("カテゴリ2", rowDataIndex, ExcelConst.REQUIRED));
 							rowData.setFlagError(true);
 							errorCount += 1;
 						}else {
 							Long checkExist = CheckExitsData(busyoNoA, 6);
 							if (checkExist == 0L) {
-								errorList.add(this.createItemError("拠点/部署", rowDataIndex, ExcelConst.NOT_EXIST));
+								errorList.add(this.createItemError("カテゴリ2", rowDataIndex, ExcelConst.NOT_EXIST));
 								errorCount += 1;
 								rowData.setFlagError(true);
 								// continue;
@@ -1475,7 +1475,7 @@ public class ImportDataService {
 						if (!busyoNoB.equals("")) {
 							Long checkExist = CheckExitsData(busyoNoB, 6);
 							if (checkExist == 0L) {
-								errorList.add(this.createItemError("拠点/部署2", rowDataIndex, ExcelConst.NOT_EXIST));
+								errorList.add(this.createItemError("カテゴリ3", rowDataIndex, ExcelConst.NOT_EXIST));
 								errorCount += 1;
 								rowData.setFlagError(true);
 								// continue;
@@ -1640,7 +1640,7 @@ public class ImportDataService {
 						//office					
 						//cellValue = busyoMasterDataImport.get(i).getOfficeName();		
 						if(officeName.equals("")) {
-							errorList.add(this.createItemError("事業所", rowDataIndex, ExcelConst.REQUIRED));
+							errorList.add(this.createItemError("CS事業所", rowDataIndex, ExcelConst.REQUIRED));
 							rowData.setFlagError(true);
 							errorCount += 1;
 						}
@@ -1650,7 +1650,7 @@ public class ImportDataService {
 								rowData.setOfficeId(res);
 							}
 							else {
-								errorList.add(this.createItemError("事業所", rowDataIndex, ExcelConst.NOT_EXIST));
+								errorList.add(this.createItemError("CS事業所", rowDataIndex, ExcelConst.NOT_EXIST));
 								rowData.setFlagError(true);
 								errorCount += 1;
 							}
