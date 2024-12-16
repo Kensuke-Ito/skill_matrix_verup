@@ -104,9 +104,9 @@
                     CSGM26.BDNO
                 FROM
                     CSGM26
+                WHERE CSGM26.DELFLG != '9'
             ) CSGM26
                 ON m06.JIGYOSYONO = CSGM26.BDNO
-                AND CSGM26.DELFLG &lt;&gt; '9'
         WHERE
         	m06.DELFLG = '0'
             AND m06.BUSYONO = #{busyoNo} 
