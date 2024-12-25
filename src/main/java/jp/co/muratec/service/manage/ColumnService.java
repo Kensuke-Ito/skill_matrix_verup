@@ -346,6 +346,7 @@ public class ColumnService extends BaseManageService {
 		);
 		return null;
 	}
+	
 	public String updateBusinessOfiice(UpdateColumnParamDomain param) {
 		int changed = columnMapper.checkBusinessNoChanged(param.getColumnCode(), param.getBusinessNo());
 		if(changed == 0){

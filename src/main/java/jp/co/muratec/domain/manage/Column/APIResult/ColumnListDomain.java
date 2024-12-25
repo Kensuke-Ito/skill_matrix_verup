@@ -17,5 +17,5 @@ public class ColumnListDomain {
 	String nameZh;
 	String nameZw;
 	List<LcKikaiDomain> lcList;
-	int businessNo;
+	String businessNo;
 }
