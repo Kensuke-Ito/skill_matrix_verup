@@ -212,7 +212,7 @@ public interface ColumnMapper {
 	public ColumnDetailDomain getCsBusinessOfiiceDetail(@Param("columnCode") String columnCode);
 
 	public void insertBusinessOfiice(
-		@Param("businessNo") int businessNo,
+		@Param("businessNo") String businessNo,
 		@Param("odr") int odr,
 		@Param("nameJa") String nameJa,
 		@Param("nameEn") String nameEn,
@@ -222,9 +222,9 @@ public interface ColumnMapper {
 		@Param("programId") String programId
 	);
 
-    public int getDataByBusinessNo(@Param("businessNo") int businessNo);
+    public int getDataByBusinessNo(@Param("businessNo") String businessNo);
 
-	public int checkBusinessNoChanged(@Param("columnCode") String columnCode, @Param("businessNo") int businessNo);
+	public int checkBusinessNoChanged(@Param("columnCode") String columnCode, @Param("businessNo") String businessNo);
 
 	public void updateBusinessOfiice(
 		@Param("odr") int odr,

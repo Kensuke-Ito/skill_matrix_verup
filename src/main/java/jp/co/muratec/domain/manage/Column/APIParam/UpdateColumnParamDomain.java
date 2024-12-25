@@ -14,5 +14,5 @@ public class UpdateColumnParamDomain {
 	String nameZw;
 	String columnCode;
 	List<LcKikaiDomain> lcList;
-	int businessNo;
+	String businessNo;
 }

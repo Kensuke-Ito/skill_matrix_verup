@@ -1970,11 +1970,11 @@ public class ImportDataService {
 								error.setExtraText("3");
 								rowData.setFlagError(true);
 								errorCount += 1;
-							} else if(rowData.getActionFlag() != 2 && columnMapper.getDataByBusinessNo(Integer.parseInt(businessNo)) > 0) {
+							} else if(rowData.getActionFlag() != 2 && columnMapper.getDataByBusinessNo(businessNo) > 0) {
 								errorList.add(this.createItemError("CS事業所No", rowDataIndex, ExcelConst.HAS_REGISTER_STRING));
 								rowData.setFlagError(true);
 								errorCount += 1;
-							} else if(rowData.getActionFlag() == 2 && columnMapper.checkBusinessNoChanged(masterCode, Integer.parseInt(businessNo)) == 0) {
+							} else if(rowData.getActionFlag() == 2 && columnMapper.checkBusinessNoChanged(masterCode, businessNo) == 0) {
 								errorList.add(this.createItemError("CS事業所No", rowDataIndex, ExcelConst.HAS_CHANGED));
 								rowData.setFlagError(true);
 								errorCount += 1;
@@ -2221,7 +2221,7 @@ public class ImportDataService {
 				else if(obj.getColumnName().equals("CS事業所")) {
 					if((obj.getActionFlag() == 0 || obj.getActionFlag() == 1) && obj.getFlagError() == false){
 						columnMapper.insertBusinessOfiice(
-								Integer.parseInt(obj.getBusinessNo()),
+								obj.getBusinessNo(),
 								obj.getOdr(), 
 								obj.getNameJa(), 
 								obj.getNameEn(), 
