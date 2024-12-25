@@ -146,7 +146,7 @@ export class MstColumnComponent extends DialogCore implements OnInit, OnDestroy 
 				columnNameZH : "",
 				columnNameZW : "",
 				odr : "",
-				businessNo: null,
+				businessNo: "",
 				lcList : []
 			};
 		}
@@ -168,7 +168,7 @@ export class MstColumnComponent extends DialogCore implements OnInit, OnDestroy 
 			columnNameZH : "",
 			columnNameZW : "",
 			odr : "",
-			businessNo: null,
+			businessNo: "",
 			lcList : []
 		};
 	}
@@ -477,7 +477,7 @@ export class MstColumnComponent extends DialogCore implements OnInit, OnDestroy 
 					columnNameZH : "",
 					columnNameZW : "",
 					odr : "",
-					businessNo: null,
+					businessNo: "",
 					lcList : []
 				};
 			}
@@ -495,7 +495,7 @@ export class MstColumnComponent extends DialogCore implements OnInit, OnDestroy 
 		columnNameZH : "",
 		columnNameZW : "",
 		odr : "",
-		businessNo : null,
+		businessNo : "",
 		lcList : []
 	};
 

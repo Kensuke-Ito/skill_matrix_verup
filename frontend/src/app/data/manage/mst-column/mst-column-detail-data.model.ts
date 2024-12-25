@@ -15,5 +15,5 @@ export class MstColumnDetailData {
 	columnNameZW: string;
 	odr: string;
 	lcList;
-	businessNo: number;
+	businessNo: string;
 }

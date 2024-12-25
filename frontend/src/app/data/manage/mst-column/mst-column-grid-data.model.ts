@@ -21,5 +21,5 @@ export class MstColumnGridData {
 	columnNameZH: string;
 	columnNameZW: string;
 	// 事業所No
-	businessNo: any;
+	businessNo: string;
 }
