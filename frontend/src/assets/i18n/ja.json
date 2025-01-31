@@ -442,7 +442,7 @@
 			"condition": {
 				"usrnm": "社員名",
 				"usrid": "社員番号",
-				"category": "カテゴリ"
+				"category": "カテゴリ1"
 			},
 			"resultgrid": {
 				"categoryNm2": "カテゴリ2",
