@@ -123,7 +123,7 @@
 				"lcName": "Type:L/C",
 				"className": "Category"
 			},
-			"titleMessage":"Please enter UserID or Department, Category 1, Category 2 to search."
+			"titleMessage":"Please enter UserID or Department, Type1, Type2 to search."
 		},
 		"manualManage": {
 			"title": "Manual",
@@ -267,8 +267,8 @@
 		"searchcond": "Search criteria",
 		"condition": {
 			"department": "Department",
-			"office": "Category 1",
-			"busyo": "Category 2",
+			"office": "Type1",
+			"busyo": "Type2",
 			"usrid": "Employee ID",
 			"usrnm": "Employee name",
 			"cls": "Category",
@@ -386,7 +386,7 @@
 			"condition": {
 				"evalUsrid": "Name of evaluator",
 				"department": "Department",
-				"office": "Type",
+				"office": "Type1",
 				"busyo": "Type2"
 			},
 			"resultgrid": {
