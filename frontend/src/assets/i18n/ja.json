@@ -83,7 +83,7 @@
 		"departmentName": "部門",
 		"office": "カテゴリ1",
 		"location": "カテゴリ2",
-		"userType": "区分",
+		"userType": "区分A",
 		"jobClass": "職階",
 		"skillSheetStatus": "ステータス",
 		"excelImport":"Excel取込",
@@ -106,7 +106,7 @@
 				"department": "部門",
 				"office": "カテゴリ1",
 				"busyo": "カテゴリ2",
-				"model": "区分",
+				"model": "区分A",
 				"status": "ステータス",
 				"usrnm": "社員名",
 				"usrid": "ユーザID",
@@ -119,7 +119,7 @@
 				"evaluatorName": "評価者",
 				"updateDate": "更新日",
 				"statusName": "ステータス",
-				"modelName": "区分",
+				"modelName": "区分A",
 				"lcName": "区分:L/C",
 				"className": "分類"
 			},
@@ -196,7 +196,7 @@
 				"LC": "区分:L/C・分類"
 			},
 			"row": {
-				"model": "区分",
+				"model": "区分A",
 				"work": "作業",
 				"pt": "部位",
 				"skill": "項目",
@@ -228,7 +228,7 @@
 			"usrnm": "社員名",
 			"LC": "区分:L/C",
 			"cls": "分類",
-			"model": "区分",
+			"model": "区分A",
 			"isCompleted": {
 				"isCompleted": "今期の目標",
 				"completed": "完了",
@@ -243,7 +243,7 @@
 			"employeeName": "社員名",
 			"evaluatorName": "評価者",
 			"className": "分類",
-			"modelName": "区分",
+			"modelName": "区分A",
 			"workName": "作業",
 			"partsName": "部位",
 			"skillName": "項目",
@@ -272,7 +272,7 @@
 			"usrid": "社員番号",
 			"usrnm": "社員名",
 			"cls": "分類",
-			"model": "区分",
+			"model": "区分A",
 			"level": "レベル",
             "lcEquipment":"区分:L/C"
 		},
@@ -281,7 +281,7 @@
 			"employeeName": "社員名",
 			"LC": "区分:L/C",
 			"className": "分類",
-			"modelName": "区分",
+			"modelName": "区分A",
 			"level": "レベル",
 			"departmentName": "部門",
 			"officeName": "カテゴリ1",
@@ -313,7 +313,7 @@
 			"condition": {
 				"lc": "区分:L/C",
 				"cls": "分類",
-				"model": "区分",
+				"model": "区分A",
 				"work": "作業",
 				"parts": "部位",
 				"skillRequired": "必須"
@@ -322,7 +322,7 @@
 			"resultgrid": {
 				"lcName": "区分:L/C",
 				"clsName": "分類",
-				"modelName": "区分",
+				"modelName": "区分A",
 				"workName": "作業",
 				"partsName": "部位",
 				"skillName": "項目",
@@ -336,7 +336,7 @@
 			"detail": {
 				"lc": "区分:L/C",
 				"cls": "分類",
-				"model": "区分",
+				"model": "区分A",
 				"work": "作業",
 				"parts": "部位",
 				"skillName": "項目",
@@ -355,11 +355,11 @@
 				"detail": "項目編集"				
 			},
 			"condition": {
-				"model": "区分",
+				"model": "区分A",
 				"work": "作業"
 			},
 			"resultgrid": {
-				"modelName": "区分",
+				"modelName": "区分A",
 				"modelCode": "区分コード",
 				"workName": "作業",
 				"workCode": "作業コード",
@@ -370,7 +370,7 @@
 				"usrupd": "更新者"
 			},
 			"detail": {
-				"model": "区分",
+				"model": "区分A",
 				"work": "作業",
 				"lv": "レベル",
 				"requireCount": "項目の達成数"
@@ -471,17 +471,17 @@
 			},
 			"resultgrid": {
 				"departmentName": "部門",
-				"CSOfficeName": "CS事業所",
-				"busyoName": "拠点/部署",
+				"CSOfficeName": "カテゴリ1",
+				"busyoName": "カテゴリ2",
 				"dyupd": "更新日",
 				"usrupd": "更新者",
 				"odr": "表示順"
 			},
 			"detail": {
 				"department": "部門",
-				"CSOffice": "CS事業所",
+				"CSOffice": "カテゴリ1",
 				"odr": "表示順",
-				"busyoName": "拠点/部署"
+				"busyoName": "カテゴリ2"
 			}
 		},
 		"mstColumn": {
@@ -496,10 +496,10 @@
 					"department": "部門",
 					"lc": "区分:L/C",
 					"class": "分類",
-					"model": "区分",
+					"model": "区分A",
 					"work": "作業",
 					"parts": "部位",
-					"CsBusinessOffice": "CS事業所"
+					"CsBusinessOffice": "カテゴリ1"
 				}
 			},
 			"resultgrid": {
@@ -556,7 +556,7 @@
 		"clearall": "✔クリア",
 		"export":"出力",
 		"import":"取込",
-		"model" :"区分",
+		"model" :"区分A",
 		"curPerfiscalYearEnded":"現在の期（{0}年3月期）"
 	},
 	
@@ -585,7 +585,7 @@
 			"skillcode"	: "スキルコード",
 			"lcName": "区分:L/C",
 			"className": "分類",
-			"modelName": "区分",
+			"modelName": "区分A",
 			"workName": "作業",
 			"partsName": "部位",
 			"odr": "表示順",
@@ -611,7 +611,7 @@
 		},
 		"lvManage":{
 			"levelnumber": "レベル番号",
-			"model":"区分",
+			"model":"区分A",
 			"work":"作業",
 			"level":"レベル",
 			"numberofachivementofitems":"項目の達成数",
@@ -676,7 +676,7 @@
 			"comment" :"0：空欄　１：✔有",
 			"lc": "区分:L/C",
 			"className": "分類",
-			"modelName": "区分",
+			"modelName": "区分A",
 			"level": "レベル",
 			"beginOfTheTerm": "期初",
 			"current" : "現在",

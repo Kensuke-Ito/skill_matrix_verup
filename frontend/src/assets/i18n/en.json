@@ -82,8 +82,8 @@
 		"userId": "User ID",
 		"userName": "Name",
 		"departmentName": "Department",
-		"office": "Category 1",
-		"location": "Category 2",
+		"office": "Type1",
+		"location": "Type2",
 		"userType": "Category",
 		"jobClass": "Position classification",
 		"skillSheetStatus": "Status",
@@ -104,9 +104,9 @@
 			"title": "Search for user to be evaluated",
 			"condition": {
 				"department": "Department",
-				"office": "Category 1",
-				"busyo": "Category 2",
-				"model": "Type",
+				"office": "Type1",
+				"busyo": "Type2",
+				"model": "TypeA",
 				"status": "Status",
 				"usrnm": "Employee name",
 				"usrid": "User ID",
@@ -119,7 +119,7 @@
 				"evaluatorName": "evaluator",
 				"updateDate": "Update date",
 				"statusName": "Status",
-				"modelName": "Type",
+				"modelName": "TypeA",
 				"lcName": "Type:L/C",
 				"className": "Category"
 			},
@@ -196,7 +196,7 @@
 				"LC": "Type:L/C, Category"
 			},
 			"row": {
-				"model": "Type",
+				"model": "TypeA",
 				"work": "Work",
 				"pt": "Component",
 				"skill": "Item",
@@ -220,15 +220,15 @@
 		"searchcond": "Search criteria",
 		"condition": {
 			"department": "Department",
-			"office": "Category 1",
-			"busyo": "Category 2",
+			"office": "Type1",
+			"busyo": "Type2",
 			"evalUsrid": "Employee ID of evaluator",
 			"evalUsrnm": "Name of evaluator",
 			"usrid": "Employee ID",
 			"usrnm": "Employee name",
 			"LC": "Type:L/C",
 			"cls": "Category",
-			"model": "Type",
+			"model": "TypeA",
 			"isCompleted": {
 				"isCompleted": "Goals in this FY",
 				"completed": "Completed",
@@ -243,16 +243,16 @@
 			"employeeName": "Employee name",
 			"evaluatorName": "evaluator",
 			"className": "Category",
-			"modelName": "Type",
+			"modelName": "TypeA",
 			"workName": "Work",
 			"partsName": "Component",
 			"skillName": "Item",
 			"skillDetail": "Details",
 			"targetAchieved": "Goals in this FY",
 			"departmentName": "Department",
-			"officeName": "Category 1",
-			"busyoNameA": "Category 2",
-			"busyoNameB": "Category 3"
+			"officeName": "Type1",
+			"busyoNameA": "Type2",
+			"busyoNameB": "Type3"
 		},
 		"griddata": {
 			"completed": "Completed",
@@ -272,7 +272,7 @@
 			"usrid": "Employee ID",
 			"usrnm": "Employee name",
 			"cls": "Category",
-			"model": "Type",
+			"model": "TypeA",
 			"level": "Level",
             "lcEquipment":"Type:L/C"
 		},
@@ -281,12 +281,12 @@
 			"employeeName": "Employee name",
 			"LC" : "Type:L/C",
 			"className": "Category",
-			"modelName": "Type",
+			"modelName": "TypeA",
 			"level": "Level",
 			"departmentName": "Department",
-			"officeName": "Category 1",
-			"busyoNameA": "Category 2",
-			"busyoNameB": "Category 3"
+			"officeName": "Type1",
+			"busyoNameA": "Type2",
+			"busyoNameB": "Type3"
 		}
 	},
 	"manage": {
@@ -313,7 +313,7 @@
 			"condition": {
 				"lc": "Type:L/C",
 				"cls": "Category",
-				"model": "Type",
+				"model": "TypeA",
 				"work": "Work",
 				"parts": "Component",
 				"skillRequired": "Required"
@@ -322,7 +322,7 @@
 			"resultgrid": {
 				"lcName": "Type:L/C",
 				"clsName": "Category",
-				"modelName": "Type",
+				"modelName": "TypeA",
 				"workName": "Work",
 				"partsName": "Component",
 				"skillName": "Item",
@@ -337,7 +337,7 @@
 			"detail": {
 				"lc": "Type:L/C",
 				"cls": "Category",
-				"model": "Type",
+				"model": "TypeA",
 				"work": "Work",
 				"parts": "Component",
 				"skillName": "Item",
@@ -356,12 +356,12 @@
 				"detail": "Edit items."
 			},
 			"condition": {
-				"model": "Type",
+				"model": "TypeA",
 				"work": "Work"
 			},
 			"resultgrid": {
-				"modelName": "Type",
-				"modelCode": "Type code",
+				"modelName": "TypeA",
+				"modelCode": "TypeA code",
 				"workName": "Work",
 				"workCode": "Work code",
 				"level": "Level",
@@ -371,7 +371,7 @@
 				"usrupd": "Updated by"
 			},
 			"detail": {
-				"model": "Type",
+				"model": "TypeA",
 				"work": "Work",
 				"lv": "Level",
 				"requireCount": "Number of achieved items"
@@ -386,11 +386,11 @@
 			"condition": {
 				"evalUsrid": "Name of evaluator",
 				"department": "Department",
-				"office": "Category 1",
-				"busyo": "Category 2"
+				"office": "Type",
+				"busyo": "Type2"
 			},
 			"resultgrid": {
-				"busyoNm": "Category 2",
+				"busyoNm": "Type2",
 				"odr": "Display order",
 				"evalCd": "Employee ID",
 				"evalNm": "Employee name",
@@ -398,7 +398,7 @@
 				"usrupd": "Updated by"
 			},
 			"detail": {
-				"busyo": "Category 2",
+				"busyo": "Type2",
 				"odr": "Display order",
 				"evalCd": "Employee ID"
 			}
@@ -413,15 +413,15 @@
 				"usrnm": "Employee name",
 				"usrid": "Employee ID",
 				"department": "Department",
-				"category1": "Category 1",
-				"category2": "Category 2",
-				"category3": "Category 3"
+				"category1": "Type1",
+				"category2": "Type2",
+				"category3": "Type3"
 			},
 			"resultgrid": {
 				"dpmName": "Department",
-				"categoryNm1": "Category 1",
-				"categoryNm2": "Category 2",
-				"categoryNm3": "Category 3",
+				"categoryNm1": "Type1",
+				"categoryNm2": "Type2",
+				"categoryNm3": "Type3",
 				"usrid": "Employee ID",
 				"usrnm": "Employee name",
 				"mail": "E-mail address",
@@ -429,8 +429,8 @@
 				"usrupd": "Updated by"
 			},
 			"detail": {
-				"category2": "Category 2",
-				"category3": "Category 3",
+				"category2": "Type2",
+				"category3": "Type3",
 				"usrid": "Employee ID"
 			}
 		},
@@ -443,19 +443,19 @@
 			"condition": {
 				"usrnm": "Employee name",
 				"usrid": "Employee ID",
-				"category": "Category"
+				"category": "Type1"
 			},
 			"resultgrid": {
-				"categoryNm2": "Category 2",
-				"categoryNm3": "Category 3",
+				"categoryNm2": "Type2",
+				"categoryNm3": "Type3",
 				"usrid": "Employee ID",
 				"usrnm": "Employee name",
 				"dyupd": "Update date",
 				"usrupd": "Updated by"
 			},
 			"detail": {
-				"category2": "Category 2",
-				"category3": "Category 3",
+				"category2": "Type2",
+				"category3": "Type3",
 				"usrnm": "Employee name"
 			}
 		},
@@ -467,12 +467,12 @@
 			},
 			"condition": {
 				"department": "Department",
-				"CSOffice": "CSOffice",
+				"CSOffice": "Type1",
 				"busyo": "Department/ Branch office"
 			},
 			"resultgrid": {
 				"departmentName": "Department",
-				"CSOfficeName": "CSOffice",
+				"CSOfficeName": "Type1",
 				"busyoName": "Department/ Branch office",
 				"dyupd": "Update date",
 				"usrupd": "Updated by",
@@ -480,7 +480,7 @@
 			},
 			"detail": {
 				"department": "Department",
-				"CSOffice": "CSOffice",
+				"CSOffice": "Type1",
 				"odr": "Display order",
 				"busyoName": "Department/ Branch office"
 			}
@@ -497,10 +497,10 @@
 					"department": "Department",
 					"lc": "Type:L/C",
 					"class": "Category",
-					"model": "Type",
+					"model": "TypeA",
 					"work": "Work",
 					"parts": "Component",
-					"CsBusinessOffice": "CS Business Office"
+					"CsBusinessOffice": "Type1"
 				}
 			},
 			"resultgrid": {
@@ -557,13 +557,13 @@
 		"clearall": "✔ Clear",
 		"export":"Export",
 		"import":"Import",
-		"model" :"Type",
+		"model" :"TypeA",
 		"curPerfiscalYearEnded":"Current period（FY{0}）"
 	},
 	"skillSetting": {
 		"department": "Department",
-		"office": "Category 1",
-		"busyo": "Category 2",
+		"office": "Type1",
+		"busyo": "Type2",
 		"search": "Search",
 		"clear": "Clear",
 		"grid": "Item management",
@@ -584,7 +584,7 @@
 			"skillcode"	: "Skill Code",
 			"lcName": "Type:L/C",
 			"className": "Class Name",
-			"modelName": "Type",
+			"modelName": "TypeA",
 			"workName": "Work Name",
 			"partsName": "Parts Name",
 			"odr": "Display Order",
@@ -613,7 +613,7 @@
 		},
 		"lvManage":{
 			"levelnumber": "Level Number",
-			"model":"Type",
+			"model":"TypeA",
 			"work":"Work Name",
 			"level":"Level",
 			"numberofachivementofitems":"Number of achievements of items",
@@ -623,23 +623,23 @@
 			"evaluatormanagementnumber": "Evaluator management number",
 			"evaluatoremployeenumber" : "Evaluator employee number",
 			"employeename": "Employee Name",
-			"busyo": "Category 2",
+			"busyo": "Type2",
 			"odr": "Display Order",
 			"actionFlg": "ActionFlag"
 		},
 		"mstEmp":{
 			"employeemanagementnumber": "Employee Management Number",
 			"department": "Department",
-			"busyo": "Category 2",
-			"busyo2": "Category 3",
+			"busyo": "Type2",
+			"busyo2": "Type3",
 			"employeenumber": "Employee Number",
 			"employeename": "Employee Name",
 			"emailadress": "Email Address",
 			"actionFlg": "ActionFlag"
 		},
 		"mstPartner":{
-			"busyo": "Category 2",
-			"busyo2": "Category 3",
+			"busyo": "Type2",
+			"busyo2": "Type3",
 			"employeenumber": "Employee Number",
 			"employeename": "Employee Name",
 			"actionFlg": "ActionFlag"
@@ -648,7 +648,7 @@
 			"busyoNo": "Base/Department NO",
 			"odr": "Display Order",
 			"department": "Department",
-			"office" : "CSOffice",
+			"office" : "Type1",
 			"nameJA" : "NameJA",
 			"nameEN" : "NameEN",
 			"nameZH" : "NameZH",
@@ -669,16 +669,16 @@
 		},
 		"skillInput": {
 			"employeeNumber": "Employee ID",
-			"division": "Category 1",
+			"division": "Type1",
 			"outputdate" :"Output Date",
 			"employeeName": "Employee Name",
-			"busyo" : "Category 2",
+			"busyo" : "Type2",
 			"department" : "Department",
-			"busyo2": "Category 3",
+			"busyo2": "Type3",
 			"comment" :"0: Empty  1: Checked",
 			"lc": "Type:L/C",
 			"className": "Category",
-			"modelName": "Type",
+			"modelName": "TypeA",
 			"level": "Level",
 			"beginOfTheTerm": "Initial FY",
 			"current" : "Current",
