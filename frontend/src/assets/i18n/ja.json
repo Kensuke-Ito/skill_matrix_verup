@@ -83,7 +83,7 @@
 		"departmentName": "部門",
 		"office": "カテゴリ1",
 		"location": "カテゴリ2",
-		"userType": "区分A",
+		"userType": "区分",
 		"jobClass": "職階",
 		"skillSheetStatus": "ステータス",
 		"excelImport":"Excel取込",
@@ -466,8 +466,8 @@
 			},
 			"condition": {
 				"department": "部門",
-				"CSOffice": "CS事業所",
-				"busyo": "拠点/部署"
+				"CSOffice": "カテゴリ1",
+				"busyo": "カテゴリ2"
 			},
 			"resultgrid": {
 				"departmentName": "部門",
@@ -646,7 +646,7 @@
 			"busyoNo": "拠点/部署NO",
 			"odr": "表示順",
 			"department": "部門",
-			"office" : "CS事業所",
+			"office" : "カテゴリ1",
 			"nameJA" : "NameJA",
 			"nameEN" : "NameEN",
 			"nameZH" : "NameZH",
