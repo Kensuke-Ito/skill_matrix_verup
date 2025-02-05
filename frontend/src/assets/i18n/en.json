@@ -27,7 +27,7 @@
 		"tilde": "-"
 	},
 	"<<message": "collaboFramework使用領域******************************************",
-	"systemTitle": "Guideline System",
+	"systemTitle": "Skill Matrix",
 	"tabs": {
 		"skillInput": "Personal skill entry",
 		"checkTarget": "Set goal check",
@@ -711,7 +711,7 @@
 		"K002": "Enter a date.",
 		"K003": "The target employee is not registered as a user to be evaluated. To register the user as an evaluator, he/she needs to register his/her data into the root table for employees.",
 		"K004": "There is no employee for the entered employee ID.",
-		"K005": "The employee is not a target for the work guideline.",
+		"K005": "The employee is not a target for the work Skill Matrix.",
 		"K006": "This file is incorrect.",
 		"K007": "The file format is not the latest.<br />Download an Excel file of the latest format, enter skills to the file, and upload the file again.",
 		"E001": "Failed to register. Contact the system administrator.",
