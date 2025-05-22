@@ -334,7 +334,7 @@ export class SkillInputSelectorComponent implements OnInit {
 
 	/** GroupExpand(開閉部分)の状態を設定 */
 	setGroupExpand() {
-		this.groupExpand = [true, false];
+		this.groupExpand = [false, false];
 	}
 
 	/** ボタンクリック時 */
