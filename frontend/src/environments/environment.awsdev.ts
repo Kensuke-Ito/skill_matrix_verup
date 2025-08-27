@@ -7,7 +7,7 @@ export const environment = {
 	production: true,
 	systemID: "WorkGuideline",
 	externalSystem: {
-		help: { url: "https://lc-system-other-k.muratec.co.jp/la/csg/CSGManual.html" }
+		help: { url: "https://lc-system-other.muratec.co.jp/la/csg/CSGManual.html" }
 		, lang: [
 			{ text: "日本語", value: "ja" }
 			, { text: "English", value: "en" }
