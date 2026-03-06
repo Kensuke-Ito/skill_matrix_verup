@@ -1,28 +1,41 @@
-CREATE TABLE CSGM25( 
-    MDL_CD NUMBER(12, 0)
-    , LC_CD NUMBER(12, 0)
-    , DYSET VARCHAR2(14)
-    , DYUPD VARCHAR2(14)
-    , USRSET VARCHAR2(10)
-    , USRUPD VARCHAR2(10)
-    , PRGUPD VARCHAR2(10)
-    , CONSTRAINT CSGM25_UK PRIMARY KEY (MDL_CD, LC_CD)
+CREATE TABLE CSG.CSGM25
+(
+    MDL_CD                         NUMBER(12,0) NOT NULL,
+    LC_CD                          NUMBER(12,0) NOT NULL,
+    DYSET                          VARCHAR2(14),
+    DYUPD                          VARCHAR2(14),
+    USRSET                         VARCHAR2(10),
+    USRUPD                         VARCHAR2(10),
+    PRGUPD                         VARCHAR2(10),
+    CONSTRAINT CSGM25_UK PRIMARY KEY (MDL_CD,LC_CD) USING INDEX
+        PCTFREE 10
+        INITRANS 2
+        MAXTRANS 255
+        TABLESPACE USERS
+        STORAGE(INITIAL 64K NEXT 1M MINEXTENTS 1 MAXEXTENTS 2147483645 BUFFER_POOL DEFAULT)
+        LOGGING
+        ENABLE
 )
+PCTFREE 10
+MAXTRANS 255
+TABLESPACE USERS
+STORAGE(INITIAL 64K NEXT 1M MINEXTENTS 1 MAXEXTENTS 2147483645 BUFFER_POOL DEFAULT)
+NOCACHE
+LOGGING
 /
-comment on table CSG.CSGM25 is 'LC'
+COMMENT ON TABLE CSG.CSGM25 IS 'LC'
 /
-comment on column CSG.CSGM25.MDL_CD is 'ã@éÌÉRÅ[Éh'
+COMMENT ON COLUMN CSG.CSGM25.MDL_CD IS 'Ê©üÁ®Æ„Ç≥„Éº„Éâ'
 /
-comment on column CSG.CSGM25.LC_CD is 'LCÉRÅ[Éh'
+COMMENT ON COLUMN CSG.CSGM25.LC_CD IS 'LC„Ç≥„Éº„Éâ'
 /
-comment on column CSG.CSGM25.DYSET is 'ìoò^ì˙éû'
+COMMENT ON COLUMN CSG.CSGM25.DYSET IS 'ÁôªÈå≤Êó•ÊôÇ'
 /
-comment on column CSG.CSGM25.DYUPD is 'çXêVì˙éû'
+COMMENT ON COLUMN CSG.CSGM25.DYUPD IS 'Êõ¥Êñ∞Êó•ÊôÇ'
 /
-comment on column CSG.CSGM25.USRSET is 'ìoò^ÉÜÅ[ÉUÅ[ID'
+COMMENT ON COLUMN CSG.CSGM25.USRSET IS 'ÁôªÈå≤„É¶„Éº„Ç∂„ÉºID'
 /
-comment on column CSG.CSGM25.USRUPD is 'çXêVÉÜÅ[ÉUÅ[ID'
+COMMENT ON COLUMN CSG.CSGM25.USRUPD IS 'Êõ¥Êñ∞„É¶„Éº„Ç∂„ÉºID'
 /
-comment on column CSG.CSGM25.PRGUPD is 'çXêVÉvÉçÉOÉâÉÄID'
+COMMENT ON COLUMN CSG.CSGM25.PRGUPD IS 'Êõ¥Êñ∞„Éó„É≠„Ç∞„É©„É†ID'
 /
-

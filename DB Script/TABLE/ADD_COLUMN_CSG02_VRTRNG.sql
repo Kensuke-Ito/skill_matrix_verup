@@ -1,7 +1,0 @@
--- CSG02テーブルに「VRトレーニング」カラムを追加
-ALTER TABLE CSG02 
-ADD (VRTRNG NUMBER(1) DEFAULT 0 )
-/
-
-COMMENT ON COLUMN CSG02.VRTRNG IS 'VRトレーニング(0:未チェック 1:チェック済)'
-/

@@ -1,39 +1,44 @@
-create table CSG04 (
-  BUSYONO VARCHAR2(5) not null
-  , CRTMETHOD NUMBER(1, 0) not null
-  , DYEXE VARCHAR2(4)
-  , DYSET VARCHAR2(14)
-  , DYUPD VARCHAR2(14)
-  , USRSET VARCHAR2(10)
-  , USRUPD VARCHAR2(10)
-  , PRGUPD VARCHAR2(10)
-  , primary key (BUSYONO)
+CREATE TABLE CSG.CSG04
+(
+    BUSYONO                        VARCHAR2(5) NOT NULL,
+    CRTMETHOD                      NUMBER(1,0) NOT NULL,
+    DYEXE                          VARCHAR2(4),
+    DYSET                          VARCHAR2(14),
+    DYUPD                          VARCHAR2(14),
+    USRSET                         VARCHAR2(10),
+    USRUPD                         VARCHAR2(10),
+    PRGUPD                         VARCHAR2(10),
+    CONSTRAINT SYS_C0011874 PRIMARY KEY (BUSYONO) USING INDEX
+        PCTFREE 10
+        INITRANS 2
+        MAXTRANS 255
+        TABLESPACE USERS
+        STORAGE(INITIAL 64K NEXT 1M MINEXTENTS 1 MAXEXTENTS 2147483645 BUFFER_POOL DEFAULT)
+        LOGGING
+        ENABLE
 )
+PCTFREE 10
+MAXTRANS 255
+TABLESPACE USERS
+STORAGE(INITIAL 64K NEXT 1M MINEXTENTS 1 MAXEXTENTS 2147483645 BUFFER_POOL DEFAULT)
+NOCACHE
+LOGGING
 /
-comment on table CSG04 is 'óàä˙ÉXÉLÉãê›íË'
+COMMENT ON TABLE CSG.CSG04 IS 'Êù•Êúü„Çπ„Ç≠„É´Ë®≠ÂÆö'
 /
-
-comment on column CSG04.BUSYONO is 'ãíì_/ïîèêNo'
+COMMENT ON COLUMN CSG.CSG04.BUSYONO IS 'Êã†ÁÇπ/ÈÉ®ÁΩ≤No'
 /
-
-comment on column CSG04.CRTMETHOD is 'é¿é{ï˚ñ@'
+COMMENT ON COLUMN CSG.CSG04.CRTMETHOD IS 'ÂÆüÊñΩÊñπÊ≥ï'
 /
-
-comment on column CSG04.DYEXE is 'ÉäÉZÉbÉgì˙ït'
+COMMENT ON COLUMN CSG.CSG04.DYEXE IS '„É™„Çª„ÉÉ„ÉàÊó•‰ªò'
 /
-
-comment on column CSG04.DYSET is 'ìoò^ì˙éû'
+COMMENT ON COLUMN CSG.CSG04.DYSET IS 'ÁôªÈå≤Êó•ÊôÇ'
 /
-
-comment on column CSG04.DYUPD is 'çXêVì˙éû'
+COMMENT ON COLUMN CSG.CSG04.DYUPD IS 'Êõ¥Êñ∞Êó•ÊôÇ'
 /
-
-comment on column CSG04.USRSET is 'ìoò^ÉÜÅ[ÉUÅ[ID'
+COMMENT ON COLUMN CSG.CSG04.USRSET IS 'ÁôªÈå≤„É¶„Éº„Ç∂„ÉºID'
 /
-
-comment on column CSG04.USRUPD is 'çXêVÉÜÅ[ÉUÅ[ID'
+COMMENT ON COLUMN CSG.CSG04.USRUPD IS 'Êõ¥Êñ∞„É¶„Éº„Ç∂„ÉºID'
 /
-
-comment on column CSG04.PRGUPD is 'çXêVÉvÉçÉOÉâÉÄID'
+COMMENT ON COLUMN CSG.CSG04.PRGUPD IS 'Êõ¥Êñ∞„Éó„É≠„Ç∞„É©„É†ID'
 /
-
