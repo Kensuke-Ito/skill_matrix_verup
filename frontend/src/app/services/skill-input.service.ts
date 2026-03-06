@@ -127,6 +127,7 @@ export class SkillInputService {
 					TGT: val.target ? 1 : 0,
 					RST: val.resultActive ? (val.result ? 1 : 0) : 2,
 					TRNG: val.trainingActive ? (val.training ? 1 : 0) : 2,
+					VRTRNG: val.vrTrainingActive ? (val.vrTraining ? 1 : 0) : 2,
 				};
 			}),
 			lang: this.translate.getDefaultLang(),

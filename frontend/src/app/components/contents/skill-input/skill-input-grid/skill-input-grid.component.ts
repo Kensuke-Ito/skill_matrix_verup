@@ -320,6 +320,26 @@ export class SkillInputGridComponent implements OnInit, OnDestroy {
 			},
 			{
 				headerName: this.translateService.instant(
+					"skillInput.gridHeader.row.vrTraining"
+				),
+				headerTooltip: this.translateService.instant(
+					"skillInput.gridHeader.row.vrTraining"
+				),
+				field: "vrTraining",
+				lockPosition: true,
+				width: 100,
+				headerClass: "slick-header-column",
+				cellRendererFramework: AgGridChkboxRendererComponent,
+				cellRendererParams: {
+					active: editorActive[4],
+					columnName: "vrTraining",
+					onClick: (val) => {
+						this.onClickCheckBox(val, "vrTraining");
+					},
+				},
+			},
+			{
+				headerName: this.translateService.instant(
 					"skillInput.gridHeader.row.manual"
 				),
 				headerTooltip: this.translateService.instant(
@@ -378,7 +398,7 @@ export class SkillInputGridComponent implements OnInit, OnDestroy {
 	createEvalution(iPst: boolean): boolean[] {
 		if (!!iPst) {
 			//過去参照
-			return [false, false, false, false];
+			return [false, false, false, false, false];
 		} else {
 			//現在参照
 			if (!!this.isEvaluator) {
@@ -387,11 +407,13 @@ export class SkillInputGridComponent implements OnInit, OnDestroy {
 					this.status.stsCd == 1 || this.status.stsCd == 2,
 					this.status.stsCd == 3 || this.status.stsCd == 4,
 					this.status.stsCd == 3 || this.status.stsCd == 4,
+					this.status.stsCd == 3 || this.status.stsCd == 4,
 				];
 			} else {
 				return [
 					this.status.stsCd == 1,
 					this.status.stsCd == 1,
+					this.status.stsCd == 3,
 					this.status.stsCd == 3,
 					this.status.stsCd == 3,
 				];

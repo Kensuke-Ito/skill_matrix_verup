@@ -352,7 +352,8 @@ export class SkillInputComponent implements OnInit, AfterViewInit {
 					v.init != v.initBase ||
 					v.target != v.targetBase ||
 					v.result != v.resultBase ||
-					v.training != v.trainingBase
+					v.training != v.trainingBase ||
+					v.vrTraining != v.vrTrainingBase
 				);
 			});
 		} else {
@@ -510,6 +511,9 @@ export class SkillInputComponent implements OnInit, AfterViewInit {
 									training: v.trng != 0,
 									trainingBase: v.trng != 0,
 									trainingActive: v.trng !=2,
+									vrTraining: v.vrTrng != 0,
+									vrTrainingBase: v.vrTrng != 0,
+									vrTrainingActive: v.vrTrng !=2,
 									requiredFlg: v.requiredFlg,
 								} as SkillInputRow;
 							}

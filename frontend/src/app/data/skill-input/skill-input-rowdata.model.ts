@@ -59,6 +59,13 @@ export class SkillInputRow {
 	/** トレーニングは編集可能か */
 	trainingActive: boolean;
 
+	/** VRトレーニング */
+	vrTraining: boolean;
+	/** VRトレーニング(編集前) */
+	vrTrainingBase: boolean;
+	/** VRトレーニングは編集可能か */
+	vrTrainingActive: boolean;
+
 	/** マニュアル */
 	manual: string;
 }

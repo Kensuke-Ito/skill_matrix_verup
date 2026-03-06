@@ -662,6 +662,7 @@
 			"target" : "目標",
 			"achievement":"実績",
 			"training" : "トレーニング",
+			"vrTraining" : "VRトレーニング",
 			"manual" :"マニュアル",
 			"skillCode" : "スキルコード"
 		}

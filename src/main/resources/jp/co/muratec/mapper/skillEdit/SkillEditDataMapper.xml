@@ -118,6 +118,7 @@
             ,NVL(CSG02.TGT,0) AS tgt
             ,NVL(CSG02.RST,0) AS rst
             ,NVL(CSG02.TRNG,0) AS trng
+            ,NVL(CSG02.VRTRNG,0) AS vrTrng
             ,'※' || NVL(m24.mnlCnt, 0) AS mnlCnt
         FROM
             CSGM20 m20
@@ -139,7 +140,8 @@
                     CSG02.SYAIN, 
                     CSG02.SKL_CD, 
                     (CASE WHEN CSG02.INIT = 1 OR CSG02.RST = 2 THEN 1 ELSE 0 END) AS ACHIEVED,
-                    CSG02.TRNG AS TRAINING
+                    CSG02.TRNG AS TRAINING,
+                    CSG02.VRTRNG AS VRTRAINING
                 FROM  (
                     SELECT CSG02.SYAIN, MAX(CSG02.YEAR) AS YEAR
                     FROM
@@ -240,6 +242,7 @@
             ,data.TGT
             ,data.RST
             ,data.TRNG
+            ,data.VRTRNG
             ,sts.SYAIN
             ,sts.YEAR
             ,sts.STATUS
@@ -258,6 +261,7 @@
                     ,#{skillData.TGT} AS TGT
                     ,#{skillData.RST} AS RST
                     ,#{skillData.TRNG} AS TRNG
+                    ,#{skillData.VRTRNG} AS VRTRNG
                 FROM DUAL
             </foreach>
         ) data
@@ -316,6 +320,7 @@
             ,data.TGT
             ,data.RST
             ,data.TRNG
+            ,data.VRTRNG
             ,sts.SYAIN
             ,sts.YEAR
             ,sts.STATUS
@@ -325,6 +330,7 @@
             ,oldData.OLD_RST
             ,oldData.OLD_DYRST
             ,oldData.OLD_DYTRNG
+            ,oldData.OLD_DYVRTRNG
             ,#{userId} AS USRID
             ,#{programId} AS PRGID
         FROM (
@@ -335,6 +341,7 @@
                     ,#{skillData.TGT} AS TGT
                     ,#{skillData.RST} AS RST
                     ,#{skillData.TRNG} AS TRNG
+                    ,#{skillData.VRTRNG} AS VRTRNG
                 FROM DUAL
             </foreach>
         ) data
@@ -367,6 +374,7 @@
                 ,CSG02.RST AS OLD_RST
                 ,CSG02.DYRST AS OLD_DYRST
                 ,CSG02.DYTRNG AS OLD_DYTRNG
+                ,CSG02.DYVRTRNG AS OLD_DYVRTRNG
             FROM
                 CSG02
             INNER JOIN (
@@ -407,6 +415,7 @@
                 ,CSG02.TGT = valTbl.TGT
                 ,CSG02.RST = valTbl.RST
                 ,CSG02.TRNG = valTbl.TRNG
+                ,CSG02.VRTRNG = valTbl.VRTRNG
                 ,CSG02.USRUPD = valTbl.USRID
                 ,CSG02.PRGUPD = valTbl.PRGID
                 
@@ -422,6 +431,8 @@
                 ,DYRST
                 ,TRNG
                 ,DYTRNG
+                ,VRTRNG
+                ,DYVRTRNG
                 ,USRSET
                 ,USRUPD
                 ,PRGUPD
@@ -436,6 +447,8 @@
                 ,valTbl.RST
                 ,CASE WHEN valTbl.OLD_DYRST IS NOT NULL THEN valTbl.OLD_DYRST ELSE NULL END
                 ,valTbl.TRNG
+                ,NULL
+                ,valTbl.VRTRNG
                 ,NULL
                 ,valTbl.USRID
                 ,valTbl.USRID
@@ -532,6 +545,25 @@
                                     CSG02.DYTRNG
                                 ELSE NULL
                             END)
+                        ,CSG02.VRTRNG =
+                            (CASE
+                                WHEN valTbl.VRTRNG = 1 THEN 2
+                                ELSE valTbl.VRTRNG
+                            END)
+                        ,CSG02.DYVRTRNG =
+                            /*実績承認日追加*/
+                            (CASE
+                                WHEN
+                                    /*最新の期の期初・実績のチェックボックスが空白でないなら前期の承認日*/
+                                    valTbl.VRTRNG = 1
+                                THEN 
+                                    TO_CHAR(SYSDATE, 'YYYYMMDDHH24MISS')
+                                WHEN
+                                    valTbl.VRTRNG = 2
+                                THEN
+                                    CSG02.DYVRTRNG
+                                ELSE NULL
+                            END)                       
                     </when>
                     <when test="reqType == @jp.co.muratec.domain.skillEdit.APIParam.RequestTypeEnum@asRetract">
                         /*更新：返却ボタン押下時のみ*/
@@ -573,6 +605,16 @@
                                     /*そうでないなら変更しない*/
                                     CSG02.DYTRNG
                             END)
+                        ,CSG02.VRTRNG = valTbl.VRTRNG
+                        ,CSG02.DYVRTRNG =
+                            (CASE
+                                WHEN 
+                                    valTbl.VRTRNG = 0
+                                THEN
+                                    NULL
+                                ELSE
+                                    CSG02.DYVRTRNG
+                            END)
                     </when>
                     <otherwise>
                         /*
@@ -596,6 +638,8 @@
                 ,DYRST
                 ,TRNG
                 ,DYTRNG
+                ,VRTRNG
+                ,DYVRTRNG
                 ,USRSET
                 ,USRUPD
                 ,PRGUPD
@@ -665,6 +709,21 @@
                                 valTbl.OLD_DYTRNG
                             ELSE NULL
                         END)
+                        ,(CASE
+                            WHEN valTbl.VRTRNG = 1 THEN 2
+                            ELSE valTbl.VRTRNG
+                        END)
+                        ,(CASE
+                            WHEN
+                                valTbl.VRTRNG = 1
+                            THEN 
+                                TO_CHAR(SYSDATE, 'YYYYMMDDHH24MISS')
+                            WHEN
+                                valTbl.VRTRNG = 2
+                            THEN
+                                valTbl.OLD_DYVRTRNG
+                            ELSE NULL
+                        END)
                     </when>
                     <!--返却または評価者変更-->
                     <when test="
@@ -679,6 +738,8 @@
                         /*実績承認日空白*/
                         ,NULL
                         ,valTbl.TRNG
+                        ,NULL
+                        ,valTbl.VRTRNG
                         ,NULL
                     </when>
                     <!--保存-->
@@ -708,6 +769,8 @@
                                 NULL
                         END)
                         ,valTbl.TRNG
+                        ,NULL
+                        ,valTbl.VRTRNG
                         ,NULL
                     </otherwise>
                 </choose>

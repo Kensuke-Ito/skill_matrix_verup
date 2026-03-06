@@ -199,6 +199,7 @@
 				"target": "目标",
 				"result": "实际业绩",
 				"training": "培训",
+				"vrTraining": "VR培训",
 				"manual": "手册"
 			}
 		},
@@ -663,6 +664,7 @@
 			"target" : "目標",
 			"achievement":"実績",
 			"training" : "トレーニング",
+			"vrTraining" : "VRトレーニング",
 			"manual" :"マニュアル",
 			"skillCode" : "スキルコード"
 		}

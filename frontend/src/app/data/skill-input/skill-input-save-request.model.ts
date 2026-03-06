@@ -30,4 +30,5 @@ export class SkillInputSaveSkillList {
 	TGT: number;
 	RST: number;
 	TRNG: number;
+	VRTRNG: number;
 }
