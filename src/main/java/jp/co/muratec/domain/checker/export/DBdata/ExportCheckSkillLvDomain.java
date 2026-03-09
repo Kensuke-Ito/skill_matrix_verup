@@ -34,6 +34,7 @@ public class ExportCheckSkillLvDomain extends ExportDomain {
 	public String DYTGT;
 	public String DYRST;
 	public String DYTRNG;
+	public String DYVRTRNG;
 	public int level;
 	public String departmentName;
 	public String officeName;
@@ -64,6 +65,7 @@ public class ExportCheckSkillLvDomain extends ExportDomain {
 				DYTGT, 
 				DYRST,
 				DYTRNG,
+				DYVRTRNG,
 				departmentName,
 				officeName,
 				busyoNameA,
