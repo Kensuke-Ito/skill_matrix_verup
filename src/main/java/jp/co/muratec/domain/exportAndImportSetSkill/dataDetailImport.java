@@ -12,5 +12,6 @@ public class dataDetailImport {
 	private String tgt;
 	private String rst;
 	private String trng;
+	private String vrTrng;
 	private String skillCode;
 }

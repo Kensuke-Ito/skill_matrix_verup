@@ -19,6 +19,7 @@ public class getDetailDataExport {
 	private int tgt;
 	private int rst;
 	private int trng;
+	private int vrTrng;
 	private int beginLv;
 	private int nowLv;
 }

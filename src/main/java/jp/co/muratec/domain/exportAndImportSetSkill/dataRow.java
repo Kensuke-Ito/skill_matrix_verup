@@ -10,6 +10,7 @@ public class dataRow {
 	private Integer tgt;
 	private Integer rst;
 	private Integer trng;
+	private Integer vrTrng;
 	private String userid;
 	private String dytgt;
 	private String dyrst;

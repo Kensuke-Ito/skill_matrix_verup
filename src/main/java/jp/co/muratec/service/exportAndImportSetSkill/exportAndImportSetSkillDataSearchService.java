@@ -224,6 +224,7 @@ public class exportAndImportSetSkillDataSearchService {
 			dataOneRow.setTgt(Integer.parseInt(data.getTgt()));
 			dataOneRow.setRst(Integer.parseInt(data.getRst()));
 			dataOneRow.setTrng(Integer.parseInt(data.getTrng()));
+			dataOneRow.setVrTrng(Integer.parseInt(data.getVrTrng()));
 			dataOneRow.setSkl_cd(Long.parseLong(data.getSkillCode()));
 			dataOneRow.setUserid(userid);
 			dataOneRow.setSyain(syain);
@@ -272,6 +273,7 @@ public class exportAndImportSetSkillDataSearchService {
 		if (status == 1 || status == 2) {
 			data.setRst(null);
 			data.setTrng(null);
+			data.setVrTrng(null);
 		} else if (status == 3 || status == 4) {
 			data.setInit(null);
 			data.setTgt(null);
@@ -283,6 +285,7 @@ public class exportAndImportSetSkillDataSearchService {
 		if (status == 1 || status == 2) {
 			data.setRst(null);
 			data.setTrng(null);
+			data.setVrTrng(null);
 		} else if (status == 3 || status == 4) {
 			data.setInit(null);
 			data.setTgt(null);

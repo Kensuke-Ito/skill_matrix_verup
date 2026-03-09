@@ -7,5 +7,6 @@ export class dataDetailImport {
     tgt: string;
     rst: string;
     trng: string;
+    vrTrng: string;
     skillCode: string;
 }
