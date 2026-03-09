@@ -10,14 +10,16 @@ public class ImportSkillEditDataDomain {
 	String tgt;
 	String rst;
 	String trng;
+	String vrTrng;
 	String skillRequired;
 	
-	public ImportSkillEditDataDomain(String _sklCd,String _skillRequired, String _init, String _tgt, String _rst, String _trng){
+	public ImportSkillEditDataDomain(String _sklCd,String _skillRequired, String _init, String _tgt, String _rst, String _trng, String _vrTrng){
 		sklCd = _sklCd;
 		skillRequired = _skillRequired;
 		init = _init;
 		tgt = _tgt;
 		rst = _rst;
 		trng = _trng;
+		vrTrng = _vrTrng;
 	}
 }

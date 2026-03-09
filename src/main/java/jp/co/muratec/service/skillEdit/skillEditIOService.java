@@ -117,8 +117,9 @@ public class skillEditIOService {
 	final String strColumn_tgt = "L";
 	final String strColumn_rst = "M";
 	final String strColumn_trng = "N";
-	final String strColumn_manualCount = "O";
-	final String strColumn_skl_cd = "P";
+	final String strColumn_vrTrng = "O";
+	final String strColumn_manualCount = "P";
+	final String strColumn_skl_cd = "Q";
 
 
 /*////////////////////////////////////////////////////////////////////////////////////
@@ -247,7 +248,8 @@ public class skillEditIOService {
 					getCellValue(sheet, strColumn_init,  i),
 					getCellValue(sheet, strColumn_tgt,  i),
 					getCellValue(sheet, strColumn_rst,  i),
-					getCellValue(sheet, strColumn_trng,  i)
+					getCellValue(sheet, strColumn_trng,  i),
+					getCellValue(sheet, strColumn_vrTrng,  i)
 				));
 			}
 		} catch (Exception e) {

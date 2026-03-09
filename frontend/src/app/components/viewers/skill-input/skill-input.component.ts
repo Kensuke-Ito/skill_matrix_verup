@@ -713,7 +713,7 @@ export class SkillInputComponent implements OnInit, AfterViewInit {
 		let startRow = 8
 		for(let i = 0; i < dataExport.data.skillEditData.length ; i++){
 			let startColumn = 1;
-				while(startColumn < 17){
+				while(startColumn < 18){
 					// column A
 					const row = worksheet.getRow(startRow);
 					row.getCell(startColumn).value = dataExport.modelInfo.lcnm;	
@@ -786,11 +786,16 @@ export class SkillInputComponent implements OnInit, AfterViewInit {
 					startColumn++;
 
 					//column O
-					row.getCell(startColumn).value = dataExport.data.skillEditData[i].mnlCnt;	
+					row.getCell(startColumn).value = dataExport.data.skillEditData[i].vrTrng.toString();	
 					this.setStyleCell(row.getCell(startColumn))
 					startColumn++;
 
 					//column P
+					row.getCell(startColumn).value = dataExport.data.skillEditData[i].mnlCnt;	
+					this.setStyleCell(row.getCell(startColumn))
+					startColumn++;
+
+					//column Q
 					row.getCell(startColumn).value = dataExport.data.skillEditData[i].sklCd.toString();	
 					this.setStyleCell(row.getCell(startColumn))
 					startColumn++;
@@ -831,6 +836,7 @@ export class SkillInputComponent implements OnInit, AfterViewInit {
 		worksheet.getColumn(14).width = 15;
 		worksheet.getColumn(15).width = 15;
 		worksheet.getColumn(16).width = 15;
+		worksheet.getColumn(17).width = 15;
 	}
 
 	/*
@@ -987,7 +993,8 @@ export class SkillInputComponent implements OnInit, AfterViewInit {
 									tgt : this.getCellValue(12, row, false),
 									rst : this.getCellValue(13, row, false),
 									trng : this.getCellValue(14, row, false),
-									sklCd : this.getCellValue(16, row, false)
+									vrTrng : this.getCellValue(15, row, false),
+									sklCd : this.getCellValue(17, row, false)
 								})
 							}								
 							this.updateCheck(dataImport);
@@ -1116,6 +1123,13 @@ export class SkillInputComponent implements OnInit, AfterViewInit {
 					v.training = ipdt.trng == "1";
 				} else {
 					v.training = v.trainingBase;
+				}
+			}
+			if (v.vrTrainingActive) {
+				if (!!ipdt) {
+					v.vrTraining = ipdt.vrTrng == "1";
+				} else {
+					v.vrTraining = v.vrTrainingBase;
 				}
 			}
 			// if(!!ipdt){
