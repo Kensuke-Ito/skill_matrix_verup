@@ -20,9 +20,14 @@
         BEGIN
         
             SELECT
-                MAX(YEAR) INTO max_year
+                MAX(CSG01.YEAR) INTO max_year
             FROM
-                CSG01
+            (
+                SELECT SYAIN FROM CSGM04 WHERE BUSYONO = param_busyoNoA
+                UNION
+                SELECT SYAIN FROM CSGM05 WHERE BUSYONO = param_busyoNoA
+            ) SYAIN_MST
+            INNER JOIN CSG01 ON CSG01.SYAIN = SYAIN_MST.SYAIN
             ;
             IF max_year IS NULL THEN
                 SELECT EXTRACT(YEAR FROM ADD_MONTHS(SYSDATE,9)) INTO max_year FROM DUAL;
