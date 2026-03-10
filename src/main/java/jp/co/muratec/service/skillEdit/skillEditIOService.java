@@ -38,32 +38,32 @@ public class skillEditIOService {
 	@Autowired
 	private SkillEditIOMapper SkillEditIOMapper;
 
-    /** 蜃ｺ蜉帙ユ繝ｳ繝励Ξ繝ｼ繝医ヵ繧｡繧､繝ｫ繝代せ(ja)(螟夜Κ險ｭ螳壼�､) */
+    /** 出力テンプレートファイルパス(ja)(外部設定値) */
 	@Value("${SkillInputIO.FilePathJA}")
 	String FilePathJA;
      
-    /** 蜃ｺ蜉帙ユ繝ｳ繝励Ξ繝ｼ繝医ヵ繧｡繧､繝ｫ繝代せ(en)(螟夜Κ險ｭ螳壼�､) */
+    /** 出力テンプレートファイルパス(en)(外部設定値) */
 	@Value("${SkillInputIO.FilePathEN}")
 	String FilePathEN;
      
-    /** 蜃ｺ蜉帙ユ繝ｳ繝励Ξ繝ｼ繝医ヵ繧｡繧､繝ｫ繝代せ(zh)(螟夜Κ險ｭ螳壼�､) */
+    /** 出力テンプレートファイルパス(zh)(外部設定値) */
 	@Value("${SkillInputIO.FilePathZH}")
 	String FilePathZH;
      
-    /** 蜃ｺ蜉帙ユ繝ｳ繝励Ξ繝ｼ繝医ヵ繧｡繧､繝ｫ繝代せ(zw)(螟夜Κ險ｭ螳壼�､) */
+    /** 出力テンプレートファイルパス(zw)(外部設定値) */
 	@Value("${SkillInputIO.FilePathZW}")
 	String FilePathZW;
 
-    /** 繝舌�ｼ繧ｸ繝ｧ繝ｳ諠�蝣ｱ繧定ｨ伜�･縺励◆繧ｻ繝ｫ(螟夜Κ險ｭ螳壼�､) */
+    /** バージョン情報を記載したセル(外部設定値) */
 	@Value("${SkillInputIO.VersionCell}")
 	String VersionCell;
     
-    /** 髢句ｧ玖｡�(螟夜Κ險ｭ螳壼�､) */
+    /** 開始行(外部設定値) */
 	@Value("${SkillInputIO.StartRow}")
     int StartRow;
 
 	/**
-	 * 繧ｨ繧ｯ繧ｹ繝昴�ｼ繝育畑繝�繝ｳ繝励Ξ繝ｼ繝医ヵ繧｡繧､繝ｫ縺ｮ繝代せ繧貞叙蠕�
+	 * エクスポート用テンプレートファイルのパスを取得
 	 */
 	private String getExportTemplatePath(String lang) throws Exception{
 		String FilePath;
@@ -87,10 +87,10 @@ public class skillEditIOService {
 		return FilePath;
 	}
 
-	// logger螳夂ｾｩ
+	// logger定義
 	Logger logger = LoggerFactory.getLogger(getClass().getName());
 	
-	//蝗ｺ螳夊ｦ∫ｴ�螳夂ｾｩ
+	// 固定値定義
 	final String strCell_userId = "B1";
 	final String strCell_userName = "D1";
 	final String strCell_departmentName = "F1";
@@ -123,10 +123,10 @@ public class skillEditIOService {
 
 
 /*////////////////////////////////////////////////////////////////////////////////////
-//繧､繝ｳ繝昴�ｼ繝医�ｻ繧ｨ繧ｯ繧ｹ繝昴�ｼ繝亥�ｦ逅�
+// インポート・エクスポート処理
 ////////////////////////////////////////////////////////////////////////////////////*/
 
-	//繧ｨ繧ｯ繧ｹ繝昴�ｼ繝�Excel縺ｮ逕滓��
+	// エクスポート：Excelの生成
 	public SkillEditDataExportExcel exportDataExcel(ExportDataParamDomain param) throws Exception{
 		SkillEditDataExportExcel dataExport = new SkillEditDataExportExcel();
 		SkillEditModifyDomain data = skillEditService.getData(param.getTargetUserId(), param.getYear(), param.getLCCD(), param.getCLSCD(), param.getMDLCD(), param.getLang());
@@ -136,7 +136,7 @@ public class skillEditIOService {
 		dataExport.setModelInfo(modelInfo);
 		dataExport.setUserInfo(userInfo);
 		return dataExport;
-//		ZipSecureFile.setMinInflateRatio(0.001); //隱ｭ縺ｿ霎ｼ縺ｿ蟇ｾ雎｡縺ｫ縺ｧ縺阪ｋExcel繝輔ぃ繧､繝ｫ縺ｮ蝨ｧ邵ｮ邇�荳矩剞繧貞､画峩
+//		ZipSecureFile.setMinInflateRatio(0.001); // 読み込み対象にできるExcelファイルの圧縮率下限を変更
 //		String ExportTemplatePath = getExportTemplatePath(param.getLang());
 //		try (
 //			Workbook book = ReadExcelUtil.getWorkbook(ExportTemplatePath);
@@ -144,7 +144,7 @@ public class skillEditIOService {
 //			Sheet sheet = book.getSheetAt(0);
 //			CellStyle style = getStyleSetting(book);
 //
-//			//蟇ｾ雎｡遉ｾ蜩｡諠�蝣ｱ縺ｮ譖ｸ霎ｼ縺ｿ
+//			// 対象社員情報の書込み
 //			WriteExcelUtil.setCellValue(sheet, strCell_userId, param.getTargetUserId(), style);
 //			WriteExcelUtil.setCellValue(sheet, strCell_userName, userInfo.getUSRNM(), style);
 //			WriteExcelUtil.setCellValue(sheet, strCell_departmentName, userInfo.getDPMNM(), style);
@@ -155,7 +155,7 @@ public class skillEditIOService {
 //
 //			WriteExcelUtil.setCellValue(sheet, strCell_exportDate, DateGetEnum.DateSplitted.getNowTime(), style);
 //
-//			//繧ｰ繝ｪ繝�繝画ュ蝣ｱ縺ｮ譖ｸ霎ｼ縺ｿ
+//			// グリッド情報の書込み
 //			int RowNum = StartRow; 
 //			for (SkillEditDataDomain row : data.skillEditData) {
 //				WriteExcelUtil.setCellValue(sheet, strColumn_lcName,  RowNum, modelInfo.getLCNM(), style);
@@ -175,6 +175,7 @@ public class skillEditIOService {
 //				WriteExcelUtil.setCellValue(sheet, strColumn_tgt,  RowNum, String.valueOf(row.tgt), style);
 //				WriteExcelUtil.setCellValue(sheet, strColumn_rst,  RowNum, String.valueOf(row.rst == 0 ? 0 : 1), style);
 //				WriteExcelUtil.setCellValue(sheet, strColumn_trng,  RowNum, String.valueOf(row.trng), style);
+//				WriteExcelUtil.setCellValue(sheet, strColumn_vrTrng,  RowNum, String.valueOf(row.vrTrng), style);
 //				WriteExcelUtil.setCellValue(sheet, strColumn_manualCount,  RowNum, row.mnlCnt, style);
 //				WriteExcelUtil.setCellValue(sheet, strColumn_skl_cd,  RowNum, String.valueOf(row.sklCd), style);
 //
@@ -189,56 +190,56 @@ public class skillEditIOService {
 	}
 
 	/**
-	 * 繧､繝ｳ繝昴�ｼ繝亥�ｦ逅�
-	 *  繝�繝ｳ繝励Ξ繝ｼ繝医ヵ繧｡繧､繝ｫ縺ｨ繝輔ぃ繧､繝ｫ譖ｸ蠑上′荳�閾ｴ縺励↑縺�蝣ｴ蜷医�ｯ繧ｨ繝ｩ繝ｼ縺ｨ縺励※蜃ｦ逅�
+	 * インポート処理
+	 * テンプレートファイルとファイル書式が一致しない場合はエラーとして処理
 	 */
 	public List<ImportSkillEditDataDomain> importDataExcel(MultipartFile FileData, String lang, String targetUserId) throws Exception{
-		//蝗ｺ螳夊ｦ∫ｴ�
+		// 固定値
 		final String strCell_version = VersionCell;
 
-		//excel2007莉･髯阪�ｮ譛�螟ｧ陦�
+		// excel2007以降の最大行
 		final int maxRow = 1048576;
 
 
 		List<ImportSkillEditDataDomain> importData = new ArrayList<>();
 
-		ZipSecureFile.setMinInflateRatio(0.001); //隱ｭ縺ｿ霎ｼ縺ｿ蟇ｾ雎｡縺ｫ縺ｧ縺阪ｋExcel繝輔ぃ繧､繝ｫ縺ｮ蝨ｧ邵ｮ邇�荳矩剞繧貞､画峩
+		ZipSecureFile.setMinInflateRatio(0.001); // 読み込み対象にできるExcelファイルの圧縮率下限を変更
 		try (
-			// Excel縺ｮ繝悶ャ繧ｯ縺ｮ隱ｭ縺ｿ霎ｼ縺ｿ
+			// Excelのブックの読み込み
 			Workbook book = ReadExcelUtil.getWorkbook(FileData.getInputStream())
 		) {
 			Sheet sheet = book.getSheetAt(0);
 
-			//繝輔ぃ繧､繝ｫ繝輔か繝ｼ繝槭ャ繝医メ繧ｧ繝�繧ｯ
+			// ファイルフォーマットチェック
 			
-			if(book.getNumberOfSheets() != 1){throw new IllegalArgumentException("format error.");} //繧ｷ繝ｼ繝医′蜊倅ｸ�縺ｧ縺ｪ縺�蝣ｴ蜷�
+			if(book.getNumberOfSheets() != 1){throw new IllegalArgumentException("format error.");} // シートが単一でない場合
 			String header_LC = getCellValue(sheet, strHeaderCell_LC);
 			if(!validateLCHeader(header_LC, lang, strHeaderCell_LC)){
 //			if(header_LC == null ||  !header_LC.equals(headerText_LC)) {
-				//謖�螳壻ｽ咲ｽｮ縺ｫ繝倥ャ繝�譁�蟄怜�励�鍬/C縲阪′蟄伜惠縺励↑縺�ｼ昴ヵ繧ｩ繝ｼ繝槭ャ繝医′縺翫°縺励＞
+				// 指定位置にヘッダ文字列「L/C」が存在しない→フォーマットがおかしい
 				throw new IllegalStateException("format error.");
 			}
 			
 			 
 			String importVersion = getCellValue(sheet, strCell_version);
 			if(!validateImportVersion(importVersion, lang, strCell_version)) {
-				//    繧､繝ｳ繝昴�ｼ繝医ヵ繧｡繧､繝ｫ縺ｮ繝舌�ｼ繧ｸ繝ｧ繝ｳ縺後ユ繝ｳ繝励Ξ繝ｼ繝医ヵ繧｡繧､繝ｫ縺ｨ荳�閾ｴ縺励↑縺�
-				// �ｼ� 繧､繝ｳ繝昴�ｼ繝医ヵ繧｡繧､繝ｫ縺ｮ繝舌�ｼ繧ｸ繝ｧ繝ｳ縺悟商縺� or 繝�繝ｳ繝励Ξ繝ｼ繝医�ｮ繝舌�ｼ繧ｸ繝ｧ繝ｳ險ｭ螳壹↓荳榊ｙ縺後≠繧�
+				// インポートファイルのバージョンがテンプレートファイルと一致しない
+				// → インポートファイルのバージョンが古い or テンプレートのバージョン設定に不具合がある
 				throw new IllegalStateException("invalid version.");
 			}
 			
 			String userId = getCellValue(sheet, strCell_userId);
 			if(userId == null || (userId != null && !userId.equals(targetUserId))) {
-				//遉ｾ蜩｡逡ｪ蜿ｷ縺檎判髱｢陦ｨ遉ｺ荳ｭ縺ｮ繧ゅ�ｮ縺ｨExcel縺ｧ鬟溘＞驕輔▲縺ｦ縺�繧具ｼ晁ｪｭ霎ｼ繝輔ぃ繧､繝ｫ縺碁俣驕輔▲縺ｦ縺�繧�
+				// 社員番号が画面表示中のものとExcelで食い違っている→読込ファイルが間違っている
 				throw new IllegalStateException("incorrect userid.");
 			}
 
 			int RowNum = StartRow; 
-			//荳企剞�ｼ戲xcel縺ｮ譛�螟ｧ陦梧焚
+			// 上限＝Excelの最大行数
 			for (int i = RowNum; i <= maxRow; i++) {
 				String listEndChecker = getCellValue(sheet, strColumn_lcName, i);
 				if(listEndChecker == null || listEndChecker.isEmpty()) {
-					//繧ｻ繝ｫ縺檎ｩｺ�ｼ昴Μ繧ｹ繝医�ｮ邨らｫｯ
+					// セルが空→リストの終端
 					break;
 				}
 
@@ -263,19 +264,19 @@ public class skillEditIOService {
 
 
 	/**
-	 * 蝓ｺ譛ｬ譖ｸ蠑上ｒ蜿門ｾ�
-	 * @param book 蟇ｾ雎｡繝悶ャ繧ｯ
-	 * @return 譖ｸ蠑剰ｨｭ螳�
+	 * 基本書式を取得
+	 * @param book 対象ブック
+	 * @return 書式設定
 	 */
 	private CellStyle getStyleSetting(Workbook book){
-		//鄂ｫ邱�
+		// 罫線
 		CellStyle style = book.createCellStyle();
 		style.setBorderTop(BorderStyle.THIN);
 		style.setBorderBottom(BorderStyle.THIN);
 		style.setBorderLeft(BorderStyle.THIN);
 		style.setBorderRight(BorderStyle.THIN);
 
-		//譁�蟄玲嶌蠑�
+		// 文字書式
 		DataFormat dataFormat = book.createDataFormat();
 		style.setDataFormat(dataFormat.getFormat("text"));
 
@@ -283,12 +284,12 @@ public class skillEditIOService {
 	}
 
 	/**
-	 * 繧ｻ繝ｫ蛟､繧貞叙蠕�
-	 * @param sheet 蟇ｾ雎｡繧ｷ繝ｼ繝�
-	 * @param strCol 蟇ｾ雎｡蛻�
-	 * @param rowNo 蟇ｾ雎｡陦�
-	 * @return 繧ｻ繝ｫ蛟､
-	 * @throws Exception 繧ｻ繝ｫ蛟､縺ｮ蜿門ｾ怜､ｱ謨�
+	 * セル値を取得
+	 * @param sheet 対象シート
+	 * @param strCol 対象列
+	 * @param rowNo 対象行
+	 * @return セル値
+	 * @throws Exception セル値の取得失敗
 	 */
 	private String getCellValue(Sheet sheet, String strCol, int rowNo) throws Exception{
 		Cell cell = ReadExcelUtil.getCell(sheet, strCol, rowNo);
@@ -299,11 +300,11 @@ public class skillEditIOService {
 	}
 
 	/**
-	 * 繧ｻ繝ｫ蛟､繧貞叙蠕�
-	 * @param sheet 蟇ｾ雎｡繧ｷ繝ｼ繝�
-	 * @param position 蟇ｾ雎｡繧ｻ繝ｫ縺ｮ蠎ｧ讓�
-	 * @return 繧ｻ繝ｫ蛟､
-	 * @throws Exception 繧ｻ繝ｫ蛟､縺ｮ蜿門ｾ怜､ｱ謨�
+	 * セル値を取得
+	 * @param sheet 対象シート
+	 * @param position 対象セルの座標
+	 * @return セル値
+	 * @throws Exception セル値の取得失敗
 	 */
 	private String getCellValue(Sheet sheet, String position) throws Exception{
 		Cell cell = ReadExcelUtil.getCell(sheet, position);
@@ -314,16 +315,16 @@ public class skillEditIOService {
 	}
 
 	/**
-	 * 繧､繝ｳ繝昴�ｼ繝医ヵ繧｡繧､繝ｫ縺ｮ繝舌�ｼ繧ｸ繝ｧ繝ｳ縺梧怙譁ｰ縺具ｼ�
-	 * @param importVersion 繧､繝ｳ繝昴�ｼ繝�Exce蛛ｴ縺梧戟縺､繝舌�ｼ繧ｸ繝ｧ繝ｳ蛟､
-	 * @param lang 險�隱�
-	 * @param cellPosition_version 繝舌�ｼ繧ｸ繝ｧ繝ｳ蛟､縺悟ｭ伜惠縺吶ｋ繧ｻ繝ｫ蠎ｧ讓�
-	 * @return 繝舌�ｼ繧ｸ繝ｧ繝ｳ蛟､縺梧ｭ｣蟶ｸ縺具ｼ�(繝悶Λ繝ｳ繧ｯ縺ｧ縺ｪ縺上�√ユ繝ｳ繝励Ξ繝ｼ繝医→繧､繝ｳ繝昴�ｼ繝医�ｮ繝舌�ｼ繧ｸ繝ｧ繝ｳ蛟､縺御ｸ�閾ｴ縺励※縺�繧九°�ｼ�)
+	 * インポートファイルのバージョンが最新か
+	 * @param importVersion インポートExcelが持つバージョン値
+	 * @param lang 言語
+	 * @param cellPosition_version バージョン値が存在するセル座標
+	 * @return バージョン値が正常か(ブランクでなく、テンプレートとインポートのバージョン値が一致しているか)
 	 * @throws Exception
 	 */
 	private boolean validateImportVersion(String importVersion, String lang, String cellPosition_version) throws Exception{
 
-		ZipSecureFile.setMinInflateRatio(0.001); //隱ｭ縺ｿ霎ｼ縺ｿ蟇ｾ雎｡縺ｫ縺ｧ縺阪ｋExcel繝輔ぃ繧､繝ｫ縺ｮ蝨ｧ邵ｮ邇�荳矩剞繧貞､画峩
+		ZipSecureFile.setMinInflateRatio(0.001); // 読み込み対象にできるExcelファイルの圧縮率下限を変更
 		String ExportTemplatePath = getExportTemplatePath(lang);
 		try (
 			Workbook book = ReadExcelUtil.getWorkbook(ExportTemplatePath);
@@ -340,17 +341,17 @@ public class skillEditIOService {
 	}
 
 	/**
-	 * 繧､繝ｳ繝昴�ｼ繝医ヵ繧｡繧､繝ｫ縺ｮ繝舌�ｼ繧ｸ繝ｧ繝ｳ縺梧怙譁ｰ縺具ｼ�
-	 * @param importHeader 繧､繝ｳ繝昴�ｼ繝�Exce蛛ｴ縺梧戟縺､LC縺ｮ繝倥ャ繝�繧ｻ繝ｫ蛟､
-	 * @param lang 險�隱�
-	 * @param cellPosition_LCHeader LC縺ｮ繝倥ャ繝�縺悟ｭ伜惠縺吶ｋ繧ｻ繝ｫ蠎ｧ讓�
-	 * @return LC縺ｮ繝倥ャ繝�縺後ユ繝ｳ繝励Ξ繝ｼ繝医→荳�閾ｴ縺励※縺�繧九°�ｼ�(隱ｭ霎ｼ繝輔ぃ繧､繝ｫ縺後ユ繝ｳ繝励Ξ繝ｼ繝医→蜷御ｸ�繝輔か繝ｼ繝槭ャ繝医°�ｼ�)
+	 * インポートファイルのバージョンが最新か
+	 * @param importHeader インポートExcelが持つLCのヘッダセル値
+	 * @param lang 言語
+	 * @param cellPosition_LCHeader LCのヘッダが存在するセル座標
+	 * @return LCのヘッダがテンプレートと一致しているか(読込ファイルがテンプレートと同一フォーマットか)
 	 * @throws Exception
 	 */
 	//*
 	private boolean validateLCHeader(String importHeader, String lang, String cellPosition_LCHeader) throws Exception{
 
-		ZipSecureFile.setMinInflateRatio(0.001); //隱ｭ縺ｿ霎ｼ縺ｿ蟇ｾ雎｡縺ｫ縺ｧ縺阪ｋExcel繝輔ぃ繧､繝ｫ縺ｮ蝨ｧ邵ｮ邇�荳矩剞繧貞､画峩
+		ZipSecureFile.setMinInflateRatio(0.001); // 読み込み対象にできるExcelファイルの圧縮率下限を変更
 		String ExportTemplatePath = getExportTemplatePath(lang);
 		try (
 			Workbook book = ReadExcelUtil.getWorkbook(ExportTemplatePath);
