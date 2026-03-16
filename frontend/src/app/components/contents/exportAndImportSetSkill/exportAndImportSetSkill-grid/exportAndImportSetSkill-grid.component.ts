@@ -360,7 +360,7 @@ export class exportAndImportSetSkillGridComponent extends DialogCore implements 
 		let startRow = 8
 		for (let i = 0; i < item.length; i++, startRow++) {
 			let startColumn = 1;
-			let col = ["lcnm", "clsnm", "mdlnm", "beginLv", "nowLv", "wrknm", "ptnm", "sklnm", "skldetail", "required", "init", "tgt", "rst", "trng", "countManual", "sklcd"];
+			let col = ["lcnm", "clsnm", "mdlnm", "beginLv", "nowLv", "wrknm", "ptnm", "sklnm", "skldetail", "required", "init", "tgt", "rst", "trng", "vrTrng", "countManual", "sklcd"];
 			for (let k = 0; k < col.length; k++) {
 				const row = worksheet.getRow(startRow);
 				row.getCell(k + 1).value = (item[i][col[k]] == null ? "" : item[i][col[k]].toString());
@@ -386,7 +386,7 @@ export class exportAndImportSetSkillGridComponent extends DialogCore implements 
 	}
 
 	setColWidth(worksheet) {
-		[15, 15, 15, 15, 15, 25, 15, 15, 20, 15, 15, 15, 15, 15, 15, 15].map((x, ind) => { worksheet.getColumn(ind + 1).width = x; })
+		[15, 15, 15, 15, 15, 25, 15, 15, 20, 15, 15, 15, 15, 15, 15, 15, 15].map((x, ind) => { worksheet.getColumn(ind + 1).width = x; })
 	}
 
 
@@ -752,8 +752,10 @@ export class exportAndImportSetSkillGridComponent extends DialogCore implements 
 						tgt = tgt == '1' ? '1' : '0'
 						let rst = this.getCellValue(13, row, false);
 						rst = rst == '1' ? '1' : '0'
-						let trng = this.getCellValue(13, row, false);
+						let trng = this.getCellValue(14, row, false);
 						trng = trng == '1' ? '1' : '0'
+						let vrTrng = this.getCellValue(15, row, false);
+						vrTrng = vrTrng == '1' ? '1' : '0'
 						let item: dataDetailImport = {
 							sheetName: sheet.name,
 							lcName: this.getCellValue(1, row, false),
@@ -763,7 +765,8 @@ export class exportAndImportSetSkillGridComponent extends DialogCore implements 
 							tgt,
 							rst,
 							trng,
-							skillCode: this.getCellValue(16, row, false),
+							vrTrng,
+							skillCode: this.getCellValue(17, row, false),
 						}
 						detailList.push(item)
 					}

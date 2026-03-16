@@ -205,6 +205,7 @@
 				"target": "目標",
 				"result": "実績",
 				"training": "トレーニング",
+				"vrTraining": "VRトレーニング",
 				"manual": "マニュアル",
 				"skillRequired": "必須"
 			}
@@ -689,6 +690,7 @@
 			"target" : "目標",
 			"achievement":"実績",
 			"training" : "トレーニング",
+			"vrTraining" : "VRトレーニング",
 			"manual" :"マニュアル",
 			"skillCode" : "スキルコード"
 		}

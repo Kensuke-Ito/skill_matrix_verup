@@ -260,7 +260,7 @@ export const SkillInputTemplate = [
             },
             {
 				cellId : "O6",
-				title : "exportExcel.skillInput.manual",
+				title : "exportExcel.skillInput.vrTraining",
                 font : ExcelConst.fontCalibri,
                 fill: ExcelConst.backgroundForSkillInput,
                 border: ExcelConst.borderMediumTop
@@ -274,13 +274,27 @@ export const SkillInputTemplate = [
             },
             {
 				cellId : "P6",
+				title : "exportExcel.skillInput.manual",
+                font : ExcelConst.fontCalibri,
+                fill: ExcelConst.backgroundForSkillInput,
+                border: ExcelConst.borderMediumTop
+            },
+            {
+				cellId : "P7",
+				title : " ",
+                font : ExcelConst.fontCalibri,
+                fill: ExcelConst.backgroundForSkillInput,
+                border: ExcelConst.borderMediumBottom
+            },
+            {
+				cellId : "Q6",
 				title : "exportExcel.skillInput.skillCode",
                 font : ExcelConst.fontCalibri,
                 fill: ExcelConst.backgroundForSkillInput,
                 border: ExcelConst.borderEndHeader1
             },
             {
-				cellId : "P7",
+				cellId : "Q7",
 				title : " ",
                 font : ExcelConst.fontCalibri,
                 fill: ExcelConst.backgroundForSkillInput,

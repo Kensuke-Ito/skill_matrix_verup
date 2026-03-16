@@ -205,6 +205,7 @@
 				"target": "Goal setting for FY",
 				"result": "Update for achievement",
 				"training": "Got training",
+				"vrTraining": "VR Training",
 				"manual": "Manual",
 				"skillRequired": "Required"
 			}
@@ -691,6 +692,7 @@
 			"target" : "Goal setting for FY",
 			"achievement":"Update for achievement",
 			"training" : "Got training",
+			"vrTraining" : "VR Training",
 			"manual" :"Manual",
 			"skillCode" : "Skill Code"
 		}

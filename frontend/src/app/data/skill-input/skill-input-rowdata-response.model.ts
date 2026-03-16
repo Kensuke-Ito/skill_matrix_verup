@@ -39,6 +39,8 @@ export class SkillInputRowdataResponse {
 	mnlCnt: string;
 	/** トレーニング */
 	trng: number;
+	/** VRトレーニング */
+	vrTrng: number;
 
 	requiredFlg: number;
 }

@@ -2,7 +2,7 @@ package jp.co.muratec.domain.skillEdit.APIResult;
 
 import lombok.Data;
 
-//蛟倶ｺｺ繧ｹ繧ｭ繝ｫ蜈･蜉帙ョ繝ｼ繧ｿ
+//個人スキル入力データ
 @Data
 public class SkillEditDataDomain {
 
@@ -13,12 +13,13 @@ public class SkillEditDataDomain {
 	public String sklNm;
 	public String sklDtl;
 
-	public int init; //譛溷��
-	public int tgt; //逶ｮ讓�
-	public int rst; //螳溽ｸｾ
-	public int trng; //繝医Ξ繝ｼ繝九Φ繧ｰ
+	public int init; //期初
+	public int tgt; //目標
+	public int rst; //実績
+	public int trng; //トレーニング
+	public int vrTrng; //VRトレーニング
 
-	public String mnlCnt; //繝槭ル繝･繧｢繝ｫ莉ｶ謨ｰ
+	public String mnlCnt; //マニュアル件数
 	
 	public int requiredFlg;
 	

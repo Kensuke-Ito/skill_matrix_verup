@@ -378,6 +378,11 @@
 		            THEN 0 
 		        ELSE CSG02_NOW.TRNG 
 		        END TRNG
+		    , CASE 
+		        WHEN CSG02_NOW.SKL_CD IS NULL 
+		            THEN 0 
+		        ELSE CSG02_NOW.VRTRNG 
+		        END VRTRNG
 		FROM
 		    (SELECT
 				CSGM20.REQUIRED AS required
@@ -432,7 +437,8 @@
 		            , INIT
 		            , TGT
 		            , RST
-		            , TRNG 
+		            , TRNG
+		            , VRTRNG 
 		        FROM
 		            CSG02 
 		        WHERE
@@ -446,7 +452,8 @@
 		            , INIT
 		            , TGT
 		            , RST
-		            , TRNG 
+		            , TRNG
+		            , VRTRNG					 
 		        FROM
 		            CSG02 
 		        WHERE
@@ -531,6 +538,8 @@
 			,DYRST
 			,TRNG
 			,DYTRNG
+			,VRTRNG
+			,DYVRTRNG
 			,USRSET
 			,USRUPD
 			,PRGUPD
@@ -545,6 +554,8 @@
 			,#{_item.rst,jdbcType=NUMERIC,mode=IN}
 			, NULL
 			,#{_item.trng,jdbcType=NUMERIC,mode=IN}
+			, NULL
+			,#{_item.vrTrng,jdbcType=NUMERIC,mode=IN}
 			, NULL
 			,#{_item.userid,jdbcType=VARCHAR,mode=IN}
 			,#{_item.userid,jdbcType=VARCHAR,mode=IN}
@@ -567,6 +578,9 @@
 			</if>  
 			<if test="_item.trng != null">
 				TRNG = DECODE(TRNG,2,2,#{_item.trng,jdbcType=NUMERIC,mode=IN}),
+			</if>
+			<if test="_item.vrTrng != null">
+				VRTRNG = DECODE(VRTRNG,2,2,#{_item.vrTrng,jdbcType=NUMERIC,mode=IN}),
 			</if>                
             DYUPD = TO_CHAR(SYSDATE, 'YYYYMMDDHH24MISS'),
             USRUPD = #{_item.userid,jdbcType=VARCHAR,mode=IN},
@@ -644,8 +658,14 @@
 					THEN 0 
 				ELSE CSG02_NOW.TRNG 
 				END TRNG
+			, CASE 
+				WHEN CSG02_NOW.SKL_CD IS NULL 
+					THEN 0 
+				ELSE CSG02_NOW.VRTRNG 
+				END VRTRNG				
 			, CSGM20.SKL_CD as skillCode
 			, CSG02_NOW.DYTRNG
+			, CSG02_NOW.DYVRTRNG			
 		FROM
 			( 
 				SELECT
@@ -673,6 +693,8 @@
 					, RST
 					, TRNG
 					, DYTRNG
+					, VRTRNG
+					, DYVRTRNG					
 				FROM
 					CSG02 
 				WHERE
@@ -686,6 +708,7 @@
 					, TGT
 					, RST
 					, TRNG 
+					, VRTRNG					 
 				FROM
 					CSG02 
 				WHERE
@@ -779,6 +802,25 @@
 							CSG02.DYTRNG
 						ELSE NULL
 					END)
+				,CSG02.VRTRNG =
+					(CASE
+						WHEN valTbl.VRTRNG = 1 THEN 2
+						ELSE valTbl.VRTRNG
+					END)
+				,CSG02.DYVRTRNG =
+					/*実績承認日追加*/
+					(CASE
+						WHEN
+							/*最新の期の期初・実績のチェックボックスが空白でないなら前期の承認日*/
+							valTbl.VRTRNG = 1
+						THEN 
+							TO_CHAR(SYSDATE, 'YYYYMMDDHH24MISS')
+						WHEN
+							valTbl.VRTRNG = 2
+						THEN
+							CSG02.DYVRTRNG
+						ELSE NULL
+					END)					
 				,CSG02.USRUPD = valTbl.USRID
 				,CSG02.PRGUPD = valTbl.PRGID
 		WHEN NOT MATCHED THEN
@@ -793,6 +835,8 @@
 				,DYRST
 				,TRNG
 				,DYTRNG
+				,VRTRNG
+				,DYVRTRNG				
 				,USRSET
 				,USRUPD
 				,PRGUPD
@@ -859,6 +903,24 @@
 						valTbl.OLD_DYTRNG
 					ELSE NULL
 				END)
+				,(CASE
+					WHEN valTbl.VRTRNG = 1 THEN 2
+					ELSE valTbl.VRTRNG
+				END)
+				/*実績承認日追加*/
+				,(CASE
+					WHEN
+						/*最新の期の期初・実績のチェックボックスが空白でないなら前期の承認日*/
+						valTbl.VRTRNG = 1
+					THEN 
+						TO_CHAR(SYSDATE, 'YYYYMMDDHH24MISS')
+					WHEN
+						valTbl.VRTRNG = 2
+					THEN
+						/*前期および最新の期の対応チェックボックスが空白であるなら空白*/
+						valTbl.OLD_DYVRTRNG
+					ELSE NULL
+				END)				
 				,valTbl.USRID
 				,valTbl.USRID
 				,valTbl.PRGID
@@ -872,6 +934,7 @@
 			,data.TGT
 			,data.RST
 			,data.TRNG
+			,data.VRTRNG			
 			,sts.SYAIN
 			,sts.YEAR
 			,sts.STATUS
@@ -881,6 +944,7 @@
 			,oldData.OLD_RST
 			,oldData.OLD_DYRST
 			,oldData.OLD_DYTRNG
+			,oldData.OLD_DYVRTRNG
 			,#{userId} AS USRID
 			,#{programId} AS PRGID
 		FROM (
@@ -891,6 +955,7 @@
 					,#{skillData.TGT} AS TGT
 					,#{skillData.RST} AS RST
 					,#{skillData.TRNG} AS TRNG
+					,#{skillData.VRTRNG} AS VRTRNG
 				FROM DUAL
 			</foreach>
 		) data
@@ -923,6 +988,7 @@
 				,CSG02.RST AS OLD_RST
 				,CSG02.DYRST AS OLD_DYRST
 				,CSG02.DYTRNG AS OLD_DYTRNG
+				,CSG02.DYVRTRNG AS OLD_DYVRTRNG
 			FROM
 				CSG02
 			INNER JOIN (

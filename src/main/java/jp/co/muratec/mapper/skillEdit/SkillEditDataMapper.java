@@ -11,11 +11,11 @@ import jp.co.muratec.domain.skillEdit.APIResult.ModelsDomain;
 import jp.co.muratec.domain.skillEdit.APIResult.SkillEditDataDomain;
 import jp.co.muratec.domain.skillEdit.APIResult.StatusDomain;
 
-//蛟倶ｺｺ繧ｹ繧ｭ繝ｫ蜈･蜉帷判髱｢縲�繝�繝ｼ繧ｿ
+//個人スキル入力画面　データ
 @Mapper
 public interface SkillEditDataMapper {
 
-	//繧ｹ繝�繝ｼ繧ｿ繧ｹ
+	//ステータス
 	public List<StatusDomain> getStatus(
 		@Param("targetUserId") String targetUserId,
 		@Param("year") int year,
@@ -25,14 +25,14 @@ public interface SkillEditDataMapper {
 		@Param("lang") String lang
 	);
 
-	//蟾ｦ繝壹う繝ｳ縲�LC�ｽ樊ｩ溽ｨｮ繝�繝ｪ繝ｼ
+	//左ペイン　LC～機種ツリー
 	public List<ModelsDomain> getModels(
 		@Param("targetUserId") String targetUserId,
 		@Param("year") int year,
 		@Param("lang") String lang
 	);
 	
-	//蛟倶ｺｺ繧ｹ繧ｭ繝ｫ蜈･蜉帙ョ繝ｼ繧ｿ
+	//個人スキル入力データ
 	public List<SkillEditDataDomain> getSkillEditData(
 		@Param("targetUserId") String targetUserId,
 		@Param("year") int year,
@@ -42,7 +42,7 @@ public interface SkillEditDataMapper {
 		@Param("lang") String lang
 	);
 	//
-	//譖ｴ譁ｰ(陲ｫ隧穂ｾ｡閠�逕ｨ)
+	//更新(被評価者用)
 	public void updateMyselfEditData(
 		@Param("skillDataList") List<SkillStatusDomain> skillDataList,
 		@Param("targetUserId") String targetUserId,
@@ -51,7 +51,7 @@ public interface SkillEditDataMapper {
 		@Param("programId") String programId
 	);
 	//
-	//譖ｴ譁ｰ(隧穂ｾ｡閠�逕ｨ)
+	//更新(評価者用)
 	public void updateEvalEditData(
 		@Param("skillDataList") List<SkillStatusDomain> skillDataList,
 		@Param("targetUserId") String targetUserId,
@@ -61,7 +61,7 @@ public interface SkillEditDataMapper {
 		@Param("programId") String programId
 	);
 	
-	//逕ｳ隲九�ｻ隧穂ｾ｡繧ｹ繝�繝ｼ繧ｿ繧ｹ譖ｴ譁ｰ
+	//申請・評価ステータス更新
 	public void updateForRequest(
 		@Param("evaluator") String evaluator,
 		@Param("userId") String userId,
@@ -73,7 +73,7 @@ public interface SkillEditDataMapper {
 		@Param("MDLCD") int MDLCD
 	);
 	
-	//隧穂ｾ｡閠�螟画峩繝ｻ隧穂ｾ｡繧ｹ繝�繝ｼ繧ｿ繧ｹ譖ｴ譁ｰ
+	//評価者変更・評価ステータス更新
 	public void updateForEvaluatorChange(
 		@Param("evaluator") String evaluator,
 		@Param("userId") String userId,
@@ -85,7 +85,7 @@ public interface SkillEditDataMapper {
 		@Param("MDLCD") int MDLCD
 	);
 	
-	//霑泌唆繝ｻ隧穂ｾ｡繧ｹ繝�繝ｼ繧ｿ繧ｹ譖ｴ譁ｰ
+	//返却・評価ステータス更新
 	public void updateForRetruct(
 		@Param("userId") String userId,
 		@Param("programId") String programId,
@@ -96,7 +96,7 @@ public interface SkillEditDataMapper {
 		@Param("MDLCD") int MDLCD
 	);
 	
-	//謇ｿ隱阪�ｻ繝輔ぃ繝ｳ繧ｯ繧ｷ繝ｧ繝ｳ螟匁峩譁ｰ
+	//承認・ファンクション外更新
 	public void updateForApprove(
 		@Param("userId") String userId,
 		@Param("programId") String programId,
@@ -107,7 +107,7 @@ public interface SkillEditDataMapper {
 		@Param("MDLCD") int MDLCD
 	);
 	
-	//繝｡繝ｼ繝ｫ騾∽ｿ｡(隧穂ｾ｡閠�螳�)
+	//メール送信(評価者宛)
 	public void mailSendAboutEvaluate(
 		@Param("targetUserId") String targetUserId,
 		@Param("evaluatorUserId") String evaluatorUserId,
@@ -119,7 +119,7 @@ public interface SkillEditDataMapper {
 		@Param("userId") String userId,
 		@Param("programId") String programId
 	);
-	//繝｡繝ｼ繝ｫ騾∽ｿ｡(陲ｫ隧穂ｾ｡閠�螳�)
+	//メール送信(被評価者宛)
 	public void mailSendAboutRetract(
 		@Param("targetUserId") String targetUserId,
 		@Param("evaluatorUserId") String evaluatorUserId,
