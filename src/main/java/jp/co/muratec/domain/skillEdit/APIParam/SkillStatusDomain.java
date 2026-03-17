@@ -11,4 +11,5 @@ public class SkillStatusDomain {
 	int TGT;
 	int RST;
 	int TRNG;
+	int VRTRNG;
 }

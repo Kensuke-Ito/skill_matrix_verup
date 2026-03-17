@@ -11,4 +11,6 @@ public class SkillStatusDomain {
 	int RST;
 	int TRNG;
 	String DYTRNG;
+	int VRTRNG;
+	String DYVRTRNG;	
 }
