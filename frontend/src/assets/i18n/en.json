@@ -81,7 +81,7 @@
 		"fiscalYear": "FY",
 		"userId": "User ID",
 		"userName": "Name",
-		"departmentName": "Department",
+		"departmentName": "Type0",
 		"office": "Type1",
 		"location": "Type2",
 		"userType": "Category",
@@ -103,7 +103,7 @@
 		"searchEvaled": {
 			"title": "Search for user to be evaluated",
 			"condition": {
-				"department": "Department",
+				"department": "Type0",
 				"office": "Type1",
 				"busyo": "Type2",
 				"model": "TypeA",
@@ -123,7 +123,7 @@
 				"lcName": "Type:L/C",
 				"className": "Category"
 			},
-			"titleMessage":"Please enter UserID or Department, Type1, Type2 to search."
+			"titleMessage":"Please enter UserID or Type0, Type1, Type2 to search."
 		},
 		"manualManage": {
 			"title": "Manual",
@@ -144,7 +144,7 @@
 		"baseManage": {
 			"title": "Setup of office and department for skill management",
 			"condition": {
-				"department": "Department",
+				"department": "Type0",
 				"office": "Office",
 				"busyo": "Department/ Branch office",
 				"dspswitch": "Display change"
@@ -156,7 +156,7 @@
 			},
 			"resultgrid": {
 				"dspodr": "Display order",
-				"department": "Department",
+				"department": "Type0",
 				"office": "Office",
 				"busyo": "Department/ Branch office"
 			},
@@ -220,7 +220,7 @@
 	"checkTarget": {
 		"searchcond": "Search criteria",
 		"condition": {
-			"department": "Department",
+			"department": "Type0",
 			"office": "Type1",
 			"busyo": "Type2",
 			"evalUsrid": "Employee ID of evaluator",
@@ -250,7 +250,7 @@
 			"skillName": "Item",
 			"skillDetail": "Details",
 			"targetAchieved": "Goals in this FY",
-			"departmentName": "Department",
+			"departmentName": "Type0",
 			"officeName": "Type1",
 			"busyoNameA": "Type2",
 			"busyoNameB": "Type3"
@@ -267,7 +267,7 @@
 		},
 		"searchcond": "Search criteria",
 		"condition": {
-			"department": "Department",
+			"department": "Type0",
 			"office": "Type1",
 			"busyo": "Type2",
 			"usrid": "Employee ID",
@@ -284,7 +284,7 @@
 			"className": "Category",
 			"modelName": "TypeA",
 			"level": "Level",
-			"departmentName": "Department",
+			"departmentName": "Type0",
 			"officeName": "Type1",
 			"busyoNameA": "Type2",
 			"busyoNameB": "Type3"
@@ -386,7 +386,7 @@
 			},
 			"condition": {
 				"evalUsrid": "Name of evaluator",
-				"department": "Department",
+				"department": "Type0",
 				"office": "Type1",
 				"busyo": "Type2"
 			},
@@ -413,13 +413,13 @@
 			"condition": {
 				"usrnm": "Employee name",
 				"usrid": "Employee ID",
-				"department": "Department",
+				"department": "Type0",
 				"category1": "Type1",
 				"category2": "Type2",
 				"category3": "Type3"
 			},
 			"resultgrid": {
-				"dpmName": "Department",
+				"dpmName": "Type0",
 				"categoryNm1": "Type1",
 				"categoryNm2": "Type2",
 				"categoryNm3": "Type3",
@@ -467,12 +467,12 @@
 				"detail": "Edit items."
 			},
 			"condition": {
-				"department": "Department",
+				"department": "Type0",
 				"CSOffice": "Type1",
 				"busyo": "Department/ Branch office"
 			},
 			"resultgrid": {
-				"departmentName": "Department",
+				"departmentName": "Type0",
 				"CSOfficeName": "Type1",
 				"busyoName": "Department/ Branch office",
 				"dyupd": "Update date",
@@ -480,7 +480,7 @@
 				"odr": "Display order"
 			},
 			"detail": {
-				"department": "Department",
+				"department": "Type0",
 				"CSOffice": "Type1",
 				"odr": "Display order",
 				"busyoName": "Department/ Branch office"
@@ -495,7 +495,7 @@
 			"condition": {
 				"column": "Column",
 				"item": {
-					"department": "Department",
+					"department": "Type0",
 					"lc": "Type:L/C",
 					"class": "Category",
 					"model": "TypeA",
@@ -562,7 +562,7 @@
 		"curPerfiscalYearEnded":"Current period（FY{0}）"
 	},
 	"skillSetting": {
-		"department": "Department",
+		"department": "Type0",
 		"office": "Type1",
 		"busyo": "Type2",
 		"search": "Search",
@@ -630,7 +630,7 @@
 		},
 		"mstEmp":{
 			"employeemanagementnumber": "Employee Management Number",
-			"department": "Department",
+			"department": "Type0",
 			"busyo": "Type2",
 			"busyo2": "Type3",
 			"employeenumber": "Employee Number",
@@ -648,7 +648,7 @@
 		"mstLocation":{
 			"busyoNo": "Base/Department NO",
 			"odr": "Display Order",
-			"department": "Department",
+			"department": "Type0",
 			"office" : "Type1",
 			"nameJA" : "NameJA",
 			"nameEN" : "NameEN",
@@ -674,7 +674,7 @@
 			"outputdate" :"Output Date",
 			"employeeName": "Employee Name",
 			"busyo" : "Type2",
-			"department" : "Department",
+			"department" : "Type0",
 			"busyo2": "Type3",
 			"comment" :"0: Empty  1: Checked",
 			"lc": "Type:L/C",

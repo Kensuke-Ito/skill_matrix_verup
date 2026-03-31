@@ -80,7 +80,7 @@
 		"fiscalYear": "期",
 		"userId": "ユーザーID",
 		"userName": "氏名",
-		"departmentName": "部門",
+		"departmentName": "カテゴリ0",
 		"office": "カテゴリ1",
 		"location": "カテゴリ2",
 		"userType": "区分",
@@ -103,7 +103,7 @@
 		"searchEvaled": {
 			"title": "被評価者検索",
 			"condition": {
-				"department": "部門",
+				"department": "カテゴリ0",
 				"office": "カテゴリ1",
 				"busyo": "カテゴリ2",
 				"model": "区分A",
@@ -123,7 +123,7 @@
 				"lcName": "区分:L/C",
 				"className": "分類"
 			},
-			"titleMessage":"「ユーザーID」もしくは「部門、カテゴリ1、カテゴリ2」を入力して検索してください。"
+			"titleMessage":"「ユーザーID」もしくは「カテゴリ0、カテゴリ1、カテゴリ2」を入力して検索してください。"
 		},
 		"manualManage": {
 			"title": "マニュアル",
@@ -144,7 +144,7 @@
 		"baseManage": {
 			"title": "スキル対象拠点部署設定",
 			"condition": {
-				"department": "部門",
+				"department": "カテゴリ0",
 				"office": "事業所",
 				"busyo": "拠点/部署",
 				"dspswitch": "表示切替"
@@ -156,7 +156,7 @@
 			},
 			"resultgrid": {
 				"dspodr": "表示順",
-				"department": "部門",
+				"department": "カテゴリ0",
 				"office": "事業所",
 				"busyo": "拠点/部署"
 			},
@@ -220,7 +220,7 @@
 	"checkTarget": {
 		"searchcond": "検索条件",
 		"condition": {
-			"department": "部門",
+			"department": "カテゴリ0",
 			"office": "カテゴリ1",
 			"busyo": "カテゴリ2",
 			"evalUsrid": "評価者社員番号",
@@ -250,7 +250,7 @@
 			"skillName": "項目",
 			"skillDetail": "詳細",
 			"targetAchieved": "今期の目標",
-			"departmentName": "部門",
+			"departmentName": "カテゴリ0",
 			"officeName": "カテゴリ1",
 			"busyoNameA": "カテゴリ2",
 			"busyoNameB": "カテゴリ3"
@@ -267,7 +267,7 @@
 		},
 		"searchcond": "検索条件",
 		"condition": {
-			"department": "部門",
+			"department": "カテゴリ0",
 			"office": "カテゴリ1",
 			"busyo": "カテゴリ2",
 			"usrid": "社員番号",
@@ -284,7 +284,7 @@
 			"className": "分類",
 			"modelName": "区分A",
 			"level": "レベル",
-			"departmentName": "部門",
+			"departmentName": "カテゴリ0",
 			"officeName": "カテゴリ1",
 			"busyoNameA": "カテゴリ2",
 			"busyoNameB": "カテゴリ3"
@@ -385,7 +385,7 @@
 			},
 			"condition": {
 				"evalUsrid": "評価者名",
-				"department": "部門",
+				"department": "カテゴリ0",
 				"office": "カテゴリ1",
 				"busyo": "カテゴリ2"
 			},
@@ -412,13 +412,13 @@
 			"condition": {
 				"usrnm": "社員名",
 				"usrid": "社員番号",
-				"department": "部門",
+				"department": "カテゴリ0",
 				"category1": "カテゴリ1",
 				"category2": "カテゴリ2",
 				"category3": "カテゴリ3"
 			},
 			"resultgrid": {
-				"dpmName": "部門",
+				"dpmName": "カテゴリ0",
 				"categoryNm1": "カテゴリ1",
 				"categoryNm2": "カテゴリ2",
 				"categoryNm3": "カテゴリ3",
@@ -466,12 +466,12 @@
 				"detail": "項目編集"
 			},
 			"condition": {
-				"department": "部門",
+				"department": "カテゴリ0",
 				"CSOffice": "カテゴリ1",
 				"busyo": "カテゴリ2"
 			},
 			"resultgrid": {
-				"departmentName": "部門",
+				"departmentName": "カテゴリ0",
 				"CSOfficeName": "カテゴリ1",
 				"busyoName": "カテゴリ2",
 				"dyupd": "更新日",
@@ -479,7 +479,7 @@
 				"odr": "表示順"
 			},
 			"detail": {
-				"department": "部門",
+				"department": "カテゴリ0",
 				"CSOffice": "カテゴリ1",
 				"odr": "表示順",
 				"busyoName": "カテゴリ2"
@@ -494,7 +494,7 @@
 			"condition": {
 				"column": "カラム",
 				"item": {
-					"department": "部門",
+					"department": "カテゴリ0",
 					"lc": "区分:L/C",
 					"class": "分類",
 					"model": "区分A",
@@ -562,7 +562,7 @@
 	},
 	
 	"skillSetting": {
-		"department": "部門",
+		"department": "カテゴリ0",
 		"office": "カテゴリ1",
 		"busyo": "カテゴリ2",
 		"search": "検索",
@@ -628,7 +628,7 @@
 		},
 		"mstEmp":{
 			"employeemanagementnumber": "社員管理番号",
-			"department": "部門",
+			"department": "カテゴリ0",
 			"busyo": "カテゴリ2",
 			"busyo2": "カテゴリ3",
 			"employeenumber": "社員番号",
@@ -646,7 +646,7 @@
 		"mstLocation":{
 			"busyoNo": "拠点/部署NO",
 			"odr": "表示順",
-			"department": "部門",
+			"department": "カテゴリ0",
 			"office" : "カテゴリ1",
 			"nameJA" : "NameJA",
 			"nameEN" : "NameEN",
@@ -672,7 +672,7 @@
 			"outputdate" :"出力日",
 			"employeeName": "社員名",
 			"busyo" : "カテゴリ2",
-			"department" : "部門",
+			"department" : "カテゴリ0",
 			"busyo2": "カテゴリ3",
 			"comment" :"0：空欄　１：✔有",
 			"lc": "区分:L/C",
