@@ -55,7 +55,7 @@
                 </where>
             ) vj
             LEFT OUTER JOIN CSGM06 m06
-                ON m06.JIGYOSYONO = vj.BDNO
+                ON m06.JIGYOSYONO = vj.BDNO AND m06.DELFLG &lt;&gt; '9'
         GROUP BY 
             m06.BUMON,
             vj.BDNO, 
