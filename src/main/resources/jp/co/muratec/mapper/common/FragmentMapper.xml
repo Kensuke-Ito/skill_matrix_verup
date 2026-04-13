@@ -77,8 +77,9 @@
             </include>
             )CSGM26
                 ON CSGM06.JIGYOSYONO = CSGM26.BDNO
-        WHERE
+        <where>
             CSGM06.DELFLG &lt;&gt; '9' AND CSGM08.DELFLG &lt;&gt; '9'
+        </where>
     </sql>
 
 </mapper>
