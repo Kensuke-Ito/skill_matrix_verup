@@ -1,3 +1,5 @@
+
+import {finalize, take} from 'rxjs/operators';
 import { Component, OnInit, Input, ViewContainerRef, NgZone, ViewChild, ElementRef } from '@angular/core';
 import { EventService, FrameSelectChangeEventData, FrameSizeChangeEventData, TabMoveEventData } from "@cfw/event";
 import { TranslateService } from "@ngx-translate/core";
@@ -77,8 +79,8 @@ export class checkSkillLvComponent {
 					this.translateService.instant("error.authorityError"),
 					0,
 					4
-				)
-				.take(1)
+				).pipe(
+				take(1))
 				.subscribe(x => {
 					this.router.navigate(["/index"]);
 				});
@@ -91,11 +93,11 @@ export class checkSkillLvComponent {
 	ngAfterViewInit() {
 		this.loadingService.showLoading();
 		this.checkSkillLvService
-			.getCondition()
-			.take(1)
-			.finally(() => {
+			.getCondition().pipe(
+			take(1),
+			finalize(() => {
 				this.loadingService.hideLoading();
-			})
+			}),)
 			.subscribe(
 				(x) => {
 					this.departmentMst = x.departmentList;
@@ -214,11 +216,11 @@ export class checkSkillLvComponent {
 		this.loadingService.showLoading();
 		this.searchCondition = cond;
 		this.checkSkillLvService
-			.getSkillLvData(cond)
-			.take(1)
-			.finally(() => {
+			.getSkillLvData(cond).pipe(
+			take(1),
+			finalize(() => {
 				this.loadingService.hideLoading();
-			})
+			}),)
 			.subscribe(
 				(x) => {
 					this.gridData = x;
@@ -236,8 +238,8 @@ export class checkSkillLvComponent {
 								this.translateService.instant("message.E005"),
 								0,
 								4
-							)
-							.take(1)
+							).pipe(
+							take(1))
 							.subscribe(x => {
 								console.error(error);
 							});
@@ -259,8 +261,8 @@ export class checkSkillLvComponent {
 				this.translateService.instant('message.K011'),
 				0,
 				4
-			)
-			.take(1)
+			).pipe(
+			take(1))
 			.subscribe((x) => {
 				
 			});
@@ -269,11 +271,11 @@ export class checkSkillLvComponent {
 		}
 		
 		this.checkSkillLvService
-			.downloadFile(this.searchCondPane.searchCondition)
-			.take(1)
-			.finally(() => {
+			.downloadFile(this.searchCondPane.searchCondition).pipe(
+			take(1),
+			finalize(() => {
 				this.loadingService.hideLoading();
-			})
+			}),)
 			.subscribe(
 				(x) => {
                     const filename = this.getFileName(x.headers);

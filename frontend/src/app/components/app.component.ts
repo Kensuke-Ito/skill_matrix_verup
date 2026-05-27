@@ -164,7 +164,7 @@ export class AppComponent {
 				);
 				return;
 			};
-			lang = res.data ?? "ja";
+			lang = res.data != null ? res.data : "ja";
 			sessionStorage.setItem("lang", lang);
 		}
 		this.lang = lang;

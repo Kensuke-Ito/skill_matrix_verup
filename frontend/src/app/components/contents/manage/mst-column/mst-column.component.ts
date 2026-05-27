@@ -1,3 +1,5 @@
+
+import {finalize, take} from 'rxjs/operators';
 import {
 	Component,
 	OnInit,
@@ -109,8 +111,8 @@ export class MstColumnComponent extends DialogCore implements OnInit, OnDestroy 
 					this.translateService.instant("error.authorityError"),
 					0,
 					4
-				)
-				.take(1)
+				).pipe(
+				take(1))
 				.subscribe(x => {
 					this.router.navigate(["/index"]);
 				});
@@ -184,11 +186,11 @@ export class MstColumnComponent extends DialogCore implements OnInit, OnDestroy 
 		this.search.emit(this.searchCondition);
 		this.subSearch = this.searchCondition;
 		this.MstColumnService
-			.getMstColumnData(this.searchCondition)
-			.take(1)
-			.finally(() => {
+			.getMstColumnData(this.searchCondition).pipe(
+			take(1),
+			finalize(() => {
 				this.loadingService.hideLoading();
-			})
+			}),)
 			.subscribe(
 				(x) => {
 					this.gridData = x.map((record) => {
@@ -509,11 +511,11 @@ export class MstColumnComponent extends DialogCore implements OnInit, OnDestroy 
 		this.loadingService.showLoading();
 		this.rowSelect = selectRecord;
 		this.MstColumnService
-			.getColumnDetailData(selectRecord.target, selectRecord.columnId)
-			.take(1)
-			.finally(() => {
+			.getColumnDetailData(selectRecord.target, selectRecord.columnId).pipe(
+			take(1),
+			finalize(() => {
 				this.loadingService.hideLoading();
-			})
+			}),)
 			.subscribe(
 				(x) => {
 					this.EditedData.target = selectRecord.target;
@@ -563,11 +565,11 @@ export class MstColumnComponent extends DialogCore implements OnInit, OnDestroy 
 		this.EditedData.target = (this.EditedData.target != "") ? this.EditedData.target : this.searchCondition;
 		this.EditedData.lcList = this.rowSelect.lcList;
 		this.MstColumnService
-			.addColumn((this.EditedData))
-			.take(1)
-			.finally(() => {
+			.addColumn((this.EditedData)).pipe(
+			take(1),
+			finalize(() => {
 				this.loadingService.hideLoading();
-			})
+			}),)
 			.subscribe(
 				(x) => {
 					if(this.subSearch == MstColumnSearchTargetCondition.CsBusinessOffice){
@@ -596,11 +598,11 @@ export class MstColumnComponent extends DialogCore implements OnInit, OnDestroy 
 		this.loadingService.showLoading();
 		this.EditedData.lcList = this.rowSelect.lcList;
 		this.MstColumnService
-			.updateColumn((this.EditedData))
-			.take(1)
-			.finally(() => {
+			.updateColumn((this.EditedData)).pipe(
+			take(1),
+			finalize(() => {
 				this.loadingService.hideLoading();
-			})
+			}),)
 			.subscribe(
 				(x) => {
 					if(this.subSearch == MstColumnSearchTargetCondition.CsBusinessOffice){
@@ -629,11 +631,11 @@ export class MstColumnComponent extends DialogCore implements OnInit, OnDestroy 
 		this.loadingService.showLoading();
 
 		this.MstColumnService
-			.deleteColumn((this.EditedData))
-			.take(1)
-			.finally(() => {
+			.deleteColumn((this.EditedData)).pipe(
+			take(1),
+			finalize(() => {
 				this.loadingService.hideLoading();
-			})
+			}),)
 			.subscribe(
 				(x) => {
 					this.onSearchColumn();
@@ -769,11 +771,11 @@ export class MstColumnComponent extends DialogCore implements OnInit, OnDestroy 
 	}
 
 	processImportExcel(dataImport){
-		this.service.importExcelColumnMaster(dataImport)
-			.take(1)
-			.finally(() => {
+		this.service.importExcelColumnMaster(dataImport).pipe(
+			take(1),
+			finalize(() => {
 				this.loadingService.hideLoading();
-			})
+			}),)
 			.subscribe(
 				(x) => {                                    
 						const importCompRef = this.dialogService.Instantiate(ResultImportDialogComponent);
@@ -822,7 +824,7 @@ export class MstColumnComponent extends DialogCore implements OnInit, OnDestroy 
 		const lcCompRef = this.dialogService.Instantiate(LcDialogComponent);
 		const lcDialog = lcCompRef.instance as LcDialogComponent;
 		const lcDialogRef = lcDialog.open(this.rowSelect.lcList,this.getLangTab());
-		lcDialog.returnData.take(1).subscribe((res) => {
+		lcDialog.returnData.pipe(take(1)).subscribe((res) => {
 			this.rowSelect.lcList = res;
 			this.rowSelect.lcName = this.renderLc(this.rowSelect,this.getLangTab());
 	

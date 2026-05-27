@@ -1,3 +1,5 @@
+
+import {map, timeout} from 'rxjs/operators';
 import { Injectable } from "@angular/core";
 import { HttpService } from "@cfw/service";
 import { TranslateService } from "@ngx-translate/core";
@@ -65,11 +67,11 @@ export class MstColumnService {
 					.get<any>( (this.defineBasePath(target) + "/getList"), {
 							withCredentials: true,
 							params: urlExtend,
-					})
-					.timeout(20000)
-					.map(x => {
+					}).pipe(
+					timeout(20000),
+					map(x => {
 						return x.columnList;
-					});
+					}),);
 				;
 	}
 
@@ -84,11 +86,11 @@ export class MstColumnService {
 					.get<any>( (this.defineBasePath(target) + "/getDetail"), {
 						withCredentials: true,
 						params: urlExtend,
-					})
-					.timeout(20000)
-					.map(x => {
+					}).pipe(
+					timeout(20000),
+					map(x => {
 						return x.columnDetail;
-					});
+					}),);
 	}
 
 	/** スキル追加 */
@@ -110,11 +112,11 @@ export class MstColumnService {
 				headers: headers,
 				withCredentials: true,
 				responseType: "text" as "json"
-			})
-			.timeout(20000)
-			.map(x => {
+			}).pipe(
+			timeout(20000),
+			map(x => {
 				return x;
-			});
+			}),);
 	}
 
 	/** スキル更新 */
@@ -137,11 +139,11 @@ export class MstColumnService {
 				headers: headers,
 				withCredentials: true,
 				responseType: "text" as "json"
-			})
-			.timeout(20000)
-			.map(x => {
+			}).pipe(
+			timeout(20000),
+			map(x => {
 				return x;
-			});
+			}),);
 	}
 
 	/** スキル削除 */
@@ -157,10 +159,10 @@ export class MstColumnService {
 				headers: headers,
 				withCredentials: true,
 				responseType: "text" as "json"
-			})
-			.timeout(20000)
-			.map(x => {
+			}).pipe(
+			timeout(20000),
+			map(x => {
 				return x;
-			});
+			}),);
 	}
 }

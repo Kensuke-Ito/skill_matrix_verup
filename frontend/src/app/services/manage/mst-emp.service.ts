@@ -1,3 +1,5 @@
+
+import {map, timeout} from 'rxjs/operators';
 import { Injectable } from "@angular/core";
 import { HttpService } from "@cfw/service";
 import { TranslateService } from "@ngx-translate/core";
@@ -27,8 +29,8 @@ export class MstEmpService {
                     .get<any>(environment.contextPath + "/api/manage/insiderEmployee/getOptions", {
                         withCredentials: true,
 						params: urlExtend,
-                    })
-					.timeout(20000)
+                    }).pipe(
+					timeout(20000))
 					;
 	}
 
@@ -63,11 +65,11 @@ export class MstEmpService {
 					.get<any>(environment.contextPath + "/api/manage/insiderEmployee/getList", {
 						withCredentials: true,
 						params: urlExtend,
-					})
-					.timeout(20000)
-					.map(x => {
+					}).pipe(
+					timeout(20000),
+					map(x => {
 						return x.insiderEmployeeList;
-					});
+					}),);
 				;
 	}
 
@@ -86,11 +88,11 @@ export class MstEmpService {
 				headers: headers,
 				withCredentials: true,
 				responseType: "text" as "json"
-			})
-			.timeout(20000)
-			.map(x => {
+			}).pipe(
+			timeout(20000),
+			map(x => {
 				return x;
-			});
+			}),);
 	}
 
 
@@ -109,11 +111,11 @@ export class MstEmpService {
 				headers: headers,
 				withCredentials: true,
 				responseType: "text" as "json"
-			})
-			.timeout(20000)
-			.map(x => {
+			}).pipe(
+			timeout(20000),
+			map(x => {
 				return x;
-			});
+			}),);
 	}
 
 
@@ -129,11 +131,11 @@ export class MstEmpService {
 				headers: headers,
 				withCredentials: true,
 				responseType: "text" as "json"
-			})
-			.timeout(20000)
-			.map(x => {
+			}).pipe(
+			timeout(20000),
+			map(x => {
 				return x;
-			});
+			}),);
 	}
 
 }

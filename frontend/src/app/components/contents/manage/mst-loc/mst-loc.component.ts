@@ -1,3 +1,5 @@
+
+import {finalize, take} from 'rxjs/operators';
 import {
 	Component,
 	OnInit,
@@ -121,8 +123,8 @@ export class MstLocationComponent extends DialogCore implements OnInit, OnDestro
 					this.translateService.instant("error.authorityError"),
 					0,
 					4
-				)
-				.take(1)
+				).pipe(
+				take(1))
 				.subscribe(x => {
 					this.router.navigate(["/index"]);
 				});
@@ -134,11 +136,11 @@ export class MstLocationComponent extends DialogCore implements OnInit, OnDestro
 	ngAfterViewInit() {
 		this.loadingService.showLoading();
 		this.MstLocationService
-			.getCondition()
-			.take(1)
-			.finally(() => {
+			.getCondition().pipe(
+			take(1),
+			finalize(() => {
 				this.loadingService.hideLoading();
-			})
+			}),)
 			.subscribe(
 				(x) => {
 					this.departmentMst = x.departmentList;
@@ -266,11 +268,11 @@ export class MstLocationComponent extends DialogCore implements OnInit, OnDestro
 		this.loadingService.showLoading();
 		this.search.emit(this.searchCondition);
 		this.MstLocationService
-			.getMstLocationData(this.searchCondition)
-			.take(1)
-			.finally(() => {
+			.getMstLocationData(this.searchCondition).pipe(
+			take(1),
+			finalize(() => {
 				this.loadingService.hideLoading();
-			})
+			}),)
 			.subscribe(
 				(x) => {
 					this.gridData = x.map((record) => {
@@ -576,11 +578,11 @@ export class MstLocationComponent extends DialogCore implements OnInit, OnDestro
 	onSelectedRow(selectRecord) {
 		this.loadingService.showLoading();
 		this.MstLocationService
-			.getMstLocationDetailData(selectRecord.busyoCode)
-			.take(1)
-			.finally(() => {
+			.getMstLocationDetailData(selectRecord.busyoCode).pipe(
+			take(1),
+			finalize(() => {
 				this.loadingService.hideLoading();
-			})
+			}),)
 			.subscribe(
 				(x) => {
 					this.EditedData.busyoCode = x.busyoNo;
@@ -611,11 +613,11 @@ export class MstLocationComponent extends DialogCore implements OnInit, OnDestro
 		this.loadingService.showLoading();
 
 		this.MstLocationService
-			.addMstLocation((this.EditedData))
-			.take(1)
-			.finally(() => {
+			.addMstLocation((this.EditedData)).pipe(
+			take(1),
+			finalize(() => {
 				this.loadingService.hideLoading();
-			})
+			}),)
 			.subscribe(
 				(x) => {
 					this.onSearchMstLocation();
@@ -632,11 +634,11 @@ export class MstLocationComponent extends DialogCore implements OnInit, OnDestro
 		this.loadingService.showLoading();
 
 		this.MstLocationService
-			.updateMstLocation((this.EditedData))
-			.take(1)
-			.finally(() => {
+			.updateMstLocation((this.EditedData)).pipe(
+			take(1),
+			finalize(() => {
 				this.loadingService.hideLoading();
-			})
+			}),)
 			.subscribe(
 				(x) => {
 					this.onSearchMstLocation();
@@ -653,11 +655,11 @@ export class MstLocationComponent extends DialogCore implements OnInit, OnDestro
 		this.loadingService.showLoading();
 
 		this.MstLocationService
-			.deleteMstLocation((this.EditedData))
-			.take(1)
-			.finally(() => {
+			.deleteMstLocation((this.EditedData)).pipe(
+			take(1),
+			finalize(() => {
 				this.loadingService.hideLoading();
-			})
+			}),)
 			.subscribe(
 				(x) => {
 					this.onSearchMstLocation();
@@ -767,11 +769,11 @@ export class MstLocationComponent extends DialogCore implements OnInit, OnDestro
 	}
 
 	processImportExcel(dataImport){
-		this.service.importExcelBusyoMaster(dataImport)
-			.take(1)
-			.finally(() => {
+		this.service.importExcelBusyoMaster(dataImport).pipe(
+			take(1),
+			finalize(() => {
 				this.loadingService.hideLoading();
-			})
+			}),)
 			.subscribe(
 				(x) => {                                    
 						const importCompRef = this.dialogService.Instantiate(ResultImportDialogComponent);

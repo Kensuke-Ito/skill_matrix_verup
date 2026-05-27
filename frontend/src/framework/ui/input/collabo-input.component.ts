@@ -2,6 +2,8 @@
 Author: Satoshi Ito
 ******************/
 
+
+import {delay, debounceTime, take,  takeUntil } from 'rxjs/operators';
 import { Component, ViewChild, forwardRef, ElementRef, Input, Output, AfterViewInit, OnChanges, OnDestroy, EventEmitter, NgZone, ChangeDetectionStrategy, ChangeDetectorRef } from '@angular/core';
 import { FormControl, Validators, ValidatorFn, ControlValueAccessor, FormGroup, NG_VALUE_ACCESSOR, NG_VALIDATORS } from '@angular/forms';
 import { TranslateService } from "@ngx-translate/core";
@@ -14,10 +16,8 @@ import 'jquery';
 import * as $ from 'jquery';
 import * as moment from 'moment';
 
-import 'rxjs/add/operator/delay'
-import { Observable } from 'rxjs/Observable';
-import 'rxjs/add/operator/debounceTime';
-import { takeUntil } from 'rxjs/operators';
+
+import { Observable } from 'rxjs';
 
 @Component({
 	selector: 'cfw-input',
@@ -147,7 +147,7 @@ export class CollaboInputComponent extends UICore implements ControlValueAccesso
 					'collaboFramework.collaboValidator.maxlength',
 					'collaboFramework.collaboValidator.minlength',
 					'collaboFramework.collaboValidator.range',
-				]).take(1)
+				]).pipe(take(1))
 					.pipe(takeUntil(this.componentDestroyed$))
 					.subscribe(word => {
 						this.errorMessages['invalid'] = word['collaboFramework.collaboValidator.invalid'];
@@ -178,7 +178,7 @@ export class CollaboInputComponent extends UICore implements ControlValueAccesso
 		}
 		this.zone.runOutsideAngular(
 			() => {
-				this._input.valueChanges.debounceTime(200)
+				this._input.valueChanges.pipe(debounceTime(200))
 					.pipe(takeUntil(this.componentDestroyed$))
 					.subscribe(v => {
 						try {
@@ -194,7 +194,7 @@ export class CollaboInputComponent extends UICore implements ControlValueAccesso
 					});
 				if (this.pop != null) {
 					if (this.isTooltip) {
-						this.pop.tooltipChange.delay(100)
+						this.pop.tooltipChange.pipe(delay(100))
 							.pipe(takeUntil(this.componentDestroyed$))
 							.subscribe(
 								() => {

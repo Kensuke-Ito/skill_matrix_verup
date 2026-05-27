@@ -1,3 +1,5 @@
+
+import {map, timeout} from 'rxjs/operators';
 import { Injectable } from "@angular/core";
 import { HttpService } from "@cfw/service";
 import { TranslateService } from "@ngx-translate/core";
@@ -33,11 +35,11 @@ export class SkillInputService {
 					withCredentials: true,
 					params: urlExtend,
 				}
-			)
-			.timeout(20000)
-			.map((x) => {
+			).pipe(
+			timeout(20000),
+			map((x) => {
 				return x.initialData;
-			});
+			}),);
 	}
 
 
@@ -48,11 +50,11 @@ export class SkillInputService {
 			.get<any>(environment.contextPath + "/api/userSkill/getCSG01", {
 				withCredentials: true,
 				params: urlExtend,
-			})
-			.timeout(20000)
-			.map((x) => {
+			}).pipe(
+			timeout(20000),
+			map((x) => {
 				return x.data;
-			});
+			}),);
 	}
 
 
@@ -75,11 +77,11 @@ export class SkillInputService {
 			.get<any>(environment.contextPath + "/api/userSkill/getData", {
 				withCredentials: true,
 				params: urlExtend,
-			})
-			.timeout(20000)
-			.map((x) => {
+			}).pipe(
+			timeout(20000),
+			map((x) => {
 				return x.data;
-			});
+			}),);
 	}
 
 	/** 履歴表示 */
@@ -95,11 +97,11 @@ export class SkillInputService {
 			.get<any>(environment.contextPath + "/api/userSkill/getModelList", {
 				withCredentials: true,
 				params: urlExtend,
-			})
-			.timeout(20000)
-			.map((x) => {
+			}).pipe(
+			timeout(20000),
+			map((x) => {
 				return x;
-			});
+			}),);
 	}
 
 	/** データベース反映
@@ -150,11 +152,11 @@ export class SkillInputService {
 					responseType: "text" as "json",
 					withCredentials: true,
 				}
-			)
-			.timeout(20000)
-			.map((x) => {
+			).pipe(
+			timeout(20000),
+			map((x) => {
 				return x;
-			});
+			}),);
 	}
 
 	/** Excelファイルエクスポート */
@@ -180,11 +182,11 @@ export class SkillInputService {
 					headers: headers,
 					withCredentials: true,
 				}
-			)
-			.timeout(20000)
-			.map((x) => {
+			).pipe(
+			timeout(20000),
+			map((x) => {
 				return x.dataExport;
-			});
+			}),);
 	}
 
 	/** Excelファイルアップロード */
@@ -193,9 +195,9 @@ export class SkillInputService {
 			.post<any>(
 				environment.contextPath + "/api/userSkill/import",
 				params
-			)
-			.map((x) => {
+			).pipe(
+			map((x) => {
 				return x.importData;
-			});
+			}));
 	}
 }

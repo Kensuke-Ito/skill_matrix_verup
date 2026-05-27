@@ -1,4 +1,6 @@
 
+import {take} from 'rxjs/operators';
+
 import { TranslateService } from '@ngx-translate/core';
 import { Component, Output, ViewChild ,EventEmitter} from '@angular/core';
 import { CollaboGridComponent, DialogCore } from "@cfw/ui";
@@ -105,8 +107,8 @@ export class LcDialogComponent extends DialogCore {
 			this.translate.instant(mess),
 			0,
 			4
-		)
-		.take(1)
+		).pipe(
+		take(1))
 		.subscribe((x) => {
 			if (callBack) {
 				callBack();

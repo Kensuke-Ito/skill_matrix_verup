@@ -1,3 +1,5 @@
+
+import {finalize, take} from 'rxjs/operators';
 import {
 	Component,
 	OnInit,
@@ -12,7 +14,7 @@ import { CollaboGridComponent, DialogCore } from "@cfw/ui";
 import { LoadingManageService } from "@app/services/loading-manage.service";
 import { ErrorService } from "@app/services/error.service";
 import { ColDef } from "ag-grid";
-import { Subscription } from "rxjs";
+import { Subscription ,  interval } from "rxjs";
 import { Mst } from "@app/data/mst";
 import * as moment from 'moment';
 import { MessageService, DialogService } from "@cfw/service";
@@ -23,7 +25,6 @@ import { LvManageSearchCondition } from "@app/data/manage/lv-manage/lv-manage-se
 import { LvManageService } from "@app/services/manage/lv-manage.service";
 import { LvManageGridData } from "@app/data/manage/lv-manage/lv-manage-grid-data.model";
 import { LvManageDetailData } from "@app/data/manage/lv-manage/lv-manage-detail-data.model";
-import { interval } from "rxjs/observable/interval";
 import { Globals } from "@app/globals";
 import { ExcelClientService } from "@app/components/exportExcelJS/excelClient/excelClient";
 import { LvManageTemplate } from "@app/components/exportExcelJS/excelTemplate/lv-manage-template";
@@ -137,8 +138,8 @@ export class LvManageComponent extends DialogCore implements OnInit, OnDestroy {
 					this.translateService.instant("error.authorityError"),
 					0,
 					4
-				)
-				.take(1)
+				).pipe(
+				take(1))
 				.subscribe(x => {
 					this.router.navigate(["/index"]);
 				});
@@ -153,11 +154,11 @@ export class LvManageComponent extends DialogCore implements OnInit, OnDestroy {
 		this.loadingService.showLoading();
 
 		this.LvManageService
-			.getCondition()
-			.take(1)
-			.finally(() => {
+			.getCondition().pipe(
+			take(1),
+			finalize(() => {
 				this.loadingService.hideLoading();
-			})
+			}),)
 			.subscribe(
 				(x) => {
 					this._modelMst = x.modelList;
@@ -215,11 +216,11 @@ export class LvManageComponent extends DialogCore implements OnInit, OnDestroy {
 		this.loadingService.showLoading();
 		this.search.emit(this.searchCondition);
 		this.LvManageService
-			.getLvManageData(this.searchCondition)
-			.take(1)
-			.finally(() => {
+			.getLvManageData(this.searchCondition).pipe(
+			take(1),
+			finalize(() => {
 				this.loadingService.hideLoading();
-			})
+			}),)
 			.subscribe(
 				(x) => {
 					this.gridData = x.map((record) => {
@@ -480,22 +481,22 @@ export class LvManageComponent extends DialogCore implements OnInit, OnDestroy {
 		this.loadingService.showLoading();
 
 		this.LvManageService
-			.checkRequired(this.EditedData)
-			.take(1)
-			.finally(() => {
+			.checkRequired(this.EditedData).pipe(
+			take(1),
+			finalize(() => {
 				if(this.loadingService.hideLoading() != null){
 					this.loadingService.hideLoading()
 				};
-			})
+			}),)
 			.subscribe(
 				(x) => {
 					if(this.EditedData.requireCount >= x){
 						this.LvManageService
-						.addLevel((this.EditedData))
-						.take(1)
-						.finally(() => {
+						.addLevel((this.EditedData)).pipe(
+						take(1),
+						finalize(() => {
 							this.loadingService.hideLoading();
-						})
+						}),)
 						.subscribe(
 							(x) => {
 								this.onSearchLv();
@@ -528,22 +529,22 @@ export class LvManageComponent extends DialogCore implements OnInit, OnDestroy {
 		this.loadingService.showLoading();
 
 		 this.LvManageService
-		.checkRequired(this.EditedData)
-		.take(1)
-		.finally(() => {
+		.checkRequired(this.EditedData).pipe(
+		take(1),
+		finalize(() => {
 			if(this.loadingService.hideLoading() != null){
 				this.loadingService.hideLoading()
 			};
-		})
+		}),)
 		.subscribe(
 				(x) => {
 					if(this.EditedData.requireCount >= x){
 						this.LvManageService
-						.updateLevel((this.EditedData))
-						.take(1)
-						.finally(() => {
+						.updateLevel((this.EditedData)).pipe(
+						take(1),
+						finalize(() => {
 							this.loadingService.hideLoading();
-						})
+						}),)
 						.subscribe(
 							(x) => {
 								this.onSearchLv();
@@ -572,11 +573,11 @@ export class LvManageComponent extends DialogCore implements OnInit, OnDestroy {
 	onDelete(){
 		this.loadingService.showLoading();
 		this.LvManageService
-			.deleteLevel((this.EditedData))
-			.take(1)
-			.finally(() => {
+			.deleteLevel((this.EditedData)).pipe(
+			take(1),
+			finalize(() => {
 				this.loadingService.hideLoading();
-			})
+			}),)
 			.subscribe(
 				(x) => {
 					this.onSearchLv();
@@ -674,11 +675,11 @@ export class LvManageComponent extends DialogCore implements OnInit, OnDestroy {
 	}
 
 	processImportExcel(dataImport){
-		this.service.importExcelLvMaster(dataImport)
-			.take(1)
-			.finally(() => {
+		this.service.importExcelLvMaster(dataImport).pipe(
+			take(1),
+			finalize(() => {
 				this.loadingService.hideLoading();
-			})
+			}),)
 			.subscribe(
 				(x) => {                                    
 						const importCompRef = this.dialogService.Instantiate(ResultImportDialogComponent);

@@ -2,10 +2,12 @@
 Author: Satoshi Ito
 ******************/
 
+
+import {map} from 'rxjs/operators';
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpResponse, HttpHeaders, HttpParams } from '@angular/common/http';
 import { Observable } from "rxjs";
-import 'rxjs/add/operator/map';
+
 import { LoginInfo } from '@cfw/datas/loginInfo';
 
 @Injectable()
@@ -42,8 +44,8 @@ export class LoginInfoService {
 
 		return this.httpClient.get<T>(url, {
 			withCredentials: true
-		}).map(res => {			
+		}).pipe(map(res => {			
 			return res['loginInfo'];
-		});
+		}));
 	}
 }

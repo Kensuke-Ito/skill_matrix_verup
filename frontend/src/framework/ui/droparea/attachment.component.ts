@@ -1,3 +1,7 @@
+
+import {merge as observableMerge, interval as observableInterval, from as observableFrom,  Observable } from 'rxjs';
+
+import {tap, take} from 'rxjs/operators';
 import {
 	Component,
 	HostListener,
@@ -6,8 +10,6 @@ import {
 	Input,
 } from "@angular/core";
 import { AttachmentBase } from "@cfw/datas/AttachmentBase";
-
-import { Observable } from "rxjs";
 import "rxjs/add/operator/delay";
 
 declare var $: any;
@@ -160,19 +162,19 @@ export class AttachmentContentComponent {
 
 			this._editingAttachment.base64 = "";
 
-			const changeBase64 = Observable.fromPromise(
+			const changeBase64 = observableFrom(
 				this._editingAttachment.EncodeBase64()
 			);
 
-			const changeEncoding = Observable.interval(300)
-				.take(1)
-				.do(() => {
+			const changeEncoding = observableInterval(300).pipe(
+				take(1),
+				tap(() => {
 					if (!this._editingAttachment.base64) {
 						this._isViewEncodingText = true;
 					}
-				});
+				}),);
 
-			Observable.merge(changeBase64, changeEncoding).subscribe(
+			observableMerge(changeBase64, changeEncoding).subscribe(
 				() => {},
 				(error) => {
 					this._isEncoding = false;

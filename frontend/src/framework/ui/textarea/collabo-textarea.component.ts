@@ -2,6 +2,8 @@
 Author: Satoshi Ito
 ******************/
 
+
+import {delay, take,  takeUntil } from 'rxjs/operators';
 import { Component, ViewChild, forwardRef, ElementRef, Input, AfterViewInit, OnChanges, HostListener, ChangeDetectorRef } from '@angular/core';
 import { FormControl, Validators, ValidatorFn, ControlValueAccessor, FormGroup, NG_VALUE_ACCESSOR, NG_VALIDATORS } from '@angular/forms';
 import { TranslateService } from "@ngx-translate/core";
@@ -12,8 +14,6 @@ import { UICore, UIColor } from '../script';
 import 'jquery';
 import * as $ from 'jquery';
 import * as moment from 'moment';
-import 'rxjs/add/operator/delay'
-import { takeUntil } from 'rxjs/operators';
 
 @Component({
 	selector: 'cfw-textarea',
@@ -101,7 +101,7 @@ export class CollaboTextareaComponent extends UICore implements ControlValueAcce
 			'collaboFramework.collaboValidator.invalid',
 			'collaboFramework.collaboValidator.must',
 			'collaboFramework.collaboValidator.range',
-		]).take(1)
+		]).pipe(take(1))
 			.pipe(takeUntil(this.componentDestroyed$))
 			.subscribe(word => {
 				this.errorMessages['invalid'] = word['collaboFramework.collaboValidator.invalid'];
@@ -116,7 +116,7 @@ export class CollaboTextareaComponent extends UICore implements ControlValueAcce
 		this.setTooltip();
 		this.setValidators();
 
-		this._formControl.valueChanges.delay(100)
+		this._formControl.valueChanges.pipe(delay(100))
 			.pipe(takeUntil(this.componentDestroyed$))
 			.subscribe(v => {
 				try {
@@ -134,7 +134,7 @@ export class CollaboTextareaComponent extends UICore implements ControlValueAcce
 					this.setErrorTooltip();
 				}
 			});
-		this.pop.tooltipChange.delay(100)
+		this.pop.tooltipChange.pipe(delay(100))
 			.pipe(takeUntil(this.componentDestroyed$))
 			.subscribe(() => { this.pop.show(); });
 	}

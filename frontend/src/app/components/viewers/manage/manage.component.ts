@@ -1,3 +1,5 @@
+
+import {take} from 'rxjs/operators';
 import { Component, OnInit, EventEmitter, Output, ViewChild, ElementRef } from "@angular/core";
 import { UserService } from "@app/services/user.service";
 import { DialogService, MessageService } from "@cfw/service";
@@ -82,8 +84,8 @@ export class ManageComponent implements OnInit {
 					this.translateService.instant("error.authorityError"),
 					0,
 					4
-				)
-				.take(1)
+				).pipe(
+				take(1))
 				.subscribe(x => {
 					this.router.navigate(["/index"]);
 				});

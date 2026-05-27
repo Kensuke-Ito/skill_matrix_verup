@@ -1,3 +1,5 @@
+
+import {take} from 'rxjs/operators';
 import { Component, OnInit, Input, ViewChild, Output, EventEmitter } from '@angular/core';
 import { TranslateService } from "@ngx-translate/core";
 import { MessageService } from "@cfw/service";
@@ -74,8 +76,8 @@ export class checkSkillLvSearchComponent implements OnInit {
 				this.translateService.instant('message.K011'),
 				0,
 				4
-			)
-			.take(1)
+			).pipe(
+			take(1))
 			.subscribe((x) => {
 			});
 			return;

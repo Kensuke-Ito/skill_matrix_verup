@@ -52,8 +52,8 @@ export class OnePaneFrameComponent extends FrameCore implements AfterContentInit
 	ngAfterContentInit() {
 		if (this.allContents.length > 0) {
 			this.allContents.forEach(item => {
-				item.onShownSubject
-					.takeUntil(this.componentDestroyed$)
+				item.onShownSubject.pipe(
+					takeUntil(this.componentDestroyed$))
 					.subscribe(
 						(_) => {
 							this.initContentsCount++;

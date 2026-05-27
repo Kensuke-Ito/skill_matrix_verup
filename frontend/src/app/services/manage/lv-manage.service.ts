@@ -1,3 +1,5 @@
+
+import {map, timeout} from 'rxjs/operators';
 import { environment } from "environments/environment";
 import { Injectable } from "@angular/core";
 import { HttpService } from "@cfw/service";
@@ -27,8 +29,8 @@ export class LvManageService {
                     .get<any>(environment.contextPath + "/api/manage/level/getOptions", {
                         withCredentials: true,
 						params: urlExtend,
-                    })
-					.timeout(20000)
+                    }).pipe(
+					timeout(20000))
 					;
 	}
 
@@ -51,11 +53,11 @@ export class LvManageService {
 					.get<any>(environment.contextPath + "/api/manage/level/getList", {
 						withCredentials: true,
 						params: urlExtend,
-					})
-					.timeout(20000)
-					.map(x => {
+					}).pipe(
+					timeout(20000),
+					map(x => {
 						return x.levelList;
-					});
+					}),);
 				;
 	}
 
@@ -72,11 +74,11 @@ export class LvManageService {
 					.get<any>(environment.contextPath + "/api/manage/level/getDetail", {
 						withCredentials: true,
 						params: urlExtend,
-					})
-					.timeout(20000)
-					.map(x => {
+					}).pipe(
+					timeout(20000),
+					map(x => {
 						return x.levelDetail;
-					});
+					}),);
 
 	}
 
@@ -96,11 +98,11 @@ export class LvManageService {
 				headers: headers,
 				withCredentials: true,
 				responseType: "text" as "json"
-			})
-			.timeout(20000)
-			.map(x => {
+			}).pipe(
+			timeout(20000),
+			map(x => {
 				return x;
-			});
+			}),);
 	}
 
 	 public checkRequired(EditedData : LvManageDetailData): Observable<any> {
@@ -118,11 +120,11 @@ export class LvManageService {
 				headers: headers,
 				withCredentials: true,
 				responseType: "text" as "json"
-			})
-			.timeout(20000)
-			.map(x => {
+			}).pipe(
+			timeout(20000),
+			map(x => {
 				return x;
-			});
+			}),);
 	}
 
 	/** スキル更新 */
@@ -142,11 +144,11 @@ export class LvManageService {
 				headers: headers,
 				withCredentials: true,
 				responseType: "text" as "json"
-			})
-			.timeout(20000)
-			.map(x => {
+			}).pipe(
+			timeout(20000),
+			map(x => {
 				return x;
-			});
+			}),);
 	}
 
 
@@ -162,10 +164,10 @@ export class LvManageService {
 				headers: headers,
 				withCredentials: true,
 				responseType: "text" as "json"
-			})
-			.timeout(20000)
-			.map(x => {
+			}).pipe(
+			timeout(20000),
+			map(x => {
 				return x;
-			});
+			}),);
 	}
 }

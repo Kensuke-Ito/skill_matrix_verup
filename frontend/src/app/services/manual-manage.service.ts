@@ -1,5 +1,7 @@
+
+import {map, timeout} from 'rxjs/operators';
 import { Injectable } from "@angular/core";
-import { Observable } from "rxjs/Observable";
+import { Observable } from "rxjs";
 import { HttpParams, HttpClient } from "@angular/common/http";
 import { TranslateService } from "@ngx-translate/core";
 import { UserService } from "./user.service";
@@ -33,9 +35,9 @@ export class ManualManageService {
 			.get<any>(environment.contextPath + "/api/dialogs/manual/getList", {
 				withCredentials: true,
 				params: urlExtend,
-			})
-			.timeout(20000)
-			.map((x) => {
+			}).pipe(
+			timeout(20000),
+			map((x) => {
 				return x.data.map((v) => {
 					return {
 						no: v.no,
@@ -49,7 +51,7 @@ export class ManualManageService {
 							: "",
 					} as ManualRow;
 				});
-			});
+			}),);
 	}
 
 	/** ファイルダウンロード */
@@ -118,8 +120,8 @@ export class ManualManageService {
 					withCredentials: true,
 					params: urlExtend,
 				}
-			)
-			.map((x) => {
+			).pipe(
+			map((x) => {
 				return x.data.map((v) => {
 					return {
 						no: v.no,
@@ -133,7 +135,7 @@ export class ManualManageService {
 							: "",
 					} as ManualRow;
 				});
-			});
+			}));
 	}
 
 
@@ -157,8 +159,8 @@ export class ManualManageService {
 					withCredentials: true,
 					params: urlExtend,
 				}
-			)
-			.map((x) => {
+			).pipe(
+			map((x) => {
 				return x.data.map((v) => {
 					return {
 						no: v.no,
@@ -172,6 +174,6 @@ export class ManualManageService {
 							: "",
 					} as ManualRow;
 				});
-			});
+			}));
 	}
 }

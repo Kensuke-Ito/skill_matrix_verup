@@ -10,8 +10,7 @@ import { DialogService, MessageService } from "@cfw/service";
 import { CollaboGridComponent, DialogCore, DialogResultType, MessageDialogType, MessageIconType } from "@cfw/ui";
 import { TranslateService } from "@ngx-translate/core";
 import * as moment from "moment";
-import { Subject, Observable } from "rxjs";
-import { forkJoin } from "rxjs/observable/forkJoin";
+import { Subject, Observable ,  forkJoin } from "rxjs";
 import * as JSZip from 'jszip';
 import * as FileSaver from 'file-saver';
 import { CheckboxRender } from "./CheckboxRender";
@@ -924,7 +923,7 @@ export class exportAndImportSetSkillGridComponent extends DialogCore implements 
 		this.modelsForm.year = this.year;
 		this.modelsForm.lang = this.translate.getDefaultLang();
 		this.modelsForm.usrId = this.global.usrId;
-		this.modelsForm.userModelData = this.notifyGrid.emplInfos.filter(x => x.syaincb == true)?.map(x => {
+		this.modelsForm.userModelData = this.notifyGrid.emplInfos.filter(x => x.syaincb == true).map(x => {
 			let data = new exportDataContion();
 			data.model = [];
 			data.syain = x.syain;

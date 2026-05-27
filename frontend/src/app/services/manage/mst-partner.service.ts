@@ -1,3 +1,5 @@
+
+import {map, timeout} from 'rxjs/operators';
 import { Injectable } from "@angular/core";
 import { HttpService } from "@cfw/service";
 import { TranslateService } from "@ngx-translate/core";
@@ -27,8 +29,8 @@ export class MstPartnerService {
                     .get<any>(environment.contextPath + "/api/manage/partnerEmployee/getOptions", {
                         withCredentials: true,
 						params: urlExtend,
-                    })
-					.timeout(20000)
+                    }).pipe(
+					timeout(20000))
 					;
 	}
 
@@ -54,12 +56,12 @@ export class MstPartnerService {
 					.get<any>(environment.contextPath + "/api/manage/partnerEmployee/getList", {
 						withCredentials: true,
 						params: urlExtend,
-					})
-					.timeout(20000)
-					.map(x => {
+					}).pipe(
+					timeout(20000),
+					map(x => {
 						//console.log(x)
 						return x.partnerEmployeeList;
-					});
+					}),);
 				;
 	}
 
@@ -76,11 +78,11 @@ export class MstPartnerService {
 					.get<any>(environment.contextPath + "/api/manage/partnerEmployee/getDetail", {
 						withCredentials: true,
 						params: urlExtend,
-					})
-					.timeout(20000)
-					.map(x => {
+					}).pipe(
+					timeout(20000),
+					map(x => {
 						return x.skillDetail;
-					});
+					}),);
 
 	}
 
@@ -99,11 +101,11 @@ export class MstPartnerService {
 				headers: headers,
 				withCredentials: true,
 				responseType: "text" as "json"
-			})
-			.timeout(20000)
-			.map(x => {
+			}).pipe(
+			timeout(20000),
+			map(x => {
 				return x;
-			});
+			}),);
 	}
 
 
@@ -122,11 +124,11 @@ export class MstPartnerService {
 				headers: headers,
 				withCredentials: true,
 				responseType: "text" as "json"
-			})
-			.timeout(20000)
-			.map(x => {
+			}).pipe(
+			timeout(20000),
+			map(x => {
 				return x;
-			});
+			}),);
 	}
 
 
@@ -142,11 +144,11 @@ export class MstPartnerService {
 				headers: headers,
 				withCredentials: true,
 				responseType: "text" as "json"
-			})
-			.timeout(20000)
-			.map(x => {
+			}).pipe(
+			timeout(20000),
+			map(x => {
 				return x;
-			});
+			}),);
 	}
 
 	

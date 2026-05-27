@@ -1,3 +1,5 @@
+
+import {finalize, take} from 'rxjs/operators';
 import {
 	Component,
 	OnInit,
@@ -111,8 +113,8 @@ export class MstPartnerComponent extends DialogCore implements OnInit, OnDestroy
 					this.translateService.instant("error.authorityError"),
 					0,
 					4
-				)
-				.take(1)
+				).pipe(
+				take(1))
 				.subscribe(x => {
 					this.router.navigate(["/index"]);
 				});
@@ -126,11 +128,11 @@ export class MstPartnerComponent extends DialogCore implements OnInit, OnDestroy
 		this.loadingService.showLoading();
 
 		this.MstPartnerService
-			.getCondition()
-			.take(1)
-			.finally(() => {
+			.getCondition().pipe(
+			take(1),
+			finalize(() => {
 				this.loadingService.hideLoading();
-			})
+			}),)
 			.subscribe(
 				(x) => {
 					this.busyoMst = x.busyoList;
@@ -171,11 +173,11 @@ export class MstPartnerComponent extends DialogCore implements OnInit, OnDestroy
 		this.loadingService.showLoading();
 		this.search.emit(this.searchCondition);
 		this.MstPartnerService
-			.getMstPartnerData(this.searchCondition)
-			.take(1)
-			.finally(() => {
+			.getMstPartnerData(this.searchCondition).pipe(
+			take(1),
+			finalize(() => {
 				this.loadingService.hideLoading();
-			})
+			}),)
 			.subscribe(
 				(x) => {
 					this.gridData = x.map((record) => {
@@ -390,11 +392,11 @@ export class MstPartnerComponent extends DialogCore implements OnInit, OnDestroy
 		this.loadingService.showLoading();
 
 		this.MstPartnerService
-			.addPartner((this.EditedData))
-			.take(1)
-			.finally(() => {
+			.addPartner((this.EditedData)).pipe(
+			take(1),
+			finalize(() => {
 				this.loadingService.hideLoading();
-			})
+			}),)
 			.subscribe(
 				(x) => {
 					this.onSearchPartner();
@@ -411,11 +413,11 @@ export class MstPartnerComponent extends DialogCore implements OnInit, OnDestroy
 		this.loadingService.showLoading();
 
 		this.MstPartnerService
-			.updatePartner((this.EditedData))
-			.take(1)
-			.finally(() => {
+			.updatePartner((this.EditedData)).pipe(
+			take(1),
+			finalize(() => {
 				this.loadingService.hideLoading();
-			})
+			}),)
 			.subscribe(
 				(x) => {
 					this.onSearchPartner();
@@ -432,11 +434,11 @@ export class MstPartnerComponent extends DialogCore implements OnInit, OnDestroy
 		this.loadingService.showLoading();
 
 		this.MstPartnerService
-			.deletePartner((this.EditedData))
-			.take(1)
-			.finally(() => {
+			.deletePartner((this.EditedData)).pipe(
+			take(1),
+			finalize(() => {
 				this.loadingService.hideLoading();
-			})
+			}),)
 			.subscribe(
 				(x) => {
 					this.onSearchPartner();
@@ -541,11 +543,11 @@ export class MstPartnerComponent extends DialogCore implements OnInit, OnDestroy
 	}
 
 	processImportExcel(dataImport){
-		this.service.importExcelPartnerMaster(dataImport)
-			.take(1)
-			.finally(() => {
+		this.service.importExcelPartnerMaster(dataImport).pipe(
+			take(1),
+			finalize(() => {
 				this.loadingService.hideLoading();
-			})
+			}),)
 			.subscribe(
 				(x) => {                                    
 						const importCompRef = this.dialogService.Instantiate(ResultImportDialogComponent);

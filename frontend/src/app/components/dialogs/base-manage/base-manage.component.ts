@@ -1,3 +1,5 @@
+
+import {finalize, take} from 'rxjs/operators';
 import { Component, EventEmitter, OnInit, Output, ViewChild } from "@angular/core";
 import { SelectDialogCore, CollaboGridComponent } from "@cfw/ui";
 import { TranslateService } from "@ngx-translate/core";
@@ -92,11 +94,11 @@ export class BaseManageDialogComponent
 		super.ngAfterViewInit();
 		this.loadingService.showLoading();
 		this.baseManageService
-			.getCondition()
-			.take(1)
-			.finally(() => {
+			.getCondition().pipe(
+			take(1),
+			finalize(() => {
 				this.loadingService.hideLoading();
-			})
+			}),)
 			.subscribe(
 				(x) => {
 					this.departmentMst = x.departmentList;
@@ -238,11 +240,11 @@ export class BaseManageDialogComponent
 	onSearch() {
 		this.loadingService.showLoading();
 		this.baseManageService
-			.getGridData(this.skillCode.toString(), this.condition)
-			.take(1)
-			.finally(() => {
+			.getGridData(this.skillCode.toString(), this.condition).pipe(
+			take(1),
+			finalize(() => {
 				this.loadingService.hideLoading();
-			})
+			}),)
 			.subscribe(
 				(x) => {
 					this.gridData = x;

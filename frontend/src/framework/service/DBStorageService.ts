@@ -2,13 +2,15 @@
 Author: Satoshi Ito
 ******************/
 
+
+import {map} from 'rxjs/operators';
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpResponse, HttpHeaders, HttpParams } from '@angular/common/http';
 import { environment } from 'environments/environment';
 import { Observable } from "rxjs";
 import { IStorageData } from '@cfw/datas/IStorageData';
-import 'rxjs/add/operator/map';
-import 'rxjs/add/operator/catch';
+
+
 
 @Injectable()
 export class DBStorageService {
@@ -42,9 +44,9 @@ export class DBStorageService {
 
 		return this.httpClient.post(url, data, {
 			withCredentials: true
-		}).map(res => {
+		}).pipe(map(res => {
 			return res;
-		});
+		}));
 	}
 
 	public getStore(key: string, url?: string, options?: {
@@ -65,8 +67,8 @@ export class DBStorageService {
 			params: new HttpParams()
 				.set('host', this.hostUrl)
 				.set('key', key)
-		}).map(res => {
+		}).pipe(map(res => {
 			return res;
-		});
+		}));
 	}
 }

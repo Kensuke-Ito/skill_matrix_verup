@@ -97,6 +97,23 @@ task copyFrontend(type: Copy, dependsOn:'frontend:build') {
 // }
 project.processResources.dependsOn(copyFrontend)
 
+// awsdev(既定)は維持したまま、frontend を awsdev-debug で組み立てるための補助タスク
+task processResourcesDebug(type: GradleBuild) {
+	group = 'build'
+	description = 'Runs clean processResources with frontend awsdev-debug profile (source maps enabled).'
+	tasks = ['clean', 'processResources']
+	startParameter.projectProperties = new LinkedHashMap<>(gradle.startParameter.projectProperties)
+	startParameter.projectProperties.put('profile', 'awsdev-debug')
+}
+
+task buildDebug(type: GradleBuild) {
+	group = 'build'
+	description = 'Runs clean build with frontend awsdev-debug profile (source maps enabled).'
+	tasks = ['clean', 'build']
+	startParameter.projectProperties = new LinkedHashMap<>(gradle.startParameter.projectProperties)
+	startParameter.projectProperties.put('profile', 'awsdev-debug')
+}
+
 
 /*******************************************************************
 **application.ymlからproperty値を取得

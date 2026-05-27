@@ -1,3 +1,5 @@
+
+import {finalize, take} from 'rxjs/operators';
 import { Component,ViewChild,Input, Output,EventEmitter } from "@angular/core";
 import {MatTabsModule} from "@angular/material";
 import { SelectDialogCore,CollaboGridComponent,DialogCore } from "@cfw/ui";
@@ -131,11 +133,11 @@ export class SearchEvaledDialog extends DialogCore{
 
 		this.loadingService.showLoading();
 		this.searchEvaledService
-			.getCondition()
-			.take(1)
-			.finally(() => {
+			.getCondition().pipe(
+			take(1),
+			finalize(() => {
 				this.loadingService.hideLoading();
-			})
+			}),)
 			.subscribe(
 				(x) => {
 					this.departmentMst = x.departmentList;

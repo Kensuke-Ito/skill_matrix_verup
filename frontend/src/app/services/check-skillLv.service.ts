@@ -1,3 +1,5 @@
+
+import {map, timeout} from 'rxjs/operators';
 import { Injectable } from "@angular/core";
 import { HttpService } from "@cfw/service";
 import { TranslateService } from "@ngx-translate/core";
@@ -26,8 +28,8 @@ export class checkSkillLvService {
                     .get<any>(environment.contextPath + "/api/checker/skillLv/getOptions", {
                         withCredentials: true,
 						params: urlExtend,
-                    })
-					.timeout(20000)
+                    }).pipe(
+					timeout(20000))
 					;
 	}
 
@@ -75,11 +77,11 @@ export class checkSkillLvService {
 					.get<any>(environment.contextPath + "/api/checker/skillLv/search", {
 						withCredentials: true,
 						params: urlExtend,
-					})
-					.timeout(20000)
-					.map(x => {
+					}).pipe(
+					timeout(20000),
+					map(x => {
 						return x.result;
-					});
+					}),);
 				;
 	}
 
@@ -131,10 +133,10 @@ export class checkSkillLvService {
 					responseType: "blob",
                     observe: 'response',
 				}
-			)
-			.timeout(900000)
-			.map((x) => {
+			).pipe(
+			timeout(900000),
+			map((x) => {
 				return x;
-			});
+			}),);
 	}
 }

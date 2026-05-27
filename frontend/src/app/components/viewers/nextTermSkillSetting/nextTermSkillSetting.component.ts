@@ -1,3 +1,5 @@
+
+import {take} from 'rxjs/operators';
 import {
 	Component,
 	OnInit,
@@ -363,8 +365,8 @@ export class NextTermSkillSettingComponent{
 			this.translateService.instant(mess),
 			0,
 			4
-		)
-		.take(1)
+		).pipe(
+		take(1))
 		.subscribe((x) => {
 			if (callBack) {
 				callBack();
@@ -379,8 +381,8 @@ export class NextTermSkillSettingComponent{
 			this.translateService.instant(`message.${mess}`),
 			0,
 			1
-		)
-		.take(1)
+		).pipe(
+		take(1))
 		.subscribe((x) => {
 			if (callBack) {
 				callBack();
@@ -395,8 +397,8 @@ export class NextTermSkillSettingComponent{
 			mess,
 			1,
 			1
-		)
-		.take(1)
+		).pipe(
+		take(1))
 		.subscribe((x) => {
 			if(x==0){
 				if (callBack) {

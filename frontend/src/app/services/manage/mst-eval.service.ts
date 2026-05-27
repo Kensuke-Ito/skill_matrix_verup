@@ -1,3 +1,5 @@
+
+import {map, timeout} from 'rxjs/operators';
 import { Injectable } from "@angular/core";
 import { HttpService } from "@cfw/service";
 import { TranslateService } from "@ngx-translate/core";
@@ -27,8 +29,8 @@ export class MstEvalService {
                     .get<any>(environment.contextPath + "/api/manage/evaluator/getOptions", {
                         withCredentials: true,
 						params: urlExtend,
-                    })
-					.timeout(20000)
+                    }).pipe(
+					timeout(20000))
 					;
 	}
 
@@ -57,11 +59,11 @@ export class MstEvalService {
 					.get<any>(environment.contextPath + "/api/manage/evaluator/getList", {
 						withCredentials: true,
 						params: urlExtend,
-					})
-					.timeout(20000)
-					.map(x => {
+					}).pipe(
+					timeout(20000),
+					map(x => {
 						return x.evaluatorList;
-					});
+					}),);
 				;
 	}
 
@@ -74,11 +76,11 @@ export class MstEvalService {
 			.get<any>(environment.contextPath + "/api/manage/evaluator/get", {
 				withCredentials: true,
 				params: urlExtend,
-			})
-			.timeout(200000)
-			.map(x => {
+			}).pipe(
+			timeout(200000),
+			map(x => {
 				return x;
-			});
+			}),);
 	}
 
 
@@ -96,11 +98,11 @@ export class MstEvalService {
 				headers: headers,
 				withCredentials: true,
 				responseType: "text" as "json"
-			})
-			.timeout(200000)
-			.map(x => {
+			}).pipe(
+			timeout(200000),
+			map(x => {
 				return x;
-			});
+			}),);
 	}
 
 
@@ -119,11 +121,11 @@ export class MstEvalService {
 				headers: headers,
 				withCredentials: true,
 				responseType: "text" as "json"
-			})
-			.timeout(200000)
-			.map(x => {
+			}).pipe(
+			timeout(200000),
+			map(x => {
 				return x;
-			});
+			}),);
 	}
 
 
@@ -139,11 +141,11 @@ export class MstEvalService {
 				headers: headers,
 				withCredentials: true,
 				responseType: "text" as "json"
-			})
-			.timeout(20000)
-			.map(x => {
+			}).pipe(
+			timeout(20000),
+			map(x => {
 				return x;
-			});
+			}),);
 	}
 
 

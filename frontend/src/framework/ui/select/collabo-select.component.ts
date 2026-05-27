@@ -2,6 +2,8 @@
 Author: Satoshi Ito
 ******************/
 
+
+import {delay, take,  takeUntil } from 'rxjs/operators';
 import { Component, ViewChild, forwardRef, ElementRef, Input, AfterViewInit, OnChanges, Output, EventEmitter, ChangeDetectorRef } from '@angular/core';
 import { FormControl, Validators, ValidatorFn, ControlValueAccessor, FormGroup, NG_VALUE_ACCESSOR, NG_VALIDATORS } from '@angular/forms';
 import { TranslateService } from "@ngx-translate/core";
@@ -12,9 +14,6 @@ import { UICore, UIColor } from '../script';
 import 'jquery';
 import * as $ from 'jquery';
 import * as moment from 'moment';
-
-import 'rxjs/add/operator/delay'
-import { takeUntil } from 'rxjs/operators';
 
 @Component({
 	selector: 'cfw-select',
@@ -107,7 +106,7 @@ export class CollaboSelectComponent extends UICore implements ControlValueAccess
 		translateService.get([
 			'collaboFramework.collaboValidator.invalid',
 			'collaboFramework.collaboValidator.must',
-		]).take(1)
+		]).pipe(take(1))
 			.pipe(takeUntil(this.componentDestroyed$))
 			.subscribe(word => {
 				this.errorMessages['invalid'] = word['collaboFramework.collaboValidator.invalid'];
@@ -172,7 +171,7 @@ export class CollaboSelectComponent extends UICore implements ControlValueAccess
 			this._formControl.setValue(this.getFirstValue());
 		}
 
-		this._formControl.valueChanges.delay(100)
+		this._formControl.valueChanges.pipe(delay(100))
 			.pipe(takeUntil(this.componentDestroyed$))
 			.subscribe(v => {
 				try {
@@ -191,7 +190,7 @@ export class CollaboSelectComponent extends UICore implements ControlValueAccess
 				}
 				this.onChangeSelect.emit(this._formControl.value)
 			});
-		this.pop.tooltipChange.delay(100)
+		this.pop.tooltipChange.pipe(delay(100))
 			.pipe(takeUntil(this.componentDestroyed$))
 			.subscribe(() => { this.pop.show(); });
 	}

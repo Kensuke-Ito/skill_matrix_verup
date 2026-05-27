@@ -1,12 +1,14 @@
+
+import {map, timeout} from 'rxjs/operators';
 import { Injectable } from '@angular/core';
 import { Http, Response } from '@angular/http';
 import { HttpService } from '@cfw/service';
 import { TranslateService } from "@ngx-translate/core";
 import { Observable } from 'rxjs';
-import 'rxjs/add/operator/map';
+
 import { HttpParams, HttpHeaders } from "@angular/common/http";
 import {EvaledUserConditionDomain} from '@app/data/SearchEvaled/EvaledUserConditionDomain'
-import { raceStatic } from 'rxjs/operator/race';
+
 import { environment } from "environments/environment";
 
 @Injectable()
@@ -26,8 +28,8 @@ export class SearchEvaledService {
                     .get<any>(environment.contextPath + "/api/dialogs/evaledUser/getOptions", {
                         withCredentials: true,
 						params: urlExtend,
-                    })
-					.timeout(20000)
+                    }).pipe(
+					timeout(20000))
 					;
 	}
 
@@ -65,11 +67,11 @@ export class SearchEvaledService {
 					.get<any>(environment.contextPath + "/api/dialogs/evaledUser/search", {
 						withCredentials: true,
 						params: urlExtend,
-					})
-					.timeout(20000)
-					.map(x => {
+					}).pipe(
+					timeout(20000),
+					map(x => {
 						return x.searchResult;
-					});
+					}),);
 	}
 
 }

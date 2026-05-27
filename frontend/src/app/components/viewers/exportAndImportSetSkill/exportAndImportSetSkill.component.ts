@@ -1,3 +1,5 @@
+
+import {finalize, take} from 'rxjs/operators';
 import {
 	Component,
 	ElementRef,
@@ -62,11 +64,11 @@ export class exportAndImportSetSkillComponent {
 	ngAfterViewInit() {
 		this.loadingService.showLoading();
 		this.checkSkillLvService
-			.getCondition()
-			.take(1)
-			.finally(() => {
+			.getCondition().pipe(
+			take(1),
+			finalize(() => {
 				this.loadingService.hideLoading();
-			})
+			}),)
 			.subscribe(
 				(x) => {
 					this.departmentMst = x.departmentList;
@@ -159,11 +161,11 @@ export class exportAndImportSetSkillComponent {
 		this.getBusyoNm(cond.busyo);
 		this.loadingService.showLoading();
 		this.exportAndImportSetSkillService
-			.exportAndImportSetSkillData(cond)
-			.take(1)
-			.finally(() => {
+			.exportAndImportSetSkillData(cond).pipe(
+			take(1),
+			finalize(() => {
 				this.loadingService.hideLoading();
-			})
+			}),)
 			.subscribe(
 				(x) => {
 					this.gridData = x;
@@ -197,8 +199,8 @@ export class exportAndImportSetSkillComponent {
 								this.translateService.instant("message.E005"),
 								0,
 								4
-							)
-							.take(1)
+							).pipe(
+							take(1))
 							.subscribe(x => {
 								console.error(error);
 							});
@@ -221,7 +223,7 @@ export class exportAndImportSetSkillComponent {
 
 	private getEvaluatorList(condition: exportAndImportSetSkillSearchCondition) {
 		this.MstEvalService.getEval(condition.busyo).toPromise().then(res=>{
-				this.evaluatorList = res.evaluatorList ?? this.evaluatorList;
+				this.evaluatorList = res.evaluatorList != null ? res.evaluatorList : this.evaluatorList;
 			}
 		).catch(error=>{
 			console.log(error);

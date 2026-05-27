@@ -5,7 +5,7 @@ Author: Satoshi Ito
 import { Injectable, ComponentFactoryResolver, ViewContainerRef, ComponentRef, Injector, ApplicationRef, EmbeddedViewRef } from '@angular/core';
 import { Http, Response } from "@angular/http";
 import { Observable } from "rxjs";
-import 'rxjs/add/operator/map';
+
 import { LoadingComponent } from "@cfw-ui/loading/loading.component";
 
 @Injectable()

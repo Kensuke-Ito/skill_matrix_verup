@@ -1,3 +1,5 @@
+
+import {finalize, take} from 'rxjs/operators';
 import {
 	Component,
 	OnInit,
@@ -124,8 +126,8 @@ export class MstEmpComponent  extends DialogCore implements OnInit, OnDestroy {
 					this.translateService.instant("error.authorityError"),
 					0,
 					4
-				)
-				.take(1)
+				).pipe(
+				take(1))
 				.subscribe(x => {
 					this.router.navigate(["/index"]);
 				});
@@ -137,11 +139,11 @@ export class MstEmpComponent  extends DialogCore implements OnInit, OnDestroy {
 	ngAfterViewInit() {
 		this.loadingService.showLoading();
 		this.MstEmpService
-			.getCondition()
-			.take(1)
-			.finally(() => {
+			.getCondition().pipe(
+			take(1),
+			finalize(() => {
 				this.loadingService.hideLoading();
-			})
+			}),)
 			.subscribe(
 				(x) => {
 					this.departmentMst = x.departmentList;
@@ -268,11 +270,11 @@ export class MstEmpComponent  extends DialogCore implements OnInit, OnDestroy {
 		this.loadingService.showLoading();
 		this.search.emit(this.searchCondition)
 		this.MstEmpService
-			.getMstEmpData(this.searchCondition)
-			.take(1)
-			.finally(() => {
+			.getMstEmpData(this.searchCondition).pipe(
+			take(1),
+			finalize(() => {
 				this.loadingService.hideLoading();
-			})
+			}),)
 			.subscribe(
 				(x) => {
 					this.gridData = x.map((record) => {
@@ -568,11 +570,11 @@ export class MstEmpComponent  extends DialogCore implements OnInit, OnDestroy {
 	onAdd(){
 		this.loadingService.showLoading();
 		this.MstEmpService
-			.addEmp((this.EditedData))
-			.take(1)
-			.finally(() => {
+			.addEmp((this.EditedData)).pipe(
+			take(1),
+			finalize(() => {
 				this.loadingService.hideLoading();
-			})
+			}),)
 			.subscribe(
 				(x) => {
 					this.onSearchEmp();
@@ -602,11 +604,11 @@ export class MstEmpComponent  extends DialogCore implements OnInit, OnDestroy {
 	onUpdate(){
 		this.loadingService.showLoading();
 		this.MstEmpService
-			.updateEmp((this.EditedData))
-			.take(1)
-			.finally(() => {
+			.updateEmp((this.EditedData)).pipe(
+			take(1),
+			finalize(() => {
 				this.loadingService.hideLoading();
-			})
+			}),)
 			.subscribe(
 				(x) => {
 					this.onSearchEmp();
@@ -638,11 +640,11 @@ export class MstEmpComponent  extends DialogCore implements OnInit, OnDestroy {
 		this.loadingService.showLoading();
 
 		this.MstEmpService
-			.deleteEmp((this.EditedData))
-			.take(1)
-			.finally(() => {
+			.deleteEmp((this.EditedData)).pipe(
+			take(1),
+			finalize(() => {
 				this.loadingService.hideLoading();
-			})
+			}),)
 			.subscribe(
 				(x) => {
 					this.onSearchEmp();
@@ -748,11 +750,11 @@ export class MstEmpComponent  extends DialogCore implements OnInit, OnDestroy {
 	}
 
 	processImportExcel(dataImport){
-		this.service.importExcelEmpMaster(dataImport)
-			.take(1)
-			.finally(() => {
+		this.service.importExcelEmpMaster(dataImport).pipe(
+			take(1),
+			finalize(() => {
 				this.loadingService.hideLoading();
-			})
+			}),)
 			.subscribe(
 				(x) => {                                    
 						const importCompRef = this.dialogService.Instantiate(ResultImportDialogComponent);

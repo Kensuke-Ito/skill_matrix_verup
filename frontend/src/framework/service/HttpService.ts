@@ -2,10 +2,12 @@
 Author: Satoshi Ito
 ******************/
 
+
+import {map} from 'rxjs/operators';
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpResponse, HttpHeaders, HttpParams } from '@angular/common/http';
 import { Observable } from "rxjs";
-import 'rxjs/add/operator/map';
+
 
 @Injectable()
 export class HttpService {
@@ -27,10 +29,10 @@ export class HttpService {
 		withCredentials?: true;
 	}): Observable<T> {
 
-		return this.httpClient.get<T>(url, options)
-			.map(res => {
+		return this.httpClient.get<T>(url, options).pipe(
+			map(res => {
 				return res;
-			});
+			}));
 	}
 
 	public put<T>(url: string, body: any, options?: {
@@ -46,10 +48,10 @@ export class HttpService {
 		withCredentials?: true;
 	}): Observable<T> {
 
-		return this.httpClient.put<T>(url, body, options)
-			.map(res => {
+		return this.httpClient.put<T>(url, body, options).pipe(
+			map(res => {
 				return res;
-			});
+			}));
 	}
 
 	public post<T>(url: string, body: any, options?: {
@@ -65,10 +67,10 @@ export class HttpService {
 		withCredentials?: true;
 	}): Observable<T> {
 
-		return this.httpClient.post<T>(url, body, options)
-			.map(res => {
+		return this.httpClient.post<T>(url, body, options).pipe(
+			map(res => {
 				return res;
-			});
+			}));
 	}
 
 	public delete<T>(url: string, options?: {
@@ -84,9 +86,9 @@ export class HttpService {
 		withCredentials?: true;
 	}): Observable<T> {
 
-		return this.httpClient.delete<T>(url, options)
-			.map(res => {
+		return this.httpClient.delete<T>(url, options).pipe(
+			map(res => {
 				return res;
-			});
+			}));
 	}
 }

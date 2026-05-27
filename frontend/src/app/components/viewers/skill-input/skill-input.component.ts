@@ -1,3 +1,5 @@
+
+import {finalize, take} from 'rxjs/operators';
 import {
 	Component,
 	OnInit,
@@ -168,11 +170,11 @@ export class SkillInputComponent implements OnInit, AfterViewInit {
 			.getTargetData(
 				this.targetUserId,
 				this.dspEvalMode ? this.empType : 1
-			)
-			.take(1)
-			.finally(() => {
+			).pipe(
+			take(1),
+			finalize(() => {
 				this.loadingService.hideLoading();
-			})
+			}),)
 			.subscribe(
 				(x) => {
 					this.nowShowSelectData = undefined;
@@ -258,11 +260,11 @@ export class SkillInputComponent implements OnInit, AfterViewInit {
 			.getTargetData(
 				this.targetUserId,
 				this.dspEvalMode ? this.empType : 1
-			)
-			.take(1)
-			.finally(() => {
+			).pipe(
+			take(1),
+			finalize(() => {
 				this.loadingService.hideLoading();
-			})
+			}),)
 			.subscribe(
 				(x) => {
 					try {
@@ -374,8 +376,8 @@ export class SkillInputComponent implements OnInit, AfterViewInit {
 					this.translateService.instant("message.Q002"),
 					1,
 					2
-				)
-				.take(1)
+				).pipe(
+				take(1))
 				.subscribe((x) => {
 					if (x == 0) {
 						this.showSearchEvaledDialog();
@@ -395,7 +397,7 @@ export class SkillInputComponent implements OnInit, AfterViewInit {
 		const WLSubRegDialog = dialogRef.instance as SearchEvaledDialog;
 		const dialog = WLSubRegDialog.open();
 		//設定項目ここまで
-		WLSubRegDialog.returnData.take(1).subscribe((res) => {
+		WLSubRegDialog.returnData.pipe(take(1)).subscribe((res) => {
 			//表示するユーザーを選んだ人に指定
 			this.targetUserId = res.userId;
 			//選んだ人の社員種別を設定
@@ -411,11 +413,11 @@ export class SkillInputComponent implements OnInit, AfterViewInit {
 	onSelectModelRow(ev: SkillInputSelectorRawResponse) {
 		this.loadingService.showLoading();
 		this.skillInputService
-			.getMainGridData(this.targetUserId, this.displayYear, ev)
-			.take(1)
-			.finally(() => {
+			.getMainGridData(this.targetUserId, this.displayYear, ev).pipe(
+			take(1),
+			finalize(() => {
 				this.loadingService.hideLoading();
-			})
+			}),)
 			.subscribe(
 				(x) => {
 					// let countRequired;
@@ -548,8 +550,8 @@ export class SkillInputComponent implements OnInit, AfterViewInit {
 					this.translateService.instant("message.Q002"),
 					1,
 					2
-				)
-				.take(1)
+				).pipe(
+				take(1))
 				.subscribe((x) => {
 					if (x == 0) {
 						this.viewPast();
@@ -564,11 +566,11 @@ export class SkillInputComponent implements OnInit, AfterViewInit {
 	viewPast() {
 		this.loadingService.showLoading();
 		this.skillInputService
-			.getPastData(this.targetUserId, this.selectedYear)
-			.take(1)
-			.finally(() => {
+			.getPastData(this.targetUserId, this.selectedYear).pipe(
+			take(1),
+			finalize(() => {
 				this.loadingService.hideLoading();
-			})
+			}),)
 			.subscribe(
 				(x) => {
 					this.displayYear = this.selectedYear;
@@ -632,8 +634,8 @@ export class SkillInputComponent implements OnInit, AfterViewInit {
 						this.translateService.instant("message.Q002"),
 						1,
 						2
-					)
-					.take(1)
+					).pipe(
+					take(1))
 					.subscribe((x) => {
 						if (x == 0) {
 							this.exportExcel();
@@ -653,11 +655,11 @@ export class SkillInputComponent implements OnInit, AfterViewInit {
 					this.targetUserId,
 					this.displayYear,
 					this.nowShowSelectData
-				)
-				.take(1)
-				.finally(() => {
+				).pipe(
+				take(1),
+				finalize(() => {
 					this.loadingService.hideLoading();
-				})
+				}),)
 				.subscribe(
 					(x) => {
 						this.processExportExcel(x);
@@ -898,8 +900,8 @@ export class SkillInputComponent implements OnInit, AfterViewInit {
 						this.translateService.instant("message.Q002"),
 						1,
 						2
-					)
-					.take(1)
+					).pipe(
+					take(1))
 					.subscribe((x) => {
 						if (x == 0) {
 							if (!!this.fileInput) {
@@ -1171,12 +1173,12 @@ export class SkillInputComponent implements OnInit, AfterViewInit {
 					this.displayYear,
 					this.dspEvalMode,
 					this.nowShowSelectData
-				)
-				.take(1)
-				.finally(() => {
+				).pipe(
+				take(1),
+				finalize(() => {
 					this.loadingService.hideLoading();
 					this.onSelectModelRow(this.nowShowSelectData);
-				})
+				}),)
 				.subscribe(
 					(x) => {},
 					(error) => {
@@ -1209,11 +1211,11 @@ export class SkillInputComponent implements OnInit, AfterViewInit {
 					this.displayYear,
 					this.dspEvalMode,
 					dt[0]
-				)
-				.take(1)
-				.finally(() => {
+				).pipe(
+				take(1),
+				finalize(() => {
 					this.loadingService.hideLoading();
-				})
+				}),)
 				.subscribe(
 					(x) => {
 						this.getSkillDataAfterUpsert(dt[0]);
@@ -1248,11 +1250,11 @@ export class SkillInputComponent implements OnInit, AfterViewInit {
 					this.displayYear,
 					this.dspEvalMode,
 					dt[0]
-				)
-				.take(1)
-				.finally(() => {
+				).pipe(
+				take(1),
+				finalize(() => {
 					this.loadingService.hideLoading();
-				})
+				}),)
 				.subscribe(
 					(x) => {
 						this.getSkillDataAfterUpsert(dt[0]);
@@ -1300,11 +1302,11 @@ export class SkillInputComponent implements OnInit, AfterViewInit {
 					this.dspEvalMode,
 					dt[0],
 					dt[0].evalsyain
-				)
-				.take(1)
-				.finally(() => {
+				).pipe(
+				take(1),
+				finalize(() => {
 					this.loadingService.hideLoading();
-				})
+				}),)
 				.subscribe(
 					(x) => {
 						this.getSkillDataAfterUpsert(dt[0]);
@@ -1340,11 +1342,11 @@ export class SkillInputComponent implements OnInit, AfterViewInit {
 					this.dspEvalMode,
 					dt[0],
 					dt[0].evalsyain
-				)
-				.take(1)
-				.finally(() => {
+				).pipe(
+				take(1),
+				finalize(() => {
 					this.loadingService.hideLoading();
-				})
+				}),)
 				.subscribe(
 					(x) => {
 						this.getSkillDataAfterUpsert(dt[0]);

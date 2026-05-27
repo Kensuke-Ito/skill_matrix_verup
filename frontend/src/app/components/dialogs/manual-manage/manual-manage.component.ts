@@ -1,3 +1,5 @@
+
+import {finalize, take} from 'rxjs/operators';
 import {
 	Component,
 	ViewChild,
@@ -124,11 +126,11 @@ export class ManualManageDialogComponent extends DialogCore {
 	getFileList() {
 		this.loadingService.showLoading();
 		this.manualManageService
-			.getFileList(this.skillCode.toString(), this.dspLang)
-			.take(1)
-			.finally(() => {
+			.getFileList(this.skillCode.toString(), this.dspLang).pipe(
+			take(1),
+			finalize(() => {
 				this.loadingService.hideLoading();
-			})
+			}),)
 			.subscribe(
 				(x) => {
 					this.selectedRow = undefined;

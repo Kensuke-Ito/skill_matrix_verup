@@ -1,4 +1,6 @@
 
+import {finalize, take} from 'rxjs/operators';
+
 import { TranslateService } from '@ngx-translate/core';
 import { Component, HostListener, ElementRef, ViewChild } from '@angular/core';
 import { DialogCore } from "@cfw/ui";
@@ -127,13 +129,13 @@ export class ImportExcelDialogComponent extends DialogCore {
         data.append("file", this.fileUpload);
         this.loadingService.showLoading();
         this.service
-            .checkVersion(data,this.globals.parentMasterId)
-            .take(1)
-            .finally(() => {          
+            .checkVersion(data,this.globals.parentMasterId).pipe(
+            take(1),
+            finalize(() => {          
                 if(this.loadingService.hideLoading() != null){
                     this.loadingService.hideLoading()
                 };
-            })
+            }),)
             .subscribe(
                 (x) => {
                    if(x != 0){
@@ -141,11 +143,11 @@ export class ImportExcelDialogComponent extends DialogCore {
                       data.append("file",this.fileUpload);
                       data.append("ext",this.fileExt);
                       
-                      this.service.importExcel(data,this.globals.parentMasterId)
-                    		.take(1)
-                    		.finally(() => {
+                      this.service.importExcel(data,this.globals.parentMasterId).pipe(
+                    		take(1),
+                    		finalize(() => {
                     			this.loadingService.hideLoading();
-                    		})
+                    		}),)
                     		.subscribe(
                     			(x) => {                                    
                                         const importCompRef = this.dialogService.Instantiate(ResultImportDialogComponent);

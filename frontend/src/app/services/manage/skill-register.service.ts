@@ -1,3 +1,5 @@
+
+import {map, timeout} from 'rxjs/operators';
 import { Injectable } from "@angular/core";
 import { HttpService } from "@cfw/service";
 import { TranslateService } from "@ngx-translate/core";
@@ -29,8 +31,8 @@ export class SkillRegisterService {
                     .get<any>(environment.contextPath + "/api/manage/skill/getOptions", {
                         withCredentials: true,
 						params: urlExtend,
-                    })
-					.timeout(20000)
+                    }).pipe(
+					timeout(20000))
 					;
 	}
 
@@ -65,11 +67,11 @@ export class SkillRegisterService {
 					.get<any>(environment.contextPath + "/api/manage/skill/getList", {
 						withCredentials: true,
 						params: urlExtend,
-					})
-					.timeout(20000)
-					.map(x => {
+					}).pipe(
+					timeout(20000),
+					map(x => {
 						return x.skillList;
-					});
+					}),);
 				;
 	}
 
@@ -86,11 +88,11 @@ export class SkillRegisterService {
 					.get<any>(environment.contextPath + "/api/manage/skill/getDetail", {
 						withCredentials: true,
 						params: urlExtend,
-					})
-					.timeout(20000)
-					.map(x => {
+					}).pipe(
+					timeout(20000),
+					map(x => {
 						return x.skillDetail;
-					});
+					}),);
 
 	}
 
@@ -126,11 +128,11 @@ export class SkillRegisterService {
 				headers: headers,
 				withCredentials: true,
 				responseType: "text" as "json"
-			})
-			.timeout(20000)
-			.map(x => {
+			}).pipe(
+			timeout(20000),
+			map(x => {
 				return x;
-			});
+			}),);
 	}
 
 
@@ -178,11 +180,11 @@ export class SkillRegisterService {
 				withCredentials: true,
 				responseType: "text" as "json",
 				params: urlExtend,				
-			})
-			.timeout(20000)
-			.map(x => {
+			}).pipe(
+			timeout(20000),
+			map(x => {
 				return x;
-			});
+			}),);
 	}
 
 
@@ -198,11 +200,11 @@ export class SkillRegisterService {
 				headers: headers,
 				withCredentials: true,
 				responseType: "text" as "json"
-			})
-			.timeout(20000)
-			.map(x => {
+			}).pipe(
+			timeout(20000),
+			map(x => {
 				return x;
-			});
+			}),);
 	}
 
 	
@@ -218,10 +220,10 @@ export class SkillRegisterService {
 				headers: headers,
 				withCredentials: true,
 				responseType: "text" as "json"
-			})
-			.timeout(20000)
-			.map(x => {
+			}).pipe(
+			timeout(20000),
+			map(x => {
 				return x;
-			});
+			}),);
 	}
 }

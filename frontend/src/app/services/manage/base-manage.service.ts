@@ -1,3 +1,5 @@
+
+import {map, timeout} from 'rxjs/operators';
 import { Injectable } from "@angular/core";
 import { HttpService } from "@cfw/service";
 import { TranslateService } from "@ngx-translate/core";
@@ -30,8 +32,8 @@ export class BaseManageService {
 					withCredentials: true,
 					params: urlExtend,
 				}
-			)
-			.timeout(20000);
+			).pipe(
+			timeout(20000));
 	}
 
 	/** Gridデータ 取得 */
@@ -68,9 +70,9 @@ export class BaseManageService {
 					withCredentials: true,
 					params: urlExtend,
 				}
-			)
-			.timeout(20000)
-			.map((x) => x.data);
+			).pipe(
+			timeout(20000),
+			map((x) => x.data),);
 	}
 
 	/** 部署設定保存 */

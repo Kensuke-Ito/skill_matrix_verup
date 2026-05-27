@@ -1,3 +1,5 @@
+
+import {take} from 'rxjs/operators';
 import {
 	Component,
 	OnInit,
@@ -176,8 +178,8 @@ export class SkillInputSelectorComponent implements OnInit {
 									),
 									1,
 									2
-								)
-								.take(1)
+								).pipe(
+								take(1))
 								.subscribe((x) => {
 									if (x == 0) {
 										this.clickGrid(gd);
@@ -346,8 +348,8 @@ export class SkillInputSelectorComponent implements OnInit {
 					this.translateService.instant("message.Q002"),
 					1,
 					2
-				)
-				.take(1)
+				).pipe(
+				take(1))
 				.subscribe((x) => {
 					if (x == 0) {
 						this.buttonClicked(val);

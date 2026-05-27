@@ -1,3 +1,5 @@
+
+import {takeUntil, finalize, take} from 'rxjs/operators';
 import {
 	Component,
 	OnInit,
@@ -167,8 +169,8 @@ implements OnInit{
 					this.translateService.instant("error.authorityError"),
 					0,
 					4
-				)
-				.take(1)
+				).pipe(
+				take(1))
 				.subscribe((x) => {
 					this.router.navigate(["/index"]);
 				});
@@ -182,11 +184,11 @@ implements OnInit{
 		
 		this.loadingService.showLoading();
 
-		this.SkillRegisterService.getCondition()
-			.take(1)
-			.finally(() => {
+		this.SkillRegisterService.getCondition().pipe(
+			take(1),
+			finalize(() => {
 				this.loadingService.hideLoading();
-			})
+			}),)
 			.subscribe(
 				(x) => {
 					this.lcMst = x.lcList;
@@ -259,11 +261,11 @@ implements OnInit{
 		this.search.emit(this.searchCondition);
 		this.backupCondition = this.searchCondition;
 
-		this.SkillRegisterService.getSkillRegisterData(this.searchCondition)
-			.take(1)
-			.finally(() => {
+		this.SkillRegisterService.getSkillRegisterData(this.searchCondition).pipe(
+			take(1),
+			finalize(() => {
 				this.loadingService.hideLoading();
-			})
+			}),)
 			.subscribe(
 				(x) => {
 					this.gridData = x.map((record) => {
@@ -322,8 +324,8 @@ implements OnInit{
 								this.translateService.instant("message.E005"),
 								0,
 								4
-							)
-							.take(1)
+							).pipe(
+							take(1))
 							.subscribe((x) => {
 								console.error(error);
 							});
@@ -341,11 +343,11 @@ implements OnInit{
 
 		const selectedRowData: SkillRegisterDetailData = this.EditedData;
 
-		this.SkillRegisterService.getSkillRegisterData(this.backupCondition)
-			.take(1)
-			.finally(() => {
+		this.SkillRegisterService.getSkillRegisterData(this.backupCondition).pipe(
+			take(1),
+			finalize(() => {
 				this.loadingService.hideLoading();
-			})
+			}),)
 			.subscribe(
 				(x) => {
 					this.gridData = x.map((record) => {
@@ -450,8 +452,8 @@ implements OnInit{
 								this.translateService.instant("message.E005"),
 								0,
 								4
-							)
-							.take(1)
+							).pipe(
+							take(1))
 							.subscribe((x) => {
 								console.error(error);
 							});
@@ -727,11 +729,11 @@ implements OnInit{
 		this.manualData.removeManual = [];
 		this.loadingService.showLoading();
 
-		this.SkillRegisterService.getSkillDetailData(selectRecord.sklCd)
-			.take(1)
-			.finally(() => {
+		this.SkillRegisterService.getSkillDetailData(selectRecord.sklCd).pipe(
+			take(1),
+			finalize(() => {
 				this.loadingService.hideLoading();
-			})
+			}),)
 			.subscribe(
 				(x) => {
 					this.EditedData.sklCd = x.sklCd;
@@ -796,11 +798,11 @@ implements OnInit{
 
 	onAdd() {
 		this.loadingService.showLoading();
-		this.SkillRegisterService.addSkill(this.EditedData)
-			.take(1)
-			.finally(() => {
+		this.SkillRegisterService.addSkill(this.EditedData).pipe(
+			take(1),
+			finalize(() => {
 				this.loadingService.hideLoading();
-			})
+			}),)
 			.subscribe(
 				(x) => {
 					this.onSearchSkill();
@@ -821,14 +823,14 @@ implements OnInit{
 											 this.data == null ? [] : this.data.regBaseCode,
 											 this.data == null ? [] : this.data.rmvBaseCode,
 											 this.manualData.registerManual == null ? [] : this.manualData.registerManual,
-											 this.manualData.removeManual == null ? [] : this.manualData.removeManual)
-			.take(1)
-			.finally(() => {
+											 this.manualData.removeManual == null ? [] : this.manualData.removeManual).pipe(
+			take(1),
+			finalize(() => {
 				this.data = null;
 				this.loadingService.hideLoading();
 				this.manualData.registerManual = [];
 				this.manualData.removeManual = [];
-			})
+			}),)
 			.subscribe(
 				(x) => {
 					this.onSearchSkill();
@@ -900,11 +902,11 @@ implements OnInit{
 	onDelete() {
 		this.loadingService.showLoading();
 
-		this.SkillRegisterService.deleteSkill(this.EditedData)
-			.take(1)
-			.finally(() => {
+		this.SkillRegisterService.deleteSkill(this.EditedData).pipe(
+			take(1),
+			finalize(() => {
 				this.loadingService.hideLoading();
-			})
+			}),)
 			.subscribe(
 				(x) => {
 					this.onSearchSkill();
@@ -930,9 +932,9 @@ implements OnInit{
 			lang
 		);
 		const dialog = manualManageDialog.open();
-		manualManageDialog.onEmitClose
-			.takeUntil(this.onDestroy$)
-			.take(1)
+		manualManageDialog.onEmitClose.pipe(
+			takeUntil(this.onDestroy$),
+			take(1),)
 			.subscribe((v) => {
 				this.onReloadSearch();
 			});
@@ -947,9 +949,9 @@ implements OnInit{
 		const baseManageDialog = dialogRef.instance as BaseManageDialogComponent;
 		baseManageDialog.setDialogParams(Number(this.EditedData.sklCd));
 		const dialog = baseManageDialog.open();
-		baseManageDialog.selected
-			.takeUntil(this.onDestroy$)
-			.take(1) 
+		baseManageDialog.selected.pipe(
+			takeUntil(this.onDestroy$),
+			take(1),) 
 			.subscribe((v) => {
 				this.data = baseManageDialog.GetOutputData();
 				this.countSkill =  this.data.countSkill
@@ -974,8 +976,8 @@ implements OnInit{
 				}),
 				1,
 				3
-			)
-			.take(1)
+			).pipe(
+			take(1))
 			.subscribe((x) => {
 				if (x == 0) {
 					this.CreateNextYear();
@@ -989,22 +991,22 @@ implements OnInit{
 		this.loadingService.showLoading();
 		this.SkillRegisterService
 			//来年の年度を引数とする
-			.CreateNextYear(this.fiscalYear + 1)
-			.take(1)
-			.finally(() => {
+			.CreateNextYear(this.fiscalYear + 1).pipe(
+			take(1),
+			finalize(() => {
 				this.loadingService.hideLoading();
-			})
+			}),)
 			.subscribe(
 				(x) => {
 					this.onClear();
 
 					this.loadingService.showLoading();
 
-					this.SkillRegisterService.getCondition()
-						.take(1)
-						.finally(() => {
+					this.SkillRegisterService.getCondition().pipe(
+						take(1),
+						finalize(() => {
 							this.loadingService.hideLoading();
-						})
+						}),)
 						.subscribe(
 							(x) => {
 								this.lcMst = x.lcList;
@@ -1650,11 +1652,11 @@ implements OnInit{
 	}
 
 	processImportExcel(dataImport){
-		this.service.importExcelSkillMaster(dataImport)
-			.take(1)
-			.finally(() => {
+		this.service.importExcelSkillMaster(dataImport).pipe(
+			take(1),
+			finalize(() => {
 				this.loadingService.hideLoading();
-			})
+			}),)
 			.subscribe(
 				(x) => {
 						const importCompRef = this.dialogService.Instantiate(ResultImportDialogComponent);

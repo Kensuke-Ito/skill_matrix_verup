@@ -1,3 +1,5 @@
+
+import {delay, tap} from 'rxjs/operators';
 import {
 	AfterViewInit,
 	Component,
@@ -14,7 +16,7 @@ import {
 } from "@angular/core";
 import { GridPagerComponent } from "./grid-pager.component";
 import { MuratecGridConfig } from "./muratec-grid-config";
-import * as Rx from "rxjs/Rx";
+import * as Rx from "rxjs";
 
 // tslint:disable-next-line:no-any
 declare var Slick: any;
@@ -172,16 +174,16 @@ export class MuratecGridComponent<T, U>
 		// 親要素のサイズが算出されてから描画
 		// 親要素がflex子要素のときに、
 		// flexの計算をしてから、Gridのサイズ計算をさせるために、一旦Gridを非表示にする
-		Rx.Observable.of({})
-			.do(() => {
+		Rx.Observable.of({}).pipe(
+			tap(() => {
 				this.hidden = false;
-			})
-			.delay(50)
-			.do(() => {
+			}),
+			delay(50),
+			tap(() => {
 				this.hidden = false;
-			})
-			.delay(50)
-			.do(() => {
+			}),
+			delay(50),
+			tap(() => {
 				// Chrome だと エラーが起きることがある (PRマージされてない)
 				// https://github.com/mleibman/SlickGrid/pull/1007
 				// 続行して問題ないので エラーが出力されないようにする
@@ -192,7 +194,7 @@ export class MuratecGridComponent<T, U>
 				} catch (e) {}
 
 				this.createColumnGroup(this.grid, this.grid.getColumns());
-			})
+			}),)
 			.subscribe();
 	}
 

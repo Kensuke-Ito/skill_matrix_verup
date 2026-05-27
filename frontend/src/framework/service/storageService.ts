@@ -2,10 +2,12 @@
 Author: Satoshi Ito
 ******************/
 
+
+import {throwError as observableThrowError, from as observableFrom,  Observable ,  Subject } from 'rxjs';
+
+import {catchError, map} from 'rxjs/operators';
 import { Injectable } from '@angular/core';
 import { environment } from 'environments/environment';
-import { Observable } from "rxjs";
-import { Subject } from "rxjs/Subject";
 
 import { LocalStorageService } from '@cfw-service/localStorageService';
 import { DBStorageService } from '@cfw-service/DBStorageService';
@@ -78,12 +80,12 @@ export class StorageService {
 		let storeValue = this.localStorage.getStore(key) as IStorageData;
 
 		if (url == undefined) {
-			return Observable.from([storeValue]);
+			return observableFrom([storeValue]);
 		}
 
 		try {
-			return this.DBStorage.getStore(key, url)
-				.map(DBValue => {
+			return this.DBStorage.getStore(key, url).pipe(
+				map(DBValue => {
 					//db と localでversionに差異があった最新を優先する
 					if (storeValue.getVersion >= DBValue.getVersion) {
 						return storeValue;
@@ -91,15 +93,15 @@ export class StorageService {
 					else {
 						return DBValue;
 					}
-				}).catch(error => {
+				}),catchError(error => {
 					console.error(error);
-					return Observable.throw(storeValue);
-				});
+					return observableThrowError(storeValue);
+				}),);
 		}
 		catch (error) {
 			console.error(error);
 			//dbからの取得に失敗した場合localを優先
-			return Observable.from([storeValue]);
+			return observableFrom([storeValue]);
 		}
 	}
 }

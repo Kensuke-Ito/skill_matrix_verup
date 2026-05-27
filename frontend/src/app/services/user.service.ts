@@ -1,3 +1,5 @@
+
+import {map} from 'rxjs/operators';
 import { Injectable } from "@angular/core";
 import { Observable } from "rxjs";
 import "rxjs/add/operator/map";
@@ -25,7 +27,7 @@ export class UserService {
 
 	/** UserData 取得 */
 	public findUserData(): Observable<User> {
-		return this.httpService.get<User>(environment.contextPath + "/api/auth/info").map((x) => {
+		return this.httpService.get<User>(environment.contextPath + "/api/auth/info").pipe(map((x) => {
 			const cx: User = {
 				authids: x.authids,
 				userid: x.userid.slice(1),
@@ -34,7 +36,7 @@ export class UserService {
 			this.user = cx;
 			this.enableUserAuth();
 			return cx;
-		});
+		}));
 	}
 
 	/** ユーザー権限生成 */

@@ -1,10 +1,10 @@
-﻿import { Component, Input, Output, EventEmitter, ChangeDetectionStrategy } from '@angular/core';
+import { Component, Input, Output, EventEmitter, ChangeDetectionStrategy } from '@angular/core';
 import { Injectable } from '@angular/core';
 //import { RowNode, GridOptions, IDatasource, DragAndDropService, ColumnController, Utils } from 'ag-grid/main';
 import { AgRendererComponent } from 'ag-grid-angular/main';
 import { GridApi, GridOptions } from "ag-grid/main";
 
-import { Subject } from "rxjs/Subject";
+import { Subject } from "rxjs";
 import { takeUntil } from 'rxjs/operators';
 
 import { UICore } from '../script';

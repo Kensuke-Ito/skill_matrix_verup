@@ -1,8 +1,10 @@
+
+import {of as observableOf,  Observable } from 'rxjs';
+
+import {map,  catchError } from 'rxjs/operators';
 import { Injectable } from "@angular/core";
 import { HttpService } from "@cfw/service";
 import { TranslateService } from "@ngx-translate/core";
-import { Observable } from "rxjs";
-import { catchError } from "rxjs/operators";
 import { HttpParams, HttpClient } from "@angular/common/http";
 import { Mst } from "@app/data/mst";
 import 'rxjs/Rx';
@@ -51,10 +53,10 @@ export class exportAndImportSetSkillService {
 					.get<any>(environment.contextPath + "/api/batchOuput/search", {
 						withCredentials: true,
 						params: urlExtend,
-					})
-					.map(x => {
+					}).pipe(
+					map(x => {
 						return x.data;
-					});
+					}));
 				;
 	}
 
@@ -78,7 +80,7 @@ export class exportAndImportSetSkillService {
 		let path ='?lang='+encodeURIComponent(this.translate.getDefaultLang());
 		path += '&year='+year
 		return this.httpClient.post<any>(environment.contextPath + '/api/getDataForSetExportSkill' + path, conds)
-		.pipe(catchError(e => Observable.of({ errorCode: e?.error?.errorCode || '500' } as ICount)));
+		.pipe(catchError(e => observableOf({ errorCode: (e && e.error && e.error.errorCode) ? e.error.errorCode : '500' } as ICount)));
 	}
 
 	public async importData(dataImport: any,year): Promise<ICount> {

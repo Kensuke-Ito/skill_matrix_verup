@@ -2,12 +2,14 @@
 Author: Satoshi Ito
 ******************/
 
+
+import {takeUntil} from 'rxjs/operators';
 import { Component, ViewChild, Input, Output, OnDestroy, ElementRef, Renderer, NgZone, ChangeDetectionStrategy, ChangeDetectorRef } from "@angular/core";
 import { ModalDirective } from 'ngx-bootstrap/modal';
 
 import { LoadingService } from '@cfw/service/loadingService';
 import { Subject } from 'rxjs';
-import 'rxjs/add/operator/take';
+
 
 declare var $: any;
 
@@ -54,11 +56,11 @@ export class DialogComponent implements OnDestroy {
 	) {
 		this.myElement = elem.nativeElement;
 
-		this.onShown.takeUntil(this.componentDestroyed$).subscribe(
+		this.onShown.pipe(takeUntil(this.componentDestroyed$)).subscribe(
 			(_) => {
 				this.isShown = true;
 			});
-		this.onClose.takeUntil(this.componentDestroyed$).subscribe(
+		this.onClose.pipe(takeUntil(this.componentDestroyed$)).subscribe(
 			(_) => {
 				this.isShown = false;
 			});
@@ -67,8 +69,8 @@ export class DialogComponent implements OnDestroy {
 	open(): void {
 		if (this.isShowLoading) {
 			const loading = this.loadingService.show();
-			this.onShown
-				.takeUntil(this.componentDestroyed$)
+			this.onShown.pipe(
+				takeUntil(this.componentDestroyed$))
 				.subscribe(
 					(_) => {
 						loading.destroy();

@@ -1,3 +1,5 @@
+
+import {finalize, take} from 'rxjs/operators';
 import { Component, Input } from '@angular/core';
 import { TranslateService } from "@ngx-translate/core";
 import { LoadingManageService } from "@app/services/loading-manage.service";
@@ -68,8 +70,8 @@ export class checkTargetComponent {
 					this.translateService.instant("error.authorityError"),
 					0,
 					4
-				)
-				.take(1)
+				).pipe(
+				take(1))
 				.subscribe(x => {
 					this.router.navigate(["/index"]);
 				});
@@ -84,11 +86,11 @@ export class checkTargetComponent {
 		this.loadingService.showLoading();
 
 		this.checkTargetService
-			.getCondition()
-			.take(1)
-			.finally(() => {
+			.getCondition().pipe(
+			take(1),
+			finalize(() => {
 				this.loadingService.hideLoading();
-			})
+			}),)
 			.subscribe(
 				(x) => {
 					this.departmentMst = x.departmentList;
@@ -226,11 +228,11 @@ export class checkTargetComponent {
 		this.loadingService.showLoading();
 		
 		this.checkTargetService
-			.getTargetData(cond)
-			.take(1)
-			.finally(() => {
+			.getTargetData(cond).pipe(
+			take(1),
+			finalize(() => {
 				this.loadingService.hideLoading();
-			})
+			}),)
 			.subscribe(
 				(x) => {
 					let isAchievedMsg: string;
@@ -274,8 +276,8 @@ export class checkTargetComponent {
 								this.translateService.instant("message.E005"),
 								0,
 								4
-							)
-							.take(1)
+							).pipe(
+							take(1))
 							.subscribe(x => {
 								console.error(error);
 							});

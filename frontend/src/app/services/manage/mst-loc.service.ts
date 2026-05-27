@@ -1,3 +1,5 @@
+
+import {map, timeout} from 'rxjs/operators';
 import { Injectable } from "@angular/core";
 import { HttpService } from "@cfw/service";
 import { TranslateService } from "@ngx-translate/core";
@@ -27,8 +29,8 @@ export class MstLocationService {
                     .get<any>(environment.contextPath + "/api/manage/busyo/getOptions", {
                         withCredentials: true,
 						params: urlExtend,
-                    })
-					.timeout(20000)
+                    }).pipe(
+					timeout(20000))
 					;
 	}
 
@@ -55,11 +57,11 @@ export class MstLocationService {
 					.get<any>(environment.contextPath + "/api/manage/busyo/getList", {
 						withCredentials: true,
 						params: urlExtend,
-					})
-					.timeout(20000)
-					.map(x => {
+					}).pipe(
+					timeout(20000),
+					map(x => {
 						return x.busyoList;
-					});
+					}),);
 				;
 	}
 
@@ -76,11 +78,11 @@ export class MstLocationService {
 					.get<any>(environment.contextPath + "/api/manage/busyo/getDetail", {
 						withCredentials: true,
 						params: urlExtend,
-					})
-					.timeout(20000)
-					.map(x => {
+					}).pipe(
+					timeout(20000),
+					map(x => {
 						return x.busyoDetail;
-					});
+					}),);
 
 	}
 
@@ -102,11 +104,11 @@ export class MstLocationService {
 				headers: headers,
 				withCredentials: true,
 				responseType: "text" as "json"
-			})
-			.timeout(20000)
-			.map(x => {
+			}).pipe(
+			timeout(20000),
+			map(x => {
 				return x;
-			});
+			}),);
 	}
 
 	/** 拠点部署更新 */
@@ -128,11 +130,11 @@ export class MstLocationService {
 				headers: headers,
 				withCredentials: true,
 				responseType: "text" as "json"
-			})
-			.timeout(20000)
-			.map(x => {
+			}).pipe(
+			timeout(20000),
+			map(x => {
 				return x;
-			});
+			}),);
 	}
 
 	/** 拠点部署削除 */
@@ -147,11 +149,11 @@ export class MstLocationService {
 				headers: headers,
 				withCredentials: true,
 				responseType: "text" as "json"
-			})
-			.timeout(20000)
-			.map(x => {
+			}).pipe(
+			timeout(20000),
+			map(x => {
 				return x;
-			});
+			}),);
 	}
 
 }

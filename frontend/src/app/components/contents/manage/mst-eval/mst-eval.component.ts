@@ -1,3 +1,5 @@
+
+import {finalize, take} from 'rxjs/operators';
 import {
 	Component,
 	OnInit,
@@ -120,8 +122,8 @@ export class MstEvalComponent extends DialogCore implements OnInit, OnDestroy {
 					this.translateService.instant("error.authorityError"),
 					0,
 					4
-				)
-				.take(1)
+				).pipe(
+				take(1))
 				.subscribe(x => {
 					this.router.navigate(["/index"]);
 				});
@@ -136,11 +138,11 @@ export class MstEvalComponent extends DialogCore implements OnInit, OnDestroy {
 		this.loadingService.showLoading();
 
 		this.MstEvalService
-			.getCondition()
-			.take(1)
-			.finally(() => {
+			.getCondition().pipe(
+			take(1),
+			finalize(() => {
 				this.loadingService.hideLoading();
-			})
+			}),)
 			.subscribe(
 				(x) => {
 					this.departmentMst = x.departmentList;
@@ -272,11 +274,11 @@ export class MstEvalComponent extends DialogCore implements OnInit, OnDestroy {
 		this.loadingService.showLoading();
 		this.search.emit(this.searchCondition);
 		this.MstEvalService
-			.getMstEvalData(this.searchCondition)
-			.take(1)
-			.finally(() => {
+			.getMstEvalData(this.searchCondition).pipe(
+			take(1),
+			finalize(() => {
 				this.loadingService.hideLoading();
-			})
+			}),)
 			.subscribe(
 				(x) => {
 					this.gridData = x.map((record) => {
@@ -517,11 +519,11 @@ export class MstEvalComponent extends DialogCore implements OnInit, OnDestroy {
 		this.loadingService.showLoading();
 
 		this.MstEvalService
-			.addEval((this.EditedData))
-			.take(1)
-			.finally(() => {
+			.addEval((this.EditedData)).pipe(
+			take(1),
+			finalize(() => {
 				this.loadingService.hideLoading();
-			})
+			}),)
 			.subscribe(
 				(x) => {
 					this.onSearchEval();
@@ -551,11 +553,11 @@ export class MstEvalComponent extends DialogCore implements OnInit, OnDestroy {
 		this.loadingService.showLoading();
 
 		this.MstEvalService
-			.updateEval((this.EditedData))
-			.take(1)
-			.finally(() => {
+			.updateEval((this.EditedData)).pipe(
+			take(1),
+			finalize(() => {
 				this.loadingService.hideLoading();
-			})
+			}),)
 			.subscribe(
 				(x) => {
 					this.onSearchEval();
@@ -584,11 +586,11 @@ export class MstEvalComponent extends DialogCore implements OnInit, OnDestroy {
 		this.loadingService.showLoading();
 
 		this.MstEvalService
-			.deleteEval((this.EditedData))
-			.take(1)
-			.finally(() => {
+			.deleteEval((this.EditedData)).pipe(
+			take(1),
+			finalize(() => {
 				this.loadingService.hideLoading();
-			})
+			}),)
 			.subscribe(
 				(x) => {
 					this.onSearchEval();
@@ -694,11 +696,11 @@ export class MstEvalComponent extends DialogCore implements OnInit, OnDestroy {
 	}
 
 	processImportExcel(dataImport){
-		this.service.importExcelEvalMaster(dataImport)
-			.take(1)
-			.finally(() => {
+		this.service.importExcelEvalMaster(dataImport).pipe(
+			take(1),
+			finalize(() => {
 				this.loadingService.hideLoading();
-			})
+			}),)
 			.subscribe(
 				(x) => {                                    
 						const importCompRef = this.dialogService.Instantiate(ResultImportDialogComponent);
